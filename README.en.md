@@ -6,7 +6,7 @@
 
 **[← 中文](README.md)**　·　English　·　by **Xi/ElioXBlaze**　·　QQ group **1134860332**
 
-**Current version 4.1.5** · MIT License · single-file userscript
+**Current version 4.1.5** · GPL-3.0 License (no commercial use / no redistribution) · single-file userscript
 
 </div>
 
@@ -222,6 +222,15 @@ QQ group **1134860332**. Invite links may expire; searching the number always wo
 
 A personal, self-use browsing-experience script, unrelated to Bilibili officially. It does not bypass paid content, does not crack anything, and collects or uploads no usage data; network requests only load page resources and call Bilibili's own endpoints. Use at your own risk and follow the platform terms.
 
-## License
+## License & usage restrictions
 
-[MIT](LICENSE). The script itself no longer embeds a third-party license manifest — since 4.1.0 the tail of the script keeps only the Ibili identity and repository URL; for lineage history see the Credits above and this repository's commit history.
+[GPL-3.0](LICENSE) (switched from MIT on 2026-11-29).
+
+**Usage restrictions (author's additional terms)**:
+
+- **No commercial use** — do not sell the script, bundle it into paid services, or use it for any commercial purpose;
+- **No redistribution** — share this repository or the Release page link directly; do not repackage, repost, or mirror it on other script sites.
+
+> Note: GPL-3.0 itself permits free use and redistribution; the two restrictions above are the author's usage policy, running alongside the license. For the full license terms, see the [LICENSE](LICENSE) file.
+
+The script itself no longer embeds a third-party license manifest — since 4.1.0 the tail of the script keeps only the Ibili identity and repository URL; for lineage history see the Credits above and this repository's commit history.
