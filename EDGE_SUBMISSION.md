@@ -99,3 +99,16 @@ https://github.com/ElioXBlaze/Ibili/blob/main/PRIVACY.md
 6. 关于页有作者公开主页链接（B 站空间 / 项目主页 / 小红书），仅在用户主动点击时打开，不是自动请求，无需在数据使用里申报。
 
 > **适用范围提醒**：`PRIVACY.md` 放在仓库根目录，公开可读。仓库里同时挂着单文件用户脚本 `Ibili.user.js`，两种分发形态的网络行为不同，PRIVACY 里的「适用范围」一节已分别说明。审核员看到的是**扩展包**那一版口径，不会与用户脚本混淆。
+
+---
+
+## ⑥ 11 语商店清单（本轮新增）
+
+扩展包已改为 `manifest.json` 使用 `__MSG_extensionName__` / `__MSG_extensionDescription__`，配 `default_locale: zh_CN` 和 11 份 `_locales/<locale>/messages.json`，文案与脚本版头部 11 语 `@description` **逐字一致**。Partner Center 的 Store listings 语言列表是从包的 `_locales/` 目录读出来的，上传新包后会列出 11 条，每条都要单独填详细描述 / 徽标 / 截图。
+
+- 11 个目录：`zh_CN` / `zh_TW` / `zh_HK` / `en` / `ja` / `ko` / `es` / `th` / `vi` / `id` / `ru`
+- 扩展名 11 语统一为 `Ibili`；短描述已随包提供，商店里那条「描述」是详细描述，仍需逐语填写
+- 逐字段规格、中英详细描述、搜索词、提交顺序见仓库外的 `Edge商店清单填写文案.md`；仓库内 11 语 README 也可作为各语详细描述素材
+- `zh_HK` 不是 Chromium 标准 locale：若商店只列出 10 条，用「Add/remove languages → Manage additional languages」手动补一条 `Chinese (Traditional, Hong Kong)` 清单即可凑齐 11 条，包内 `zh_HK/messages.json` 保留不影响加载
+- 隐私页所有选项与理由**不变**：远程代码「否」、数据使用九项全不勾、三项声明全勾、隐私策略 URL 指向仓库 `PRIVACY.md`
+

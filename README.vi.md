@@ -1,0 +1,160 @@
+<div align="center">
+
+# Ibili
+
+**Làm lại Bilibili trên điện thoại, máy tính bảng và trình duyệt máy tính.**
+
+[简体中文](README.md)　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　[English](README.en.md)　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　**Tiếng Việt**　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)
+
+**Xi/ElioXBlaze**　·　QQ **1134860332**
+
+**Phiên bản hiện tại 4.1.6** · Giấy phép GPL-3.0 (cấm dùng thương mại / cấm phân phối lại) · userscript một file duy nhất
+
+</div>
+
+Bilibili bản web đầy đủ tính năng và dùng được bàn phím; app di động có cử chỉ mượt và giao diện đẹp. **Ibili nối hai đầu lại** — không cắt bỏ năng lực nào của bản web, rồi khoác lên một giao diện hiện đại cùng cử chỉ chạm cấp app.
+
+---
+
+## Quyết định trong 30 giây
+
+| | | |
+|---|---|---|
+| **41 mức** tốc độ, 0.0312×–32× | **11 ngôn ngữ** giao diện | **30 phím tắt** |
+| **Không vào fullscreen hệ thống**, danmaku còn nguyên | **1 file**, không build, không phụ thuộc | **0** dữ liệu gửi đi |
+
+Cài đặt không mở cửa sổ nổi riêng mà **nằm ngay trong cửa sổ cài đặt của chính trang**, kèm ô tìm kiếm bao phủ mọi mục.
+
+---
+
+## Xem cái này trước
+
+### ① Phát: đủ bàn phím, đủ tốc độ, không mất danmaku
+Tự động phát thử bật tiếng trước; nếu trình duyệt chặn thì tắt tiếng và trả lại tiếng ở lần chạm đầu. **41 mức tốc độ mở rộng**, nhấn giữ 2× tạm thời, khóa, chỉnh từng nấc và ghi nhớ. `F` chỉ chuyển tiếp nút «toàn màn hình web» của chính Bilibili; fullscreen hệ thống luôn bị chặn vì vào đó là mất danmaku, thanh điều khiển và cử chỉ nhấn giữ. Phát nền và PiP bật theo dò năng lực.
+
+### ② Cảm ứng: giống app, không giống web
+Mọi cử chỉ làm ở tầng web, không giao video cho trình phát hệ thống. Nhấn giữ 2× tạm, giữ để khóa, vuốt lên tăng nấc / vuốt xuống mở khóa, nửa trái chỉnh độ sáng, nửa phải chỉnh âm lượng trang; vuốt ngang nhường cho tua nhanh gốc. Thanh HUD dọc dạng viên thủy tinh 0–100% đi theo chủ đề và không che giữa màn hình.
+
+### ③ Trang chủ do bạn quyết
+**×** góc phải dưới = «không quan tâm» một chạm + báo chính thức, thẻ biến mất ngay. **＋** góc trái dưới ghi vào danh sách chặn của bạn và **chỉ thực sự chặn khi bật chế độ học**. `b` ba tác vụ một chạm, `g` chế độ học, `r` làm mới gợi ý và chỉ báo thành công khi thẻ đổi thật.
+
+### ④ Thay da toàn trang, cài đặt cũng tìm được
+Trang chủ, tìm kiếm, chuyên mục, động thái, không gian, xem sau, yêu thích được xếp lại cùng lúc: thanh trên và Dock, lưới thẻ, hình nền và kính mờ, chế độ trang tìm kiếm. Màu chủ đề mặc định `#22c55e`, sáng / tối chuyển được. Cài đặt **gộp hoàn toàn vào cửa sổ cài đặt gốc của trang**, kiến trúc 3 cấp, ô «Tìm cài đặt» phía trên nhảy thật tới kết quả.
+
+### ⑤ 11 ngôn ngữ, hỏi ngay lần mở đầu
+简体中文 · 繁體中文（香港）· 繁體中文（台灣）· English · 日本語 · 한국어 · Español · ไทย · Tiếng Việt · Bahasa Indonesia · Русский
+
+Khởi động đầu: carousel chào → chọn ngôn ngữ → hộp ủng hộ một lần → đóng đi không tự hiện lại. Đổi bất kỳ lúc nào trong cài đặt; chọn xong tự tải lại một lần và đưa bạn về cửa sổ cài đặt.
+
+> Tầng này chỉ quản lý văn bản giao diện của Ibili. Ngôn ngữ trang Bilibili, tiêu đề video / tên UP / bình luận là nội dung và cài đặt riêng của Bilibili; script không dịch, không sửa.
+
+### ⑥ Link thẳng không watermark và chụp khung
+Trang phát liệt kê link MP4 thẳng không watermark của video hiện tại (chỉ đọc luồng gốc mà trang có quyền phát). `j` chụp khung một chạm (tự dò nhiễm canvas, cạnh dài tối đa 1920).
+
+---
+
+## Cài đặt
+
+Ibili là **userscript một file duy nhất**, cài được trên điện thoại, máy tính bảng và trình duyệt máy tính; khác nhau chỉ ở «trình duyệt nào + trình quản lý script nào». Hãy luôn vào **`www.bilibili.com`** (`m.bilibili.com` chỉ dùng được một phần).
+
+### iOS / iPadOS: Stay + Safari
+1. Cài **Stay** từ App Store, bật trong «Cài đặt → Safari → Tiện ích mở rộng» và cho phép trên `www.bilibili.com`;
+2. Stay → User scripts → `+` góc phải trên → «Nhập từ liên kết», dán URL bên dưới; **kiểm tra công tắc script đã bật**;
+3. Trong Safari, «Kích cỡ / aA» bên trái thanh địa chỉ → «Yêu cầu trang web dành cho máy tính», giữ nguyên `www.bilibili.com`;
+4. Tải lại Bilibili; lần đầu sẽ hỏi chọn ngôn ngữ.
+
+### Android: Edge + Stay (khuyến nghị) / Via (nhẹ)
+**Cách A · Microsoft Edge + Stay**: cài **Microsoft Edge** bản Android → `⋯` → «Tiện ích mở rộng» → vào cửa hàng tiện ích, tìm và cài **Stay** rồi bật. Mở Stay → User scripts → `+` → «Nhập từ liên kết», dán URL; **kiểm tra công tắc script** và bật «Trang web dành cho máy tính / chế độ desktop» trong menu Edge; tải lại.
+
+**Cách B · Trình duyệt Via**: cài **Via** → Cài đặt → «Script» (một số bản gọi «User script / Tiện ích») → Thêm → «Nhập từ liên kết», dán URL; bật script và «Chế độ desktop / yêu cầu trang web dành cho máy tính»; tải lại.
+
+> Via cung cấp ít API `GM_*` hơn Stay. Script dò năng lực: thiếu API nào thì bỏ qua đúng năng lực đó, không màn hình trắng. Quản lý tải xuống, yêu cầu liên trang và vài năng lực khác có thể không dùng được trên Via; phần còn lại chạy bình thường.
+
+### Trình duyệt máy tính
+File đơn này cũng chạy trên Chromium / Firefox máy tính cùng trình quản lý userscript (Tampermonkey / Violentmonkey, v.v.); với chuột và bàn phím, cử chỉ chạm đương nhiên không kích hoạt. **Đang lên kế hoạch bản desktop độc lập** cho chuột, bàn phím và màn hình rộng, sẽ tách ra và phát hành riêng.
+
+### URL nhập
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+```
+Cũng có thể tải `Ibili.user.js` của bản tương ứng từ [Releases](https://github.com/ElioXBlaze/Ibili/releases) rồi nhập dạng file.
+
+Siêu dữ liệu: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 quyền `GM_*`; trình quản lý thiếu API nào sẽ tự hạ cấp, không màn hình trắng. **Không tự cập nhật**: không khai báo `@updateURL` / `@downloadURL`; khi nâng cấp hãy nhập lại hoặc dán đè. Cài đặt và lựa chọn ngôn ngữ không mất.
+
+---
+
+## Bảng phím tắt
+
+Mặc định từ nhà máy có **30 phím tắt**, sửa được hết trong «Cài đặt → Đổi phím tắt», kèm công tắc «phím tắt độc quyền». 22 hành động gốc trong trình phát cũng gộp chung một hệ phím.
+
+| 键 | 作用 | 键 | 作用 |
+|---|---|---|---|
+| `Space` | 播放 / 暂停 | `←` / `→` | 快退 / 快进 |
+| `↑` / `↓` | 音量升 / 降 | `m` | 静音 |
+| `f` | 网页全屏 | `Shift+F` | 切换填充方式 |
+| `[` / `]` | 倍速降 / 升一档 | `b` | 一键三连 |
+| `s` | 官方搜索 | `Shift+S` | 浮层搜索 |
+| `d` | 弹幕开关 | `c` | 截帧 |
+| `g` | 学习模式 | `t` | 宽屏模式 |
+
+---
+
+## Toàn bộ tính năng
+
+**Phát**: tự phát (ưu tiên có tiếng → bị chặn thì tắt tiếng → cử chỉ đầu khôi phục), nhớ âm lượng, 41 tốc độ, nhớ tốc độ, nhấn giữ 2× tạm, phát nền và PiP, link MP4 không watermark, chụp khung bằng `j`.
+**Cảm ứng**: nhấn giữ khóa / vuốt lên tăng nấc / vuốt xuống mở khóa, trái sáng phải âm lượng, HUD dọc, vuốt ngang nhường tua nhanh gốc, ngưỡng và thời gian chỉnh được.
+**Tìm kiếm**: `s` ô tìm gốc, `Shift+S` lớp nổi (gợi ý, hot search, chuyên mục, không điều hướng).
+**Quản trị nội dung**: ba tác vụ một chạm, chế độ học, 15 chuyên mục chặn mặc định và danh sách UP, bảng chuyên mục, × phải dưới «không quan tâm» chính thức, ＋ trái dưới danh sách cục bộ.
+**Giao diện**: làm đẹp toàn trang, hình nền và lớp phủ, sáng / tối, màu chủ đề, Dock bên phải, chế độ trang tìm kiếm, chỉnh kính mờ và độ trong, 11 ngôn ngữ, hướng dẫn lần đầu.
+**Kỹ thuật và dữ liệu**: tự kiểm tra tạo log chẩn đoán và tự sao chép, ép gắn Dock, xóa cache về mặc định, xuất / nhập toàn bộ cài đặt (tự liệt kê mọi khóa lưu), chọn lại ngôn ngữ / xem lại lời chào.
+
+---
+
+## Giới hạn đã biết
+
+- **Web không chạm được âm lượng hệ thống**: trên thiết bị Apple âm lượng do phím cứng và Trung tâm điều khiển quản lý; thanh bên phải chỉnh tầng âm lượng của trang.
+- **Không thể lấp đầy màn hình thật sự**: thanh địa chỉ, thanh tab, thanh cử chỉ dưới là vỏ hệ thống, web không giấu được.
+- **Ưu tiên trang chính**: `www.bilibili.com` đủ tính năng, `m.bilibili.com` chỉ một phần; chạy được trên máy tính, bản độc lập đang lên kế hoạch.
+- **PiP tự động**: không có cử chỉ người dùng mà tự chuyển PiP thì Apple yêu cầu video đi qua `AVPlayerViewController`, tầng web không có công tắc tương ứng — phần không làm được sẽ nói rõ.
+- **Đừng bật hai script làm đẹp cùng lúc**: cài thêm script trang chủ khác sẽ giành DOM, chỉ giữ một.
+
+### Câu hỏi thường gặp
+
+**Cài rồi không phản ứng?** Kiểm tra «yêu cầu trang web dành cho máy tính», `www.bilibili.com` và công tắc script trong trình quản lý.**Muốn về trạng thái vừa cài?** Menu script → «Khôi phục mặc định (xóa cache)»: sẽ xóa cài đặt tùy chỉnh, nên xuất trước.**Nâng cấp không hỏi lại ngôn ngữ hay hộp ủng hộ.**
+
+---
+
+## Phản hồi
+
+Tìm **1134860332** trong QQ để tham gia (không cung cấp link nhảy). Khi báo lỗi, đính kèm ảnh chụp màn hình và kết quả tự kiểm tra để định vị nhanh hơn.
+
+---
+
+## Lời cảm ơn
+
+- [BewlyCat](https://github.com/keleus/BewlyCat) — 4.0 换核时 UI 运行时的直接来源（1.8.5，单文件转译）。
+- [BewlyBewly](https://github.com/BewlyBewly/BewlyBewly) — 页面美化与交互范式的祖源，MIT，已归档停更。
+- [Bilibili-Evolved](https://github.com/the1812/Bilibili-Evolved) — 组件化思路；本项目只借鉴思路，不包含其代码。
+- 以及所有在 Greasy Fork 上留下踩坑记录的 B 站脚本作者。
+
+---
+
+## Miễn trừ trách nhiệm
+
+Script tối ưu trải nghiệm duyệt web dùng cá nhân, không liên quan tới Bilibili chính thức. Không vượt nội dung trả phí, không crack, không thu thập hay gửi dữ liệu sử dụng. Yêu cầu mạng chỉ để tải tài nguyên trang và gọi API của chính Bilibili. Tự chịu rủi ro khi dùng và tuân thủ điều khoản nền tảng.
+
+## Giấy phép và hạn chế
+
+[GPL-3.0](LICENSE) (đổi từ MIT ngày 2026-11-29). **Hạn chế bổ sung của tác giả**: cấm dùng thương mại; cấm phân phối lại — hãy chia sẻ trực tiếp link repo này hoặc trang Releases, không đóng gói lại, đăng lên site script khác hoặc làm mirror. Toàn văn điều khoản theo [LICENSE](LICENSE).
+
+---
+
+## Tiện ích Edge / Chromium (MV3)
+
+Ngoài userscript một file, repo còn có gói MV3 nộp thẳng lên cửa hàng tiện ích Microsoft Edge:
+
+- **`Ibili-4.1.6-Edge-Store.zip`** — `manifest.json` nằm ở gốc ZIP, nạp vào `edge://extensions` là dùng được. Hình nền, ảnh nhân vật, icon và mã trình phát đều đóng gói sẵn: không gọi CDN ngoài, không tải JS từ xa. Có `_locales/` 11 ngôn ngữ nên trang cửa hàng liệt kê 11 ngôn ngữ.
+- **[PRIVACY.md](PRIVACY.md)** — giải trình quyền riêng tư công khai theo yêu cầu trang «Quyền riêng tư».
+- **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — chiến lược trả lời từng mục cho trang «Quyền riêng tư».
+
+Khi nộp: mã từ xa chọn «Không», chín mục dùng dữ liệu đều không tích, ba tuyên bố tích hết, URL chính sách quyền riêng tư trỏ tới `PRIVACY.md` của repo này.
