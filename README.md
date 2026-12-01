@@ -4,7 +4,7 @@
 
 **把手机、平板、桌面上的哔哩哔哩，重新做一遍。**
 
-中文　·　**[English →](README.en.md)**　·　作者 **Xi/ElioXBlaze**　·　QQ 群 **1134860332**
+**简体中文**　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　[English](README.en.md)　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)　·　作者 **Xi/ElioXBlaze**　·　QQ 群 **1134860332**
 
 **当前版本 4.1.6** · GPL-3.0 License（禁止商用 / 二次分发） · 单文件用户脚本
 
