@@ -234,7 +234,7 @@ Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x cove
 
 ## Feedback
 
-QQ group **1134860332**. Invite links may expire; searching the number always works. A screenshot plus `__BP_UI_API__.deviceCheck()` output makes bug reports much faster.
+Search QQ for **1134860332** to join (feedback). No invite link is provided. A screenshot plus `__BP_UI_API__.deviceCheck()` output makes bug reports much faster.
 
 ---
 
@@ -263,3 +263,15 @@ A personal, self-use browsing-experience script, unrelated to Bilibili officiall
 > Note: GPL-3.0 itself permits free use and redistribution; the two restrictions above are the author's usage policy, running alongside the license. For the full license terms, see the [LICENSE](LICENSE) file.
 
 The script itself no longer embeds a third-party license manifest — since 4.1.0 the tail of the script keeps only the Ibili identity and repository URL; for lineage history see the Credits above and this repository's commit history.
+
+---
+
+## Edge / Chromium extension (MV3)
+
+Alongside the single-file userscript, this repository ships a Manifest V3 extension package ready for the Microsoft Edge Add-ons store:
+
+- **`Ibili-4.1.6-Edge-Store.zip`** — `manifest.json` sits at the archive root; load it via `edge://extensions`. Wallpapers, character art, icons and player code are all bundled: no external CDN, no remote JS.
+- **[PRIVACY.md](PRIVACY.md)** — the public privacy notice required by the store's Privacy page (bilingual, identical to the copy inside the package).
+- **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — the field-by-field answer sheet for the Privacy page: single purpose, four permission justifications, remote code, data usage, privacy policy URL, the three certifications and certification test notes. Copy and paste.
+
+For submission: answer **No** to remote code, leave **all nine** data-usage boxes unchecked, tick **all three** certifications, and paste the repository `PRIVACY.md` URL into the privacy policy field.
