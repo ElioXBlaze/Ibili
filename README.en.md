@@ -2,17 +2,17 @@
 
 # Ibili
 
-**Bilibili on iPad, redesigned from scratch.**
+**Bilibili on every device, redesigned from scratch.**
 
 **[← 中文](README.md)**　·　English　·　by **Xi/ElioXBlaze**　·　QQ group **1134860332**
 
-**Current version 4.1.5** · GPL-3.0 License (no commercial use / no redistribution) · single-file userscript
+**Current version 4.1.6** · GPL-3.0 License (no commercial use / no redistribution) · single-file userscript
 
 </div>
 
 Desktop Bilibili on the web has every feature and a real keyboard. The mobile app has gestures that feel right and an interface that looks right. **Ibili joins the two** — it keeps the whole web feature set, then gives it a modern interface and app-grade touch gestures.
 
-Version 4.0 completed a full core swap: the UI runtime now runs on a **single-file iPadOS Safari transpilation of BewlyCat 1.8.5** (the community successor to the archived BewlyBewly), while the player layer and the merge layer stay as they were. One file, one install, and a language picker the first time you open it.
+Version 4.0 completed a full core swap: the UI runtime now runs on a **single-file transpilation of BewlyCat 1.8.5** (the community successor to the archived BewlyBewly), while the player layer and the merge layer stay as they were. One file, one install, and a language picker the first time you open it.
 
 ---
 
@@ -64,28 +64,55 @@ First run: hello carousel → language picker → a one-time support dialog → 
 
 ### ⑥ Clean direct links and frame capture
 
-On any playback page, Ibili lists the **watermark-free MP4 direct links** of the current video (read-only, only streams the page is allowed to play; Stay's download manager takes over first), and `j` captures a frame (with a canvas-taint probe — if the canvas is untouchable, it says so instead of failing silently; max side 1920).
+On any playback page, Ibili lists the **watermark-free MP4 direct links** of the current video (read-only, only streams the page is allowed to play; the userscript manager's download capability takes over first), and `j` captures a frame (with a canvas-taint probe — if the canvas is untouchable, it says so instead of failing silently; max side 1920).
 
 ---
 
 ## Install
 
-1. Install **Stay** from the App Store and enable it in Safari extensions;
-2. Stay → Userscripts → `+` → import `Ibili.user.js` via URL / file / paste, then **make sure the script switch is on**;
+Ibili ships as **one userscript file**. Phones, tablets and desktop browsers can all run it — the only difference is which browser and which userscript manager you use. Always open **`www.bilibili.com`** (the desktop site); `m.bilibili.com` only gets partial functionality.
+
+### iOS / iPadOS: Stay + Safari
+
+1. Install **Stay** from the App Store, enable it under Settings → Safari → Extensions, and allow it on `www.bilibili.com`;
+2. Stay → Userscripts → `+` → **Import from URL**, paste the address below (or save the file to the Files app and use *Import from file*, or paste the source directly). **Make sure the script switch is on**;
 3. Safari address bar → "Size / aA" → **Request Desktop Website**, keep `www.bilibili.com`;
 4. Reload Bilibili. The first run asks you to pick a language.
 
-Manual download (paste into Stay's URL import):
+### Android: Edge + Stay (recommended) / Via (lightweight)
+
+**Option A · Microsoft Edge + Stay**
+
+1. Install **Microsoft Edge** for Android, open `⋯` → **Extensions** → open the extension store, search for and install **Stay**, then enable it;
+2. Open Stay → Userscripts → `+` → **Import from URL**, paste the address below;
+3. **Make sure the script switch is on** and turn on "Desktop site / Desktop mode" in Edge's menu;
+4. Reload Bilibili. The first run asks you to pick a language.
+
+**Option B · Via Browser**
+
+1. Install **Via Browser**;
+2. Settings → **Scripts** (some builds call it *Userscripts / Extensions*) → Add → **Import from URL**, paste the address below;
+3. Enable the script and turn on "Desktop mode / Request desktop site";
+4. Reload Bilibili.
+
+> Via exposes fewer `GM_*` APIs than Stay. The script probes capabilities and skips whatever is missing instead of white-screening; a few features such as download management and cross-origin requests may be unavailable on Via, while everything else keeps working.
+
+### Desktop browsers
+
+The same single file also runs on desktop Chromium / Firefox with a userscript manager (Tampermonkey / Violentmonkey and friends). Touch-gesture features simply do not fire with a mouse. **A dedicated desktop edition for keyboard, mouse and wide layouts is planned** — it will be split out and published separately rather than folded into this file.
+
+### Import URL
 
 ```
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 ```
 
-Metadata: `@run-at document-start`, 11 `@match` patterns (search / messages / space / member / music subdomains included), 10 `@connect`, 11 `GM_*` grants. Missing Stay APIs degrade gracefully instead of white-screening.
+You can also download the `Ibili.user.js` asset from the matching version on [Releases](https://github.com/ElioXBlaze/Ibili/releases) and install it via the *Import from file* path above.
 
-> **No auto-update**: the script declares neither `@updateURL` nor `@downloadURL`, so Stay will not check for new versions. Re-import or paste over it to upgrade; your settings and language choice are kept.
+Metadata: `@run-at document-start`, 11 `@match` patterns (search / messages / space / member / music subdomains included), 11 `@connect` entries (including `cdn.jsdelivr.net` and `picsum.photos`), 11 `GM_*` grants. Missing manager APIs degrade gracefully instead of white-screening.
 
-`m.bilibili.com` only gets partial functionality and desktop browsers are untested — this is built for the **iPad desktop web version**.
+> **No auto-update**: the script declares neither `@updateURL` nor `@downloadURL`, so your manager will not check for new versions. Re-import or paste over it to upgrade; your settings and language choice are kept.
+
 
 ---
 
@@ -117,7 +144,7 @@ The `Shift+S` overlay carries suggestions, hot searches and category navigation 
 
 **Playback** — autoplay (sound first → muted on refusal → unmute on first gesture), remembered volume, 41 speed steps, remembered rate, temporary 2× on long-press and cancel, optional pitch preservation, background playback and PiP (capability-detected, auto-exit on return, MediaSession metadata, prewarm), watermark-free MP4 direct links (read-only, GM_download first), `j` frame capture (canvas taint probe, max side 1920).
 
-**Touch** — hold-to-lock / slide-up stepping / slide-down unlock, left brightness (0–100%) and right volume, glass HUD, horizontal swipe yielding to native seek, rate lock, 160ms coalescing, 340ms hold threshold, 280ms / 10s / 44px touch parameters, all adjustable; the bottom-right 140px is reserved for iPadOS window-resize corner gestures.
+**Touch** — hold-to-lock / slide-up stepping / slide-down unlock, left brightness (0–100%) and right volume, glass HUD, horizontal swipe yielding to native seek, rate lock, 160ms coalescing, 340ms hold threshold, 280ms / 10s / 44px touch parameters, all adjustable; the bottom-right 140px is reserved for tablet window-resize corner gestures.
 
 **Search** — `s` native search box toggle (falls back to the overlay when no native box exists), `Shift+S` overlay (suggestions, hot searches, categories, zero navigation), a search guard that does not hijack official submissions; the overlay inherits the same design variables.
 
@@ -127,9 +154,9 @@ The `Shift+S` overlay carries suggestions, hot searches and category navigation 
 
 **Interface** — full redesign, wallpaper and mask (Rocky Mountains by default, 60% mask), light / dark modes, theme color `#22c55e`, right Dock, Search Page Mode (large logo + large search bar + 22-娘), adjustable glass and opacity, secondary navigation forced visible + unified "Level › Sub-level" breadcrumbs, eleven UI languages, first-run flow and support dialog (donation codes embedded in the script, no external image host).
 
-**Engineering & data** — Stay script-menu commands registered synchronously at document-start (root-fixes the "no registered menu items" popup): one-tap self-checks generate a unified diagnostic log and **copy it to the clipboard** (all / touch / autoplay / refresh / volume / background PiP / login state / languages / danmaku / theme / search), Force-mount Dock, Factory reset, Export / Import all settings (export **auto-enumerates every storage key** via `GM_listValues` since 4.0.6 — one JSON, auto-copied and downloaded), re-pick language / replay the welcome flow.
+**Engineering & data** — Script-menu commands registered synchronously at document-start (root-fixes the "no registered menu items" popup): one-tap self-checks generate a unified diagnostic log and **copy it to the clipboard** (all / touch / autoplay / refresh / volume / background PiP / login state / languages / danmaku / theme / search), Force-mount Dock, Factory reset, Export / Import all settings (export **auto-enumerates every storage key** via `GM_listValues` since 4.0.6 — one JSON, auto-copied and downloaded), re-pick language / replay the welcome flow.
 
-**On-device self-checks** (Safari / Stay console, all read-only)
+**On-device self-checks** (userscript manager / browser console, all read-only)
 
 ```js
 __BP_UI_API__.deviceCheck()        // version, language, buttons, request bridge, Dock, wallpaper
@@ -143,40 +170,40 @@ __BP_I18N_AUDIT__()                // walks the whole page, lists uncovered visi
 
 ## How it is built
 
-The repository ships **one finished `Ibili.user.js`**. It embeds the BewlyCat 1.8.5 UI runtime (the community-maintained successor to BewlyBewly, transpiled for iPadOS Safari as a single file, including the Vue runtime and all styles), the BiliPad player layer, and a merge layer that puts both complete scripts on **one settings store, one menu, one lifecycle** — not two parallel sets of listeners.
+The repository ships **one finished `Ibili.user.js`**. It embeds the BewlyCat 1.8.5 UI runtime (the community-maintained successor to BewlyBewly, transpiled as a single file, including the Vue runtime and all styles), the BiliPad player layer, and a merge layer that puts both complete scripts on **one settings store, one menu, one lifecycle** — not two parallel sets of listeners.
 
 > There is **no `src/` and no build script** in the repo. The "sources" mentioned in the file header describe logical lineage, not a reproducible build chain. Edit the shipped file directly and run the regression suite.
 
-The hard parts were all iPad Safari specifics:
+The hard parts came from differences across browsers and userscript managers:
 
 - **Shadow DOM** — the redesign layer mounts its Vue app inside `#bewly`'s ShadowRoot, which plain `document.querySelector` cannot reach. Injection, styles and click targeting walk shadowRoots individually; events use `composedPath()` to beat retargeting.
-- **Request bridge** — Stay's `GM_xmlhttpRequest` loses login cookies cross-site to `api.bilibili.com`, so Watch Later / favorites falsely reported "not logged in". Now the `window.fetch` layer is the single choke point: reserved headers stripped, same-site rewrites for writes, missing csrf filled with `bili_jct` — every script's requests pass through it.
+- **Request bridge** — the manager's `GM_xmlhttpRequest` loses login cookies cross-site to `api.bilibili.com`, so Watch Later / favorites falsely reported "not logged in". Now the `window.fetch` layer is the single choke point: reserved headers stripped, same-site rewrites for writes, missing csrf filled with `bili_jct` — every script's requests pass through it.
 - **Settings search** — the settings index is built at runtime from real IA paths; hidden native rows never enter it; clicking a result really navigates and syncs the breadcrumb. The index rescans after Vue rebuilds, one search box = one visible result area.
-- **Wallpaper viewport** — Safari's layout and visual viewports differ while toolbars animate. The wallpaper layer is pinned with `100dvh`, `transform:none` and `background-position:center bottom`, rescanned via `visualViewport`.
-- **Route healing** — `?page=` routes plus Safari bfcache could blank the page (or drop the whole script) on Back; `popstate` / `pageshow` now heal it, with a single reload only when the redesign layer is genuinely gone.
+- **Wallpaper viewport** — browser layout and visual viewports differ while toolbars animate. The wallpaper layer is pinned with `100dvh`, `transform:none` and `background-position:center bottom`, rescanned via `visualViewport`.
+- **Route healing** — `?page=` routes plus browser bfcache could blank the page (or drop the whole script) on Back; `popstate` / `pageshow` now heal it, with a single reload only when the redesign layer is genuinely gone.
 - **Factory baseline** — one JSON (schema 39) is the single source of truth for first load, factory reset and "restore defaults". On upgrade, seeding steps aside so custom keys, theme and language are never overwritten.
 
-**Verification**: Chromium-simulation regression suites plus on-device self-check entries all green; iPad Safari + Stay is iterated continuously with feedback and screenshots from users. **No claim of full developer-side on-device coverage.**
+**Verification**: Chromium-simulation regression suites plus on-device self-check entries all green; iOS / iPadOS iterate with feedback and screenshots from users, Android (Edge + Stay, Via) has been verified by the author, and desktop browsers are being adapted. **No claim of full developer-side on-device coverage.**
 
 ---
 
 ## Known limits
 
-- **System volume is off-limits to web pages** on iOS / iPadOS — hardware keys and Control Center own it. The right-half bar adjusts the page volume layer.
-- **True edge-to-edge is impossible** — Safari's address bar, tab bar and home indicator are system chrome. A portrait video cannot be both complete and edge-to-edge.
-- **Built for the iPad desktop web version** — `m.bilibili.com` gets partial functionality, desktop browsers are untested.
+- **System volume is off-limits to web pages** on Apple devices — hardware keys and Control Center own it. The right-half bar adjusts the page volume layer.
+- **True edge-to-edge is impossible** — browser address bar, tab bar and home indicator are system chrome. A portrait video cannot be both complete and edge-to-edge.
+- **Main site first** — `www.bilibili.com` gets full functionality, `m.bilibili.com` gets partial functionality; desktop browsers can run the script and a dedicated edition is planned.
 - **Automatic PiP** — Apple requires `AVPlayerViewController` for gesture-less PiP; the web layer has no such switch. Unsupported cases are reported honestly, never faked.
 - **Language boundary** — Bilibili's own UI language and video titles / uploader names / comments are not decided by the script; it writes preferences only and never rewrites URL language segments.
 - **Do not run two redesign scripts** — the official BewlyBewly / BewlyCat or another home-redesign script will fight over the same DOM. Keep one.
-- **The "Open in the Bilibili App" banner at the top of every shot** is Safari's Smart App Banner, drawn by the system from the page meta. The script cannot hide it.
+- **The "Open in the Bilibili App" banner at the top of every shot** is a mobile browser Smart App Banner, drawn by the system from the page meta. The script cannot hide it.
 
 ### FAQ
 
-**Nothing happens after install?** Check Request Desktop Website, `www.bilibili.com`, and the Stay script switch; then run `__BP_UI_API__.deviceCheck()` and look at `fetchPatched` and `shadowRoots`.
+**Nothing happens after install?** Check Request Desktop Website, `www.bilibili.com`, and the script switch in your manager; then run `__BP_UI_API__.deviceCheck()` and look at `fetchPatched` and `shadowRoots`.
 
-**Dock vanished?** Stay script menu → Force-mount Dock. If it is still gone, check whether the URL carries a language segment like `/ja/` (old versions did that; current ones do not).
+**Dock vanished?** Your manager's script menu → Force-mount Dock. If it is still gone, check whether the URL carries a language segment like `/ja/` (old versions did that; current ones do not).
 
-**Back to a fresh install?** Stay script menu → Factory reset wipes GM / localStorage / sessionStorage / language cookies / URL language segments and replays the first-run flow. **It erases custom settings** — export all settings first.
+**Back to a fresh install?** Your manager's script menu → Factory reset wipes GM / localStorage / sessionStorage / language cookies / URL language segments and replays the first-run flow. **It erases custom settings** — export all settings first.
 
 **Will upgrading re-show the language / support dialogs?** No. `langDone` / `donateDone` persist; only clearing script data or a factory reset replays them.
 
@@ -187,6 +214,8 @@ The hard parts were all iPad Safari specifics:
 Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x covered the merge, settings integration, languages, touch and on-device structural fixes; 4.0 swapped the core to BewlyCat. Highlights:
 
 - **4.1.5** — **IP location**: the `__BP_IP__` module bridges the host's official IP-location info and its display toggle, with a dedicated `ip` settings card under Content governance and 11-language texts; playback-rate protection against fighting the player's native rate (`__IBILI_NATIVE_RATE__` 1.5-second truth window, native wins); danmaku toggle self-heals (previous-state record + retry on failure).
+- **4.1.6** — **Every-device positioning and Android install guides**: script and project descriptions now cover phones, tablets and desktop browsers; Edge + Stay and Via install guides added, with a dedicated desktop edition planned. Also: unified brand icons, assets moved to the standalone `v4.1.6-assets` tag, neutral legacy-settings migration and missing `@connect` declarations.
+- **4.1.5** — **IP region**: bridges the host's official IP-location info and its display switch, adds a standalone `ip` card under Content, syncs copy across 11 languages; guards playback-rate against the native player (1.5s truth window, native wins); self-heals the danmaku toggle state.
 - **4.1.4** — **keyboard system convergence**: 22 official player actions folded into Ibili commands sharing one source of truth with native keys; conflict overview + one-tap avoidance, key guard (BP_KEY414) prevents double-firing; the two search-page switches merged into their feature card; factory defaults taken from a user-confirmed export snapshot.
 - **4.1.3** — settings pages homed: the danmaku page keeps only danmaku items, 10 danmaku presets merged into card 0; triple-tap fullscreen / keyboard volume bar / smooth brightness moved to "Gestures" and "Playback & volume".
 - **4.1.2** — danmaku presets / triple-tap fullscreen / keyboard volume bar / auto-pause added; smooth brightness: same-frame merged writes + removal of the 0.01 quantization ladder, with a switch to revert.
@@ -195,7 +224,7 @@ Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x cove
 - **4.0.7** — unified version source of truth: every version readout now derives from a single `__IBILI_VER__` (one line per release; display, bookkeeping and backups sync automatically); the version-reminder dialog drops its Release-style layout and centers all elements; the help bar is removed — backup/restore lives only on the About page.
 - **4.0.6** — official release (three batches of verifiable fixes folded in): Stay menu registration root-fixed, export auto-enumerates all storage keys, autoplay gesture finalized, About-page donation images restored.
 - **4.0.5** — settings-page UI stacking root-fixed: nine legacy injection functions short-circuit when V5 is active; bewlycat leftover settings entries and the duplicate bottom-right icon removed; one search box in the settings window with results on real IA paths; 14 secondary pages forced visible, breadcrumbs unified to "Level › Sub-level"; center gesture HUD removed, only left-brightness / right-volume bars remain; the "Engineering" settings page deleted, entries live only in the Stay userscript menu.
-- **4.0.0** — **core swap**: UI runtime switched to a single-file iPadOS Safari transpilation of BewlyCat 1.8.5, replacing BewlyBewly v0.41.1; settings rebuilt as a three-level IA (7 top categories / second level on the native sidebar / centered "Find settings" box); UI languages expanded from 9 to 11 (Korean, Thai, Vietnamese, Indonesian added).
+- **4.0.0** — **core swap**: UI runtime switched to a single-file transpilation of BewlyCat 1.8.5, replacing BewlyBewly v0.41.1; settings rebuilt as a three-level IA (7 top categories / second level on the native sidebar / centered "Find settings" box); UI languages expanded from 9 to 11 (Korean, Thai, Vietnamese, Indonesian added).
 - **3.1.0** — viewport convergence: one `--ibili-vh` source of truth, root-fixes recurring bottom white/black strips, ghost text and residue; adds `viewportState()`.
 - **3.0.22** — bottom-right × becomes a real one-tap "Not interested"; uploader names read from redesign cards.
 - **3.0.20** — five legacy panel render functions deleted; settings fully merged into the native window.
@@ -211,7 +240,7 @@ QQ group **1134860332**. Invite links may expire; searching the number always wo
 
 ## Credits
 
-- [BewlyCat](https://github.com/keleus/BewlyCat) — the direct source of the UI runtime swapped in at 4.0 (1.8.5, single-file iPadOS Safari transpilation). From 4.1.0 the script no longer carries upstream credits or license texts; the lineage note lives here.
+- [BewlyCat](https://github.com/keleus/BewlyCat) — the direct source of the UI runtime swapped in at 4.0 (1.8.5, single-file transpilation). From 4.1.0 the script no longer carries upstream credits or license texts; the lineage note lives here.
 - [BewlyBewly](https://github.com/BewlyBewly/BewlyBewly) — the origin of the redesign language and interaction patterns, MIT, archived (last release v0.41.1).
 - [Bilibili-Evolved](https://github.com/the1812/Bilibili-Evolved) — componentization inspiration only; no code from it is included and no license claim is made about it.
 - Everyone who left B-station script notes on Greasy Fork.
