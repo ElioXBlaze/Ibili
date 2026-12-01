@@ -97,3 +97,5 @@ https://github.com/ElioXBlaze/Ibili/blob/main/PRIVACY.md
 4. 主机权限已收窄到 B 站域，**没有** `<all_urls>`，不要额外加权限。
 5. 包内 `src/core/ibili.core.js` 与 `src/01-config.js` 为压缩/内嵌大文件，微软政策禁止不可审阅的混淆代码；如审核要求，提供本仓库源码与 `README-EXTENSION.md` 的构建说明。
 6. 关于页有作者公开主页链接（B 站空间 / 项目主页 / 小红书），仅在用户主动点击时打开，不是自动请求，无需在数据使用里申报。
+
+> **适用范围提醒**：`PRIVACY.md` 放在仓库根目录，公开可读。仓库里同时挂着单文件用户脚本 `Ibili.user.js`，两种分发形态的网络行为不同，PRIVACY 里的「适用范围」一节已分别说明。审核员看到的是**扩展包**那一版口径，不会与用户脚本混淆。
