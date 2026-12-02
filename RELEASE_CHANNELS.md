@@ -32,9 +32,13 @@
 
 ## 历史标签例外（只读说明）
 
-早期几个 Release 的 `tag_name` 没有 `v`（`4.0.7` / `4.1.6` / `4.1.7`）：GitHub 不可变发布让这些名字无法复用，仓库的 tag 保护规则又**禁止删除已有 tag、禁止新建 tag**，所以它们只能原样保留。
+早期几个 Release 的 `tag_name` 没有 `v`（`4.0.7` / `4.1.6` / `4.1.7`）。GitHub 不可变发布让已发布 Release 的 tag 不能删、tag_name 不能改；**`v4.0.7` 这个名字本身也被永久占用** —— 实测临时关闭不可变发布后，用 API、git push、annotated tag、发布 Release 四条路径都建不出 `v4.0.7`，而同期其它 tag 名均可正常创建。
 
-处理方式：**只把 Release 显示标题统一成 `v…`**，并在本页说明例外。`v4.1.7` / `v4.1.6` 是当时一并建立的规范 tag，与无 `v` 的同名引用指向同一提交；`4.0.7` 没有对应的 `v` tag（补建被规则拒绝），以显示标题 `v4.0.7` 为准。这些都不影响订阅地址。
+- 三个无 `v` tag 是已发布 Release 的锚点，**原样保留**；`v4.1.7` / `v4.1.6` 是当时一并建立的规范 tag，与无 `v` 的同名引用指向同一提交。
+- `4.0.7` 没有对应的规范 tag，以显示标题 **`v4.0.7 · …`** 为准。
+- 处理方式：**Release 显示标题统一成 `v…`**，视觉上不再有「一会儿有 v 一会儿没 v」。这些都不影响订阅地址（订阅走分支 raw，与 tag 无关）。
+
+> 不可变发布可以临时关闭再开启，但**被占用的 tag 名字不会因此释放**；这也是全权限令牌也无法补建 `v4.0.7` 的原因。
 
 ## 发布流程（避免再次锁死附件）
 
@@ -66,6 +70,12 @@ The stable URL never changes, so existing subscribers will not silently receive 
 
 From 4.1.8: tags always carry `v` (`v4.1.8`), test versions use `4.1.8-beta.1` (semver-ordered below the release), extension tags use `edge/vX.Y.Z`. Tags ending in `-assets` are static image resources, not versions. `@namespace` is never changed.
 
-A few early releases have no `v` in their `tag_name` (`4.0.7`, `4.1.6`, `4.1.7`). Immutable releases reserve those names forever, and this repository's tag protection rules **forbid both deleting existing tags and creating new ones**, so they remain as-is. Only the display titles were normalized to `v…`; `4.0.7` has no companion `v` tag (creation was rejected). None of this affects either subscription URL.
+A few early releases have no `v` in their `tag_name` (`4.0.7`, `4.1.6`, `4.1.7`). Immutable releases forbid deleting the published tags or renaming them, and the name **`v4.0.7` itself is permanently reserved**: with immutable releases temporarily disabled, all four paths (REST ref creation, `git push`, annotated tag object, publishing a Release) were rejected for that exact name, while other tag names were created normally in the same window.
+
+- The three no-`v` tags are anchors of published releases and stay as-is; `v4.1.7` / `v4.1.6` were created alongside them and point to the same commits.
+- `4.0.7` has no canonical tag; its display title **`v4.0.7 · …`** is the reference.
+- Display titles were normalized to `v…` so the list no longer mixes prefixed and bare names. None of this affects either subscription URL (both resolve to branch raw files, not tags).
+
+> Immutable releases can be toggled off and back on, but a **reserved tag name is not freed** — which is why even a full-permission token cannot add `v4.0.7`.
 
 Always create a **draft**, upload assets, then publish — otherwise attachments are locked out.
