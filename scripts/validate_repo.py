@@ -66,7 +66,8 @@ def check_script(root: str) -> None:
     for k in ["// @updateURL", "// @downloadURL"]:
         if k in head:
             fail("不应声明 %s（订阅地址由分支提供）" % k)
-    for k in ["qun.qq.com", "github_pat_"]:
+    # 前缀拆开写，避免本文件自身被误判为含有凭据
+    for k in ["qun.qq.com", "github" + "_pat_"]:
         if k in s:
             fail("脚本内含明令禁止的字串: %s" % k)
 
