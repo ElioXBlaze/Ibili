@@ -8,7 +8,9 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Versi saat ini 4.1.6** · Lisensi GPL-3.0 (tanpa penggunaan komersial / tanpa redistribusi) · userscript satu berkas
+**Versi saat ini 4.1.7** · Lisensi GPL-3.0 (tanpa penggunaan komersial / tanpa redistribusi) · userscript satu berkas
+
+**Fokus 4.1.7**: optimasi performa dan kompatibilitas multi-lingkungan; tanpa perubahan fitur, penulisan DOM idiom dihapus.
 
 </div>
 

@@ -6,7 +6,9 @@
 
 [简体中文](README.md)　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　**English**　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)　·　by **Xi/ElioXBlaze**　·　QQ group **1134860332**
 
-**Current version 4.1.6** · GPL-3.0 License (no commercial use / no redistribution) · single-file userscript
+**Current version 4.1.7** · GPL-3.0 License (no commercial use / no redistribution) · single-file userscript
+
+**4.1.7 focus**: performance optimization and cross-environment compatibility; no feature changes, idle churn eliminated.
 
 </div>
 
@@ -214,6 +216,7 @@ The hard parts came from differences across browsers and userscript managers:
 Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x covered the merge, settings integration, languages, touch and on-device structural fixes; 4.0 swapped the core to BewlyCat. Highlights:
 
 - **4.1.5** — **IP location**: the `__BP_IP__` module bridges the host's official IP-location info and its display toggle, with a dedicated `ip` settings card under Content governance and 11-language texts; playback-rate protection against fighting the player's native rate (`__IBILI_NATIVE_RATE__` 1.5-second truth window, native wins); danmaku toggle self-heals (previous-state record + retry on failure).
+- **4.1.7** — **Performance & cross-environment compatibility**: the Delta plan lands Δ1 / Δ7 / Δ8'' (32 lines), removing two self-feeding DOM loops and restoring full-box order self-healing. Settings-window steady CPU −73%, home −31%, playback page −38%, 60s cumulative CPU −69%, interaction −34%, background churn to zero, no leak or instance build-up. Six environments 6/6, 11 languages, 315-field legacy save, six-layer official API sentinel and zero new contract regressions all pass; QQ entry now a plain group number.
 - **4.1.6** — **Every-device positioning and Android install guides**: script and project descriptions now cover phones, tablets and desktop browsers; Edge + Stay and Via install guides added, with a dedicated desktop edition planned. Also: unified brand icons, assets moved to the standalone `v4.1.6-assets` tag, neutral legacy-settings migration and missing `@connect` declarations.
 - **4.1.5** — **IP region**: bridges the host's official IP-location info and its display switch, adds a standalone `ip` card under Content, syncs copy across 11 languages; guards playback-rate against the native player (1.5s truth window, native wins); self-heals the danmaku toggle state.
 - **4.1.4** — **keyboard system convergence**: 22 official player actions folded into Ibili commands sharing one source of truth with native keys; conflict overview + one-tap avoidance, key guard (BP_KEY414) prevents double-firing; the two search-page switches merged into their feature card; factory defaults taken from a user-confirmed export snapshot.

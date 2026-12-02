@@ -8,7 +8,9 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Versión actual 4.1.6** · Licencia GPL-3.0 (sin uso comercial / sin redistribución) · userscript de un solo archivo
+**Versión actual 4.1.7** · Licencia GPL-3.0 (sin uso comercial / sin redistribución) · userscript de un solo archivo
+
+**Enfoque de 4.1.7**: optimización de rendimiento y compatibilidad multi-entorno; sin cambios de funciones.
 
 </div>
 
