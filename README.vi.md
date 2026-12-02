@@ -8,7 +8,9 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Phiên bản hiện tại 4.1.6** · Giấy phép GPL-3.0 (cấm dùng thương mại / cấm phân phối lại) · userscript một file duy nhất
+**Phiên bản hiện tại 4.1.7** · Giấy phép GPL-3.0 (cấm dùng thương mại / cấm phân phối lại) · userscript một file duy nhất
+
+**Trọng tâm 4.1.7**: tối ưu hiệu năng và tương thích đa môi trường; không đổi tính năng, giảm ghi DOM thừa khi rảnh.
 
 </div>
 
