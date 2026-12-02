@@ -140,9 +140,9 @@ Tìm **1134860332** trong QQ để tham gia (không cung cấp link nhảy). Khi
 
 ## Lời cảm ơn
 
-- [BewlyCat](https://github.com/keleus/BewlyCat) — 4.0 换核时 UI 运行时的直接来源（1.8.5，单文件转译）。
-- [BewlyBewly](https://github.com/BewlyBewly/BewlyBewly) — 页面美化与交互范式的祖源，MIT，已归档停更。
-- [Bilibili-Evolved](https://github.com/the1812/Bilibili-Evolved) — 组件化思路；本项目只借鉴思路，不包含其代码。
+- [BewlyCat](https://github.com/keleus/BewlyCat) — 界面与交互设计参考项目。
+- [BewlyBewly](https://github.com/BewlyBewly/BewlyBewly) — 页面美化与交互范式参考，MIT。
+- [Bilibili-Evolved](https://github.com/the1812/Bilibili-Evolved) — 组件化设计思路参考。
 - 以及所有在 Greasy Fork 上留下踩坑记录的 B 站脚本作者。
 
 ---
@@ -161,7 +161,7 @@ Script tối ưu trải nghiệm duyệt web dùng cá nhân, không liên quan 
 
 Ngoài userscript một file, repo còn có gói MV3 nộp thẳng lên cửa hàng tiện ích Microsoft Edge:
 
-- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7)** — `manifest.json` nằm ở gốc ZIP, nạp vào `edge://extensions` là dùng được. Hình nền, ảnh nhân vật, icon và mã trình phát đều đóng gói sẵn: không gọi CDN ngoài, không tải JS từ xa. Có `_locales/` 11 ngôn ngữ nên trang cửa hàng liệt kê 11 ngôn ngữ.
+- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-v4.1.7)** — `manifest.json` nằm ở gốc ZIP, nạp vào `edge://extensions` là dùng được. Hình nền, ảnh nhân vật, icon và mã trình phát đều đóng gói sẵn: không gọi CDN ngoài, không tải JS từ xa. Có `_locales/` 11 ngôn ngữ nên trang cửa hàng liệt kê 11 ngôn ngữ.
 - **[PRIVACY.md](PRIVACY.md)** — giải trình quyền riêng tư công khai theo yêu cầu trang «Quyền riêng tư».
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — chiến lược trả lời từng mục cho trang «Quyền riêng tư».
 

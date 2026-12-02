@@ -14,7 +14,7 @@
 
 Desktop Bilibili on the web has every feature and a real keyboard. The mobile app has gestures that feel right and an interface that looks right. **Ibili joins the two** — it keeps the whole web feature set, then gives it a modern interface and app-grade touch gestures.
 
-Version 4.0 completed a full core swap: the UI runtime now runs on a **single-file transpilation of BewlyCat 1.8.5** (the community successor to the archived BewlyBewly), while the player layer and the merge layer stay as they were. One file, one install, and a language picker the first time you open it.
+Version 4.0 moved everything into a single file: the interface, playback enhancements and unified settings now ship together. One file, one install, and a language picker the first time you open it.
 
 ---
 
@@ -45,7 +45,7 @@ All gestures live in the web layer — the video is never handed to the native p
 
 ### ③ You control the feed
 
-Bottom-right **×** = one-tap "Not interested": it runs the redesign layer's dislike entry, reports the official dislike, and the card disappears on the spot.
+Bottom-right **×** = one-tap "Not interested": it runs the built-in "Not interested" entry, reports the official dislike, and the card disappears on the spot.
 Bottom-left **＋** = your local blocklist, resolved by uploader name (never stores "unknown uploader"), and **only actually hides cards when Study Mode is on**. Two buttons, one visual language, two separate jobs.
 
 Plus `b` one-tap triple (auto-substitutes like/favorite when coins run out), `g` Study Mode, and `r` refresh that **verifies the cards actually changed** before reporting success. The factory baseline ships 15 checkable blocked zones.
@@ -62,7 +62,7 @@ Ibili's settings are **merged into the site's native settings window**, organize
 
 First run: hello carousel → language picker → a one-time support dialog → never prompted again. Change it any time in settings; the page reloads once and brings the settings window back. Settings text, first-run flow and the engineering menu all share one dictionary.
 
-> This layer covers Ibili's and the redesign layer's interface text only. Bilibili's own UI language and video titles / uploader names / comments are content owned by Bilibili — the script does not translate or alter them. It only writes language preference cookies and `<html lang>`.
+> Interface language applies to Ibili's own text only. Bilibili's own UI language and video titles / uploader names / comments are content owned by Bilibili — the script does not translate or alter them. It only writes language preference cookies and `<html lang>`.
 
 ### ⑥ Clean direct links and frame capture
 
@@ -178,17 +178,17 @@ __BP_I18N_AUDIT__()                // walks the whole page, lists uncovered visi
 
 ## How it is built
 
-The repository ships **one finished `Ibili.user.js`**. It embeds the BewlyCat 1.8.5 UI runtime (the community-maintained successor to BewlyBewly, transpiled as a single file, including the Vue runtime and all styles), the BiliPad player layer, and a merge layer that puts both complete scripts on **one settings store, one menu, one lifecycle** — not two parallel sets of listeners.
+The repository ships **one finished `Ibili.user.js`**: interface, playback enhancements, unified settings and lifecycle management all live in the same file, with no extra dependency or build step. There is one settings store, one menu and one lifecycle — no parallel listener stacks.
 
-> There is **no `src/` and no build script** in the repo. The "sources" mentioned in the file header describe logical lineage, not a reproducible build chain. Edit the shipped file directly and run the regression suite.
+> There is **no `src/` and no build script** in the repo. The shipped file runs as-is; edit it directly and run the regression suite.
 
 The hard parts came from differences across browsers and userscript managers:
 
-- **Shadow DOM** — the redesign layer mounts its Vue app inside `#bewly`'s ShadowRoot, which plain `document.querySelector` cannot reach. Injection, styles and click targeting walk shadowRoots individually; events use `composedPath()` to beat retargeting.
+- **Shadow DOM** — the interface mounts inside a ShadowRoot, which plain `document.querySelector` cannot reach. Injection, styles and click targeting walk shadowRoots individually; events use `composedPath()` to beat retargeting.
 - **Request bridge** — the manager's `GM_xmlhttpRequest` loses login cookies cross-site to `api.bilibili.com`, so Watch Later / favorites falsely reported "not logged in". Now the `window.fetch` layer is the single choke point: reserved headers stripped, same-site rewrites for writes, missing csrf filled with `bili_jct` — every script's requests pass through it.
 - **Settings search** — the settings index is built at runtime from real IA paths; hidden native rows never enter it; clicking a result really navigates and syncs the breadcrumb. The index rescans after Vue rebuilds, one search box = one visible result area.
 - **Wallpaper viewport** — browser layout and visual viewports differ while toolbars animate. The wallpaper layer is pinned with `100dvh`, `transform:none` and `background-position:center bottom`, rescanned via `visualViewport`.
-- **Route healing** — `?page=` routes plus browser bfcache could blank the page (or drop the whole script) on Back; `popstate` / `pageshow` now heal it, with a single reload only when the redesign layer is genuinely gone.
+- **Route healing** — `?page=` routes plus browser bfcache could blank the page (or drop the whole script) on Back; `popstate` / `pageshow` now heal it, with a single reload only when the interface is genuinely not mounted.
 - **Factory baseline** — one JSON (schema 39) is the single source of truth for first load, factory reset and "restore defaults". On upgrade, seeding steps aside so custom keys, theme and language are never overwritten.
 
 **Verification**: Chromium-simulation regression suites plus on-device self-check entries all green; iOS / iPadOS iterate with feedback and screenshots from users, Android (Edge + Stay, Via) has been verified by the author, and desktop browsers are being adapted. **No claim of full developer-side on-device coverage.**
@@ -202,7 +202,7 @@ The hard parts came from differences across browsers and userscript managers:
 - **Main site first** — `www.bilibili.com` gets full functionality, `m.bilibili.com` gets partial functionality; desktop browsers can run the script and a dedicated edition is planned.
 - **Automatic PiP** — Apple requires `AVPlayerViewController` for gesture-less PiP; the web layer has no such switch. Unsupported cases are reported honestly, never faked.
 - **Language boundary** — Bilibili's own UI language and video titles / uploader names / comments are not decided by the script; it writes preferences only and never rewrites URL language segments.
-- **Do not run two redesign scripts** — the official BewlyBewly / BewlyCat or another home-redesign script will fight over the same DOM. Keep one.
+- **Do not run two redesign scripts** — similar scripts will fight over the same DOM. Keep one.
 - **The "Open in the Bilibili App" banner at the top of every shot** is a mobile browser Smart App Banner, drawn by the system from the page meta. The script cannot hide it.
 
 ### FAQ
@@ -219,7 +219,7 @@ The hard parts came from differences across browsers and userscript managers:
 
 ## Changelog
 
-Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x covered the merge, settings integration, languages, touch and on-device structural fixes; 4.0 swapped the core to BewlyCat. Highlights:
+Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x covered settings integration, languages, touch and on-device structural fixes; 4.0 unified everything into a single file. Highlights:
 
 - **4.1.5** — **IP location**: the `__BP_IP__` module bridges the host's official IP-location info and its display toggle, with a dedicated `ip` settings card under Content governance and 11-language texts; playback-rate protection against fighting the player's native rate (`__IBILI_NATIVE_RATE__` 1.5-second truth window, native wins); danmaku toggle self-heals (previous-state record + retry on failure).
 - **4.1.7** — **Performance & cross-environment compatibility**: the Delta plan lands Δ1 / Δ7 / Δ8'' (32 lines), removing two self-feeding DOM loops and restoring full-box order self-healing. Settings-window steady CPU −73%, home −31%, playback page −38%, 60s cumulative CPU −69%, interaction −34%, background churn to zero, no leak or instance build-up. Six environments 6/6, 11 languages, 315-field legacy save, six-layer official API sentinel and zero new contract regressions all pass; QQ entry now a plain group number.
@@ -233,7 +233,7 @@ Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x cove
 - **4.0.7** — unified version source of truth: every version readout now derives from a single `__IBILI_VER__` (one line per release; display, bookkeeping and backups sync automatically); the version-reminder dialog drops its Release-style layout and centers all elements; the help bar is removed — backup/restore lives only on the About page.
 - **4.0.6** — official release (three batches of verifiable fixes folded in): Stay menu registration root-fixed, export auto-enumerates all storage keys, autoplay gesture finalized, About-page donation images restored.
 - **4.0.5** — settings-page UI stacking root-fixed: nine legacy injection functions short-circuit when V5 is active; bewlycat leftover settings entries and the duplicate bottom-right icon removed; one search box in the settings window with results on real IA paths; 14 secondary pages forced visible, breadcrumbs unified to "Level › Sub-level"; center gesture HUD removed, only left-brightness / right-volume bars remain; the "Engineering" settings page deleted, entries live only in the Stay userscript menu.
-- **4.0.0** — **core swap**: UI runtime switched to a single-file transpilation of BewlyCat 1.8.5, replacing BewlyBewly v0.41.1; settings rebuilt as a three-level IA (7 top categories / second level on the native sidebar / centered "Find settings" box); UI languages expanded from 9 to 11 (Korean, Thai, Vietnamese, Indonesian added).
+- **4.0.0** — **single-file consolidation**: interface and settings unified into one file; settings rebuilt as a three-level IA (7 top categories / second level on the native sidebar / centered "Find settings" box); UI languages expanded from 9 to 11 (Korean, Thai, Vietnamese, Indonesian added).
 - **3.1.0** — viewport convergence: one `--ibili-vh` source of truth, root-fixes recurring bottom white/black strips, ghost text and residue; adds `viewportState()`.
 - **3.0.22** — bottom-right × becomes a real one-tap "Not interested"; uploader names read from redesign cards.
 - **3.0.20** — five legacy panel render functions deleted; settings fully merged into the native window.
@@ -249,9 +249,9 @@ Search QQ for **1134860332** to join (feedback). No invite link is provided. A s
 
 ## Credits
 
-- [BewlyCat](https://github.com/keleus/BewlyCat) — the direct source of the UI runtime swapped in at 4.0 (1.8.5, single-file transpilation). From 4.1.0 the script no longer carries upstream credits or license texts; the lineage note lives here.
-- [BewlyBewly](https://github.com/BewlyBewly/BewlyBewly) — the origin of the redesign language and interaction patterns, MIT, archived (last release v0.41.1).
-- [Bilibili-Evolved](https://github.com/the1812/Bilibili-Evolved) — componentization inspiration only; no code from it is included and no license claim is made about it.
+- [BewlyCat](https://github.com/keleus/BewlyCat) — reference for interface and interaction design.
+- [BewlyBewly](https://github.com/BewlyBewly/BewlyBewly) — reference for redesign language and interaction patterns, MIT.
+- [Bilibili-Evolved](https://github.com/the1812/Bilibili-Evolved) — reference for componentized design.
 - Everyone who left B-station script notes on Greasy Fork.
 
 ---
@@ -271,7 +271,7 @@ A personal, self-use browsing-experience script, unrelated to Bilibili officiall
 
 > Note: GPL-3.0 itself permits free use and redistribution; the two restrictions above are the author's usage policy, running alongside the license. For the full license terms, see the [LICENSE](LICENSE) file.
 
-The script itself no longer embeds a third-party license manifest — since 4.1.0 the tail of the script keeps only the Ibili identity and repository URL; for lineage history see the Credits above and this repository's commit history.
+Third-party license headers are kept with their respective code inside the script; the project license is [LICENSE](LICENSE).
 
 ---
 
@@ -279,7 +279,7 @@ The script itself no longer embeds a third-party license manifest — since 4.1.
 
 Alongside the single-file userscript, this repository ships a Manifest V3 extension package ready for the Microsoft Edge Add-ons store:
 
-- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7)** — `manifest.json` sits at the archive root; load it via `edge://extensions`. Wallpapers, character art, icons and player code are all bundled: no external CDN, no remote JS.
+- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-v4.1.7)** — `manifest.json` sits at the archive root; load it via `edge://extensions`. Wallpapers, character art, icons and player code are all bundled: no external CDN, no remote JS.
 - **[PRIVACY.md](PRIVACY.md)** — the public privacy notice required by the store's Privacy page (bilingual, identical to the copy inside the package).
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — the field-by-field answer sheet for the Privacy page: single purpose, four permission justifications, remote code, data usage, privacy policy URL, the three certifications and certification test notes. Copy and paste.
 

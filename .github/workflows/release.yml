@@ -1,0 +1,61 @@
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'preview / stable / extension'
+        required: true
+        type: choice
+        options: [preview, stable, extension]
+      version:
+        description: 'X.Y.Z（正式）或 X.Y.Z-beta.N / -rc.N（先行）'
+        required: true
+        type: string
+      asset:
+        description: '附件路径，相对仓库根；preview 用 Ibili.user.js'
+        required: true
+        default: 'Ibili.user.js'
+        type: string
+      title:
+        description: 'Release 标题副文（版本号与前缀由脚本自动生成）'
+        required: false
+        default: '功能与兼容更新'
+        type: string
+      notes:
+        description: 'Release 正文；留空自动填两条订阅地址'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Contract check before publishing
+        run: python3 scripts/validate_repo.py --check-preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Publish (draft -> asset -> publish)
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+          IB_CHANNEL: ${{ inputs.channel }}
+          IB_VERSION: ${{ inputs.version }}
+          IB_ASSET: ${{ inputs.asset }}
+          IB_TITLE: ${{ inputs.title }}
+          IB_NOTES: ${{ inputs.notes }}
+        run: |
+          python3 scripts/publish.py "$IB_CHANNEL" \
+            --version "$IB_VERSION" \
+            --file "$IB_ASSET" \
+            --title "$IB_TITLE" \
+            --notes "$IB_NOTES"

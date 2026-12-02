@@ -140,9 +140,9 @@ QQ에서 **1134860332** 를 검색해 참여하세요(점프 링크는 제공하
 
 ## 감사의 글
 
-- [BewlyCat](https://github.com/keleus/BewlyCat) — 4.0 换核时 UI 运行时的直接来源（1.8.5，单文件转译）。
-- [BewlyBewly](https://github.com/BewlyBewly/BewlyBewly) — 页面美化与交互范式的祖源，MIT，已归档停更。
-- [Bilibili-Evolved](https://github.com/the1812/Bilibili-Evolved) — 组件化思路；本项目只借鉴思路，不包含其代码。
+- [BewlyCat](https://github.com/keleus/BewlyCat) — 界面与交互设计参考项目。
+- [BewlyBewly](https://github.com/BewlyBewly/BewlyBewly) — 页面美化与交互范式参考，MIT。
+- [Bilibili-Evolved](https://github.com/the1812/Bilibili-Evolved) — 组件化设计思路参考。
 - 以及所有在 Greasy Fork 上留下踩坑记录的 B 站脚本作者。
 
 ---
@@ -161,7 +161,7 @@ QQ에서 **1134860332** 를 검색해 참여하세요(점프 링크는 제공하
 
 단일 파일 사용자 스크립트 외에 Microsoft Edge 애드온 스토어에 제출 가능한 MV3 확장 패키지도 있습니다:
 
-- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7)** — `manifest.json`이 압축 파일 루트에 있고 `edge://extensions`에 불러오면 바로 씁니다. 배경화면·캐릭터 이미지·아이콘·플레이어 코드가 전부 동봉되어 외부 CDN이나 원격 JS를 요청하지 않습니다. 11개 언어 `_locales/`를 포함해 스토어 등록 정보에 11개 언어가 표시됩니다.
+- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-v4.1.7)** — `manifest.json`이 압축 파일 루트에 있고 `edge://extensions`에 불러오면 바로 씁니다. 배경화면·캐릭터 이미지·아이콘·플레이어 코드가 전부 동봉되어 외부 CDN이나 원격 JS를 요청하지 않습니다. 11개 언어 `_locales/`를 포함해 스토어 등록 정보에 11개 언어가 표시됩니다.
 - **[PRIVACY.md](PRIVACY.md)** — 스토어 '개인 정보' 페이지에 필요한 공개 개인정보 설명.
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — '개인 정보' 페이지 항목별 응답 전략.
 

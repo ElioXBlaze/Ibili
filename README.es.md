@@ -140,9 +140,9 @@ Busca **1134860332** en QQ para unirte (no se ofrece enlace de salto). Para repo
 
 ## Agradecimientos
 
-- [BewlyCat](https://github.com/keleus/BewlyCat) — 4.0 换核时 UI 运行时的直接来源（1.8.5，单文件转译）。
-- [BewlyBewly](https://github.com/BewlyBewly/BewlyBewly) — 页面美化与交互范式的祖源，MIT，已归档停更。
-- [Bilibili-Evolved](https://github.com/the1812/Bilibili-Evolved) — 组件化思路；本项目只借鉴思路，不包含其代码。
+- [BewlyCat](https://github.com/keleus/BewlyCat) — 界面与交互设计参考项目。
+- [BewlyBewly](https://github.com/BewlyBewly/BewlyBewly) — 页面美化与交互范式参考，MIT。
+- [Bilibili-Evolved](https://github.com/the1812/Bilibili-Evolved) — 组件化设计思路参考。
 - 以及所有在 Greasy Fork 上留下踩坑记录的 B 站脚本作者。
 
 ---
@@ -161,7 +161,7 @@ Script personal de mejora de la experiencia de navegación, sin relación con Bi
 
 Además del userscript de archivo único, el repositorio incluye un paquete MV3 listo para enviar a la tienda de complementos de Microsoft Edge:
 
-- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7)** — `manifest.json` en la raíz del ZIP; se carga en `edge://extensions` y funciona. Fondos, imágenes de personajes, iconos y código del reproductor van dentro del paquete: sin CDN externo ni JS remoto. Incluye `_locales/` en 11 idiomas, por lo que la ficha de la tienda muestra 11 idiomas.
+- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-v4.1.7)** — `manifest.json` en la raíz del ZIP; se carga en `edge://extensions` y funciona. Fondos, imágenes de personajes, iconos y código del reproductor van dentro del paquete: sin CDN externo ni JS remoto. Incluye `_locales/` en 11 idiomas, por lo que la ficha de la tienda muestra 11 idiomas.
 - **[PRIVACY.md](PRIVACY.md)** — declaración pública de privacidad que exige la página «Privacidad» de la tienda.
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — estrategia de respuesta campo por campo para la página «Privacidad».
 

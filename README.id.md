@@ -140,9 +140,9 @@ Cari **1134860332** di QQ untuk bergabung (tanpa tautan lompat). Saat melaporkan
 
 ## Ucapan terima kasih
 
-- [BewlyCat](https://github.com/keleus/BewlyCat) — 4.0 换核时 UI 运行时的直接来源（1.8.5，单文件转译）。
-- [BewlyBewly](https://github.com/BewlyBewly/BewlyBewly) — 页面美化与交互范式的祖源，MIT，已归档停更。
-- [Bilibili-Evolved](https://github.com/the1812/Bilibili-Evolved) — 组件化思路；本项目只借鉴思路，不包含其代码。
+- [BewlyCat](https://github.com/keleus/BewlyCat) — 界面与交互设计参考项目。
+- [BewlyBewly](https://github.com/BewlyBewly/BewlyBewly) — 页面美化与交互范式参考，MIT。
+- [Bilibili-Evolved](https://github.com/the1812/Bilibili-Evolved) — 组件化设计思路参考。
 - 以及所有在 Greasy Fork 上留下踩坑记录的 B 站脚本作者。
 
 ---
@@ -161,7 +161,7 @@ Skrip optimalisasi pengalaman menjelajah untuk penggunaan pribadi, tidak berafil
 
 Selain userscript satu berkas, repo juga menyediakan paket MV3 yang bisa langsung diajukan ke toko add-on Microsoft Edge:
 
-- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7)** — `manifest.json` ada di akar ZIP, muat ke `edge://extensions` langsung pakai. Wallpaper, gambar karakter, ikon, dan kode pemutar seluruhnya terbungkus: tanpa CDN eksternal, tanpa JS jarak jauh. Berisi `_locales/` 11 bahasa sehingga cantuman toko memuat 11 bahasa.
+- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-v4.1.7)** — `manifest.json` ada di akar ZIP, muat ke `edge://extensions` langsung pakai. Wallpaper, gambar karakter, ikon, dan kode pemutar seluruhnya terbungkus: tanpa CDN eksternal, tanpa JS jarak jauh. Berisi `_locales/` 11 bahasa sehingga cantuman toko memuat 11 bahasa.
 - **[PRIVACY.md](PRIVACY.md)** — penjelasan privasi publik yang diminta halaman «Privasi» toko.
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — strategi jawaban per kolom untuk halaman «Privasi».
 

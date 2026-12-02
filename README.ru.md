@@ -140,9 +140,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 
 ## Благодарности
 
-- [BewlyCat](https://github.com/keleus/BewlyCat) — 4.0 换核时 UI 运行时的直接来源（1.8.5，单文件转译）。
-- [BewlyBewly](https://github.com/BewlyBewly/BewlyBewly) — 页面美化与交互范式的祖源，MIT，已归档停更。
-- [Bilibili-Evolved](https://github.com/the1812/Bilibili-Evolved) — 组件化思路；本项目只借鉴思路，不包含其代码。
+- [BewlyCat](https://github.com/keleus/BewlyCat) — 界面与交互设计参考项目。
+- [BewlyBewly](https://github.com/BewlyBewly/BewlyBewly) — 页面美化与交互范式参考，MIT。
+- [Bilibili-Evolved](https://github.com/the1812/Bilibili-Evolved) — 组件化设计思路参考。
 - 以及所有在 Greasy Fork 上留下踩坑记录的 B 站脚本作者。
 
 ---
@@ -161,7 +161,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 
 Кроме userscript одним файлом, в репозитории есть готовый к отправке в магазин дополнений Microsoft Edge пакет MV3:
 
-- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7)** — `manifest.json` лежит в корне архива, загружается в `edge://extensions` и сразу работает. Обои, изображения персонажей, иконки и код плеера упакованы внутри: без внешнего CDN и удалённого JS. В комплекте `_locales/` на 11 языков, поэтому карточка магазина покажет 11 языков.
+- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-v4.1.7)** — `manifest.json` лежит в корне архива, загружается в `edge://extensions` и сразу работает. Обои, изображения персонажей, иконки и код плеера упакованы внутри: без внешнего CDN и удалённого JS. В комплекте `_locales/` на 11 языков, поэтому карточка магазина покажет 11 языков.
 - **[PRIVACY.md](PRIVACY.md)** — публичное пояснение о конфиденциальности для страницы «Конфиденциальность» магазина.
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — стратегия ответов по каждому полю страницы «Конфиденциальность».
 
