@@ -1,6 +1,6 @@
 # Ibili · Edge 扩展商店「隐私」页最终应答策略
 
-> 依据仓库内 `Ibili-4.1.7-Edge-Store.zip` 的 `manifest.json`（MV3，version 4.1.7）与实际代码逐项核对。
+> 依据[`edge-4.1.7` Release 附件 `Ibili-4.1.7-Edge-Store.zip`](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7) 的 `manifest.json`（MV3，version 4.1.7）与实际代码逐项核对。
 > 权限清单：`storage` / `downloads` / `contextMenus`；主机权限 `*://*.bilibili.com/*`、`*://bilibili.com/*`、`*://*.hdslb.com/*`。
 > 表单只会出现 manifest 里声明的权限，下面四项与实际完全一致。
 

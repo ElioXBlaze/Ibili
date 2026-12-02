@@ -79,6 +79,12 @@ Berkas tunggal ini juga jalan di Chromium / Firefox desktop bersama pengelola us
 ```
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 ```
+
+**Stabil (disarankan)**: URL di atas hanya berisi rilis resmi, dinaikkan setelah lulus uji preview.
+**Pra-rilis**: resmi + uji coba, untuk mencoba lebih dulu ↓
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 Bisa juga mengunduh `Ibili.user.js` versi bersangkutan dari [Releases](https://github.com/ElioXBlaze/Ibili/releases) lalu impor sebagai berkas.
 
 Metadata: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 izin `GM_*`; bila pengelola kekurangan API, otomatis turun kemampuan tanpa layar putih. **Tanpa pembaruan otomatis**: tidak ada `@updateURL` / `@downloadURL`; saat naik versi, impor ulang atau tempel menimpa. Pengaturan dan pilihan bahasa tidak hilang.
@@ -155,7 +161,7 @@ Skrip optimalisasi pengalaman menjelajah untuk penggunaan pribadi, tidak berafil
 
 Selain userscript satu berkas, repo juga menyediakan paket MV3 yang bisa langsung diajukan ke toko add-on Microsoft Edge:
 
-- **`Ibili-4.1.6-Edge-Store.zip`** — `manifest.json` ada di akar ZIP, muat ke `edge://extensions` langsung pakai. Wallpaper, gambar karakter, ikon, dan kode pemutar seluruhnya terbungkus: tanpa CDN eksternal, tanpa JS jarak jauh. Berisi `_locales/` 11 bahasa sehingga cantuman toko memuat 11 bahasa.
+- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7)** — `manifest.json` ada di akar ZIP, muat ke `edge://extensions` langsung pakai. Wallpaper, gambar karakter, ikon, dan kode pemutar seluruhnya terbungkus: tanpa CDN eksternal, tanpa JS jarak jauh. Berisi `_locales/` 11 bahasa sehingga cantuman toko memuat 11 bahasa.
 - **[PRIVACY.md](PRIVACY.md)** — penjelasan privasi publik yang diminta halaman «Privasi» toko.
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — strategi jawaban per kolom untuk halaman «Privasi».
 

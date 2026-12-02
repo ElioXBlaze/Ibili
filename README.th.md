@@ -79,6 +79,12 @@ Ibili คือ **userscript ไฟล์เดียว** ติดตั้ง
 ```
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 ```
+
+**เสถียร (แนะนำ)**: URL ด้านบนมีเฉพาะรุ่นทางการ หลังทดสอบในพรีวิวแล้วเท่านั้น
+**รุ่นทดลอง**: ทางการ + ทดสอบ สำหรับอยากลองก่อน ↓
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 หรือดาวน์โหลด `Ibili.user.js` ของเวอร์ชันที่ต้องการจาก [Releases](https://github.com/ElioXBlaze/Ibili/releases) แล้วนำเข้าแบบไฟล์ก็ได้
 
 เมตาดาตา: `@run-at document-start`, `@match` 11 รายการ, `@connect` 11 รายการ, สิทธิ์ `GM_*` 11 รายการ ถ้าตัวจัดการขาด API จะลดระดับอัตโนมัติ ไม่ขึ้นจอขาว **ไม่อัปเดตอัตโนมัติ**: ไม่ได้ประกาศ `@updateURL` / `@downloadURL` เวลาอัปเกรดให้นำเข้าใหม่หรือวางทับ การตั้งค่าและภาษาที่เลือกไม่หาย
@@ -155,7 +161,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 
 นอกจาก userscript ไฟล์เดียว รีโพยังมีแพ็กเกจ MV3 ส่งขึ้นร้านส่วนขยาย Microsoft Edge ได้เลย:
 
-- **`Ibili-4.1.6-Edge-Store.zip`** — `manifest.json` อยู่ราก ZIP โหลดเข้า `edge://extensions` ก็ใช้ได้ วอลเปเปอร์ ภาพตัวละคร ไอคอน และโค้ดตัวเล่นฝังในแพ็กทั้งหมด ไม่ขอ CDN ภายนอก ไม่โหลด JS ระยะไกล มี `_locales/` 11 ภาษา หน้าร้านจะแสดง 11 ภาษา
+- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7)** — `manifest.json` อยู่ราก ZIP โหลดเข้า `edge://extensions` ก็ใช้ได้ วอลเปเปอร์ ภาพตัวละคร ไอคอน และโค้ดตัวเล่นฝังในแพ็กทั้งหมด ไม่ขอ CDN ภายนอก ไม่โหลด JS ระยะไกล มี `_locales/` 11 ภาษา หน้าร้านจะแสดง 11 ภาษา
 - **[PRIVACY.md](PRIVACY.md)** — คำชี้แจงความเป็นส่วนตัวสาธารณะที่หน้า «ความเป็นส่วนตัว» ของร้าน要求
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — กลยุทธ์ตอบทีละช่องสำหรับหน้า «ความเป็นส่วนตัว»
 

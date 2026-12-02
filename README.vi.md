@@ -79,6 +79,12 @@ File đơn này cũng chạy trên Chromium / Firefox máy tính cùng trình qu
 ```
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 ```
+
+**Bản ổn định (khuyến nghị)**: URL trên chỉ chứa bản chính thức, sau khi bản thử nghiệm được kiểm chứng.
+**Bản tiên phong**: chính thức + thử nghiệm, muốn thử sớm ↓
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 Cũng có thể tải `Ibili.user.js` của bản tương ứng từ [Releases](https://github.com/ElioXBlaze/Ibili/releases) rồi nhập dạng file.
 
 Siêu dữ liệu: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 quyền `GM_*`; trình quản lý thiếu API nào sẽ tự hạ cấp, không màn hình trắng. **Không tự cập nhật**: không khai báo `@updateURL` / `@downloadURL`; khi nâng cấp hãy nhập lại hoặc dán đè. Cài đặt và lựa chọn ngôn ngữ không mất.
@@ -155,7 +161,7 @@ Script tối ưu trải nghiệm duyệt web dùng cá nhân, không liên quan 
 
 Ngoài userscript một file, repo còn có gói MV3 nộp thẳng lên cửa hàng tiện ích Microsoft Edge:
 
-- **`Ibili-4.1.6-Edge-Store.zip`** — `manifest.json` nằm ở gốc ZIP, nạp vào `edge://extensions` là dùng được. Hình nền, ảnh nhân vật, icon và mã trình phát đều đóng gói sẵn: không gọi CDN ngoài, không tải JS từ xa. Có `_locales/` 11 ngôn ngữ nên trang cửa hàng liệt kê 11 ngôn ngữ.
+- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7)** — `manifest.json` nằm ở gốc ZIP, nạp vào `edge://extensions` là dùng được. Hình nền, ảnh nhân vật, icon và mã trình phát đều đóng gói sẵn: không gọi CDN ngoài, không tải JS từ xa. Có `_locales/` 11 ngôn ngữ nên trang cửa hàng liệt kê 11 ngôn ngữ.
 - **[PRIVACY.md](PRIVACY.md)** — giải trình quyền riêng tư công khai theo yêu cầu trang «Quyền riêng tư».
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — chiến lược trả lời từng mục cho trang «Quyền riêng tư».
 

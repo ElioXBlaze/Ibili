@@ -79,6 +79,12 @@ Ibili は**単一ファイルのユーザースクリプト**で、スマート�
 ```
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 ```
+
+**安定版（推奨）**：上記 URL は正式版のみ、先行版で検証済みのものを反映します。
+**先行版**：正式版＋テスト版、新機能を先に試す方はこちら ↓
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 本リポジトリの [Releases](https://github.com/ElioXBlaze/Ibili/releases) から該当バージョンの `Ibili.user.js` をダウンロードし、「ファイルからインポート」しても構いません。
 
 メタデータ：`@run-at document-start`、11 個の `@match`、11 個の `@connect`、11 個の `GM_*` 権限。マネージャに無い API は自動的に縮退し、白画面になりません。**自動更新はしません**：`@updateURL` / `@downloadURL` を宣言していないため、更新時は再インポートか上書き貼付をお願いします。設定と言語選択は消えません。
@@ -155,7 +161,7 @@ QQ で **1134860332** を検索して参加してください（ジャンプリ�
 
 単一ファイルのユーザースクリプトに加え、Microsoft Edge アドオンストアに提出できる MV3 拡張パッケージもあります：
 
-- **`Ibili-4.1.6-Edge-Store.zip`** — `manifest.json` はアーカイブのルートにあり、`edge://extensions` に読み込むだけで使えます。壁紙・キャラクター画像・アイコン・プレイヤーコードはすべて同梱で、外部 CDN にもリモート JS にもアクセスしません。11 言語の `_locales/` を含み、ストアの掲載情報には 11 言語が並びます。
+- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7)** — `manifest.json` はアーカイブのルートにあり、`edge://extensions` に読み込むだけで使えます。壁紙・キャラクター画像・アイコン・プレイヤーコードはすべて同梱で、外部 CDN にもリモート JS にもアクセスしません。11 言語の `_locales/` を含み、ストアの掲載情報には 11 言語が並びます。
 - **[PRIVACY.md](PRIVACY.md)** — ストアの「プライバシー」ページで求められる公開プライバシー説明。
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — 「プライバシー」ページの各項目の回答方針。
 

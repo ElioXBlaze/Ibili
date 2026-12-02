@@ -79,6 +79,12 @@ Ibili — **userscript одним файлом**, ставится на теле
 ```
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 ```
+
+**Стабильная (рекомендуется)**: URL выше содержит только официальные сборки, повышается после проверки в preview.
+**Предварительная**: официальные + тестовые сборки, попробовать раньше ↓
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 Можно также скачать `Ibili.user.js` нужной версии из [Releases](https://github.com/ElioXBlaze/Ibili/releases) и импортировать как файл.
 
 Метаданные: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 разрешений `GM_*`; при отсутствии API менеджер автоматически понижает возможности без белого экрана. **Без автообновления**: `@updateURL` / `@downloadURL` не объявлены; при обновлении импортируйте заново или вставьте поверх. Настройки и выбранный язык не стираются.
@@ -155,7 +161,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 
 Кроме userscript одним файлом, в репозитории есть готовый к отправке в магазин дополнений Microsoft Edge пакет MV3:
 
-- **`Ibili-4.1.6-Edge-Store.zip`** — `manifest.json` лежит в корне архива, загружается в `edge://extensions` и сразу работает. Обои, изображения персонажей, иконки и код плеера упакованы внутри: без внешнего CDN и удалённого JS. В комплекте `_locales/` на 11 языков, поэтому карточка магазина покажет 11 языков.
+- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7)** — `manifest.json` лежит в корне архива, загружается в `edge://extensions` и сразу работает. Обои, изображения персонажей, иконки и код плеера упакованы внутри: без внешнего CDN и удалённого JS. В комплекте `_locales/` на 11 языков, поэтому карточка магазина покажет 11 языков.
 - **[PRIVACY.md](PRIVACY.md)** — публичное пояснение о конфиденциальности для страницы «Конфиденциальность» магазина.
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — стратегия ответов по каждому полю страницы «Конфиденциальность».
 

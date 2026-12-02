@@ -79,6 +79,12 @@ Ibili는 **단일 파일 사용자 스크립트**로 휴대폰·태블릿·데�
 ```
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 ```
+
+**안정판(권장)**: 위 주소는 정식 버전만, 미리보기에서 검증된 뒤 반영됩니다.
+**선행판**: 정식 + 테스트 버전, 먼저 체험하려면 ↓
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 이 저장소의 [Releases](https://github.com/ElioXBlaze/Ibili/releases)에서 해당 버전 `Ibili.user.js`를 받아 '파일에서 가져오기'로 설치해도 됩니다.
 
 메타데이터: `@run-at document-start`, `@match` 11개, `@connect` 11개, `GM_*` 권한 11개. 관리자에 없는 API는 자동으로 축소되며 화이트 스크린이 되지 않습니다. **자동 업데이트 없음**: `@updateURL` / `@downloadURL`을 선언하지 않았으므로 업그레이드할 때 다시 가져오거나 덮어 붙여넣으세요. 설정과 언어 선택은 지워지지 않습니다.
@@ -155,7 +161,7 @@ QQ에서 **1134860332** 를 검색해 참여하세요(점프 링크는 제공하
 
 단일 파일 사용자 스크립트 외에 Microsoft Edge 애드온 스토어에 제출 가능한 MV3 확장 패키지도 있습니다:
 
-- **`Ibili-4.1.6-Edge-Store.zip`** — `manifest.json`이 압축 파일 루트에 있고 `edge://extensions`에 불러오면 바로 씁니다. 배경화면·캐릭터 이미지·아이콘·플레이어 코드가 전부 동봉되어 외부 CDN이나 원격 JS를 요청하지 않습니다. 11개 언어 `_locales/`를 포함해 스토어 등록 정보에 11개 언어가 표시됩니다.
+- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7)** — `manifest.json`이 압축 파일 루트에 있고 `edge://extensions`에 불러오면 바로 씁니다. 배경화면·캐릭터 이미지·아이콘·플레이어 코드가 전부 동봉되어 외부 CDN이나 원격 JS를 요청하지 않습니다. 11개 언어 `_locales/`를 포함해 스토어 등록 정보에 11개 언어가 표시됩니다.
 - **[PRIVACY.md](PRIVACY.md)** — 스토어 '개인 정보' 페이지에 필요한 공개 개인정보 설명.
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — '개인 정보' 페이지 항목별 응답 전략.
 

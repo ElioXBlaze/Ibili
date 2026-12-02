@@ -109,6 +109,12 @@ The same single file also runs on desktop Chromium / Firefox with a userscript m
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 ```
 
+**Stable (recommended)**: the URL above carries released builds only, promoted after preview is verified.
+**Preview**: released + test builds, for early adopters ↓
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
+
 You can also download the `Ibili.user.js` asset from the matching version on [Releases](https://github.com/ElioXBlaze/Ibili/releases) and install it via the *Import from file* path above.
 
 Metadata: `@run-at document-start`, 11 `@match` patterns (search / messages / space / member / music subdomains included), 11 `@connect` entries (including `cdn.jsdelivr.net` and `picsum.photos`), 11 `GM_*` grants. Missing manager APIs degrade gracefully instead of white-screening.
@@ -273,7 +279,7 @@ The script itself no longer embeds a third-party license manifest — since 4.1.
 
 Alongside the single-file userscript, this repository ships a Manifest V3 extension package ready for the Microsoft Edge Add-ons store:
 
-- **`Ibili-4.1.6-Edge-Store.zip`** — `manifest.json` sits at the archive root; load it via `edge://extensions`. Wallpapers, character art, icons and player code are all bundled: no external CDN, no remote JS.
+- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7)** — `manifest.json` sits at the archive root; load it via `edge://extensions`. Wallpapers, character art, icons and player code are all bundled: no external CDN, no remote JS.
 - **[PRIVACY.md](PRIVACY.md)** — the public privacy notice required by the store's Privacy page (bilingual, identical to the copy inside the package).
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — the field-by-field answer sheet for the Privacy page: single purpose, four permission justifications, remote code, data usage, privacy policy URL, the three certifications and certification test notes. Copy and paste.
 
