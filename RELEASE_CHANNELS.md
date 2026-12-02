@@ -120,7 +120,14 @@ python3 scripts/publish.py extension \
 
 任一失败即红，不允许带病发布。
 
-## 10. 发布前检查清单
+## 10. 提交身份与仓库统计
+
+- 所有 commit 的 **author 与 committer** 统一使用账号隐私邮箱 `326902192+ElioXBlaze@users.noreply.github.com`。裸 `noreply@github.com` 会被 GitHub 关联到 `web-flow` 机器人账号，侧栏会多出一个贡献者；网页端「Add files via upload」/ 在线编辑也会把 committer 写成 `GitHub <noreply@github.com>`。本地提交用规范身份，CI 通过 `GH_TOKEN` 走 API 建 commit，不走网页编辑器。
+- `.mailmap` 把历史里的个人邮箱与旧隐私邮箱统一映射到上述身份。
+- `.gitattributes` 显式声明主交付脚本的语言并取消生成 / 第三方判定；文档与素材按 Linguist 规则标为 documentation，不计入代码语言统计。主脚本约 8.8 MB、含压缩行，不声明会被统计器跳过，语言条只剩发布脚本的 Python。
+- 提交身份或统计规则改动后，GitHub 后台需要重新计算贡献者与语言统计，侧栏数字不会立刻刷新。
+
+## 11. 发布前检查清单
 
 - [ ] `python3 scripts/validate_repo.py --check-preview` 通过
 - [ ] 脚本版 `@version` 与即将发布的版本号一致
