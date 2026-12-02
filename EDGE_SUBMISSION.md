@@ -1,6 +1,6 @@
 # Ibili · Edge 扩展商店「隐私」页最终应答策略
 
-> 依据仓库内 `Ibili-4.1.6-Edge-Store.zip` 的 `manifest.json`（MV3）与实际代码逐项核对。
+> 依据仓库内 `Ibili-4.1.7-Edge-Store.zip` 的 `manifest.json`（MV3，version 4.1.7）与实际代码逐项核对。
 > 权限清单：`storage` / `downloads` / `contextMenus`；主机权限 `*://*.bilibili.com/*`、`*://bilibili.com/*`、`*://*.hdslb.com/*`。
 > 表单只会出现 manifest 里声明的权限，下面四项与实际完全一致。
 
@@ -92,7 +92,7 @@ https://github.com/ElioXBlaze/Ibili/blob/main/PRIVACY.md
 ## 提交前必查（重要）
 
 1. **用修正后的 zip 重新上传 Partner Center 包**。本轮修了 6 处：删 GitHub 版本检查请求、删远程 flv.js 回退、QQ 群跳转改纯群号（含 22 条多语文案）、导出配置不再含 Cookie、options.html 的「素材走 CDN」旧文案、包内 PRIVACY.md 与 manifest 对齐。
-2. **若 Partner Center 已上传过 4.1.6 包**：改内容后需把 `manifest.json` 的 `version` 递增（如 4.1.7）再重新打包上传，否则版本号冲突。若还没上传，直接用修正版即可。
+2. **若 Partner Center 已上传过 4.1.7 包**：后续再改内容时，需把 `manifest.json` 的 `version` 继续递增（如 4.1.8）再重新打包上传，否则版本号冲突。本包 4.1.7 相对已发布的 4.1.6 已完成递增。
 3. manifest 里**没有** `scripting` 权限（包内旧 PRIVACY.md 曾误写，已删）；表单也不会出现这一项。
 4. 主机权限已收窄到 B 站域，**没有** `<all_urls>`，不要额外加权限。
 5. 包内 `src/core/ibili.core.js` 与 `src/01-config.js` 为压缩/内嵌大文件，微软政策禁止不可审阅的混淆代码；如审核要求，提供本仓库源码与 `README-EXTENSION.md` 的构建说明。
