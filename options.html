@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Ibili · 扩展设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header><h1>Ibili <span id="ver"></span></h1><p>哔哩哔哩增强套件 · 桌面扩展壳</p></header>
+  <section><h2>状态</h2><pre id="status">读取中…</pre></section>
+  <section><h2>工程菜单</h2><p class="hint">脚本在 document-start 注册的菜单命令会同步到这里；点击等同于在页面菜单里点一次。</p><div id="menus"></div></section>
+  <section><h2>数据</h2>
+    <div class="row">
+      <button id="btn-export">导出全局设定</button>
+      <button id="btn-import">导入全局设定</button>
+      <input type="file" id="file" accept="application/json" hidden>
+      <button id="btn-reset" class="danger">恢复出厂</button>
+      <button id="btn-reload">重载所有 B 站标签页</button>
+      <button id="btn-open">打开 B 站</button>
+    </div>
+  </section>
+  <section><h2>说明</h2><ul>
+    <li>业务写操作（三连 / 不感兴趣 / 稍后再看）走页面 fetch，保留 B 站登录 Cookie。</li>
+    <li>设置仍长在 B 站自己的菜单里，这里只放工程与数据入口。</li>
+    <li>扩展不含远程 JavaScript；壁纸与角色图已随包内嵌，不请求外部素材。</li>
+  </ul></section>
+  <script src="options.js"></script>
+</body>
+</html>

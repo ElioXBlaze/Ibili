@@ -1,0 +1,43 @@
+{
+  "version": "4.1.7",
+  "sourceBytes": 8855403,
+  "split": {
+    "config": "src/01-config.js",
+    "prelude": "src/02-prelude.js",
+    "core": [
+      "src/core/ibili.core.js"
+    ]
+  },
+  "changes": [
+    "newFunction x2 -> globalThis",
+    "qr.runtime.getURL 保留（脚本自带 __IB_FLV_SOURCE__ Blob 桥）",
+    "20 张素材内嵌 data URI",
+    "picsum -> 本地随机场景",
+    "contrib.rocks -> 内嵌 contributors.svg",
+    "remove api.github.com version check (no host permission)",
+    "remove remote flvPlayer.js fallback",
+    "QQ invite links -> plain group number 1134860332",
+    "export no longer includes document.cookie",
+    "PRIVACY.md aligned with manifest permissions",
+    "manifest i18n: __MSG_ refs + default_locale zh_CN + 11 _locales (matching script @description)",
+    "4.1.7: 语言弹窗 4 处 textContent 同值免写 + 卡片按钮 needOrder 顺序预判（26 行），切断 1.1s 定时器与 MutationObserver 回写自激链",
+    "11 语 @description 同步正式 4.1.7 性能兼容口径（_locales/*/messages.json）",
+    "core 版本号全量 4.1.7（含 sig 缓存键、diag.rev、out.build）"
+  ],
+  "assetBytes": 13577342,
+  "note": "core 合并为单文件：按顶层边界切片会使跨片 const/let 声明落入不同词法环境（验证中 IB_ASSETS 未定义），合并后与原脚本执行顺序完全等价；4.1.7 基于仓库正式 4.1.7 用户脚本（9b11b7f）core 重建，重放 2 行发布态补丁（picsum / GitHub 版本检查 / contributors），core 仍为单文件",
+  "splitMerged": true,
+  "storeLocales": [
+    "zh_CN",
+    "zh_TW",
+    "zh_HK",
+    "en",
+    "ja",
+    "ko",
+    "es",
+    "th",
+    "vi",
+    "id",
+    "ru"
+  ]
+}

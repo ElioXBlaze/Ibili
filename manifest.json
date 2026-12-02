@@ -1,0 +1,96 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extensionName__",
+  "short_name": "Ibili",
+  "version": "4.1.7",
+  "description": "__MSG_extensionDescription__",
+  "author": "Xi/ElioXBlaze",
+  "homepage_url": "https://github.com/ElioXBlaze/Ibili",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    },
+    "default_title": "Ibili"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "permissions": [
+    "storage",
+    "downloads",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "*://*.bilibili.com/*",
+    "*://bilibili.com/*",
+    "*://*.hdslb.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.bilibili.com/*",
+        "*://search.bilibili.com/*",
+        "*://m.bilibili.com/*",
+        "*://t.bilibili.com/*",
+        "*://space.bilibili.com/*",
+        "*://message.bilibili.com/*",
+        "*://member.bilibili.com/*",
+        "*://account.bilibili.com/*",
+        "*://passport.bilibili.com/*",
+        "*://music.bilibili.com/*",
+        "*://www.hdslb.com/*"
+      ],
+      "exclude_matches": [
+        "*://www.bilibili.com/match/game*",
+        "*://www.bilibili.com/toy*",
+        "*://message.bilibili.com/pages/nav/*",
+        "*://t.bilibili.com/pages/nav/*"
+      ],
+      "run_at": "document_start",
+      "world": "ISOLATED",
+      "js": [
+        "src/bridge.js"
+      ]
+    },
+    {
+      "matches": [
+        "*://www.bilibili.com/*",
+        "*://search.bilibili.com/*",
+        "*://m.bilibili.com/*",
+        "*://t.bilibili.com/*",
+        "*://space.bilibili.com/*",
+        "*://message.bilibili.com/*",
+        "*://member.bilibili.com/*",
+        "*://account.bilibili.com/*",
+        "*://passport.bilibili.com/*",
+        "*://music.bilibili.com/*",
+        "*://www.hdslb.com/*"
+      ],
+      "exclude_matches": [
+        "*://www.bilibili.com/match/game*",
+        "*://www.bilibili.com/toy*",
+        "*://message.bilibili.com/pages/nav/*",
+        "*://t.bilibili.com/pages/nav/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "js": [
+        "src/00-gm-shim.js",
+        "src/01-config.js",
+        "src/02-prelude.js",
+        "src/core/ibili.core.js"
+      ]
+    }
+  ],
+  "default_locale": "zh_CN"
+}
