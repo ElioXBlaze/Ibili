@@ -89,11 +89,13 @@ def load_bytes(path: str) -> bytes:
 
 def publish_preview(version: str, path: str) -> None:
     content = load_bytes(path)
-    head = content[:9000].decode("utf-8", "ignore")
-    m = re.search(r"// @version\s+(\S+)", head)
-    if not m or m.group(1) != version:
+    # @icon 是一整行很长的 data URI，元数据块不能按固定字节数截断；
+    # 直接在字节流头部窗口里找版本号，避免把整份脚本解码进内存。
+    m = re.search(rb"// @version\s+(\S+)", content[:500000])
+    declared = m.group(1).decode("ascii", "ignore") if m else None
+    if declared != version:
         sys.exit("文件内 @version=%s 与 --version=%s 不一致" %
-                 (m.group(1) if m else "缺失", version))
+                 (declared or "缺失", version))
     print("preview: 单文件 %d B，@version %s" % (len(content), version))
     parent = sha_of("main")
     st, blob = req("POST", "%s/repos/%s/git/blobs" % (API, REPO),
