@@ -79,6 +79,12 @@ El archivo único también funciona en Chromium / Firefox de escritorio con un g
 ```
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 ```
+
+**Estable (recomendado)**: la URL anterior solo incluye versiones oficiales, promovidas tras validarse en preview.
+**Avance**: versiones oficiales + de prueba, para probar antes ↓
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 También puedes descargar el `Ibili.user.js` de la versión correspondiente desde [Releases](https://github.com/ElioXBlaze/Ibili/releases) e importarlo como archivo.
 
 Metadatos: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 permisos `GM_*`; si al gestor le falta una API, degrada automáticamente sin pantalla en blanco. **Sin actualización automática**: no se declaran `@updateURL` / `@downloadURL`; para actualizar, vuelve a importar o sobrescribe el contenido. Los ajustes y el idioma elegido no se borran.
@@ -155,7 +161,7 @@ Script personal de mejora de la experiencia de navegación, sin relación con Bi
 
 Además del userscript de archivo único, el repositorio incluye un paquete MV3 listo para enviar a la tienda de complementos de Microsoft Edge:
 
-- **`Ibili-4.1.6-Edge-Store.zip`** — `manifest.json` en la raíz del ZIP; se carga en `edge://extensions` y funciona. Fondos, imágenes de personajes, iconos y código del reproductor van dentro del paquete: sin CDN externo ni JS remoto. Incluye `_locales/` en 11 idiomas, por lo que la ficha de la tienda muestra 11 idiomas.
+- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7)** — `manifest.json` en la raíz del ZIP; se carga en `edge://extensions` y funciona. Fondos, imágenes de personajes, iconos y código del reproductor van dentro del paquete: sin CDN externo ni JS remoto. Incluye `_locales/` en 11 idiomas, por lo que la ficha de la tienda muestra 11 idiomas.
 - **[PRIVACY.md](PRIVACY.md)** — declaración pública de privacidad que exige la página «Privacidad» de la tienda.
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — estrategia de respuesta campo por campo para la página «Privacidad».
 

@@ -1,0 +1,67 @@
+# Ibili 发布通道 / Release channels
+
+本仓库把**脚本版**（单 `.js` 文件）与**扩展版**（Edge / Chrome 商店，拆分打包）分开归档；脚本版再分**稳定版**与**先行版**两条订阅通道。两者内容同源，仅发布节奏不同。
+
+> 简体中文 · [English](#english)
+
+## 两条订阅通道
+
+| 通道 | 订阅地址 | 里面是什么 | 何时更新 |
+|---|---|---|---|
+| **稳定版**（推荐） | `https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js` | **只放正式版** | 先行版验完、维护者通知后提升 |
+| **先行版** | `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js` | 正式版 **+ 测试版** | 有测试版随时推 |
+
+- 稳定版地址**从未变过**，已订阅的用户无需改链接、不会自动吃到测试版。
+- `preview` 分支只放一个 `Ibili.user.js`；README、LICENSE、素材、商店文档都只在 `main`，避免两头同步。
+- **当前状态**：两条通道都是 `4.1.7` 正式版（尚无测试版）。出现第一个测试版时，只有 `preview` 会变化。
+- 脚本**没有声明** `@updateURL` / `@downloadURL`；升级靠重新导入或覆盖粘贴，配置与语言选择不会清。若你填的是别的自主更新地址，请以本页两个 URL 为准。
+
+## 版本与 tag 规则（自 4.1.8 起）
+
+| 类型 | `@version` | Git tag / Release `tag_name` |
+|---|---|---|
+| 正式（脚本版） | `4.1.8` | `v4.1.8` |
+| 测试（先行版） | `4.1.8-beta.1`、`4.1.8-rc.1` | 通常只推 `preview` 分支，不打 Release |
+| 扩展版 | `4.1.8` | `edge/v4.1.8` |
+
+- **一律带 `v`**；测试版按 semver 排在正式版之前，先行版升正式版路径正确。
+- 扩展版 Release 标题统一以 `[扩展版]` 开头，附件只挂 `.zip`；脚本版 Release 附件只挂 `Ibili.user.js`。
+- **main 根目录不再放任何 `.zip`**，扩展产物只走 Release 附件。
+- `v4.1.6-assets` / `v4.1.5-assets` 是**素材资源 tag**（20 张壁纸与角色图，脚本运行时按文件名引用），**不是版本**，请勿删除。
+- `@namespace https://ibili.app/` 是脚本身份，任何版本都不改；改了会丢用户数据。
+
+## 历史标签例外（只读说明）
+
+仓库开启了 GitHub 不可变发布，早期几个 Release 的 `tag_name` 没有 `v`（`4.0.7` / `4.1.6` / `4.1.7`），这些名字删掉 Release 也无法复用，因此**保留 tag_name、只把显示标题统一成 `v…`**，并补建了规范 tag。重复的无 `v` Git 引用已清理。`v4.1.7`、`v4.1.6`、`v4.0.7` 与对应 Release 指向同一提交。
+
+## 发布流程（避免再次锁死附件）
+
+不可变发布下**必须先传附件再发布**，否则附件会被永久锁在外面：
+
+1. 建 `draft` Release（tag 用 `vX.Y.Z` 或 `edge/vX.Y.Z`）
+2. 上传附件到 draft
+3. 再把 `draft` 改成 `false`
+
+## 提升流程（先行版 → 稳定版）
+
+1. 测试版只推 `preview` 分支
+2. 维护者确认「验好了，发」
+3. 把该内容合到 `main` 根 `Ibili.user.js`，打 `vX.Y.Z` tag，按上面三步发正式版 Release
+4. `preview` 继续保留，等下一个测试版
+
+---
+
+## English
+
+This repository archives the **userscript** (single `.js`) and the **extension** (Edge / Chrome store, split & packaged) separately. The userscript has two independent subscription channels.
+
+| Channel | URL | Contents | Cadence |
+|---|---|---|---|
+| **Stable** (recommended) | `https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js` | Released builds only | Promoted after preview is verified and the maintainer says "ship" |
+| **Preview** | `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js` | Released **+ test** builds | Pushed whenever a test build exists |
+
+The stable URL never changes, so existing subscribers will not silently receive test builds. The `preview` branch holds **only** `Ibili.user.js`; docs, license and assets stay on `main`. Both channels currently serve `4.1.7`.
+
+From 4.1.8: tags always carry `v` (`v4.1.8`), test versions use `4.1.8-beta.1` (semver-ordered below the release), extension tags use `edge/vX.Y.Z`. Tags ending in `-assets` are static image resources, not versions. `@namespace` is never changed.
+
+A few early releases have no `v` in their `tag_name` (`4.0.7`, `4.1.6`, `4.1.7`): GitHub immutable releases reserve those names forever, so their names are kept, display titles normalized, and canonical `v` tags added. Always create a **draft**, upload assets, then publish — otherwise attachments are locked out.

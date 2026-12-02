@@ -79,6 +79,12 @@ Ibili 是**單一檔案使用者腳本**，手機、平板、桌面瀏覽器都�
 ```
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 ```
+
+**穩定版（推薦）**：上面位址只放正式版，先行版驗好才提升。
+**先行版**：正式版 + 測試版，想嘗鮮用這個 ↓
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 也可以直接在本倉庫 [Releases](https://github.com/ElioXBlaze/Ibili/releases) 下載對應版本的 `Ibili.user.js` 附件，再走「檔案匯入」。
 
 元資料：`@run-at document-start`、11 個 `@match`、11 個 `@connect`、11 個 `GM_*` 權限；管理器缺哪個 API 會自動降級，不會白屏。**不會自動更新**：腳本未宣告 `@updateURL` / `@downloadURL`，升級請重新匯入或覆蓋貼上，設定與語言選擇不用清。
@@ -155,7 +161,7 @@ QQ 搜尋 **1134860332** 即可加入，不提供跳轉連結。提 bug 時貼�
 
 除了單一檔案使用者腳本，倉庫也提供可送出到 Microsoft Edge 載入項商店的 MV3 擴充包：
 
-- **`Ibili-4.1.6-Edge-Store.zip`** — `manifest.json` 位於壓縮包根目錄，載入到 `edge://extensions` 即可使用；壁紙、角色圖、圖示與播放器程式碼全部隨包內嵌，不請求外部 CDN、不載入遠端 JS。套件內含 11 語 `_locales/`，商店清單會列出 11 種語言。
+- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7)** — `manifest.json` 位於壓縮包根目錄，載入到 `edge://extensions` 即可使用；壁紙、角色圖、圖示與播放器程式碼全部隨包內嵌，不請求外部 CDN、不載入遠端 JS。套件內含 11 語 `_locales/`，商店清單會列出 11 種語言。
 - **[PRIVACY.md](PRIVACY.md)** — 商店「隱私」頁要求的公開隱私說明。
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — 商店「隱私」頁逐項應答策略。
 

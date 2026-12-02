@@ -110,6 +110,12 @@ Ibili 是**单文件用户脚本**，手机、平板、桌面浏览器都能装�
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 ```
 
+**稳定版（推荐）**：上面的地址只放正式版，等先行版验好才提升。
+**先行版**：正式版 + 测试版，想尝鲜用这个 ↓
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
+
 也可以直接在本仓库 [Releases](https://github.com/ElioXBlaze/Ibili/releases) 下载对应版本的 `Ibili.user.js` 附件，再按上面的「文件导入」路径安装。
 
 元数据：`@run-at document-start`、11 个 `@match`（含搜索 / 消息 / 空间 / 投稿 / 音乐等子域）、11 个 `@connect`（含 `cdn.jsdelivr.net` 与 `picsum.photos`）、11 个 `GM_*` 权限；脚本管理器缺哪个 API 会自动降级，不会白屏。
@@ -280,7 +286,7 @@ QQ 搜索 **1134860332** 即可加入（插件反馈），不提供跳转链接�
 
 除了单文件用户脚本，仓库也提供可直接提交到 Microsoft Edge 加载项商店的 MV3 扩展包：
 
-- **`Ibili-4.1.7-Edge-Store.zip`** —— `manifest.json` 位于压缩包根目录，加载到 `edge://extensions` 即可使用；壁纸、角色图、图标与播放器代码全部随包内嵌，不请求外部 CDN、不加载远程 JS。
+- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-4.1.7)** —— `manifest.json` 位于压缩包根目录，加载到 `edge://extensions` 即可使用；壁纸、角色图、图标与播放器代码全部随包内嵌，不请求外部 CDN、不加载远程 JS。
 - **[PRIVACY.md](PRIVACY.md)** —— 商店「隐私」页要求的公开隐私说明（中英双语，与包内 `PRIVACY.md` 一致）。
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** —— 商店「隐私」页逐项应答策略：单一用途、四个权限理由、远程代码、数据使用、隐私策略 URL、三项声明与认证测试说明，可直接复制填写。
 
