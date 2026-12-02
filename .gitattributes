@@ -1,0 +1,12 @@
+# GitHub Linguist — 让语言统计反映仓库真实构成
+#
+# 主交付脚本是单文件用户脚本，内嵌打包代码与长 base64 资源，
+# 体积较大且含压缩行，会被统计器误判为生成文件而整份跳过。
+# 显式声明语言并解除生成 / 第三方判定。
+Ibili.user.js linguist-language=JavaScript linguist-detectable=true linguist-generated=false linguist-vendored=false
+
+# 文档与静态素材不计入代码语言统计（不影响页面渲染）
+*.md linguist-documentation
+assets/** linguist-documentation
+
+# scripts/ 与 .github/workflows/ 是真实源码，正常计入 Python / YAML
