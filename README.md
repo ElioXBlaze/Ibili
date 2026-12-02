@@ -280,7 +280,7 @@ QQ 搜索 **1134860332** 即可加入（插件反馈），不提供跳转链接�
 
 除了单文件用户脚本，仓库也提供可直接提交到 Microsoft Edge 加载项商店的 MV3 扩展包：
 
-- **`Ibili-4.1.6-Edge-Store.zip`** —— `manifest.json` 位于压缩包根目录，加载到 `edge://extensions` 即可使用；壁纸、角色图、图标与播放器代码全部随包内嵌，不请求外部 CDN、不加载远程 JS。
+- **`Ibili-4.1.7-Edge-Store.zip`** —— `manifest.json` 位于压缩包根目录，加载到 `edge://extensions` 即可使用；壁纸、角色图、图标与播放器代码全部随包内嵌，不请求外部 CDN、不加载远程 JS。
 - **[PRIVACY.md](PRIVACY.md)** —— 商店「隐私」页要求的公开隐私说明（中英双语，与包内 `PRIVACY.md` 一致）。
 - **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** —— 商店「隐私」页逐项应答策略：单一用途、四个权限理由、远程代码、数据使用、隐私策略 URL、三项声明与认证测试说明，可直接复制填写。
 
