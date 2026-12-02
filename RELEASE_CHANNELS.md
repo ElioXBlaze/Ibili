@@ -32,7 +32,9 @@
 
 ## 历史标签例外（只读说明）
 
-仓库开启了 GitHub 不可变发布，早期几个 Release 的 `tag_name` 没有 `v`（`4.0.7` / `4.1.6` / `4.1.7`），这些名字删掉 Release 也无法复用，因此**保留 tag_name、只把显示标题统一成 `v…`**，并补建了规范 tag。重复的无 `v` Git 引用已清理。`v4.1.7`、`v4.1.6`、`v4.0.7` 与对应 Release 指向同一提交。
+早期几个 Release 的 `tag_name` 没有 `v`（`4.0.7` / `4.1.6` / `4.1.7`）：GitHub 不可变发布让这些名字无法复用，仓库的 tag 保护规则又**禁止删除已有 tag、禁止新建 tag**，所以它们只能原样保留。
+
+处理方式：**只把 Release 显示标题统一成 `v…`**，并在本页说明例外。`v4.1.7` / `v4.1.6` 是当时一并建立的规范 tag，与无 `v` 的同名引用指向同一提交；`4.0.7` 没有对应的 `v` tag（补建被规则拒绝），以显示标题 `v4.0.7` 为准。这些都不影响订阅地址。
 
 ## 发布流程（避免再次锁死附件）
 
@@ -64,4 +66,6 @@ The stable URL never changes, so existing subscribers will not silently receive 
 
 From 4.1.8: tags always carry `v` (`v4.1.8`), test versions use `4.1.8-beta.1` (semver-ordered below the release), extension tags use `edge/vX.Y.Z`. Tags ending in `-assets` are static image resources, not versions. `@namespace` is never changed.
 
-A few early releases have no `v` in their `tag_name` (`4.0.7`, `4.1.6`, `4.1.7`): GitHub immutable releases reserve those names forever, so their names are kept, display titles normalized, and canonical `v` tags added. Always create a **draft**, upload assets, then publish — otherwise attachments are locked out.
+A few early releases have no `v` in their `tag_name` (`4.0.7`, `4.1.6`, `4.1.7`). Immutable releases reserve those names forever, and this repository's tag protection rules **forbid both deleting existing tags and creating new ones**, so they remain as-is. Only the display titles were normalized to `v…`; `4.0.7` has no companion `v` tag (creation was rejected). None of this affects either subscription URL.
+
+Always create a **draft**, upload assets, then publish — otherwise attachments are locked out.
