@@ -12,7 +12,7 @@
 
 ## 这里有什么
 
-本分支是 4.1.7 发布态的逐字节基线，除本说明文件外，**28 个文件与 [`edge-v4.1.7`](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-v4.1.7) 的 Release 附件 `Ibili-4.1.7-Edge-Store.zip` 完全一致**。
+本分支是 4.1.7 发布态的逐字节基线：**28 个文件**与 [`edge-v4.1.7`](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-v4.1.7) 的 Release 附件 `Ibili-4.1.7-Edge-Store.zip` 完全一致；另有两份仓库自有文档（本 `README.md` 与 `EDGE_SUBMISSION.md`）。
 
 ```
 manifest.json              MV3 清单，version 4.1.7，name/description 走 __MSG_*
@@ -28,6 +28,7 @@ _locales/<11 语>/messages.json
 build-info.json            拆分与改动记录
 PRIVACY.md                 商店提交用的隐私说明
 README-EXTENSION.md        构建与加载说明
+EDGE_SUBMISSION.md         商店「隐私」页逐项应答策略（由 main 迁入）
 ```
 
 `src/core/ibili.core.js` **不要按顶层边界切片**：多个 content script 不共享 `const/let` 词法声明，曾导致 `IB_ASSETS is not defined`、设置界面初始化失败。
@@ -55,6 +56,12 @@ python3 scripts/publish.py extension \
   --version X.Y.Z --file /path/to/pack.zip --title "Edge MV3 扩展版"
 ```
 
+## 两份 PRIVACY.md 的关系
+
+- `main` 根目录的 `PRIVACY.md` 是**权威版**：商店提交填的是它的公开 URL，永久留在 main。
+- 本分支的 `PRIVACY.md` 是 4.1.7 发布态快照，与已发布 zip 内的副本逐字节一致；4.1.8 起打包前先从 main 同步，再随包分发。
+- `EDGE_SUBMISSION.md` 内部引用的是 `blob/main/PRIVACY.md`，不受本次迁移影响。
+
 ## 与脚本版同步时
 
 1. core 换为同一版本脚本的第 279 行起内容，保持单文件
@@ -66,5 +73,6 @@ python3 scripts/publish.py extension \
 ## 当前状态
 
 - 本分支为 **4.1.7 基线**，尚未创建自己的 tag
+- `EDGE_SUBMISSION.md` 已于仓库整理时从 `main` 迁入（内容逐字节不变）；`main` 只保留 `PRIVACY.md`
 - 历史上的 `edge-v4.1.7` 指向 `main` 的一个文档提交，是 immutable release 的既成事实，**不能移动或删除**；见 `RELEASE_CHANNELS.md` 第 5 节
 - 自 **4.1.8** 起，`edge-vX.Y.Z` 应指向本分支的发布提交
