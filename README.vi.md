@@ -154,15 +154,3 @@ Script tối ưu trải nghiệm duyệt web dùng cá nhân, không liên quan 
 ## Giấy phép và hạn chế
 
 [GPL-3.0](LICENSE) (đổi từ MIT ngày 2026-11-29). **Hạn chế bổ sung của tác giả**: cấm dùng thương mại; cấm phân phối lại — hãy chia sẻ trực tiếp link repo này hoặc trang Releases, không đóng gói lại, đăng lên site script khác hoặc làm mirror. Toàn văn điều khoản theo [LICENSE](LICENSE).
-
----
-
-## Tiện ích Edge / Chromium (MV3)
-
-Ngoài userscript một file, repo còn có gói MV3 nộp thẳng lên cửa hàng tiện ích Microsoft Edge:
-
-- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-v4.1.7)** — `manifest.json` nằm ở gốc ZIP, nạp vào `edge://extensions` là dùng được. Hình nền, ảnh nhân vật, icon và mã trình phát đều đóng gói sẵn: không gọi CDN ngoài, không tải JS từ xa. Có `_locales/` 11 ngôn ngữ nên trang cửa hàng liệt kê 11 ngôn ngữ.
-- **[PRIVACY.md](PRIVACY.md)** — giải trình quyền riêng tư công khai theo yêu cầu trang «Quyền riêng tư».
-- **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — chiến lược trả lời từng mục cho trang «Quyền riêng tư».
-
-Khi nộp: mã từ xa chọn «Không», chín mục dùng dữ liệu đều không tích, ba tuyên bố tích hết, URL chính sách quyền riêng tư trỏ tới `PRIVACY.md` của repo này.

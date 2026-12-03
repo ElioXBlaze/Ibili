@@ -154,15 +154,3 @@ Script personal de mejora de la experiencia de navegación, sin relación con Bi
 ## Licencia y restricciones
 
 [GPL-3.0](LICENSE) (cambiado desde MIT el 2026-11-29). **Restricciones adicionales del autor**: sin uso comercial; sin redistribución — comparte directamente el enlace a este repositorio o a Releases, no vuelvas a empaquetar, ni lo publiques en otros sitios de scripts o espejos. El texto completo prevalece en [LICENSE](LICENSE).
-
----
-
-## Extensión Edge / Chromium (MV3)
-
-Además del userscript de archivo único, el repositorio incluye un paquete MV3 listo para enviar a la tienda de complementos de Microsoft Edge:
-
-- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-v4.1.7)** — `manifest.json` en la raíz del ZIP; se carga en `edge://extensions` y funciona. Fondos, imágenes de personajes, iconos y código del reproductor van dentro del paquete: sin CDN externo ni JS remoto. Incluye `_locales/` en 11 idiomas, por lo que la ficha de la tienda muestra 11 idiomas.
-- **[PRIVACY.md](PRIVACY.md)** — declaración pública de privacidad que exige la página «Privacidad» de la tienda.
-- **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — estrategia de respuesta campo por campo para la página «Privacidad».
-
-Al enviar: código remoto = «No», los nueve campos de uso de datos sin marcar, las tres declaraciones marcadas y la URL de privacidad apuntando al `PRIVACY.md` de este repositorio.

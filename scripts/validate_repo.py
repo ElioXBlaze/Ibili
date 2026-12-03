@@ -39,7 +39,7 @@ def check_root(root: str) -> None:
     zips = [f for f in os.listdir(root) if f.endswith(".zip")]
     if zips:
         fail("main 根目录不允许放置扩展包: %s" % zips)
-    for name in ["Ibili.user.js", "LICENSE", "PRIVACY.md", "EDGE_SUBMISSION.md",
+    for name in ["Ibili.user.js", "LICENSE", "PRIVACY.md",
                  "RELEASE_CHANNELS.md", "scripts/publish.py", "scripts/validate_repo.py"]:
         if not os.path.exists(os.path.join(root, name)):
             fail("缺少必需文件: %s" % name)
@@ -88,7 +88,7 @@ def check_docs(root: str) -> None:
         for w in FORBIDDEN_DOCS:
             if w in s:
                 fail("%s 含不规范措辞: %s" % (f, w))
-    for f in ["PRIVACY.md", "EDGE_SUBMISSION.md", "RELEASE_CHANNELS.md"]:
+    for f in ["PRIVACY.md", "RELEASE_CHANNELS.md"]:
         p = os.path.join(root, f)
         if os.path.exists(p):
             s = read(p)

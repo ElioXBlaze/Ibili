@@ -29,7 +29,7 @@
 main/
 ├── Ibili.user.js          稳定版唯一入口，禁止更名
 ├── README*.md             11 语，每份链向其余 10 份
-├── LICENSE / PRIVACY.md / EDGE_SUBMISSION.md
+├── LICENSE / PRIVACY.md     PRIVACY 是 main 唯一保留的扩展相关文档
 ├── RELEASE_CHANNELS.md    本文件
 ├── assets/                素材源文件（运行时通过资源 tag 引用）
 ├── scripts/               发布器与规范校验器
@@ -37,6 +37,7 @@ main/
 ```
 
 - **main 根目录不放任何 `.zip`**；扩展产物只走 Release 附件。
+- 扩展版源码、打包产物与商店提交应答 `EDGE_SUBMISSION.md` 都在 **`edge` 分支**；`main` 只保留商店隐私页 URL 指向的 `PRIVACY.md`。
 - `PRIVACY.md` 必须留在根目录：商店提交填的是它的公开 URL，移动会打断审核材料。
 - `@namespace https://ibili.app/` 是脚本身份，任何版本都不改；改了会丢用户数据。
 - `assets/` 与 `vX.Y.Z-assets` 资源 tag 是运行时依赖，删除会导致壁纸 404。

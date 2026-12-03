@@ -154,15 +154,3 @@ QQ 搜尋 **1134860332** 即可加入，唔提供跳轉連結。報 bug 時貼�
 ## 許可使用限制
 
 [GPL-3.0](LICENSE)（2026-11-29 起由 MIT 更換）。**作者附加限制**：禁止商用；禁止二次散佈——請直接分享本倉庫或 Release 頁面連結，唔好重新打包、轉載去其他腳本站或鏡像。完整條款以 [LICENSE](LICENSE) 為準。
-
----
-
-## Edge / Chromium 擴充（MV3）
-
-除咗單一檔案使用者腳本，倉庫亦提供可交去 Microsoft Edge 載入項商店嘅 MV3 擴充包：
-
-- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-v4.1.7)** — `manifest.json` 喺壓縮包根目錄，載入去 `edge://extensions` 就用得；壁紙、角色圖、圖示同播放器程式碼全部隨包內嵌，唔請求外部 CDN、唔載入遠端 JS。套件內含 11 語 `_locales/`，商店清單會列出 11 種語言。
-- **[PRIVACY.md](PRIVACY.md)** — 商店「隱私」頁要求嘅公開隱私說明。
-- **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — 商店「隱私」頁逐項應答策略。
-
-提交時：遠端代碼揀「否」，資料使用九項全部唔剔，三項聲明全部剔，隱私策略 URL 填本倉庫 `PRIVACY.md` 連結。

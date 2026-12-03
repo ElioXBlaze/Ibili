@@ -154,15 +154,3 @@ QQ에서 **1134860332** 를 검색해 참여하세요(점프 링크는 제공하
 ## 라이선스 및 이용 제한
 
 [GPL-3.0](LICENSE) (2026-11-29에 MIT에서 변경). **저자 추가 제한**: 상업적 이용 금지; 재배포 금지 — 이 저장소나 Release 페이지 링크를 직접 공유하고, 재패키징·다른 스크립트 사이트 전재·미러를 만들지 마세요. 전체 조항은 [LICENSE](LICENSE)를 따릅니다.
-
----
-
-## Edge / Chromium 확장（MV3）
-
-단일 파일 사용자 스크립트 외에 Microsoft Edge 애드온 스토어에 제출 가능한 MV3 확장 패키지도 있습니다:
-
-- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-v4.1.7)** — `manifest.json`이 압축 파일 루트에 있고 `edge://extensions`에 불러오면 바로 씁니다. 배경화면·캐릭터 이미지·아이콘·플레이어 코드가 전부 동봉되어 외부 CDN이나 원격 JS를 요청하지 않습니다. 11개 언어 `_locales/`를 포함해 스토어 등록 정보에 11개 언어가 표시됩니다.
-- **[PRIVACY.md](PRIVACY.md)** — 스토어 '개인 정보' 페이지에 필요한 공개 개인정보 설명.
-- **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — '개인 정보' 페이지 항목별 응답 전략.
-
-제출 시: 원격 코드는 '아니요', 데이터 사용 9항목 모두 미체크, 3개 선언 모두 체크, 개인정보 정책 URL은 이 저장소의 `PRIVACY.md`를 지정합니다.

@@ -154,15 +154,3 @@ Skrip optimalisasi pengalaman menjelajah untuk penggunaan pribadi, tidak berafil
 ## Lisensi dan batasan
 
 [GPL-3.0](LICENSE) (berubah dari MIT pada 2026-11-29). **Batasan tambahan penulis**: tanpa penggunaan komersial; tanpa redistribusi — bagikan langsung tautan repo ini atau halaman Releases, jangan kemas ulang, unggah ke situs skrip lain, atau buat mirror. Teks lengkap mengikuti [LICENSE](LICENSE).
-
----
-
-## Ekstensi Edge / Chromium (MV3)
-
-Selain userscript satu berkas, repo juga menyediakan paket MV3 yang bisa langsung diajukan ke toko add-on Microsoft Edge:
-
-- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-v4.1.7)** — `manifest.json` ada di akar ZIP, muat ke `edge://extensions` langsung pakai. Wallpaper, gambar karakter, ikon, dan kode pemutar seluruhnya terbungkus: tanpa CDN eksternal, tanpa JS jarak jauh. Berisi `_locales/` 11 bahasa sehingga cantuman toko memuat 11 bahasa.
-- **[PRIVACY.md](PRIVACY.md)** — penjelasan privasi publik yang diminta halaman «Privasi» toko.
-- **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — strategi jawaban per kolom untuk halaman «Privasi».
-
-Saat mengajukan: kode jarak jauh pilih «Tidak», sembilan kolom penggunaan data tidak dicentang, tiga pernyataan dicentang semua, URL kebijakan privasi menunjuk ke `PRIVACY.md` repo ini.

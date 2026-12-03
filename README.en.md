@@ -272,15 +272,3 @@ A personal, self-use browsing-experience script, unrelated to Bilibili officiall
 > Note: GPL-3.0 itself permits free use and redistribution; the two restrictions above are the author's usage policy, running alongside the license. For the full license terms, see the [LICENSE](LICENSE) file.
 
 Third-party license headers are kept with their respective code inside the script; the project license is [LICENSE](LICENSE).
-
----
-
-## Edge / Chromium extension (MV3)
-
-Alongside the single-file userscript, this repository ships a Manifest V3 extension package ready for the Microsoft Edge Add-ons store:
-
-- **[`Ibili-4.1.7-Edge-Store.zip`（Release 附件）](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-v4.1.7)** — `manifest.json` sits at the archive root; load it via `edge://extensions`. Wallpapers, character art, icons and player code are all bundled: no external CDN, no remote JS.
-- **[PRIVACY.md](PRIVACY.md)** — the public privacy notice required by the store's Privacy page (bilingual, identical to the copy inside the package).
-- **[EDGE_SUBMISSION.md](EDGE_SUBMISSION.md)** — the field-by-field answer sheet for the Privacy page: single purpose, four permission justifications, remote code, data usage, privacy policy URL, the three certifications and certification test notes. Copy and paste.
-
-For submission: answer **No** to remote code, leave **all nine** data-usage boxes unchecked, tick **all three** certifications, and paste the repository `PRIVACY.md` URL into the privacy policy field.
