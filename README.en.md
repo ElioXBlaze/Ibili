@@ -7,8 +7,6 @@
 [简体中文](README.md)　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　**English**　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)　·　by **Xi/ElioXBlaze**　·　QQ group **1134860332**
 
 **Current version 4.1.9.0** · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · single-file userscript
-**Current version 4.1.7** · GPL-3.0 License (no commercial use / no redistribution) · single-file userscript
-
 
 </div>
 
@@ -18,7 +16,9 @@ She is not a sticker. She is the small, stubborn gentleness this project was bui
 
 Silver-white hair past her knees, two thin braids at her temples, elven ears peeking through, and a pale-blue hairpin so tiny you almost miss it — it is always there. A white sailor collar, a light-blue pleated skirt, round ice-blue eyes, and a gaze that rests on the tip of your shoes instead of your face.
 
-She belongs to the branch of the elves that was quietly pushed out by their own. Crowds frighten her. Praise makes her turn away with "I—I didn't!", and a very small thank-you follows a moment later. No army, no noble birth, no prophecy: she simply never left. So the people waiting for a hero slowly gathered where she stood and lifted her up as a god. Even then she still flinches, still steps half a pace back: divinity did not cure her, it only let her fragility finally be allowed to exist.
+She is an elf. Not a branch singled out from her own kind — the elven race itself. In a human world, elves are filed under "demi-human" and treated as cursed things: ill omens, bringers of sickness, people to walk around rather than toward. It was not her own kind who pushed her out; it was the whole human world that moved her people one step to the side. Crowds frighten her, most likely because she grew up under exactly that kind of look. Praise makes her turn away with "I—I didn't!", and a very small thank-you follows a moment later.
+
+She has all the small human flaws: shy, awkward, quick to hide, quick to fall apart, fingers slipping into her sleeves when she is looked at. And she has the best of human qualities too — gentleness, kindness, refusing to take her goodwill back even while she is frightened; a very young courage, the willingness to try once more when everything is against her, and a quiet, unshowy hope. No prophecy, no grand design to become someone: she simply carries those human things with her, every one of them.
 
 That is why she is there when you want to be left alone: on the Focus mode placeholder, and for a moment above the search bar. Her full profile is in [艾尔丽丝.md](艾尔丽丝.md).
 

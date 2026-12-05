@@ -9,16 +9,18 @@
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
 **Versión actual 4.1.9.0** · código GPL-3.0 · mascota © ElioXBlaze, prohibido republicar o crear derivados sin permiso por escrito · userscript de un solo archivo
-**Versión actual 4.1.7** · Licencia GPL-3.0 (sin uso comercial / sin redistribución) · userscript de un solo archivo
-
 
 </div>
 
 ## Nuestra mascota · Aierlisi（Iris）
 
+No es una pegatina. Es la ternura pequeña y terca que este proyecto quiso cuidar desde el principio.
+
 Cabello blanco plateado hasta más allá de las rodillas, dos trenzas finas en las sienes, orejas puntiagudas asomando entre el pelo y una horquilla azul pálido tan pequeña que casi no se ve — pero siempre está. Cuello marinero blanco, falda plisada azul claro, ojos redondos color hielo y la mirada fija en la punta de tus zapatos, no en tu cara.
 
-Pertenece a la rama de los elfos que los suyos apartaron sin hacer ruido. Le asusta la gente; si la elogian, se gira con un «¡Q-que no!» y al rato añade un gracias casi inaudible. Sin ejército, sin linaje ilustre, sin oráculo: simplemente nunca se fue. Por eso quienes esperaban a un héroe se acercaron poco a poco al sitio donde ella seguía de pie y la levantaron como a una diosa. Incluso entonces sigue asustándose, sigue dando medio paso atrás: la divinidad no la curó, solo permitió por fin que su fragilidad existiera.
+Es elfa. No una rama apartada de entre los suyos: la raza élfica entera. En un mundo humano, los elfos se archivan bajo «semihumano» y se tratan como cosa maldita: mal agüero, portadores de enfermedad, gente a la que conviene rodear en lugar de acercarse. No la apartaron los suyos; fue el mundo humano entero el que corrió a su pueblo un paso hacia el margen. Le asusta la gente, seguramente porque creció bajo esa mirada. Si la elogian, se gira con un «¡Q-que no!» y al rato añade un gracias casi inaudible.
+
+Tiene todos los defectos pequeños de los humanos: timidez, torpeza, esconderse enseguida, quebrarse enseguida, meter los dedos en las mangas cuando la miran. Y también lo mejor de los humanos: la dulzura, la bondad, no retirar su buena voluntad aunque ella misma tenga miedo; un coraje todavía joven, las ganas de intentarlo una vez más cuando todo está en contra, y una esperanza que no hace ruido. Ni profecía ni gran designio de llegar a ser alguien: simplemente lleva consigo esa textura humana, sin que le falte nada.
 
 Aparece cuando quieres que te dejen tranquilo: en la tarjeta del modo Enfoque y un instante sobre la barra de búsqueda. Su historia completa, en [艾尔丽丝.md](艾尔丽丝.md).
 

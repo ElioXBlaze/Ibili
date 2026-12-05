@@ -9,16 +9,18 @@
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
 **Phiên bản hiện tại 4.1.9.0** · mã nguồn GPL-3.0 · linh vật © ElioXBlaze, cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản · userscript một file
-**Phiên bản hiện tại 4.1.7** · Giấy phép GPL-3.0 (cấm dùng thương mại / cấm phân phối lại) · userscript một file duy nhất
-
 
 </div>
 
 ## Linh vật của chúng tôi · Aierlisi（Iris）
 
+Cô không phải một miếng dán. Cô là sự dịu dàng nhỏ bé mà bướng bỉnh ở lại cùng dự án này từ đầu.
+
 Mái tóc bạc trắng dài quá đầu gối, hai bím tóc mảnh ở thái dương, đôi tai nhọn nhô ra giữa tóc và chiếc kẹp xanh nhạt bé đến mức dễ bỏ sót — nhưng nó luôn ở đó. Cổ áo thủy thủ trắng, chân váy xếp ly xanh nhạt, mắt tròn màu băng và ánh nhìn đặt vào mũi giày hơn là vào mặt bạn.
 
-Cô thuộc nhánh elf bị chính người mình lặng lẽ đẩy ra. Sợ đám đông; được khen thì quay mặt đi «Kh-không có đâu», rồi một lúc sau thêm một câu cảm ơn rất nhỏ. Không quân đội, không dòng dõi hiển hách, không lời sấm: cô chỉ không bao giờ bỏ đi. Vì thế những người chờ anh hùng dần tụ về chỗ cô vẫn đứng và nâng cô lên thành thần. Dù vậy cô vẫn sợ, vẫn lùi nửa bước: thần tính không chữa lành cô, chỉ mãi cho phép sự mong manh của cô được tồn tại.
+Cô là elf. Không phải một nhánh bị tách ra từ đồng tộc, mà chính là chủng tộc elf. Trong thế giới của con người, elf bị xếp vào hàng 「á nhân」 và bị đối xử như hiện thân của lời nguyền: điềm xấu, mang bệnh tật, nên tránh hơn là lại gần. Không phải đồng tộc đẩy cô đi; chính thế giới loài người đã lùi cả giống loài của cô sang một bên. Cô sợ đám đông, hẳn vì đã lớn lên dưới kiểu ánh mắt ấy. Được khen thì quay mặt đi «Kh-không có đâu», rồi một lúc sau thêm một câu cảm ơn rất nhỏ.
+
+Cô có đủ những khuyết điểm nhỏ của con người: nhát, vụng, dễ trốn, dễ gãy, và khi bị nhìn thì giấu ngón tay vào ống tay áo. Nhưng phần tốt nhất của con người cũng có đủ ở cô — dịu dàng, tử tế, dù chính mình cũng sợ vẫn không chịu rút lại thiện ý; một lòng dũng cảm còn non, sự muốn thử thêm một lần khi chẳng còn đường, và một niềm hy vọng không gây ồn. Chẳng có lời sấm, chẳng có bản thiết kế lớn để trở thành ai đó: cô chỉ mang theo cái chất người ấy, không sót một chút.
 
 Cô xuất hiện khi bạn muốn được yên: trên thẻ của chế độ Tập trung và trong khoảnh khắc ô tìm kiếm được focus. Toàn bộ hồ sơ ở [艾尔丽丝.md](艾尔丽丝.md).
 

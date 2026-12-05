@@ -9,16 +9,18 @@
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
 **Versi saat ini 4.1.9.0** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
-**Versi saat ini 4.1.7** · Lisensi GPL-3.0 (tanpa penggunaan komersial / tanpa redistribusi) · userscript satu berkas
-
 
 </div>
 
 ## Maskot kami · Aierlisi（Iris）
 
+Ia bukan sekadar stiker. Ia adalah kelembutan kecil yang keras kepala untuk tetap tinggal di proyek ini sejak awal.
+
 Rambut putih perak melewati lutut, dua kepangan tipis di pelipis, telinga runcing menyembul dari sela rambut, dan jepit biru pucat yang kecil sampai hampir tak terlihat — tapi selalu ada. Kerah pelaut putih, rok lipit biru muda, mata bulat sewarnai es, dan pandangan yang jatuh ke ujung sepatumu, bukan ke wajahmu.
 
-Ia berasal dari cabang elf yang diam-diam didorong keluar oleh kaumnya sendiri. Takut keramaian; bila dipuji, ia memalingkan muka dengan «B-bukan», lalu sejenak kemudian menambahkan terima kasih yang pelan sekali. Tanpa pasukan, tanpa garis keturunan terhormat, tanpa sabda: ia hanya tak pernah pergi. Maka orang-orang yang menanti pahlawan perlahan berkumpul di tempat ia tetap berdiri dan mengangkatnya menjadi dewa. Meski begitu ia masih takut, masih mundur setengah langkah: keilahian tidak menyembuhkannya, hanya akhirnya mengizinkan kerapuhannya ada.
+Ia adalah elf. Bukan cabang yang dipisahkan dari kaumnya sendiri, melainkan ras elf itu sendiri. Di dunia manusia, elf dimasukkan ke golongan 「demi-human」 dan diperlakukan sebagai perwujudan kutukan: pertanda buruk, pembawa penyakit, sebaiknya dihindari daripada didekati. Bukan kaumnya yang mendorongnya keluar; dunia manusialah yang menggeser seluruh bangsanya satu langkah ke pinggir. Ia takut keramaian, barangkali karena ia besar di bawah tatapan seperti itu. Bila dipuji, ia memalingkan muka dengan «B-bukan», lalu sejenak kemudian menambahkan terima kasih yang pelan sekali.
+
+Ia punya semua kekurangan kecil manusia: pemalu, canggung, cepat bersembunyi, cepat rapuh, dan menyelipkan jari ke dalam lengan baju saat diperhatikan. Tapi bagian terbaik manusia juga ada penuh padanya — kelembutan, kebaikan, tetap tidak menarik kembali niat baiknya meski ia sendiri takut; keberanian yang masih muda, kemauan mencoba sekali lagi saat tak ada jalan, dan harapan yang tidak berisik. Tak ada ramalan, tak ada rancangan besar untuk menjadi siapa-siapa: ia cuma membawa serta tekstur manusia itu, tanpa ada yang tertinggal.
 
 Ia hadir saat kamu ingin dibiarkan sendiri: di kartu mode Fokus dan sekejap di atas kolom cari. Kisah lengkapnya di [艾尔丽丝.md](艾尔丽丝.md).
 

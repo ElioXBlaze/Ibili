@@ -112,6 +112,8 @@ def check_docs(root: str) -> None:
         if not os.path.exists(p):
             continue
         s = read(p)
+        if "4.1.7" in "\n".join(s.split("\n")[:20]):
+            fail("%s 头部残留旧版本号 4.1.7" % f)
         if STABLE not in s:
             fail("%s 缺少稳定版订阅地址" % f)
         if PREVIEW not in s:
