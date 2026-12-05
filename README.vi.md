@@ -93,9 +93,9 @@ Siêu dữ liệu: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 quy�
 > **Tự cập nhật riêng biệt**: mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký, hai kênh không lẫn nhau.
 > **Muốn thử nghiệm?** Người thử nghiệm cài từ liên kết preview bên dưới (URL ổn định chỉ nhận bản chính thức):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Bản preview hiện tại **4.1.8.7** (beta 7 của 4.1.8). Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
+> Bản preview hiện tại **4.1.8.8** (beta 8 của 4.1.8). Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
 > Báo lỗi trong nhóm QQ **1134860332** kèm ảnh chụp và kết quả tự kiểm tra.
-> Bản này: khôi phục trang Giới thiệu riêng của Ibili (logo, menu kỹ thuật, ủng hộ, liên kết dự án & B站, nhóm QQ) và bổ sung thiết lập cho trang Lọc đề xuất. Nút Tập trung Dock dùng cấu trúc原生 + nhãn bên trái, nằm giữa chế độ tối và Cài đặt, chế độ chỉnh sửa điều hướng đúng theo từng nút. About原生 còn sót từ BewlyBewly vẫn bị chặn.
+> Bản này: hiển thị IP属地 ở trang phát video, thẻ người dùng và trang cá nhân (công tắc theo ngữ cảnh trong Cài đặt › Trang › IP属地, chỉ dùng giá trị B站 công khai, không tự bịa). Ba nút trang cá nhân thẳng hàng ngày tháng, không che chữ; ba nút bên phải trình phát thu nhỏ và đẩy sang trái ảnh bìa, không che bìa nữa.
 
 ---
 

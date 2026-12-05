@@ -93,9 +93,9 @@ Metadatos: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 permisos `GM
 > **Actualización automática independiente**: cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste, sin mezclar canales.
 > **¿Quieres probar las novedades?** Los testers instalan desde el enlace preview (el estable solo recibe versiones finales):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Versión preview actual: **4.1.8.7** (beta 7 de 4.1.8). Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
+> Versión preview actual: **4.1.8.8** (beta 8 de 4.1.8). Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
 > Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
-> Esta versión: se restaura la página Acerca de propia de Ibili (logo, menú técnico, donaciones, enlaces al proyecto y B站, grupo QQ) y se rellena el Filtro de recomendaciones. El botón Enfoque comparte la estructura nativa con tooltip a la izquierda, se fija entre el modo oscuro y Ajustes, y el editor navega por botón. El About nativo heredado sigue bloqueado.
+> Esta versión: la ubicación IP aparece en la página de vídeo, la tarjeta de usuario y el espacio personal, con interruptores por escena en Ajustes › Páginas › Ubicación IP (solo valores publicados por B站, nunca inventados). Los tres botones del perfil se alinean con la fecha y ya no tapan el texto; los tres botones junto al reproductor se reducen y se mueven a la izquierda de la portada sin cubrirla.
 
 ---
 
