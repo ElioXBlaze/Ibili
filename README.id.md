@@ -93,9 +93,9 @@ Metadata: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 izin `GM_*`; 
 > **Pembaruan otomatis terpisah**: setiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan, tidak tercampur.
 > **Ingin ikut uji coba?** Penguji pasang dari tautan preview di bawah (URL stabil hanya menerima versi final):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Preview saat ini **4.1.8.8** (beta 8 dari 4.1.8). Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
+> Rilis stabil saat ini **4.1.8.0**. Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
 > Laporkan masalah ke grup QQ **1134860332** dengan tangkapan layar dan hasil self-check.
-> Rilis ini: IP属地 tampil di halaman video, kartu pratinjau pengguna, dan halaman profil (sakelar per skena di Pengaturan › Halaman › IP属地, hanya nilai dari B站, tidak dikarang). Tiga tombol profil sejajar tanggal sehingga tidak menutupi teks; tiga tombol di sisi pemutar mengecil dan pindah ke kiri sampul, tidak menutupi sampul lagi.
+> Rilis ini: mode Fokus memutus satu arah (tidak sembunyi massal lalu muncul lagi), tooltip Dock rata tengah, dan string UI belum diterjemahkan dilengkapi untuk 11 bahasa. Stabil 4.1.8.0.
 
 ---
 
