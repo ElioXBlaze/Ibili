@@ -93,9 +93,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **自動更新は有効です**：安定版・先行版それぞれが独自の `@updateURL` / `@downloadURL` を宣言し、購読した URL だけを確認します。両チャネルが混ざることはありません。
 > **テストに参加しますか？** テスト担当者は下の先行版リンクからインストールしてください（安定版 URL は正式版のみ）：
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 現在の先行版 **4.1.8.5**（4.1.8 の beta 5）。版規則：`X.Y.Z.0` = 正式版、`X.Y.Z.N` = beta N。
+> 現在の先行版 **4.1.8.6**（4.1.8 の beta 6）。版規則：`X.Y.Z.0` = 正式版、`X.Y.Z.N` = beta N。
 > 不具合は QQ グループ **1134860332** へ、スクリーンショットと自己診断結果を添えて報告してください。
-> 今回：集中ボタンを右 Dock に常駐、トップバー切替を完全削除、設定を三階層に再編し同系アイコン、検索は Enter / アイコンで実行。
+> 今回：BewlyBewly 由来の「情報」ページ（貢献者一覧・小紅書・環境情報）を完全削除、言語を独立した「界面言語」第 2 階層へ、バージョン通知を「メンテナンス」へ移動。
 
 ---
 

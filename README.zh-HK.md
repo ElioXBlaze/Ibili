@@ -93,9 +93,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **自動更新已開啟**：穩定版同先行版各自宣告 `@updateURL` / `@downloadURL`，訂閱邊條就只由邊條檢查更新，唔會串版。
 > **想幫手測試？** 測試人員請用下面嘅先行版連結安裝（穩定版地址只收正式版）：
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 目前先行版 **4.1.8.5**（4.1.8 嘅第 5 個 beta）；版本規則：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 個 beta。
+> 目前先行版 **4.1.8.6**（4.1.8 嘅第 6 個 beta）；版本規則：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 個 beta。
 > 發現問題請加 QQ 群 **1134860332** 回報，附截圖同自檢輸出；正式版仍然只由 main 穩定版地址發佈。
-> 本版重點：專注按鈕常駐右側 Dock、頂欄切換器徹底移除、設定三級分類重排與同源圖示、搜尋按 Enter 或圖示才檢索。
+> 本版重點：徹底移除 BewlyBewly 殘留的「關於與授權」頁（贊助頭像牆、小紅書、環境資訊），語言獨立成「介面語言」二級，新版本提醒併入「維護自檢」。
 
 ---
 

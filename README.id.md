@@ -93,9 +93,9 @@ Metadata: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 izin `GM_*`; 
 > **Pembaruan otomatis terpisah**: setiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan, tidak tercampur.
 > **Ingin ikut uji coba?** Penguji pasang dari tautan preview di bawah (URL stabil hanya menerima versi final):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Preview saat ini **4.1.8.5** (beta 5 dari 4.1.8). Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
+> Preview saat ini **4.1.8.6** (beta 6 dari 4.1.8). Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
 > Laporkan masalah ke grup QQ **1134860332** dengan tangkapan layar dan hasil self-check.
-> Rilis ini: tombol Fokus menetap di Dock kanan, pengalih bilah atas dihapus, pengaturan 3 tingkat dengan ikon senada, cari via Enter/ikon.
+> Rilis ini: halaman Tentang warisan BewlyBewly (dinding sponsor, Xiaohongshu, info lingkungan) dihapus total, Bahasa jadi submenu sendiri, pengingat versi pindah ke Pemeliharaan.
 
 ---
 

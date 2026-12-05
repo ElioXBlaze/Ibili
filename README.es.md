@@ -93,9 +93,9 @@ Metadatos: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 permisos `GM
 > **Actualización automática independiente**: cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste, sin mezclar canales.
 > **¿Quieres probar las novedades?** Los testers instalan desde el enlace preview (el estable solo recibe versiones finales):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Versión preview actual: **4.1.8.5** (beta 5 de 4.1.8). Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
+> Versión preview actual: **4.1.8.6** (beta 6 de 4.1.8). Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
 > Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
-> Esta versión: botón Enfoque fijo en el Dock derecho, conmutador de barra superior eliminado, ajustes en tres niveles con iconos nativos, búsqueda con Enter o el icono.
+> Esta versión: se elimina por completo la página Acerca de heredada de BewlyBewly (muro de patrocinadores, Xiaohongshu, info de entorno), Idioma tiene su propia sección y los avisos de versión pasan a Mantenimiento.
 
 ---
 

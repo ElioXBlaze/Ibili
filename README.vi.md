@@ -93,9 +93,9 @@ Siêu dữ liệu: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 quy�
 > **Tự cập nhật riêng biệt**: mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký, hai kênh không lẫn nhau.
 > **Muốn thử nghiệm?** Người thử nghiệm cài từ liên kết preview bên dưới (URL ổn định chỉ nhận bản chính thức):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Bản preview hiện tại **4.1.8.5** (beta 5 của 4.1.8). Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
+> Bản preview hiện tại **4.1.8.6** (beta 6 của 4.1.8). Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
 > Báo lỗi trong nhóm QQ **1134860332** kèm ảnh chụp và kết quả tự kiểm tra.
-> Bản này: nút Tập trung cố định ở Dock phải, xóa bộ chuyển thanh trên, sắp xếp lại cài đặt 3 cấp với icon đồng nhất, tìm bằng Enter hoặc icon.
+> Bản này: xóa hoàn toàn trang Giới thiệu còn sót từ BewlyBewly (tường nhà tài trợ, Xiaohongshu, thông tin môi trường), tách Ngôn ngữ thành mục riêng, chuyển nhắc phiên bản sang Bảo trì.
 
 ---
 
