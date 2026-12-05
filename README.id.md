@@ -25,6 +25,7 @@ Ia punya semua kekurangan kecil manusia: pemalu, canggung, cepat bersembunyi, ce
 Ia hadir saat kamu ingin dibiarkan sendiri: di kartu mode Fokus dan sekejap di atas kolom cari. Kisah lengkapnya di [艾尔丽丝.md](艾尔丽丝.md).
 
 > © ElioXBlaze（晞 / Xi）· Seluruh setting, lembar model, dan ilustrasi milik penulis; dilarang menyalin, mengadaptasi, atau membuat karya turunan tanpa izin tertulis. [版权声明.md](版权声明.md)
+> Satu-satunya sumber resmi untuk profil, lembar model, dan ketentuan lisensi: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (lisensi proprietari · semua hak dilindungi). Penggunaan wajahnya di Ibili berdasar izin tertulis pemakaian internal dari pemegang hak cipta dan terbatas pada tampilan UI proyek ini.
 
 
 Bilibili versi web punya fitur lengkap dan keyboard nyata; aplikasi seluler punya gestur mulus dan tampilan rapi. **Ibili menyatukan keduanya** — tidak memangkas kemampuan web sedikit pun, lalu menambahkan UI modern dan gestur sentuh setingkat aplikasi.
@@ -178,4 +179,4 @@ Skrip optimalisasi pengalaman menjelajah untuk penggunaan pribadi, tidak berafil
 
 ---
 
-> Karakter 「Aierlisi（Iris）」 — teks dan ilustrasinya — berada di luar lisensi kode; dilarang menyalin ulang atau membuat turunan tanpa izin tertulis. [版权声明.md](版权声明.md)
+> Karakter 「Aierlisi（Iris）」 — teks dan ilustrasinya — berada di luar lisensi kode; dilarang menyalin ulang atau membuat turunan tanpa izin tertulis. [版权声明.md](版权声明.md) —— [proyek Iris: kepemilikan & lisensi](https://github.com/ElioXBlaze/Iris-Aierlisi)

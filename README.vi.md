@@ -25,6 +25,7 @@ Cô có đủ những khuyết điểm nhỏ của con người: nhát, vụng, 
 Cô xuất hiện khi bạn muốn được yên: trên thẻ của chế độ Tập trung và trong khoảnh khắc ô tìm kiếm được focus. Toàn bộ hồ sơ ở [艾尔丽丝.md](艾尔丽丝.md).
 
 > © ElioXBlaze（晞 / Xi）· Toàn bộ thiết lập, bản vẽ ba góc và minh họa thuộc về tác giả; cấm đăng lại, cải biên, sáng tác phái sinh khi chưa có cho phép bằng văn bản. [版权声明.md](版权声明.md)
+> Nguồn chính thức duy nhất cho hồ sơ, bản vẽ ba góc và điều khoản cấp phép: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (giấy phép độc quyền · bảo lưu mọi quyền). Việc Ibili dùng hình ảnh của cô dựa trên sự cho phép bằng văn bản của chủ sở hữu và chỉ giới hạn trong giao diện của dự án này.
 
 
 Bilibili bản web đầy đủ tính năng và dùng được bàn phím; app di động có cử chỉ mượt và giao diện đẹp. **Ibili nối hai đầu lại** — không cắt bỏ năng lực nào của bản web, rồi khoác lên một giao diện hiện đại cùng cử chỉ chạm cấp app.
@@ -178,4 +179,4 @@ Script tối ưu trải nghiệm duyệt web dùng cá nhân, không liên quan 
 
 ---
 
-> Nhân vật 「Aierlisi（Iris）」 — phần thiết lập và minh họa — nằm ngoài giấy phép mã nguồn; cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản. [版权声明.md](版权声明.md)
+> Nhân vật 「Aierlisi（Iris）」 — phần thiết lập và minh họa — nằm ngoài giấy phép mã nguồn; cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản. [版权声明.md](版权声明.md) —— [dự án Iris: quyền sở hữu và cấp phép](https://github.com/ElioXBlaze/Iris-Aierlisi)

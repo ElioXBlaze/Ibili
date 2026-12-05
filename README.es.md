@@ -25,6 +25,7 @@ Tiene todos los defectos pequeños de los humanos: timidez, torpeza, esconderse 
 Aparece cuando quieres que te dejen tranquilo: en la tarjeta del modo Enfoque y un instante sobre la barra de búsqueda. Su historia completa, en [艾尔丽丝.md](艾尔丽丝.md).
 
 > © ElioXBlaze (晞 / Xi). El texto del personaje, las hojas de modelo y todas las ilustraciones pertenecen al autor; prohibido reproducir, adaptar o crear obras derivadas sin permiso por escrito. [版权声明.md](版权声明.md)
+> Fuente única y oficial de su ficha, hojas de modelo y licencia: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (licencia propietaria · todos los derechos reservados). El uso de su imagen en Ibili se ampara en el permiso escrito de uso interno del autor y se limita a la interfaz de este proyecto.
 
 
 La versión web de Bilibili tiene todas las funciones y un teclado real; la app móvil tiene gestos fluidos y una interfaz bonita. **Ibili une ambos mundos** — no recorta ninguna capacidad de la web y añade una interfaz moderna con gestos táctiles de nivel app.
@@ -178,4 +179,4 @@ Script personal de mejora de la experiencia de navegación, sin relación con Bi
 
 ---
 
-> El personaje «Aierlisi（Iris）» —su texto e ilustraciones— queda fuera de la licencia del código; sin permiso por escrito no se permite republicar ni crear derivados. [版权声明.md](版权声明.md)
+> El personaje «Aierlisi（Iris）» —su texto e ilustraciones— queda fuera de la licencia del código; sin permiso por escrito no se permite republicar ni crear derivados. [版权声明.md](版权声明.md) —— [proyecto Iris: titularidad y licencia](https://github.com/ElioXBlaze/Iris-Aierlisi)

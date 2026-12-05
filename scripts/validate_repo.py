@@ -133,6 +133,13 @@ def check_docs(root: str) -> None:
         for w in FORBIDDEN_DOCS:
             if w in s:
                 fail("%s 含不规范措辞: %s" % (f, w))
+    # 角色资产必须始终指向唯一权属仓库，防止镜像副本被误读成 Ibili 自有资产
+    iris_url = "https://github.com/ElioXBlaze/Iris-Aierlisi"
+    for f in READMES + ["版权声明.md", "艾尔丽丝.md", "LICENSE",
+                        "assets/iris/版权.txt"]:
+        p = os.path.join(root, f)
+        if os.path.exists(p) and iris_url not in read(p):
+            fail("%s 未引用 Iris 权属仓库（角色资产与 Ibili 必须绑定）" % f)
     for f in ["PRIVACY.md"]:
         p = os.path.join(root, f)
         if os.path.exists(p):

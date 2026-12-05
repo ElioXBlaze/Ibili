@@ -23,6 +23,7 @@ She has all the small human flaws: shy, awkward, quick to hide, quick to fall ap
 That is why she is there when you want to be left alone: on the Focus mode placeholder, and for a moment above the search bar. Her full profile is in [艾尔丽丝.md](艾尔丽丝.md).
 
 > © ElioXBlaze (晞 / Xi). The character's written setting, model sheets and all artwork belong to the author; no reposting, adaptation or derivative works without written permission. See [版权声明.md](版权声明.md).
+> The single authoritative source for her setting, model sheets and licensing: [Iris](https://github.com/ElioXBlaze/Iris-Aierlisi) (proprietary · all rights reserved). Ibili's use of her likeness rests on the author's written in-house permission and is limited to rendering inside this project's UI.
 
 
 Desktop Bilibili on the web has every feature and a real keyboard. The mobile app has gestures that feel right and an interface that looks right. **Ibili joins the two** — it keeps the whole web feature set, then gives it a modern interface and app-grade touch gestures.
@@ -294,4 +295,4 @@ Third-party license headers are kept with their respective code inside the scrip
 
 ---
 
-> The character "Iris" — her written setting and artwork — is outside the code license; no reposting or derivative works without written permission. [版权声明.md](版权声明.md)
+> The character "Iris" — her written setting and artwork — is outside the code license; no reposting or derivative works without written permission. [版权声明.md](版权声明.md) —— [Iris project: ownership & licensing](https://github.com/ElioXBlaze/Iris-Aierlisi)
