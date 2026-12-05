@@ -8,11 +8,22 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
+**Versi saat ini 4.1.9.0** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
 **Versi saat ini 4.1.7** · Lisensi GPL-3.0 (tanpa penggunaan komersial / tanpa redistribusi) · userscript satu berkas
 
-**Fokus 4.1.7**: optimasi performa dan kompatibilitas multi-lingkungan; tanpa perubahan fitur, penulisan DOM idiom dihapus.
 
 </div>
+
+## Maskot kami · Aierlisi（Iris）
+
+Rambut putih perak melewati lutut, dua kepangan tipis di pelipis, telinga runcing menyembul dari sela rambut, dan jepit biru pucat yang kecil sampai hampir tak terlihat — tapi selalu ada. Kerah pelaut putih, rok lipit biru muda, mata bulat sewarnai es, dan pandangan yang jatuh ke ujung sepatumu, bukan ke wajahmu.
+
+Ia berasal dari cabang elf yang diam-diam didorong keluar oleh kaumnya sendiri. Takut keramaian; bila dipuji, ia memalingkan muka dengan «B-bukan», lalu sejenak kemudian menambahkan terima kasih yang pelan sekali. Tanpa pasukan, tanpa garis keturunan terhormat, tanpa sabda: ia hanya tak pernah pergi. Maka orang-orang yang menanti pahlawan perlahan berkumpul di tempat ia tetap berdiri dan mengangkatnya menjadi dewa. Meski begitu ia masih takut, masih mundur setengah langkah: keilahian tidak menyembuhkannya, hanya akhirnya mengizinkan kerapuhannya ada.
+
+Ia hadir saat kamu ingin dibiarkan sendiri: di kartu mode Fokus dan sekejap di atas kolom cari. Kisah lengkapnya di [艾尔丽丝.md](艾尔丽丝.md).
+
+> © ElioXBlaze（晞 / Xi）· Seluruh setting, lembar model, dan ilustrasi milik penulis; dilarang menyalin, mengadaptasi, atau membuat karya turunan tanpa izin tertulis. [版权声明.md](版权声明.md)
+
 
 Bilibili versi web punya fitur lengkap dan keyboard nyata; aplikasi seluler punya gestur mulus dan tampilan rapi. **Ibili menyatukan keduanya** — tidak memangkas kemampuan web sedikit pun, lalu menambahkan UI modern dan gestur sentuh setingkat aplikasi.
 
@@ -93,9 +104,9 @@ Metadata: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 izin `GM_*`; 
 > **Pembaruan otomatis terpisah**: setiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan, tidak tercampur.
 > **Ingin ikut uji coba?** Penguji pasang dari tautan preview di bawah (URL stabil hanya menerima versi final):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Rilis stabil saat ini **4.1.8.0**. Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
+> Rilis stabil saat ini **4.1.9.0**. Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
 > Laporkan masalah ke grup QQ **1134860332** dengan tangkapan layar dan hasil self-check.
-> Rilis ini: mode Fokus memutus satu arah (tidak sembunyi massal lalu muncul lagi), tooltip Dock rata tengah, dan string UI belum diterjemahkan dilengkapi untuk 11 bahasa. Stabil 4.1.8.0.
+> Rilis ini: maskot bernama Aierlisi（Iris）, bahasa lain mengalihaksara dari lafal Tionghoa; [profil karakter](艾尔丽丝.md) dan [pemberitahuan hak cipta](版权声明.md) ditambahkan, dokumen berlebih dibersihkan. Stabil 4.1.9.0.
 
 ---
 
@@ -162,3 +173,7 @@ Skrip optimalisasi pengalaman menjelajah untuk penggunaan pribadi, tidak berafil
 ## Lisensi dan batasan
 
 [GPL-3.0](LICENSE) (berubah dari MIT pada 2026-11-29). **Batasan tambahan penulis**: tanpa penggunaan komersial; tanpa redistribusi — bagikan langsung tautan repo ini atau halaman Releases, jangan kemas ulang, unggah ke situs skrip lain, atau buat mirror. Teks lengkap mengikuti [LICENSE](LICENSE).
+
+---
+
+> Karakter 「Aierlisi（Iris）」 — teks dan ilustrasinya — berada di luar lisensi kode; dilarang menyalin ulang atau membuat turunan tanpa izin tertulis. [版权声明.md](版权声明.md)

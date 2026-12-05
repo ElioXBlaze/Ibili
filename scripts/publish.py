@@ -277,7 +277,7 @@ def publish_stable(version: str, path: str, title: str, notes: str) -> None:
 
 
 def publish_sync_main(root: str, message: str) -> None:
-    names = ["Ibili.user.js", "RELEASE_CHANNELS.md", ".gitignore", "scripts/publish.py",
+    names = ["Ibili.user.js", "艾尔丽丝.md", "版权声明.md", ".gitignore", "scripts/publish.py",
              "scripts/validate_repo.py", ".github/workflows/release.yml",
              ".github/workflows/validate.yml"]
     names += sorted(os.path.basename(p) for p in glob.glob(os.path.join(root, "README*.md")))

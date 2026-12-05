@@ -8,11 +8,22 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
+**Phiên bản hiện tại 4.1.9.0** · mã nguồn GPL-3.0 · linh vật © ElioXBlaze, cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản · userscript một file
 **Phiên bản hiện tại 4.1.7** · Giấy phép GPL-3.0 (cấm dùng thương mại / cấm phân phối lại) · userscript một file duy nhất
 
-**Trọng tâm 4.1.7**: tối ưu hiệu năng và tương thích đa môi trường; không đổi tính năng, giảm ghi DOM thừa khi rảnh.
 
 </div>
+
+## Linh vật của chúng tôi · Aierlisi（Iris）
+
+Mái tóc bạc trắng dài quá đầu gối, hai bím tóc mảnh ở thái dương, đôi tai nhọn nhô ra giữa tóc và chiếc kẹp xanh nhạt bé đến mức dễ bỏ sót — nhưng nó luôn ở đó. Cổ áo thủy thủ trắng, chân váy xếp ly xanh nhạt, mắt tròn màu băng và ánh nhìn đặt vào mũi giày hơn là vào mặt bạn.
+
+Cô thuộc nhánh elf bị chính người mình lặng lẽ đẩy ra. Sợ đám đông; được khen thì quay mặt đi «Kh-không có đâu», rồi một lúc sau thêm một câu cảm ơn rất nhỏ. Không quân đội, không dòng dõi hiển hách, không lời sấm: cô chỉ không bao giờ bỏ đi. Vì thế những người chờ anh hùng dần tụ về chỗ cô vẫn đứng và nâng cô lên thành thần. Dù vậy cô vẫn sợ, vẫn lùi nửa bước: thần tính không chữa lành cô, chỉ mãi cho phép sự mong manh của cô được tồn tại.
+
+Cô xuất hiện khi bạn muốn được yên: trên thẻ của chế độ Tập trung và trong khoảnh khắc ô tìm kiếm được focus. Toàn bộ hồ sơ ở [艾尔丽丝.md](艾尔丽丝.md).
+
+> © ElioXBlaze（晞 / Xi）· Toàn bộ thiết lập, bản vẽ ba góc và minh họa thuộc về tác giả; cấm đăng lại, cải biên, sáng tác phái sinh khi chưa có cho phép bằng văn bản. [版权声明.md](版权声明.md)
+
 
 Bilibili bản web đầy đủ tính năng và dùng được bàn phím; app di động có cử chỉ mượt và giao diện đẹp. **Ibili nối hai đầu lại** — không cắt bỏ năng lực nào của bản web, rồi khoác lên một giao diện hiện đại cùng cử chỉ chạm cấp app.
 
@@ -93,9 +104,9 @@ Siêu dữ liệu: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 quy�
 > **Tự cập nhật riêng biệt**: mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký, hai kênh không lẫn nhau.
 > **Muốn thử nghiệm?** Người thử nghiệm cài từ liên kết preview bên dưới (URL ổn định chỉ nhận bản chính thức):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Bản ổn định hiện tại **4.1.8.0**. Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
+> Bản ổn định hiện tại **4.1.9.0**. Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
 > Báo lỗi trong nhóm QQ **1134860332** kèm ảnh chụp và kết quả tự kiểm tra.
-> Bản này: chế độ Tập trung quyết định một chiều (không ẩn hàng loạt rồi hiện lại), tooltip Dock căn giữa, bổ sung chuỗi UI chưa dịch cho đủ 11 ngôn ngữ. Bản ổn định 4.1.8.0.
+> Bản này: linh vật mang tên Aierlisi（Iris）, các ngôn ngữ khác phiên âm theo tiếng Trung; thêm [hồ sơ nhân vật](艾尔丽丝.md) và [thông báo bản quyền](版权声明.md), dọn tài liệu thừa. Bản ổn định 4.1.9.0.
 
 ---
 
@@ -162,3 +173,7 @@ Script tối ưu trải nghiệm duyệt web dùng cá nhân, không liên quan 
 ## Giấy phép và hạn chế
 
 [GPL-3.0](LICENSE) (đổi từ MIT ngày 2026-11-29). **Hạn chế bổ sung của tác giả**: cấm dùng thương mại; cấm phân phối lại — hãy chia sẻ trực tiếp link repo này hoặc trang Releases, không đóng gói lại, đăng lên site script khác hoặc làm mirror. Toàn văn điều khoản theo [LICENSE](LICENSE).
+
+---
+
+> Nhân vật 「Aierlisi（Iris）」 — phần thiết lập và minh họa — nằm ngoài giấy phép mã nguồn; cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản. [版权声明.md](版权声明.md)

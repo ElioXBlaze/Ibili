@@ -8,11 +8,22 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
+**Versión actual 4.1.9.0** · código GPL-3.0 · mascota © ElioXBlaze, prohibido republicar o crear derivados sin permiso por escrito · userscript de un solo archivo
 **Versión actual 4.1.7** · Licencia GPL-3.0 (sin uso comercial / sin redistribución) · userscript de un solo archivo
 
-**Enfoque de 4.1.7**: optimización de rendimiento y compatibilidad multi-entorno; sin cambios de funciones.
 
 </div>
+
+## Nuestra mascota · Aierlisi（Iris）
+
+Cabello blanco plateado hasta más allá de las rodillas, dos trenzas finas en las sienes, orejas puntiagudas asomando entre el pelo y una horquilla azul pálido tan pequeña que casi no se ve — pero siempre está. Cuello marinero blanco, falda plisada azul claro, ojos redondos color hielo y la mirada fija en la punta de tus zapatos, no en tu cara.
+
+Pertenece a la rama de los elfos que los suyos apartaron sin hacer ruido. Le asusta la gente; si la elogian, se gira con un «¡Q-que no!» y al rato añade un gracias casi inaudible. Sin ejército, sin linaje ilustre, sin oráculo: simplemente nunca se fue. Por eso quienes esperaban a un héroe se acercaron poco a poco al sitio donde ella seguía de pie y la levantaron como a una diosa. Incluso entonces sigue asustándose, sigue dando medio paso atrás: la divinidad no la curó, solo permitió por fin que su fragilidad existiera.
+
+Aparece cuando quieres que te dejen tranquilo: en la tarjeta del modo Enfoque y un instante sobre la barra de búsqueda. Su historia completa, en [艾尔丽丝.md](艾尔丽丝.md).
+
+> © ElioXBlaze (晞 / Xi). El texto del personaje, las hojas de modelo y todas las ilustraciones pertenecen al autor; prohibido reproducir, adaptar o crear obras derivadas sin permiso por escrito. [版权声明.md](版权声明.md)
+
 
 La versión web de Bilibili tiene todas las funciones y un teclado real; la app móvil tiene gestos fluidos y una interfaz bonita. **Ibili une ambos mundos** — no recorta ninguna capacidad de la web y añade una interfaz moderna con gestos táctiles de nivel app.
 
@@ -93,9 +104,9 @@ Metadatos: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 permisos `GM
 > **Actualización automática independiente**: cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste, sin mezclar canales.
 > **¿Quieres probar las novedades?** Los testers instalan desde el enlace preview (el estable solo recibe versiones finales):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Versión estable actual: **4.1.8.0**. Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
+> Versión estable actual: **4.1.9.0**. Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
 > Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
-> Esta versión: el modo Enfoque oculta en un solo sentido (sin ocultar todo y deshacer), el tooltip del Dock queda centrado y los textos sin traducir se cubren en los 11 idiomas. Estable 4.1.8.0.
+> Esta versión: nuestra mascota se llama oficialmente Aierlisi（Iris）, transliterada del chino en los demás idiomas; se añaden la [ficha del personaje](艾尔丽丝.md) y el [aviso de copyright](版权声明.md), y se retiran documentos redundantes. Estable 4.1.9.0.
 
 ---
 
@@ -162,3 +173,7 @@ Script personal de mejora de la experiencia de navegación, sin relación con Bi
 ## Licencia y restricciones
 
 [GPL-3.0](LICENSE) (cambiado desde MIT el 2026-11-29). **Restricciones adicionales del autor**: sin uso comercial; sin redistribución — comparte directamente el enlace a este repositorio o a Releases, no vuelvas a empaquetar, ni lo publiques en otros sitios de scripts o espejos. El texto completo prevalece en [LICENSE](LICENSE).
+
+---
+
+> El personaje «Aierlisi（Iris）» —su texto e ilustraciones— queda fuera de la licencia del código; sin permiso por escrito no se permite republicar ni crear derivados. [版权声明.md](版权声明.md)

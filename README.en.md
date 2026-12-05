@@ -6,11 +6,24 @@
 
 [简体中文](README.md)　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　**English**　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)　·　by **Xi/ElioXBlaze**　·　QQ group **1134860332**
 
+**Current version 4.1.9.0** · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · single-file userscript
 **Current version 4.1.7** · GPL-3.0 License (no commercial use / no redistribution) · single-file userscript
 
-**4.1.7 focus**: performance optimization and cross-environment compatibility; no feature changes, idle churn eliminated.
 
 </div>
+
+## Our mascot · Iris
+
+She is not a sticker. She is the small, stubborn gentleness this project was built to protect.
+
+Silver-white hair past her knees, two thin braids at her temples, elven ears peeking through, and a pale-blue hairpin so tiny you almost miss it — it is always there. A white sailor collar, a light-blue pleated skirt, round ice-blue eyes, and a gaze that rests on the tip of your shoes instead of your face.
+
+She belongs to the branch of the elves that was quietly pushed out by their own. Crowds frighten her. Praise makes her turn away with "I—I didn't!", and a very small thank-you follows a moment later. No army, no noble birth, no prophecy: she simply never left. So the people waiting for a hero slowly gathered where she stood and lifted her up as a god. Even then she still flinches, still steps half a pace back: divinity did not cure her, it only let her fragility finally be allowed to exist.
+
+That is why she is there when you want to be left alone: on the Focus mode placeholder, and for a moment above the search bar. Her full profile is in [艾尔丽丝.md](艾尔丽丝.md).
+
+> © ElioXBlaze (晞 / Xi). The character's written setting, model sheets and all artwork belong to the author; no reposting, adaptation or derivative works without written permission. See [版权声明.md](版权声明.md).
+
 
 Desktop Bilibili on the web has every feature and a real keyboard. The mobile app has gestures that feel right and an interface that looks right. **Ibili joins the two** — it keeps the whole web feature set, then gives it a modern interface and app-grade touch gestures.
 
@@ -123,9 +136,9 @@ Metadata: `@run-at document-start`, 11 `@match` patterns (search / messages / sp
 > **Auto-update is on**: stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to — the two channels never cross-update.
 > **Want to help test?** Testers install from the preview link below (the stable URL receives released builds only):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Current stable build **4.1.8.0**. Version rule: `X.Y.Z.0` = stable, `X.Y.Z.N` = beta N.
+> Current stable build **4.1.9.0**. Version rule: `X.Y.Z.0` = stable, `X.Y.Z.N` = beta N.
 > Report issues in QQ group **1134860332** with a screenshot + self-check output. Stable builds ship only on the main URL.
-> This build: Focus mode now hides one-way (no mass hide then flash back), the Dock Focus tooltip is vertically centered, and the remaining untranslated UI strings are covered in all 11 languages. Stable 4.1.8.0.
+> This build: our mascot is officially named Iris and transliterated from Chinese in every other language; a [character profile](艾尔丽丝.md) and [copyright notice](版权声明.md) are added, and redundant docs are gone. Stable 4.1.9.0.
 
 
 ---
@@ -278,3 +291,7 @@ A personal, self-use browsing-experience script, unrelated to Bilibili officiall
 > Note: GPL-3.0 itself permits free use and redistribution; the two restrictions above are the author's usage policy, running alongside the license. For the full license terms, see the [LICENSE](LICENSE) file.
 
 Third-party license headers are kept with their respective code inside the script; the project license is [LICENSE](LICENSE).
+
+---
+
+> The character "Iris" — her written setting and artwork — is outside the code license; no reposting or derivative works without written permission. [版权声明.md](版权声明.md)

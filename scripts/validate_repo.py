@@ -58,7 +58,7 @@ def check_root(root: str) -> None:
     if zips:
         fail("main 根目录不允许放置扩展包: %s" % zips)
     for name in ["Ibili.user.js", "LICENSE", "PRIVACY.md",
-                 "RELEASE_CHANNELS.md", "scripts/publish.py", "scripts/validate_repo.py",
+                 "艾尔丽丝.md", "版权声明.md", "scripts/publish.py", "scripts/validate_repo.py",
                  ".github/workflows/release.yml", ".github/workflows/validate.yml"]:
         if not os.path.exists(os.path.join(root, name)):
             fail("缺少必需文件: %s" % name)
@@ -91,7 +91,7 @@ def check_script(root: str) -> None:
             fail("main 脚本缺少 %s（两条通道靠各自地址分开更新）" % key)
         elif mm.group(1) != want:
             fail("main 脚本 %s 指向 %s，应为 %s" % (key, mm.group(1), want))
-    # 术语护栏只对 4.1.8.0 起的新版脚本强制；main 上的历史稳定版 4.1.7 只读保留。
+    # 术语护栏只对 4.1.8.2 起的新版脚本强制；main 上的历史稳定版 4.1.7 只读保留。
     mv = re.search(r"// @version\s+(\S+)", head)
     if mv:
         try: parts = tuple(int(x) for x in mv.group(1).split("."))
@@ -120,8 +120,8 @@ def check_docs(root: str) -> None:
             fail("%s 缺少测试人员引导段落（%s）" % (f, TEST_MARK))
         if "1134860332" not in s:
             fail("%s 缺少反馈 QQ 群号" % f)
-        if "4.1.8.0" not in s:
-            fail("%s 测试引导未同步当前正式版版本号 4.1.8.0" % f)
+        if "4.1.9.0" not in s:
+            fail("%s 测试引导未同步当前正式版版本号 4.1.9.0" % f)
         for w in OLD_TERMS:
             if w in s:
                 fail("%s 含旧称: %s" % (f, w))
@@ -131,7 +131,7 @@ def check_docs(root: str) -> None:
         for w in FORBIDDEN_DOCS:
             if w in s:
                 fail("%s 含不规范措辞: %s" % (f, w))
-    for f in ["PRIVACY.md", "RELEASE_CHANNELS.md"]:
+    for f in ["PRIVACY.md"]:
         p = os.path.join(root, f)
         if os.path.exists(p):
             s = read(p)
