@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""extension 分支专用发布器：让扩展版的 Release 与 tag 真正落在本分支上。
+"""extension 分支专用发布器：让扩展版的 Release 与 tag 落在本分支上。
 
-与 main/scripts/publish.py 的区别只有一个关键点：
-  main 那份把 target_commitish 写死为 sha_of("main")，
-  所以扩展版 tag 会挂到 main 的提交上；本脚本取 extension 分支 HEAD。
+命名体系（本分支今后一律 extension，不用 edge）：
+  version        X.Y.Z.0   第 4 位 0=正式版；扩展分支只收正式版
+  tag_name       extension-vX.Y.Z.0
+  Release 标题   [扩展版] X.Y.Z.0 · <摘要>
+  zip 附件       Ibili-X.Y.Z.0-Extension-Store.zip
+  make_latest    false
+
+与 main/scripts/publish.py 的关键区别：那份把 target_commitish 写死为
+sha_of("main")，扩展版 tag 会挂到 main 的提交上；本脚本取
+refs/heads/extension 的 HEAD。
 
 仓库开启 immutable releases，顺序必须是：
   建 draft → 上传全部附件 → 再 publish
@@ -12,16 +19,17 @@
 
 用法（GH_TOKEN / GITHUB_TOKEN 需 contents: write）：
 
-  # 发扩展版 Release（同时自动创建指向本分支 HEAD 的 tag）
-  python3 publish.py --version 4.1.8 \
-      --file /path/to/Ibili-4.1.8-Edge-Store.zip \
-      --title "Edge MV3 扩展版" --notes "……"
-
   # 只打 tag，不发 Release
-  python3 publish.py --version 4.1.8 --tag-only
+  python3 publish.py --version 4.1.8.0 --tag-only
 
-  # 用已有 tag 补发 Release（tag 必须已指向本分支 HEAD）
-  python3 publish.py --version 4.1.8 --file pack.zip --use-existing-tag
+  # 发扩展版 Release（自动建 tag 指向本分支 HEAD）
+  python3 publish.py --version 4.1.8.0 \
+      --file /path/to/Ibili-4.1.8.0-Extension-Store.zip \
+      --title "MV3 扩展版" --notes "……"
+
+  # 用已有 tag 补发 Release
+  python3 publish.py --version 4.1.8.0 \
+      --file /path/to/Ibili-4.1.8.0-Extension-Store.zip --use-existing-tag
 """
 from __future__ import annotations
 
@@ -32,14 +40,15 @@ import re
 import sys
 import urllib.error
 import urllib.request
+import zipfile
 
 API = "https://api.github.com"
 REPO = os.environ.get("GITHUB_REPOSITORY", "ElioXBlaze/Ibili")
 BRANCH = "extension"
-SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
-# tag 前缀沿用 edge-vX.Y.Z：与 RELEASE_CHANNELS.md 及历史 tag 一致。
-# 分支名与 tag 前缀不必相同；改前缀需同步改 main 的规范（当前 main 只读）。
-TAG_PREFIX = "edge-v"
+# 第 4 位必须是 0：扩展分支只收正式版；测试版 X.Y.Z.N (N>=1) 留在 main / preview。
+SEMVER = re.compile(r"^\d+\.\d+\.\d+\.0$")
+TAG_PREFIX = "extension-v"
+ASSET_RE = re.compile(r"^Ibili-(\d+\.\d+\.\d+\.0)-Extension-Store\.zip$")
 
 
 def token() -> str:
@@ -80,6 +89,12 @@ def die(status, body, what):
     sys.exit("%s 失败：HTTP %s %s" % (what, status, json.dumps(body, ensure_ascii=False)[:400]))
 
 
+def check_version(version: str) -> None:
+    if not SEMVER.match(version):
+        sys.exit("版本号必须是 X.Y.Z.0（第 4 位 0=正式版）；扩展分支只收正式版，"
+                 "测试版 X.Y.Z.N (N>=1) 留在 main / preview，不发给本分支")
+
+
 def branch_head() -> str:
     """扩展版 tag 必须指向本分支 HEAD，而不是 main。"""
     st, d = req("GET", "%s/repos/%s/git/ref/heads/%s" % (API, REPO, BRANCH))
@@ -115,6 +130,29 @@ def make_tag_only(tag: str, sha: str) -> None:
     print("tag %s -> %s（%s 分支 HEAD）已创建" % (tag, sha[:12], BRANCH))
 
 
+def validate_asset(path: str, version: str) -> bytes:
+    """附件名、zip 内 manifest.version、--version 三者必须一致。"""
+    if not os.path.exists(path):
+        sys.exit("找不到附件: " + path)
+    asset = os.path.basename(path)
+    m = ASSET_RE.match(asset)
+    if not m:
+        sys.exit("附件名必须形如 Ibili-%s-Extension-Store.zip，实际: %s" % (version, asset))
+    if m.group(1) != version:
+        sys.exit("附件名 %s 与 --version %s 不一致" % (asset, version))
+    try:
+        with zipfile.ZipFile(path) as zf:
+            if "manifest.json" not in zf.namelist():
+                sys.exit("zip 根目录缺少 manifest.json")
+            mf = json.loads(zf.read("manifest.json"))
+    except (zipfile.BadZipFile, json.JSONDecodeError) as e:
+        sys.exit("zip / manifest.json 无法解析: %s" % e)
+    if mf.get("version") != version:
+        sys.exit("zip 内 manifest.version=%s 与 --version %s 不一致"
+                 % (mf.get("version"), version))
+    return open(path, "rb").read()
+
+
 def publish(version: str, path: str, title: str, notes: str, use_existing_tag: bool) -> None:
     tag = TAG_PREFIX + version
     sha = branch_head()
@@ -129,19 +167,10 @@ def publish(version: str, path: str, title: str, notes: str, use_existing_tag: b
     if cur and not use_existing_tag:
         sys.exit("tag %s 已存在；请加 --use-existing-tag 明确复用" % tag)
 
-    if not os.path.exists(path):
-        sys.exit("找不到附件: " + path)
-    payload = open(path, "rb").read()
+    payload = validate_asset(path, version)
     asset = os.path.basename(path)
-    if not asset.endswith(".zip"):
-        sys.exit("扩展版附件必须是 .zip，实际: " + asset)
 
-    # 附件里的版本号必须与 tag 一致，避免发错包
-    m = re.search(r"Ibili-(\d+\.\d+\.\d+)-Edge-Store\.zip", asset)
-    if not m or m.group(1) != version:
-        sys.exit("附件名 %s 与 --version %s 不一致" % (asset, version))
-
-    body = notes or ("Edge / Chromium MV3 扩展版 %s，与脚本版同源。"
+    body = notes or ("Chromium MV3 扩展版 %s，与脚本版同源，仅收正式版（第 4 位为 0）。"
                      "附件为规范拆分打包的 zip，manifest.json 位于压缩包根目录。"
                      % version)
     st, rel = req("POST", "%s/repos/%s/releases" % (API, REPO), {
@@ -176,13 +205,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", required=True)
     ap.add_argument("--file", default="")
-    ap.add_argument("--title", default="Edge MV3 扩展版")
+    ap.add_argument("--title", default="MV3 扩展版")
     ap.add_argument("--notes", default="")
     ap.add_argument("--tag-only", action="store_true")
     ap.add_argument("--use-existing-tag", action="store_true")
     a = ap.parse_args()
-    if not SEMVER.match(a.version):
-        sys.exit("版本号必须是 X.Y.Z 正式版（测试版走 preview 分支，不打 tag）")
+    check_version(a.version)
     if a.tag_only:
         if a.file or a.use_existing_tag:
             sys.exit("--tag-only 不能与 --file / --use-existing-tag 同用")

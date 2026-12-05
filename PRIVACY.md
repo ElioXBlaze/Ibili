@@ -44,13 +44,13 @@ Advertising, credit or lending decisions, selling data, cross-site tracking, or 
 
 ## 适用范围 / Scope
 
-本说明适用于仓库中的 **Edge / Chromium MV3 扩展包** `Ibili-4.1.7-Edge-Store.zip`，也就是提交到 Microsoft Edge 加载项商店的那一版。该版本的全部素材、字体与播放器代码随包内嵌，不请求外部 CDN、不连接 GitHub、不加载远程 JS/Wasm。
+本说明适用于仓库中的 **Chromium MV3 扩展包**（4.1.7 历史包名 `Ibili-4.1.7-Edge-Store.zip`；自 `X.Y.Z.0` 起统一为 `Ibili-X.Y.Z.0-Extension-Store.zip`），也就是提交到 Microsoft Edge 加载项商店的那一版。该版本的全部素材、字体与播放器代码随包内嵌，不请求外部 CDN、不连接 GitHub、不加载远程 JS/Wasm。
 
 仓库同时提供另一种分发形态 **`Ibili.user.js`**（单文件用户脚本，供 Stay / Via / Tampermonkey 等脚本管理器使用）。它的壁纸与角色图从项目自有素材 CDN 加载、随机风景图来自公开图片服务、关于页贡献者图为公开图片，并检查 GitHub 上的公开版本信息以提示更新；这些都是**只读的静态图片或公开元数据请求**，不携带、不上传任何用户数据，不加载或执行远程代码。扩展包不使用这些请求。
 
 两种形态的共同承诺一致：**不收集、不上传、不共享用户数据；无遥测与第三方统计；设置只存本机；不加载远程代码；不用于广告、信用评估或跨站跟踪。**
 
-This notice applies to the **Edge / Chromium MV3 extension package** `Ibili-4.1.7-Edge-Store.zip`, i.e. the build submitted to the Microsoft Edge Add-ons store. All assets, fonts and player code are bundled; it contacts no external CDN, no GitHub, and loads no remote JS/Wasm.
+This notice applies to the **Chromium MV3 extension package** (4.1.7 archive name `Ibili-4.1.7-Edge-Store.zip`; from `X.Y.Z.0` onward `Ibili-X.Y.Z.0-Extension-Store.zip`), i.e. the build submitted to the Microsoft Edge Add-ons store. All assets, fonts and player code are bundled; it contacts no external CDN, no GitHub, and loads no remote JS/Wasm.
 
 The repository also ships **`Ibili.user.js`**, a single-file userscript for Stay / Via / Tampermonkey. That form loads wallpapers and character art from the project's own asset CDN, a random landscape from a public image service, a public contributor image, and checks public release metadata on GitHub for an update hint. These are **read-only static image / public metadata requests**: they carry no user data, upload nothing, and never load or execute remote code. The extension package makes none of these requests.
 

@@ -1,6 +1,6 @@
-# Ibili · Edge 扩展商店「隐私」页最终应答策略
+# Ibili · 扩展商店「隐私」页最终应答策略
 
-> 依据[`edge-v4.1.7` Release 附件 `Ibili-4.1.7-Edge-Store.zip`](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-v4.1.7) 的 `manifest.json`（MV3，version 4.1.7）与实际代码逐项核对。
+> 依据 4.1.7 历史归档 Release [`edge-v4.1.7`](https://github.com/ElioXBlaze/Ibili/releases/tag/edge-v4.1.7) 的附件 `Ibili-4.1.7-Edge-Store.zip`（历史包名）中的 `manifest.json`（MV3，version 4.1.7）逐项核对。自 `X.Y.Z.0` 起扩展版统一使用 `extension-v` 前缀与 `Ibili-X.Y.Z.0-Extension-Store.zip` 包名。
 > 权限清单：`storage` / `downloads` / `contextMenus`；主机权限 `*://*.bilibili.com/*`、`*://bilibili.com/*`、`*://*.hdslb.com/*`。
 > 表单只会出现 manifest 里声明的权限，下面四项与实际完全一致。
 
@@ -92,7 +92,7 @@ https://github.com/ElioXBlaze/Ibili/blob/main/PRIVACY.md
 ## 提交前必查（重要）
 
 1. **用修正后的 zip 重新上传 Partner Center 包**。本轮修了 6 处：删 GitHub 版本检查请求、删远程 flv.js 回退、QQ 群跳转改纯群号（含 22 条多语文案）、导出配置不再含 Cookie、options.html 的「素材走 CDN」旧文案、包内 PRIVACY.md 与 manifest 对齐。
-2. **若 Partner Center 已上传过 4.1.7 包**：后续再改内容时，需把 `manifest.json` 的 `version` 继续递增（如 4.1.8）再重新打包上传，否则版本号冲突。本包 4.1.7 相对已发布的 4.1.6 已完成递增。
+2. **若 Partner Center 已上传过 4.1.7 包**：后续再改内容时，需把 `manifest.json` 的 `version` 继续递增（如 4.1.8.0）再重新打包上传，否则版本号冲突。本包 4.1.7 相对已发布的 4.1.6 已完成递增。
 3. manifest 里**没有** `scripting` 权限（包内旧 PRIVACY.md 曾误写，已删）；表单也不会出现这一项。
 4. 主机权限已收窄到 B 站域，**没有** `<all_urls>`，不要额外加权限。
 5. 包内 `src/core/ibili.core.js` 与 `src/01-config.js` 为压缩/内嵌大文件，微软政策禁止不可审阅的混淆代码；如审核要求，提供本仓库源码与 `README-EXTENSION.md` 的构建说明。
@@ -108,7 +108,7 @@ https://github.com/ElioXBlaze/Ibili/blob/main/PRIVACY.md
 
 - 11 个目录：`zh_CN` / `zh_TW` / `zh_HK` / `en` / `ja` / `ko` / `es` / `th` / `vi` / `id` / `ru`
 - 扩展名 11 语统一为 `Ibili`；短描述已随包提供，商店里那条「描述」是详细描述，仍需逐语填写
-- 逐字段规格、中英详细描述、搜索词、提交顺序见仓库外的 `Edge商店清单填写文案.md`；仓库内 11 语 README 也可作为各语详细描述素材
+- 逐字段规格、中英详细描述、搜索词、提交顺序见仓库外的商店清单填写文案；仓库内 11 语 README 也可作为各语详细描述素材
 - `zh_HK` 不是 Chromium 标准 locale：若商店只列出 10 条，用「Add/remove languages → Manage additional languages」手动补一条 `Chinese (Traditional, Hong Kong)` 清单即可凑齐 11 条，包内 `zh_HK/messages.json` 保留不影响加载
 - 隐私页所有选项与理由**不变**：远程代码「否」、数据使用九项全不勾、三项声明全勾、隐私策略 URL 指向仓库 `PRIVACY.md`
 

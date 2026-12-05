@@ -1,4 +1,4 @@
-# Ibili 4.1.7 · Edge / Chromium MV3 扩展壳
+# Ibili 4.1.7 · Chromium MV3 扩展壳
 
 这是从正式 4.1.7 单文件用户脚本（8.86 MB / 26,619 行 / 59 个顶层 IIFE）拆出来的**可加载扩展框架**。
 主脚本本体没有被重写，只做了 3 处必要手术，其余按原顺序切片。
@@ -84,7 +84,7 @@ PRIVACY.md                     提交商店用的隐私说明
 - `PRIVACY.md` 与 manifest 权限清单对齐（移除未声明的 `scripting`）；
 - `options.html` 中「素材走 CDN」的旧文案更正为「素材随包内嵌」。
 
-逐项应答见仓库根目录 `EDGE_SUBMISSION.md`。
+逐项应答见本分支 `EXTENSION_SUBMISSION.md`。
 
 
 ## 4.1.7 相对上一版扩展包的变化

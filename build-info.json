@@ -22,10 +22,11 @@
     "manifest i18n: __MSG_ refs + default_locale zh_CN + 11 _locales (matching script @description)",
     "4.1.7: 语言弹窗 4 处 textContent 同值免写 + 卡片按钮 needOrder 顺序预判（26 行），切断 1.1s 定时器与 MutationObserver 回写自激链",
     "11 语 @description 同步正式 4.1.7 性能兼容口径（_locales/*/messages.json）",
-    "core 版本号全量 4.1.7（含 sig 缓存键、diag.rev、out.build）"
+    "core 版本号全量 4.1.7（含 sig 缓存键、diag.rev、out.build）",
+    "naming: 分支 edge -> extension；tag 前缀 edge-v -> extension-v；zip Ibili-4.1.7-Edge-Store.zip -> Ibili-X.Y.Z.0-Extension-Store.zip；EDGE_SUBMISSION.md -> EXTENSION_SUBMISSION.md；scriptHandler -> Ibili Extension"
   ],
   "assetBytes": 13577342,
-  "note": "core 合并为单文件：按顶层边界切片会使跨片 const/let 声明落入不同词法环境（验证中 IB_ASSETS 未定义），合并后与原脚本执行顺序完全等价；4.1.7 基于仓库正式 4.1.7 用户脚本（9b11b7f）core 重建，重放 2 行发布态补丁（picsum / GitHub 版本检查 / contributors），core 仍为单文件",
+  "note": "core 合并为单文件：按顶层边界切片会使跨片 const/let 声明落入不同词法环境（验证中 IB_ASSETS 未定义），合并后与原脚本执行顺序完全等价；4.1.7 基于仓库正式 4.1.7 用户脚本（9b11b7f）core 重建，重放 2 行发布态补丁（picsum / GitHub 版本检查 / contributors），core 仍为单文件；本轮按 extension 命名口径对 4 个发布态文本/显示名做了纯文本对齐，其余文件逐字节未动；已发布的 4.1.7 包不受影响",
   "splitMerged": true,
   "storeLocales": [
     "zh_CN",
@@ -39,5 +40,14 @@
     "vi",
     "id",
     "ru"
-  ]
+  ],
+  "namingPolicy": {
+    "branch": "extension",
+    "version": "X.Y.Z.N（第 4 位 N：0=正式版，N>=1 为第 N 个测试版；扩展分支只收 N=0）",
+    "manifestVersion": "X.Y.Z.0（Chromium MV3 允许 4 段整数）",
+    "tag": "extension-vX.Y.Z.0",
+    "releaseTitle": "[扩展版] X.Y.Z.0 · <摘要>",
+    "asset": "Ibili-X.Y.Z.0-Extension-Store.zip",
+    "make_latest": false
+  }
 }
