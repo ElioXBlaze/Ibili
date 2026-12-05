@@ -87,7 +87,15 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 ```
 Bisa juga mengunduh `Ibili.user.js` versi bersangkutan dari [Releases](https://github.com/ElioXBlaze/Ibili/releases) lalu impor sebagai berkas.
 
-Metadata: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 izin `GM_*`; bila pengelola kekurangan API, otomatis turun kemampuan tanpa layar putih. **Tanpa pembaruan otomatis**: tidak ada `@updateURL` / `@downloadURL`; saat naik versi, impor ulang atau tempel menimpa. Pengaturan dan pilihan bahasa tidak hilang.
+Metadata: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 izin `GM_*`; bila pengelola kekurangan API, otomatis turun kemampuan tanpa layar putih.
+
+<!-- IB_TEST_CHANNEL -->
+> **Pembaruan otomatis terpisah**: setiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan, tidak tercampur.
+> **Ingin ikut uji coba?** Penguji pasang dari tautan preview di bawah (URL stabil hanya menerima versi final):
+> `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
+> Preview saat ini **4.1.8.2** (beta 2 dari 4.1.8). Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
+> Laporkan masalah ke grup QQ **1134860332** dengan tangkapan layar dan hasil self-check.
+> Rilis ini: Mode fokus diganti nama & diperindah, tombol Dock, teks/gambar placeholder kustom.
 
 ---
 
@@ -103,7 +111,7 @@ Bawaan pabrik ada **30 pintasan**, semuanya bisa diubah di «Pengaturan → Ubah
 | `[` / `]` | 倍速降 / 升一档 | `b` | 一键三连 |
 | `s` | 官方搜索 | `Shift+S` | 浮层搜索 |
 | `d` | 弹幕开关 | `c` | 截帧 |
-| `g` | 学习模式 | `t` | 宽屏模式 |
+| `g` | Mode fokus | `t` | 宽屏模式 |
 
 ---
 

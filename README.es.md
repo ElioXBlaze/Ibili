@@ -87,7 +87,15 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 ```
 También puedes descargar el `Ibili.user.js` de la versión correspondiente desde [Releases](https://github.com/ElioXBlaze/Ibili/releases) e importarlo como archivo.
 
-Metadatos: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 permisos `GM_*`; si al gestor le falta una API, degrada automáticamente sin pantalla en blanco. **Sin actualización automática**: no se declaran `@updateURL` / `@downloadURL`; para actualizar, vuelve a importar o sobrescribe el contenido. Los ajustes y el idioma elegido no se borran.
+Metadatos: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 permisos `GM_*`; si al gestor le falta una API, degrada automáticamente sin pantalla en blanco.
+
+<!-- IB_TEST_CHANNEL -->
+> **Actualización automática independiente**: cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste, sin mezclar canales.
+> **¿Quieres probar las novedades?** Los testers instalan desde el enlace preview (el estable solo recibe versiones finales):
+> `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
+> Versión preview actual: **4.1.8.2** (beta 2 de 4.1.8). Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
+> Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
+> Esta versión: renombrar y pulir el modo enfoque, botón Dock, texto e imagen del marcador personalizables.
 
 ---
 
@@ -103,7 +111,7 @@ De fábrica hay **30 atajos**, todos editables en «Ajustes → Cambiar atajos»
 | `[` / `]` | 倍速降 / 升一档 | `b` | 一键三连 |
 | `s` | 官方搜索 | `Shift+S` | 浮层搜索 |
 | `d` | 弹幕开关 | `c` | 截帧 |
-| `g` | 学习模式 | `t` | 宽屏模式 |
+| `g` | Modo enfoque | `t` | 宽屏模式 |
 
 ---
 

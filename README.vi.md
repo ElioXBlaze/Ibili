@@ -87,7 +87,15 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 ```
 Cũng có thể tải `Ibili.user.js` của bản tương ứng từ [Releases](https://github.com/ElioXBlaze/Ibili/releases) rồi nhập dạng file.
 
-Siêu dữ liệu: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 quyền `GM_*`; trình quản lý thiếu API nào sẽ tự hạ cấp, không màn hình trắng. **Không tự cập nhật**: không khai báo `@updateURL` / `@downloadURL`; khi nâng cấp hãy nhập lại hoặc dán đè. Cài đặt và lựa chọn ngôn ngữ không mất.
+Siêu dữ liệu: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 quyền `GM_*`; trình quản lý thiếu API nào sẽ tự hạ cấp, không màn hình trắng.
+
+<!-- IB_TEST_CHANNEL -->
+> **Tự cập nhật riêng biệt**: mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký, hai kênh không lẫn nhau.
+> **Muốn thử nghiệm?** Người thử nghiệm cài từ liên kết preview bên dưới (URL ổn định chỉ nhận bản chính thức):
+> `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
+> Bản preview hiện tại **4.1.8.2** (beta 2 của 4.1.8). Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
+> Báo lỗi trong nhóm QQ **1134860332** kèm ảnh chụp và kết quả tự kiểm tra.
+> Bản này: đổi tên và làm đẹp chế độ tập trung, nút Dock, tùy chỉnh chữ/ảnh ô chờ.
 
 ---
 
@@ -103,7 +111,7 @@ Mặc định từ nhà máy có **30 phím tắt**, sửa được hết trong 
 | `[` / `]` | 倍速降 / 升一档 | `b` | 一键三连 |
 | `s` | 官方搜索 | `Shift+S` | 浮层搜索 |
 | `d` | 弹幕开关 | `c` | 截帧 |
-| `g` | 学习模式 | `t` | 宽屏模式 |
+| `g` | Chế độ tập trung | `t` | 宽屏模式 |
 
 ---
 

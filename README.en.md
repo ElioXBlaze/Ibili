@@ -119,7 +119,13 @@ You can also download the `Ibili.user.js` asset from the matching version on [Re
 
 Metadata: `@run-at document-start`, 11 `@match` patterns (search / messages / space / member / music subdomains included), 11 `@connect` entries (including `cdn.jsdelivr.net` and `picsum.photos`), 11 `GM_*` grants. Missing manager APIs degrade gracefully instead of white-screening.
 
-> **No auto-update**: the script declares neither `@updateURL` nor `@downloadURL`, so your manager will not check for new versions. Re-import or paste over it to upgrade; your settings and language choice are kept.
+<!-- IB_TEST_CHANNEL -->
+> **Auto-update is on**: stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to — the two channels never cross-update.
+> **Want to help test?** Testers install from the preview link below (the stable URL receives released builds only):
+> `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
+> Current preview build **4.1.8.2** (beta 2 of 4.1.8). Version rule: `X.Y.Z.0` = stable, `X.Y.Z.N` = beta N.
+> Report issues in QQ group **1134860332** with a screenshot + self-check output. Stable builds ship only on the main URL.
+> This build: Focus mode rename & polish, Dock button, custom placeholder text and art.
 
 
 ---
