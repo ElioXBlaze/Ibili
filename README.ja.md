@@ -93,9 +93,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **自動更新は有効です**：安定版・先行版それぞれが独自の `@updateURL` / `@downloadURL` を宣言し、購読した URL だけを確認します。両チャネルが混ざることはありません。
 > **テストに参加しますか？** テスト担当者は下の先行版リンクからインストールしてください（安定版 URL は正式版のみ）：
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 現在の先行版 **4.1.8.3**（4.1.8 の beta 3）。版規則：`X.Y.Z.0` = 正式版、`X.Y.Z.N` = beta N。
+> 現在の先行版 **4.1.8.4**（4.1.8 の beta 4）。版規則：`X.Y.Z.0` = 正式版、`X.Y.Z.N` = beta N。
 > 不具合は QQ グループ **1134860332** へ、スクリーンショットと自己診断結果を添えて報告してください。
-> 今回：集中モードのオーバーレイ（shadow DOM への CSS 注入）、Dock ボタンのネイティブ化、カードボタンのズレ・ちらつきを修正。
+> 今回：エリーゼ透過素材をリポジトリへ、集中モードのサムネイル選択、旧カードレイアウト完全削除、フォーカスキャラ既定更新、ロゴ点滅解消。
 
 ---
 

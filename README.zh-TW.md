@@ -93,9 +93,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **自動更新已開啟**：穩定版與先行版各自宣告 `@updateURL` / `@downloadURL`，訂閱哪條就只從哪條檢查更新，不會串版。
 > **想幫忙測試？** 測試人員請用下面的先行版連結安裝（穩定版位址只收正式版）：
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 目前先行版 **4.1.8.3**（4.1.8 的第 3 個 beta）；版本規則：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 個 beta。
+> 目前先行版 **4.1.8.4**（4.1.8 的第 4 個 beta）；版本規則：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 個 beta。
 > 發現問題請加 QQ 群 **1134860332** 回報，附截圖與自檢輸出；正式版仍然只從 main 穩定版位址發佈。
-> 本版重點：修正專注模式遮罩（shadow DOM 樣式注入）、Dock 按鈕改為與原版同源、卡片按鈕錯位與閃爍。
+> 本版重點：艾爾麗絲透明素材入庫、專注模式同款縮圖設定、舊版卡片版面徹底移除、聚焦角色預設更新、原生圖示不再閃。
 
 ---
 

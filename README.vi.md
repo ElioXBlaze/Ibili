@@ -93,9 +93,9 @@ Siêu dữ liệu: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 quy�
 > **Tự cập nhật riêng biệt**: mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký, hai kênh không lẫn nhau.
 > **Muốn thử nghiệm?** Người thử nghiệm cài từ liên kết preview bên dưới (URL ổn định chỉ nhận bản chính thức):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Bản preview hiện tại **4.1.8.3** (beta 3 của 4.1.8). Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
+> Bản preview hiện tại **4.1.8.4** (beta 4 của 4.1.8). Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
 > Báo lỗi trong nhóm QQ **1134860332** kèm ảnh chụp và kết quả tự kiểm tra.
-> Bản này: sửa lớp che chế độ tập trung (CSS trong shadow DOM), nút Dock đồng nhất, nút thẻ lệch/nháy.
+> Bản này: ảnh trong suốt Elise từ repo, chọn ảnh chế độ tập trung, xóa hoàn toàn bố cục thẻ cũ, mặc định linh vật mới, không nháy logo.
 
 ---
 

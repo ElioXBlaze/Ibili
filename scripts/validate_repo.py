@@ -91,7 +91,7 @@ def check_script(root: str) -> None:
             fail("main 脚本缺少 %s（两条通道靠各自地址分开更新）" % key)
         elif mm.group(1) != want:
             fail("main 脚本 %s 指向 %s，应为 %s" % (key, mm.group(1), want))
-    # 术语护栏只对 4.1.8.3 起的新版脚本强制；main 上的历史稳定版 4.1.7 只读保留。
+    # 术语护栏只对 4.1.8.4 起的新版脚本强制；main 上的历史稳定版 4.1.7 只读保留。
     mv = re.search(r"// @version\s+(\S+)", head)
     if mv:
         try: parts = tuple(int(x) for x in mv.group(1).split("."))
@@ -120,8 +120,8 @@ def check_docs(root: str) -> None:
             fail("%s 缺少测试人员引导段落（%s）" % (f, TEST_MARK))
         if "1134860332" not in s:
             fail("%s 缺少反馈 QQ 群号" % f)
-        if "4.1.8.3" not in s:
-            fail("%s 测试引导未同步当前先行版版本号 4.1.8.3" % f)
+        if "4.1.8.4" not in s:
+            fail("%s 测试引导未同步当前先行版版本号 4.1.8.4" % f)
         for w in OLD_TERMS:
             if w in s:
                 fail("%s 含旧称: %s" % (f, w))
