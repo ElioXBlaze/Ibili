@@ -93,9 +93,9 @@ Metadatos: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 permisos `GM
 > **Actualización automática independiente**: cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste, sin mezclar canales.
 > **¿Quieres probar las novedades?** Los testers instalan desde el enlace preview (el estable solo recibe versiones finales):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Versión preview actual: **4.1.8.4** (beta 4 de 4.1.8). Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
+> Versión preview actual: **4.1.8.5** (beta 5 de 4.1.8). Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
 > Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
-> Esta versión: arte transparente de Elise en el repo, selector de imágenes nativo en modo enfoque, diseño de tarjeta antiguo eliminado, nueva mascota por defecto, sin parpadeo de logo.
+> Esta versión: botón Enfoque fijo en el Dock derecho, conmutador de barra superior eliminado, ajustes en tres niveles con iconos nativos, búsqueda con Enter o el icono.
 
 ---
 

@@ -124,9 +124,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **自动更新已开启**：稳定版与先行版脚本各自声明 `@updateURL` / `@downloadURL`，订阅哪条地址就只从哪条检查更新，互不串版。
 > **想帮忙测试？** 测试人员请用下面的先行版链接安装（稳定版地址只收正式版）：
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 当前先行版 **4.1.8.4**（4.1.8 的第 4 个 beta）；版本规则：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 个 beta。
+> 当前先行版 **4.1.8.5**（4.1.8 的第 5 个 beta）；版本规则：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 个 beta。
 > 发现问题请加 QQ 群 **1134860332** 反馈，附上截图与自检输出；正式版仍只从 main 稳定版地址发布。
-> 本版重点：艾尔丽丝透明素材上库、专注模式同款缩略图设置、旧版卡片布局彻底移除、聚焦角色默认更新、原生图标不再闪。
+> 本版重点：专注按钮常驻右侧 Dock、顶栏切换器彻底移除、设置三级分类重排与同源图标、搜索按回车或图标才检索。
 
 
 ---

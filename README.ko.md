@@ -93,9 +93,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **자동 업데이트 적용**: 안정판과 프리뷰가 각각 `@updateURL` / `@downloadURL`을 선언하므로, 구독한 주소만 확인합니다. 두 채널은 섞이지 않습니다.
 > **테스트에 참여하시겠어요?** 테스터는 아래 프리뷰 링크로 설치하세요 (안정판 주소는 정식 버전만 받습니다):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 현재 프리뷰 **4.1.8.4** (4.1.8 의 beta 4). 버전 규칙: `X.Y.Z.0` = 정식, `X.Y.Z.N` = beta N.
+> 현재 프리뷰 **4.1.8.5** (4.1.8 의 beta 5). 버전 규칙: `X.Y.Z.0` = 정식, `X.Y.Z.N` = beta N.
 > 문제는 QQ 그룹 **1134860332** 에 스크린샷과 자체 진단 결과를 첨부해 제보해 주세요.
-> 이번 빌드: 엘리스 투명 이미지 저장소 등록, 집중 모드 썸네일 선택, 구형 카드 레이아웃 완전 제거, 기본 캐릭터 갱신, 로고 깜빡임 수정.
+> 이번 빌드: 집중 버튼 오른쪽 Dock 상주, 상단바 전환 완전 제거, 설정 3단 재편 및 동일 아이콘, 검색은 Enter/아이콘으로 실행.
 
 ---
 
