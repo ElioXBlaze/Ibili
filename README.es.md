@@ -93,9 +93,9 @@ Metadatos: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 permisos `GM
 > **Actualización automática independiente**: cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste, sin mezclar canales.
 > **¿Quieres probar las novedades?** Los testers instalan desde el enlace preview (el estable solo recibe versiones finales):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Versión preview actual: **4.1.8.6** (beta 6 de 4.1.8). Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
+> Versión preview actual: **4.1.8.7** (beta 7 de 4.1.8). Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
 > Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
-> Esta versión: se elimina por completo la página Acerca de heredada de BewlyBewly (muro de patrocinadores, Xiaohongshu, info de entorno), Idioma tiene su propia sección y los avisos de versión pasan a Mantenimiento.
+> Esta versión: se restaura la página Acerca de propia de Ibili (logo, menú técnico, donaciones, enlaces al proyecto y B站, grupo QQ) y se rellena el Filtro de recomendaciones. El botón Enfoque comparte la estructura nativa con tooltip a la izquierda, se fija entre el modo oscuro y Ajustes, y el editor navega por botón. El About nativo heredado sigue bloqueado.
 
 ---
 

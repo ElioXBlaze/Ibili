@@ -93,9 +93,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **自動更新已開啟**：穩定版與先行版各自宣告 `@updateURL` / `@downloadURL`，訂閱哪條就只從哪條檢查更新，不會串版。
 > **想幫忙測試？** 測試人員請用下面的先行版連結安裝（穩定版位址只收正式版）：
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 目前先行版 **4.1.8.6**（4.1.8 的第 6 個 beta）；版本規則：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 個 beta。
+> 目前先行版 **4.1.8.7**（4.1.8 的第 7 個 beta）；版本規則：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 個 beta。
 > 發現問題請加 QQ 群 **1134860332** 回報，附截圖與自檢輸出；正式版仍然只從 main 穩定版位址發佈。
-> 本版重點：徹底移除 BewlyBewly 殘留的「關於與授權」頁（贊助頭像牆、小紅書、環境資訊），語言獨立成「介面語言」二級，新版本提醒併入「維護自檢」。
+> 本版重點：還原 Ibili 自己的關於頁（logo／工程選單／贊助／專案與 B 站主頁／群號），「推薦過濾」頁補回設定；專注 Dock 按鈕與原生同構、點按向左彈文字並固定在深色模式與設定之間；版面編輯模式逐按鈕精確跳轉。BewlyBewly 殘留的原生 About 仍封禁。
 
 ---
 

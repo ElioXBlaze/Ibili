@@ -123,9 +123,9 @@ Metadata: `@run-at document-start`, 11 `@match` patterns (search / messages / sp
 > **Auto-update is on**: stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to — the two channels never cross-update.
 > **Want to help test?** Testers install from the preview link below (the stable URL receives released builds only):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Current preview build **4.1.8.6** (beta 6 of 4.1.8). Version rule: `X.Y.Z.0` = stable, `X.Y.Z.N` = beta N.
+> Current preview build **4.1.8.7** (beta 7 of 4.1.8). Version rule: `X.Y.Z.0` = stable, `X.Y.Z.N` = beta N.
 > Report issues in QQ group **1134860332** with a screenshot + self-check output. Stable builds ship only on the main URL.
-> This build: the leftover BewlyBewly About/License page (sponsor wall, Xiaohongshu, env info) is fully removed, Language is now its own submenu, and version reminders moved to Maintenance.
+> This build: restored Ibili's own About page (logo, engineering menu, donate, project & Bilibili links, QQ group) and refilled the Recommendation Filter page. The Focus Dock button now shares the native structure with a left-side tooltip, sits between dark mode and Settings, and the layout editor navigates per button. The leftover native BewlyBewly About stays blocked.
 
 
 ---

@@ -93,9 +93,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **자동 업데이트 적용**: 안정판과 프리뷰가 각각 `@updateURL` / `@downloadURL`을 선언하므로, 구독한 주소만 확인합니다. 두 채널은 섞이지 않습니다.
 > **테스트에 참여하시겠어요?** 테스터는 아래 프리뷰 링크로 설치하세요 (안정판 주소는 정식 버전만 받습니다):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 현재 프리뷰 **4.1.8.6** (4.1.8 의 beta 6). 버전 규칙: `X.Y.Z.0` = 정식, `X.Y.Z.N` = beta N.
+> 현재 프리뷰 **4.1.8.7** (4.1.8 의 beta 7). 버전 규칙: `X.Y.Z.0` = 정식, `X.Y.Z.N` = beta N.
 > 문제는 QQ 그룹 **1134860332** 에 스크린샷과 자체 진단 결과를 첨부해 제보해 주세요.
-> 이번 빌드: BewlyBewly에서 남은 정보 페이지(후원자 목록, 샤오홍슈, 환경 정보)를 완전 제거, 언어를 별도 「언어」 2단 메뉴로 분리, 버전 알림을 「유지관리」로 이동.
+> 이번 빌드: Ibili 자체 정보 페이지(로고·엔지니어 메뉴·후원·프로젝트/B站 링크·QQ군)를 복원하고 추천 필터 페이지 설정을 보충했습니다. 집중 Dock 버튼은 원본과 동일 구조 + 왼쪽 툴팁, 다크모드와 설정 사이에 고정, 편집 모드는 버튼별 정확히 이동합니다. BewlyBewly 잔여原生 About은 계속 차단.
 
 ---
 
