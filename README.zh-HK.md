@@ -93,9 +93,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **自動更新已開啟**：穩定版同先行版各自宣告 `@updateURL` / `@downloadURL`，訂閱邊條就只由邊條檢查更新，唔會串版。
 > **想幫手測試？** 測試人員請用下面嘅先行版連結安裝（穩定版地址只收正式版）：
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 目前先行版 **4.1.8.2**（4.1.8 嘅第 2 個 beta）；版本規則：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 個 beta。
+> 目前先行版 **4.1.8.3**（4.1.8 嘅第 3 個 beta）；版本規則：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 個 beta。
 > 發現問題請加 QQ 群 **1134860332** 回報，附截圖同自檢輸出；正式版仍然只由 main 穩定版地址發佈。
-> 本版重點：專注模式統一叫法同美化、Dock 按鈕、佔位提示詞同圖片可自訂。
+> 本版重點：修正專注模式遮罩（shadow DOM 樣式注入）、Dock 按鈕改為與原版同源、卡片按鈕錯位同閃爍。
 
 ---
 

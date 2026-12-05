@@ -93,9 +93,9 @@ Metadata: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 izin `GM_*`; 
 > **Pembaruan otomatis terpisah**: setiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan, tidak tercampur.
 > **Ingin ikut uji coba?** Penguji pasang dari tautan preview di bawah (URL stabil hanya menerima versi final):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Preview saat ini **4.1.8.2** (beta 2 dari 4.1.8). Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
+> Preview saat ini **4.1.8.3** (beta 3 dari 4.1.8). Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
 > Laporkan masalah ke grup QQ **1134860332** dengan tangkapan layar dan hasil self-check.
-> Rilis ini: Mode fokus diganti nama & diperindah, tombol Dock, teks/gambar placeholder kustom.
+> Rilis ini: perbaiki lapisan Mode fokus (CSS di shadow DOM), tombol Dock native, tombol kartu bergeser/berkedip.
 
 ---
 

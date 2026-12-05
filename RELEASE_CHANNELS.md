@@ -19,12 +19,12 @@ X.Y.Z.N
       └ N = 0 → 正式版；N > 0 → X.Y.Z 的第 N 个 beta（先行版）
 ```
 
-- `4.1.8.2` = 4.1.8 的**第 2 个 beta**；`4.1.8.2` = 第 2 个 beta；`4.1.8.0` = 4.1.8 **正式版**。
+- `4.1.8.3` = 4.1.8 的**第 3 个 beta**；`4.1.8.3` = 第 3 个 beta；`4.1.8.0` = 4.1.8 **正式版**。
 - 历史三位写法 `X.Y.Z`（如 `4.1.7`）等价 `N=0` 的正式版，**只读兼容**，不再新发。
 - 第四位是 beta 序号，不是补丁号；正式版的第四位永远是 `0`。
 - `@namespace https://ibili.app/` 是脚本身份，任何版本都不改；改了会丢用户数据。
 
-> 注意：少数脚本管理器把四段版本号按数字段比较，从 `4.1.8.2` 回到 `4.1.8.0` 可能被当成「回退」而不提示。正式版发布后，若你的管理器没自动更新，**手动重新导入一次**即可；订阅地址本身不变。
+> 注意：少数脚本管理器把四段版本号按数字段比较，从 `4.1.8.3` 回到 `4.1.8.0` 可能被当成「回退」而不提示。正式版发布后，若你的管理器没自动更新，**手动重新导入一次**即可；订阅地址本身不变。
 
 ## 3. 两条订阅通道 · 分开自动更新
 
@@ -37,8 +37,9 @@ X.Y.Z.N
 - 两条通道的脚本 `@name` / `@namespace` 相同，**不要同时安装两通道**（同身份会互相覆盖）；按需选一条订阅即可。
 - `preview` 分支**只含一个 `Ibili.user.js`**；README、LICENSE、素材、商店文档、CI 都只在 `main`。
 - 稳定版地址从未变过，已订阅用户不会被动升级到测试版。
-- 当前：`main` 为 `4.1.7`（历史正式版），`preview` 为 `4.1.8.2`（4.1.8 第 2 个 beta）。本次**不发正式版**。
+- 当前：`main` 为 `4.1.7`（历史正式版），`preview` 为 `4.1.8.3`（4.1.8 第 3 个 beta）。本次**不发正式版**。
 - **4.1.8.2 先行版**：旧功能统一更名 **专注模式**（11 语界面、提示、注释、文档全部同步；内部配置键保留以兼容存档）；占位卡改为默认插画 + 中性提示词 + 原因小字，屏蔽后不再残留 × / ＋ 按钮；开启时未缓存分区先占位、接口回来再校正，不再等几秒才生效；Dock 栏新增同款皮肤的专注按钮，显隐与顺序可在设置里与其他按钮一起管理；提示词与占位图片均可在设置里自定义。
+- **4.1.8.3 现场修复**：专注模式 CSS 此前只注入普通 shadow，漏掉首页卡片与原版 Dock 所在的 `#ib` shadowRoot，导致占位卡是裸 div、视频照常显示、Dock 按钮变成右侧白色胶囊。现改为经 `cardRoots()` 注入所有 root；占位卡与原生「不感兴趣」同款磨砂变量且 z-index 压过按钮；开启后 × / ＋ / ⋮ 由 CSS 一次静态退场，不再注入或重定位按钮（消除错位与闪烁）；Dock 按钮改为 `cloneNode(true)` 真实 `.dock-item`，插进 `.dock-content-inner` 与原生按钮同列同级，显隐与顺序仍可在设置里调。
 
 ## 4. Release 与 tag：两个分支分开发
 
@@ -104,8 +105,8 @@ preview/
 
 ```bash
 # 1) 先行版测试版：只动 preview，发 preview Release + tag
-python3 scripts/publish.py preview --version 4.1.8.2 \
-  --file /path/to/Ibili-4.1.8.2.user.js --title "专注模式更名与美化 / Dock 按钮 / 即时屏蔽 / 自定义提示词"
+python3 scripts/publish.py preview --version 4.1.8.3 \
+  --file /path/to/Ibili-4.1.8.3.user.js --title "修复专注模式遮罩 / Dock 按钮同源 / 卡片按钮错位闪烁"
 
 # 2) 发布体系、README、CI 等改动同步到 main（不打 tag / 不发 Release）
 python3 scripts/publish.py sync-main --root . \
@@ -122,7 +123,7 @@ python3 scripts/publish.py extension --version 4.1.8.0 \
 
 **CI**：Actions → `Publish` → 选 `channel`（preview / stable / sync-main / extension）并填 `version` / `asset` / `title` / `notes`；发布前先跑 `validate_repo.py`，不合规直接拦截。
 
-本次执行：仅 `preview 4.1.8.2` + `sync-main`，**不执行 `stable` / `extension`**，稳定版保持 `4.1.7`。
+本次执行：仅 `preview 4.1.8.3` + `sync-main`，**不执行 `stable` / `extension`**，稳定版保持 `4.1.7`。
 
 ## 9. 先行版 → 稳定版提升流程
 
@@ -166,7 +167,7 @@ python3 scripts/publish.py extension --version 4.1.8.0 \
 
 This document is the single source of truth for Ibili's release system. **Rules, versioning, tags, publisher, CI, validator, script metadata and all 11 READMEs are rewritten** from this revision; already-published historical items stay read-only (§6).
 
-**Versioning (custom four-part, not semver).** `X.Y.Z.N`: `N = 0` is the stable release, `N > 0` is beta N of `X.Y.Z` (`4.1.8.2` = beta 2, `4.1.8.2` = beta 2, `4.1.8.0` = stable). Historic three-part `X.Y.Z` is read-only shorthand for `N=0`. `@namespace` never changes.
+**Versioning (custom four-part, not semver).** `X.Y.Z.N`: `N = 0` is the stable release, `N > 0` is beta N of `X.Y.Z` (`4.1.8.3` = beta 3, `4.1.8.3` = beta 3, `4.1.8.0` = stable). Historic three-part `X.Y.Z` is read-only shorthand for `N=0`. `@namespace` never changes.
 
 **Two channels, independent auto-updates.**
 
@@ -175,7 +176,7 @@ This document is the single source of truth for Ibili's release system. **Rules,
 | Stable (recommended) | `main` | `https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js` | stable only (`N=0`) |
 | Preview | `preview` | `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js` | betas (`N>0`) + stables (`N=0`) |
 
-Each script declares its own `@updateURL` / `@downloadURL` pointing at its own branch, so managers check **only the subscribed URL** — stable subscribers never receive betas and preview subscribers follow betas. Both scripts share `@name` / `@namespace`, so install **one** channel only, not both. The `preview` branch holds only `Ibili.user.js`; docs and assets live on `main`. Currently `main` is `4.1.7` (historic stable) and `preview` is `4.1.8.2` (beta 2); **no stable release is published this time**.
+Each script declares its own `@updateURL` / `@downloadURL` pointing at its own branch, so managers check **only the subscribed URL** — stable subscribers never receive betas and preview subscribers follow betas. Both scripts share `@name` / `@namespace`, so install **one** channel only, not both. The `preview` branch holds only `Ibili.user.js`; docs and assets live on `main`. Currently `main` is `4.1.7` (historic stable) and `preview` is `4.1.8.3` (beta 3); **no stable release is published this time**.
 
 **Separate releases and tags.** Tag names are repository-global, so each channel uses its own prefix:
 
@@ -194,4 +195,4 @@ When a stable build ships, both branches are updated (only the two update URLs d
 
 **Guardrail.** `validate.yml` checks layout, four-part versions, branch-specific update URLs, single-file preview branch, 11-language test onboarding + QQ feedback group, no plaintext tokens, and `node --check`.
 
-**Note.** Some managers compare four-part versions numerically and may treat `4.1.8.2 → 4.1.8.0` as a downgrade; re-import manually once if no update prompt appears. The subscription URL itself never changes.
+**Note.** Some managers compare four-part versions numerically and may treat `4.1.8.3 → 4.1.8.0` as a downgrade; re-import manually once if no update prompt appears. The subscription URL itself never changes.

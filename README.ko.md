@@ -93,9 +93,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **자동 업데이트 적용**: 안정판과 프리뷰가 각각 `@updateURL` / `@downloadURL`을 선언하므로, 구독한 주소만 확인합니다. 두 채널은 섞이지 않습니다.
 > **테스트에 참여하시겠어요?** 테스터는 아래 프리뷰 링크로 설치하세요 (안정판 주소는 정식 버전만 받습니다):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 현재 프리뷰 **4.1.8.2** (4.1.8 의 beta 2). 버전 규칙: `X.Y.Z.0` = 정식, `X.Y.Z.N` = beta N.
+> 현재 프리뷰 **4.1.8.3** (4.1.8 의 beta 3). 버전 규칙: `X.Y.Z.0` = 정식, `X.Y.Z.N` = beta N.
 > 문제는 QQ 그룹 **1134860332** 에 스크린샷과 자체 진단 결과를 첨부해 제보해 주세요.
-> 이번 빌드: 집중 모드 명칭 통일·개선, Dock 버튼, 자리표시자 문구/이미지 사용자 설정.
+> 이번 빌드: 집중 모드 가림막(shadow DOM CSS), Dock 버튼 네이티브화, 카드 버튼 어긋남·깜빡임 수정.
 
 ---
 
