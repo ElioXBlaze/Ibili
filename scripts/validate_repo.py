@@ -30,9 +30,21 @@ VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?$")
 TEST_MARK = "<!-- IB_TEST_CHANNEL -->"
 OLD_TERMS = ["学习模式", "學習模式", "与学习无关", "與學習無關",
              "Study mode", "学習モード", "학습 모드", "学習と無関係"]
-FORBIDDEN_DOCS = ["换核", "融合层", "美化层", "血统", "祖源", "单文件转译",
-                  "BiliPad", "#bewly", "core swap", "merge layer", "lineage",
+FORBIDDEN_DOCS = ["换核", "融合层", "美化层", "代码血统", "血统纯正", "单文件转译",
+                  "BiliPad", "#bewly", "core swap", "merge layer", "lineage of code",
                   "transpilation", "edge-4.1.7"]
+# 角色身世旧版措辞：防止 11 语介绍节被改回「精灵族本身」
+IRIS_OLD_LORE = [
+    "她是精灵。不是族群里被挑出来的某一支", "佢係精靈。唔係族入面被揀出嚟嗰一支",
+    "她是精靈。不是族裡被挑出來的某一支", "She is an elf. Not a branch singled out",
+    "彼女はエルフです。同族の中から選び出された一派ではなく",
+    "그녀는 엘프입니다. 같은 종족 안에서 갈라져 나온 한 갈래가 아니라",
+    "Es elfa. No una rama apartada de entre los suyos",
+    "เธอเป็นเอลฟ์ ไม่ใช่สายย่อยที่ถูกแยกออกมาจากเผ่าเดียวกัน",
+    "Cô là elf. Không phải một nhánh bị tách ra từ đồng tộc",
+    "Ia adalah elf. Bukan cabang yang dipisahkan dari kaumnya sendiri",
+    "Она эльфийка. Не ветвь, выделенная из своего народа",
+]
 
 errors: list[str] = []
 notes: list[str] = []
@@ -133,6 +145,10 @@ def check_docs(root: str) -> None:
         for w in FORBIDDEN_DOCS:
             if w in s:
                 fail("%s 含不规范措辞: %s" % (f, w))
+        intro = "\n".join(s.split("\n")[:32])
+        for w in IRIS_OLD_LORE:
+            if w in intro:
+                fail("%s 介绍节仍是旧身世（应同步 Iris 仓库龙×精灵混血设定）: %s" % (f, w[:24]))
     # 角色资产必须始终指向唯一权属仓库，防止镜像副本被误读成 Ibili 自有资产
     iris_url = "https://github.com/ElioXBlaze/Iris-Aierlisi"
     for f in READMES + ["版权声明.md", "艾尔丽丝.md", "LICENSE",
