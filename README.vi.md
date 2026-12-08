@@ -8,7 +8,7 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Phiên bản hiện tại 4.1.9.0** · mã nguồn GPL-3.0 · linh vật © ElioXBlaze, cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản · userscript một file
+**Phiên bản hiện tại 4.1.10.0** · mã nguồn GPL-3.0 · linh vật © ElioXBlaze, cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản · userscript một file
 
 </div>
 
@@ -107,9 +107,9 @@ Siêu dữ liệu: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 quy�
 > **Tự cập nhật riêng biệt**: mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký, hai kênh không lẫn nhau.
 > **Muốn thử nghiệm?** Người thử nghiệm cài từ liên kết preview bên dưới (URL ổn định chỉ nhận bản chính thức):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Bản ổn định hiện tại **4.1.9.0**. Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
+> Bản ổn định hiện tại **4.1.10.0**. Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
 > Báo lỗi trong nhóm QQ **1134860332** kèm ảnh chụp và kết quả tự kiểm tra.
-> Bản này: linh vật mang tên Aierlisi（Iris）, các ngôn ngữ khác phiên âm theo tiếng Trung; thêm [hồ sơ nhân vật](艾尔丽丝.md) và [thông báo bản quyền](版权声明.md), dọn tài liệu thừa. Bản ổn định 4.1.9.0.
+> Bản này: linh vật mang tên Aierlisi（Iris）, các ngôn ngữ khác phiên âm theo tiếng Trung; thêm [hồ sơ nhân vật](艾尔丽丝.md) và [thông báo bản quyền](版权声明.md), dọn tài liệu thừa. Bản ổn định 4.1.10.0. Kết thúc dự án Gamma: giảm tải khi rảnh, sửa đa ngôn ngữ chế độ tập trung và giới hạn quét thẻ, không đổi tính năng.
 
 ---
 

@@ -8,7 +8,7 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Versi saat ini 4.1.9.0** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
+**Versi saat ini 4.1.10.0** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
 
 </div>
 
@@ -107,9 +107,9 @@ Metadata: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 izin `GM_*`; 
 > **Pembaruan otomatis terpisah**: setiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan, tidak tercampur.
 > **Ingin ikut uji coba?** Penguji pasang dari tautan preview di bawah (URL stabil hanya menerima versi final):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Rilis stabil saat ini **4.1.9.0**. Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
+> Rilis stabil saat ini **4.1.10.0**. Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
 > Laporkan masalah ke grup QQ **1134860332** dengan tangkapan layar dan hasil self-check.
-> Rilis ini: maskot bernama Aierlisi（Iris）, bahasa lain mengalihaksara dari lafal Tionghoa; [profil karakter](艾尔丽丝.md) dan [pemberitahuan hak cipta](版权声明.md) ditambahkan, dokumen berlebih dibersihkan. Stabil 4.1.9.0.
+> Rilis ini: maskot bernama Aierlisi（Iris）, bahasa lain mengalihaksara dari lafal Tionghoa; [profil karakter](艾尔丽丝.md) dan [pemberitahuan hak cipta](版权声明.md) ditambahkan, dokumen berlebih dibersihkan. Stabil 4.1.10.0. Proyek Gamma selesai: beban idle lebih rendah, perbaikan i18n mode fokus dan batas pemindaian kartu, tanpa perubahan fitur.
 
 ---
 

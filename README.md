@@ -6,7 +6,7 @@
 
 **简体中文**　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　[English](README.en.md)　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)　·　作者 **Xi/ElioXBlaze**　·　QQ 群 **1134860332**
 
-**当前版本 4.1.9.0** · 代码 GPL-3.0 · 虚拟形象 © ElioXBlaze，未经书面授权禁止转载与二创 · 单文件用户脚本
+**当前版本 4.1.10.0** · 代码 GPL-3.0 · 虚拟形象 © ElioXBlaze，未经书面授权禁止转载与二创 · 单文件用户脚本
 
 </div>
 
@@ -138,9 +138,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **自动更新已开启**：稳定版与先行版脚本各自声明 `@updateURL` / `@downloadURL`，订阅哪条地址就只从哪条检查更新，互不串版。
 > **想帮忙测试？** 测试人员请用下面的先行版链接安装（稳定版地址只收正式版）：
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 当前正式版 **4.1.9.0**；版本规则：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 个 beta。
+> 当前正式版 **4.1.10.0**；版本规则：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 个 beta。
 > 发现问题请加 QQ 群 **1134860332** 反馈，附上截图与自检输出；正式版仍只从 main 稳定版地址发布。
-> 本版重点：虚拟形象正式定名 艾尔丽丝（Iris），除英语外各语按中文发音音译；新增 [角色档案](艾尔丽丝.md) 与 [版权声明](版权声明.md)；仓库清掉冗余文档。正式版 4.1.9.0。
+> 本版重点：虚拟形象正式定名 艾尔丽丝（Iris），除英语外各语按中文发音音译；新增 [角色档案](艾尔丽丝.md) 与 [版权声明](版权声明.md)；仓库清掉冗余文档。正式版 4.1.10.0。 伽马计划收官：降低稳态开销、修复专注模式多语言与卡片扫描上限，功能不变。
 
 
 ---

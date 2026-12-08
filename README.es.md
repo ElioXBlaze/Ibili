@@ -8,7 +8,7 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Versión actual 4.1.9.0** · código GPL-3.0 · mascota © ElioXBlaze, prohibido republicar o crear derivados sin permiso por escrito · userscript de un solo archivo
+**Versión actual 4.1.10.0** · código GPL-3.0 · mascota © ElioXBlaze, prohibido republicar o crear derivados sin permiso por escrito · userscript de un solo archivo
 
 </div>
 
@@ -107,9 +107,9 @@ Metadatos: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 permisos `GM
 > **Actualización automática independiente**: cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste, sin mezclar canales.
 > **¿Quieres probar las novedades?** Los testers instalan desde el enlace preview (el estable solo recibe versiones finales):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Versión estable actual: **4.1.9.0**. Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
+> Versión estable actual: **4.1.10.0**. Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
 > Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
-> Esta versión: nuestra mascota se llama oficialmente Aierlisi（Iris）, transliterada del chino en los demás idiomas; se añaden la [ficha del personaje](艾尔丽丝.md) y el [aviso de copyright](版权声明.md), y se retiran documentos redundantes. Estable 4.1.9.0.
+> Esta versión: nuestra mascota se llama oficialmente Aierlisi（Iris）, transliterada del chino en los demás idiomas; se añaden la [ficha del personaje](艾尔丽丝.md) y el [aviso de copyright](版权声明.md), y se retiran documentos redundantes. Estable 4.1.10.0. Proyecto Gamma concluido: menor coste en reposo, correcciones de i18n del modo enfoque y del límite de escaneo, sin cambios de funciones.
 
 ---
 

@@ -6,7 +6,7 @@
 
 [简体中文](README.md)　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　**English**　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)　·　by **Xi/ElioXBlaze**　·　QQ group **1134860332**
 
-**Current version 4.1.9.0** · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · single-file userscript
+**Current version 4.1.10.0** · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · single-file userscript
 
 </div>
 
@@ -137,9 +137,9 @@ Metadata: `@run-at document-start`, 11 `@match` patterns (search / messages / sp
 > **Auto-update is on**: stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to — the two channels never cross-update.
 > **Want to help test?** Testers install from the preview link below (the stable URL receives released builds only):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Current stable build **4.1.9.0**. Version rule: `X.Y.Z.0` = stable, `X.Y.Z.N` = beta N.
+> Current stable build **4.1.10.0**. Version rule: `X.Y.Z.0` = stable, `X.Y.Z.N` = beta N.
 > Report issues in QQ group **1134860332** with a screenshot + self-check output. Stable builds ship only on the main URL.
-> This build: our mascot is officially named Iris and transliterated from Chinese in every other language; a [character profile](艾尔丽丝.md) and [copyright notice](版权声明.md) are added, and redundant docs are gone. Stable 4.1.9.0.
+> This build: our mascot is officially named Iris and transliterated from Chinese in every other language; a [character profile](艾尔丽丝.md) and [copyright notice](版权声明.md) are added, and redundant docs are gone. Stable 4.1.10.0. Gamma project complete: lower idle cost, focus-mode i18n and card-scan fixes, no feature changes.
 
 
 ---
