@@ -8,11 +8,16 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Versión actual 4.2.0.0** · código GPL-3.0 · mascota © ElioXBlaze, prohibido republicar o crear derivados sin permiso por escrito · userscript de un solo archivo
+**Versión actual 4.2.1.0** · código GPL-3.0 · mascota © ElioXBlaze, prohibido republicar o crear derivados sin permiso por escrito · userscript de un solo archivo
 
 </div>
 
 ## Nuestra mascota · Aierlisi（Iris）
+
+<p align="center"><img src="assets/scenes/ib-scene-iris-moonlight.jpg" alt="Iris" width="720"></p>
+
+> Aierlisi · Agua bajo la luna (también el fondo predeterminado de la búsqueda)
+
 
 No es una pegatina. Es la ternura pequeña y terca que este proyecto quiso cuidar desde el principio.
 
@@ -52,6 +57,7 @@ Y sigue estando todo lo demás: **41 niveles de velocidad** (0,0312×–32×, un
 
 ### Las tres versiones estables más recientes
 
+- **4.2.1.0** — **Fondo nocturno / estable**: el arte «Noche de luna» de Aierlisi se añade a los fondos integrados de inicio y búsqueda y pasa a ser el **fondo predeterminado de búsqueda**; el README lo muestra al inicio. Servido desde `assets/scenes/` por la caché del repositorio, sin base64 en el script. Sin cambios de funciones.
 - **4.2.0.0** — **Nuevo arte / estable**: ambos recortes transparentes redibujados con el nuevo diseño (rutas y nombres sin cambios), presentaciones y perfil sincronizados en 11 idiomas; corregida la etiqueta inglesa `Study Mode` → `Focus Mode`; raíz de recursos fijada al tag `v4.2.0.0-assets` para esquivar la caché CDN. Sin cambios de funciones.
 - **4.1.10.0** — Proyecto Gamma concluido: mucho menos consumo en reposo, sin destello sin estilos al cambiar de página, modo enfoque en 11 idiomas con botón en el Dock, límite de escaneo de tarjetas eliminado, ajustes de tres niveles rehechos, ubicación IP en tres sitios. main y preview sincronizados, 996 pruebas sin fallos nuevos.
 - **4.1.9.0** — Aierlisi（Iris）nombrada y protegida: carpeta `assets/iris/`, transliteración en diez idiomas, [ficha del personaje](艾尔丽丝.md) y [aviso de copyright](版权声明.md) nuevos, imagen protegida por licencia propietaria en el [repositorio Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
@@ -123,9 +129,9 @@ Metadatos: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 permisos `GM
 > **Actualización automática independiente**: cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste, sin mezclar canales.
 > **¿Quieres probar las novedades?** Los testers instalan desde el enlace preview (el estable solo recibe versiones finales):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Versión estable actual: **4.2.0.0**. Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
+> Versión estable actual: **4.2.1.0**. Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
 > Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
-> Esta versión: nuevos recortes de Iris, textos y perfil sincronizados en 11 idiomas, etiqueta del menú de enfoque corregida, recursos fijados al tag de versión. Estable 4.2.0.0.
+> Esta versión: el fondo «Noche de luna» de Aierlisi llega a inicio y búsqueda (predeterminado en búsqueda), visible en el README; imágenes desde la caché del repositorio, nunca incrustadas. Estable 4.2.1.0.
 
 ---
 

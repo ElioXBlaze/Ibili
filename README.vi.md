@@ -8,11 +8,16 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Phiên bản hiện tại 4.2.0.0** · mã nguồn GPL-3.0 · linh vật © ElioXBlaze, cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản · userscript một file
+**Phiên bản hiện tại 4.2.1.0** · mã nguồn GPL-3.0 · linh vật © ElioXBlaze, cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản · userscript một file
 
 </div>
 
 ## Linh vật của chúng tôi · Aierlisi（Iris）
+
+<p align="center"><img src="assets/scenes/ib-scene-iris-moonlight.jpg" alt="Iris" width="720"></p>
+
+> Aierlisi · Mặt nước đêm trăng (cũng là hình nền mặc định của trang tìm kiếm)
+
 
 Cô không phải một miếng dán. Cô là sự dịu dàng nhỏ bé mà bướng bỉnh ở lại cùng dự án này từ đầu.
 
@@ -52,6 +57,7 @@ Và vẫn còn đầy đủ: **41 mức tốc độ** (0,0312×–32×, một ng
 
 ### Ba bản chính thức gần nhất
 
+- **4.2.1.0** — **Ảnh nền đêm trăng / chính thức**: tác phẩm «Mặt nước đêm trăng» của Aierlisi được thêm vào danh sách nền trang chủ & tìm kiếm vàlà **mặc định của trang tìm kiếm**; hiển thị đầu README. Tải từ `assets/scenes/` qua bộ nhớ đệm repo, không nhúng base64. Không đổi tính năng.
 - **4.2.0.0** — **Ảnh mới / chính thức**: vẽ lại cả hai ảnh cắt trong suốt theo tạo hình mới (giữ nguyên đường dẫn và tên tệp), đồng bộ giới thiệu 11 ngôn ngữ và hồ sơ nhân vật; sửa nhãn tiếng Anh `Study Mode` → `Focus Mode`; gốc tài nguyên ghim vào tag `v4.2.0.0-assets` để tránh cache ảnh cũ của CDN. Không đổi tính năng.
 - **4.1.10.0** — Kết thúc dự án Gamma: giảm mạnh tải khi rảnh, hết cửa sổ thiếu style khi chuyển trang, chế độ tập trung 11 ngôn ngữ cùng nút Dock, bỏ giới hạn quét thẻ, cài đặt ba cấp làm lại, địa điểm IP ở ba nơi. main và preview đồng bộ, 996 kiểm tra không FAIL mới.
 - **4.1.9.0** — Đặt tên và bảo vệ Aierlisi（Iris）: đổi thư mục `assets/iris/`, phiên âm mười ngôn ngữ, thêm [hồ sơ nhân vật](艾尔丽丝.md) và [thông báo bản quyền](版权声明.md), bảo vệ hình ảnh bằng giấy phép độc quyền tại [kho Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
@@ -123,9 +129,9 @@ Siêu dữ liệu: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 quy�
 > **Tự cập nhật riêng biệt**: mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký, hai kênh không lẫn nhau.
 > **Muốn thử nghiệm?** Người thử nghiệm cài từ liên kết preview bên dưới (URL ổn định chỉ nhận bản chính thức):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Bản ổn định hiện tại **4.2.0.0**. Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
+> Bản ổn định hiện tại **4.2.1.0**. Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
 > Báo lỗi trong nhóm QQ **1134860332** kèm ảnh chụp và kết quả tự kiểm tra.
-> Bản này: ảnh cắt mới của Aierlisi, đồng bộ 11 ngôn ngữ và hồ sơ, sửa nhãn menu tiếng Anh, tài nguyên ghim vào tag phiên bản. Chính thức 4.2.0.0.
+> Bản này: ảnh nền «Đêm trăng» của Aierlisi vào trang chủ & tìm kiếm (mặc định trang tìm kiếm), hiện trên README; ảnh tải từ bộ nhớ đệm repo, không nhúng. Chính thức 4.2.1.0.
 
 ---
 

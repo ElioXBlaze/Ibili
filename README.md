@@ -6,11 +6,16 @@
 
 **简体中文**　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　[English](README.en.md)　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)　·　作者 **Xi/ElioXBlaze**　·　QQ 群 **1134860332**
 
-**当前版本 4.2.0.0** · 代码 GPL-3.0 · 虚拟形象 © ElioXBlaze，未经书面授权禁止转载与二创 · 单文件用户脚本
+**当前版本 4.2.1.0** · 代码 GPL-3.0 · 虚拟形象 © ElioXBlaze，未经书面授权禁止转载与二创 · 单文件用户脚本
 
 </div>
 
 ## 我们的虚拟形象 · 艾尔丽丝（Iris）
+
+<p align="center"><img src="assets/scenes/ib-scene-iris-moonlight.jpg" alt="Iris" width="720"></p>
+
+> 艾尔丽丝 · 月夜水面（也是搜索页的默认壁纸）
+
 
 她不是一张贴图，是 Ibili 最安静的那一部分。
 
@@ -144,9 +149,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **自动更新已开启**：稳定版与先行版脚本各自声明 `@updateURL` / `@downloadURL`，订阅哪条地址就只从哪条检查更新，互不串版。
 > **想帮忙测试？** 测试人员请用下面的先行版链接安装（稳定版地址只收正式版）：
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 当前正式版 **4.2.0.0**；版本规则：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 个 beta。
+> 当前正式版 **4.2.1.0**；版本规则：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 个 beta。
 > 发现问题请加 QQ 群 **1134860332** 反馈，附上截图与自检输出；正式版仍只从 main 稳定版地址发布。
-> 本版重点：艾尔丽丝新形象切图重绘替换、11 语说明与角色档案同步、专注模式英文菜单修正，素材地址固定到版本 tag。正式版 4.2.0.0。
+> 本版重点：艾尔丽丝「月夜」壁纸加入首页与搜索页、设为搜索页默认，README 首页直接可见；素材走仓库缓存不内嵌。正式版 4.2.1.0。
 
 
 ---
@@ -255,6 +260,7 @@ __BP_I18N_AUDIT__()                // 遍历全页，列出仍未覆盖的可见
 
 完整发布记录见 [Releases](https://github.com/ElioXBlaze/Ibili/releases)。3.x 完成设置并入、多语言、触控与真机结构修复；4.0 起统一为单文件架构。要点：
 
+- **4.2.1.0** — **月夜壁纸 / 正式版**：艾尔丽丝「月夜水面」加入首页与搜索页内置壁纸，并设为**搜索页默认壁纸**；项目 README 首页直接展示这张图。图片经 `assets/scenes/` 走仓库缓存外链，脚本不内嵌任何 base64。功能不变。
 - **4.2.0.0** — **新形象 / 正式版**：艾尔丽丝比叉与捧脸两张透明切图按新设定重绘替换（路径文件名不变），11 语介绍与角色档案同步；修正英文设置菜单残留的 `Study Mode` → `Focus Mode`；素材根固定到 `v4.2.0.0-assets` tag，绕开 CDN 旧图缓存。功能不变。
 - **4.1.10.0** — **伽马计划完结 / 正式版**：764 单元二分 A 5 · D 759、B/C 清零；稳态开销大幅下降（自激链切断、巡检降频、`--ib-vh` 写入 −77%）、切页无样式窗口关闭、真滚动 longtask 三档全 PASS；专注模式 11 语与 Dock 按钮、卡片扫描上限移除、设置三级重做、IP 属地三场景；main 与 preview 同步发布，功能零回归（15 组回归 996 PASS）。
 - **4.1.9.0** — **艾尔丽丝（Iris）定名与版权**：素材目录改名 `assets/iris/`，11 语按中文发音音译、首次介绍标（Iris），全语 README 隆重介绍；新增 [角色档案](艾尔丽丝.md) 与 [版权声明](版权声明.md)，独立权属仓库 [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) 以专有许可保护角色资产，代码 GPL-3.0 不延伸到形象；仓库清掉冗余文档。

@@ -8,11 +8,16 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Versi saat ini 4.2.0.0** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
+**Versi saat ini 4.2.1.0** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
 
 </div>
 
 ## Maskot kami · Aierlisi（Iris）
+
+<p align="center"><img src="assets/scenes/ib-scene-iris-moonlight.jpg" alt="Iris" width="720"></p>
+
+> Aierlisi · Air di bawah rembulan (juga wallpaper bawaan halaman pencarian)
+
 
 Ia bukan sekadar stiker. Ia adalah kelembutan kecil yang keras kepala untuk tetap tinggal di proyek ini sejak awal.
 
@@ -52,6 +57,7 @@ Dan semua ini tetap ada: **41 tingkat kecepatan** (0,0312×–32×, satu sumber 
 
 ### Tiga rilis stabil terakhir
 
+- **4.2.1.0** — **Wallpaper malam berbulan / stabil**: karya «Air di bawah rembulan» Aierlisi ditambahkan ke daftar wallpaper beranda & pencarian dan menjadi **bawaan halaman pencarian**; ditampilkan di awal README. Dimuat dari `assets/scenes/` lewat cache repo, tanpa base64 di skrip. Tanpa perubahan fitur.
 - **4.2.0.0** — **Karya baru / stabil**: kedua potongan transparan digambar ulang sesuai desain baru (path dan nama berkas tetap), teks dan profil disinkronkan dalam 11 bahasa; label menu Inggris `Study Mode` → `Focus Mode` diperbaiki; root aset dikunci ke tag `v4.2.0.0-assets` untuk menghindari cache CDN lama. Tanpa perubahan fitur.
 - **4.1.10.0** — Proyek Gamma selesai: beban idle jauh turun, tak ada jendela tanpa style saat pindah halaman, mode fokus 11 bahasa beserta tombol Dock, batas pemindaian kartu dihapus, pengaturan tiga tingkat disusun ulang, lokasi IP di tiga tempat. main dan preview selaras, 996 uji tanpa FAIL baru.
 - **4.1.9.0** — Aierlisi（Iris）dinamai dan dilindungi: folder jadi `assets/iris/`, sepuluh bahasa dialihaksarakan, [profil karakter](艾尔丽丝.md) dan [pemberitahuan hak cipta](版权声明.md) ditambahkan, gambar dilindungi lisensi proprietari di [repositori Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
@@ -123,9 +129,9 @@ Metadata: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 izin `GM_*`; 
 > **Pembaruan otomatis terpisah**: setiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan, tidak tercampur.
 > **Ingin ikut uji coba?** Penguji pasang dari tautan preview di bawah (URL stabil hanya menerima versi final):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Rilis stabil saat ini **4.2.0.0**. Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
+> Rilis stabil saat ini **4.2.1.0**. Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
 > Laporkan masalah ke grup QQ **1134860332** dengan tangkapan layar dan hasil self-check.
-> Rilis ini: potongan baru Aierlisi, sinkronisasi 11 bahasa dan profil, perbaikan label menu Inggris, aset dikunci ke tag versi. Stabil 4.2.0.0.
+> Rilis ini: wallpaper «Malam berbulan» Aierlisi masuk ke beranda & pencarian (bawaan pencarian), tampil di README; gambar dari cache repo, tidak disematkan. Stabil 4.2.1.0.
 
 ---
 
