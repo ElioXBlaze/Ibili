@@ -52,7 +52,7 @@ Dan semua ini tetap ada: **41 tingkat kecepatan** (0,0312×–32×, satu sumber 
 
 ### Tiga rilis stabil terakhir
 
-- **4.2.0.0** — **Karya baru / stabil**: kedua potongan transparan digambar ulang sesuai desain baru (path dan nama berkas tetap), teks dan profil disinkronkan dalam 11 bahasa; label menu Inggris `Study Mode` → `Focus Mode` diperbaiki; root aset dikunci ke tag `v4.2.0.0` untuk menghindari cache CDN lama. Tanpa perubahan fitur.
+- **4.2.0.0** — **Karya baru / stabil**: kedua potongan transparan digambar ulang sesuai desain baru (path dan nama berkas tetap), teks dan profil disinkronkan dalam 11 bahasa; label menu Inggris `Study Mode` → `Focus Mode` diperbaiki; root aset dikunci ke tag `v4.2.0.0-assets` untuk menghindari cache CDN lama. Tanpa perubahan fitur.
 - **4.1.10.0** — Proyek Gamma selesai: beban idle jauh turun, tak ada jendela tanpa style saat pindah halaman, mode fokus 11 bahasa beserta tombol Dock, batas pemindaian kartu dihapus, pengaturan tiga tingkat disusun ulang, lokasi IP di tiga tempat. main dan preview selaras, 996 uji tanpa FAIL baru.
 - **4.1.9.0** — Aierlisi（Iris）dinamai dan dilindungi: folder jadi `assets/iris/`, sepuluh bahasa dialihaksarakan, [profil karakter](艾尔丽丝.md) dan [pemberitahuan hak cipta](版权声明.md) ditambahkan, gambar dilindungi lisensi proprietari di [repositori Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
 - **4.1.8.0** — Mode fokus dinamai dan dibangun ulang (tombol Dock asli, sembunyi seketika, teks dan ilustrasi khusus), nomor versi empat segmen dan rilis terpisah main / preview, panduan penguji serta nomor grup masuk ke README 11 bahasa.

@@ -52,7 +52,7 @@ Y sigue estando todo lo demás: **41 niveles de velocidad** (0,0312×–32×, un
 
 ### Las tres versiones estables más recientes
 
-- **4.2.0.0** — **Nuevo arte / estable**: ambos recortes transparentes redibujados con el nuevo diseño (rutas y nombres sin cambios), presentaciones y perfil sincronizados en 11 idiomas; corregida la etiqueta inglesa `Study Mode` → `Focus Mode`; raíz de recursos fijada al tag `v4.2.0.0` para esquivar la caché CDN. Sin cambios de funciones.
+- **4.2.0.0** — **Nuevo arte / estable**: ambos recortes transparentes redibujados con el nuevo diseño (rutas y nombres sin cambios), presentaciones y perfil sincronizados en 11 idiomas; corregida la etiqueta inglesa `Study Mode` → `Focus Mode`; raíz de recursos fijada al tag `v4.2.0.0-assets` para esquivar la caché CDN. Sin cambios de funciones.
 - **4.1.10.0** — Proyecto Gamma concluido: mucho menos consumo en reposo, sin destello sin estilos al cambiar de página, modo enfoque en 11 idiomas con botón en el Dock, límite de escaneo de tarjetas eliminado, ajustes de tres niveles rehechos, ubicación IP en tres sitios. main y preview sincronizados, 996 pruebas sin fallos nuevos.
 - **4.1.9.0** — Aierlisi（Iris）nombrada y protegida: carpeta `assets/iris/`, transliteración en diez idiomas, [ficha del personaje](艾尔丽丝.md) y [aviso de copyright](版权声明.md) nuevos, imagen protegida por licencia propietaria en el [repositorio Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
 - **4.1.8.0** — Modo enfoque renombrado y rehecho (botón nativo en el Dock, ocultado instantáneo, texto e ilustración personalizables); versiones de cuatro segmentos y publicación separada main / preview, con guía para probadores y número de grupo en los 11 README.

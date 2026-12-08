@@ -52,7 +52,7 @@ Và vẫn còn đầy đủ: **41 mức tốc độ** (0,0312×–32×, một ng
 
 ### Ba bản chính thức gần nhất
 
-- **4.2.0.0** — **Ảnh mới / chính thức**: vẽ lại cả hai ảnh cắt trong suốt theo tạo hình mới (giữ nguyên đường dẫn và tên tệp), đồng bộ giới thiệu 11 ngôn ngữ và hồ sơ nhân vật; sửa nhãn tiếng Anh `Study Mode` → `Focus Mode`; gốc tài nguyên ghim vào tag `v4.2.0.0` để tránh cache ảnh cũ của CDN. Không đổi tính năng.
+- **4.2.0.0** — **Ảnh mới / chính thức**: vẽ lại cả hai ảnh cắt trong suốt theo tạo hình mới (giữ nguyên đường dẫn và tên tệp), đồng bộ giới thiệu 11 ngôn ngữ và hồ sơ nhân vật; sửa nhãn tiếng Anh `Study Mode` → `Focus Mode`; gốc tài nguyên ghim vào tag `v4.2.0.0-assets` để tránh cache ảnh cũ của CDN. Không đổi tính năng.
 - **4.1.10.0** — Kết thúc dự án Gamma: giảm mạnh tải khi rảnh, hết cửa sổ thiếu style khi chuyển trang, chế độ tập trung 11 ngôn ngữ cùng nút Dock, bỏ giới hạn quét thẻ, cài đặt ba cấp làm lại, địa điểm IP ở ba nơi. main và preview đồng bộ, 996 kiểm tra không FAIL mới.
 - **4.1.9.0** — Đặt tên và bảo vệ Aierlisi（Iris）: đổi thư mục `assets/iris/`, phiên âm mười ngôn ngữ, thêm [hồ sơ nhân vật](艾尔丽丝.md) và [thông báo bản quyền](版权声明.md), bảo vệ hình ảnh bằng giấy phép độc quyền tại [kho Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
 - **4.1.8.0** — Đặt tên và làm lại chế độ tập trung (nút Dock gốc, ẩn tức thì, tùy biến câu chữ và ảnh), số phiên bản bốn đoạn và phát riêng main / preview, thêm hướng dẫn người thử nghiệm và số nhóm vào README 11 ngôn ngữ.
