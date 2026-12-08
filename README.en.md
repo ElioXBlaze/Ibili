@@ -38,8 +38,27 @@ Version 4.0 moved everything into a single file: the interface, playback enhance
 |---|---|---|
 | **41** speed steps, 0.0312×–32× | **11** UI languages | **30** shortcuts |
 | **No system fullscreen**, danmaku intact | **1 file**, no build, no deps | **0** telemetry |
+| **Gamma**: far lower idle cost | **A 5 · D 759**, no B/C left | **996** regression checks, zero new fails |
 
 Settings are not a floating panel — they **live inside the site's own settings window**, with a search box that finds every setting. Videos you dislike disappear in one tap. Videos you want are always within reach.
+
+---
+
+## What 4.1.10 brings
+
+**Performance, genuinely lighter** — Five Gamma cycles, 764 code units reduced to **A 5 · D 759** with B/C cleared. The self-feeding loop "DOM change → full style injection → observer fires again" is cut: steady-state 30s window improves **+0.4836** (variance passed), `--ib-vh` writes **−77%**; the layout sweep dropped from 1100ms to 2500ms; real-scroll long tasks at 60 / 120 / 240 cards **pass at all three sizes**; style-node self-heal came back from ~0.52s to **147 / 152ms**, so switching pages no longer flashes unstyled. No feature regressions: 15 historical suites 15/15, **996 PASS**.
+
+**Focus mode** — One name across all 11 languages. The right Dock gains a native-cloned circular button (between Dark mode and Settings) with visibility, order, hover, tooltip, edit-mode frame and jump-to-settings all inherited. Cards hide immediately on enable, with one-way decisions that never flash back; the placeholder uses a neutral "Cleared away · stay focused", and both the wording and the illustration are customizable in settings. Zones + uploaders are blocked by a 15-zone factory list.
+
+**Iris** — Our mascot: a dragon–elf hybrid, filed as "demi-human" and treated as a curse in a human world. Original model sheets and transparent artwork live in `assets/iris/`, pickable from a thumbnail grid; English says Iris, the other ten languages transliterate from Chinese and mark (Iris) on first mention. Her setting, model sheets and licensing have a single authority: the standalone [Iris repository](https://github.com/ElioXBlaze/Iris-Aierlisi) (proprietary · all rights reserved) — no reposting, adaptation or derivative works without written permission. Full profile in [艾尔丽丝.md](艾尔丽丝.md).
+
+**Settings & UI** — Settings rebuilt into three levels: 6 top-level groups, 30 second-level entries each owning one block, third-level cards with one consistent line-icon set. "Interface language" is its own entry instead of sharing the membership page; setting search now runs on Enter or the magnifier, not on every keystroke. The classic layout, the top-bar switcher and a leftover third-party "About & License" page are gone for good; Ibili's own About (logo, engineering menu, support QR, project home, Bilibili space, group number) stays intact. In edit mode every button is frameable and jumps to its own settings page.
+
+**IP location** — Video page, uploader hover card and user space show the province / country string Bilibili itself publishes; read-only from data already on the page, silently skipped when absent, never inventing a city or raw IP, zero extra requests.
+
+**Two channels** — Versions are `X.Y.Z.N`: a fourth digit of 0 means stable, N>0 is beta N of X.Y.Z. main ships stable only, preview ships stable + test builds; each URL declares its own `@updateURL` / `@downloadURL`, so whichever you subscribe to is the only one you update from. Testers use the preview link and report in QQ group **1134860332**.
+
+Still there, all of it: **41 speed steps** (0.0312×–32×, one source of truth across the native menu, shortcuts, long-press and packaged controls), background PiP, zero-navigation search, one-tap triple, watermark-free MP4 links and `j` frame capture, full-site redesign with dark mode, app-grade touch gestures, 30 shortcuts, 11 UI languages, **0 telemetry**, settings stored on-device only.
 
 ---
 
@@ -60,9 +79,9 @@ All gestures live in the web layer — the video is never handed to the native p
 ### ③ You control the feed
 
 Bottom-right **×** = one-tap "Not interested": it runs the built-in "Not interested" entry, reports the official dislike, and the card disappears on the spot.
-Bottom-left **＋** = your local blocklist, resolved by uploader name (never stores "unknown uploader"), and **only actually hides cards when Study Mode is on**. Two buttons, one visual language, two separate jobs.
+Bottom-left **＋** = your local blocklist, resolved by uploader name (never stores "unknown uploader"), and **only actually hides cards when Focus mode is on**. Two buttons, one visual language, two separate jobs.
 
-Plus `b` one-tap triple (auto-substitutes like/favorite when coins run out), `g` Study Mode, and `r` refresh that **verifies the cards actually changed** before reporting success. The factory baseline ships 15 checkable blocked zones.
+Plus `b` one-tap triple (auto-substitutes like/favorite when coins run out), `g` Focus mode, and `r` refresh that **verifies the cards actually changed** before reporting success. The factory baseline ships 15 checkable blocked zones.
 
 ### ④ A full redesign — settings you can search
 
@@ -162,7 +181,7 @@ Metadata: `@run-at document-start`, 11 `@match` patterns (search / messages / sp
 | `q` | Like | `w` | Coin |
 | `e` | Favorite | `g` | Follow |
 | `c` | Frame capture | `p` | Mini / PiP window |
-| `;` | Study Mode | | |
+| `;` | Focus mode | | |
 
 The `Shift+S` overlay carries suggestions, hot searches and category navigation with zero navigation; `s` hands the cursor to Bilibili's own search box. Triple-tap fullscreen, keyboard volume bar and smooth brightness each have a one-tap switch under "Gestures / Playback & volume", and the smooth mode can revert to the legacy feel at any time.
 
@@ -176,7 +195,7 @@ The `Shift+S` overlay carries suggestions, hot searches and category navigation 
 
 **Search** — `s` native search box toggle (falls back to the overlay when no native box exists), `Shift+S` overlay (suggestions, hot searches, categories, zero navigation), a search guard that does not hijack official submissions; the overlay inherits the same design variables.
 
-**Feed control** — one-tap triple, Study Mode, 15 default blocked zones and an uploader-mid blocklist, a zone entry panel (19 top-level zones with sub-zone mapping), verified refresh, bottom-right × official dislike + silent report, bottom-left ＋ local list.
+**Feed control** — one-tap triple, Focus mode, 15 default blocked zones and an uploader-mid blocklist, a zone entry panel (19 top-level zones with sub-zone mapping), verified refresh, bottom-right × official dislike + silent report, bottom-left ＋ local list.
 
 **IP location** — the `__BP_IP__` module bridges the host's official IP-location info and its display toggle (since 4.1.5), with a dedicated `ip` settings card under Feed control and 11-language texts.
 
@@ -242,6 +261,9 @@ The hard parts came from differences across browsers and userscript managers:
 Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x covered settings integration, languages, touch and on-device structural fixes; 4.0 unified everything into a single file. Highlights:
 
 - **4.1.5** — **IP location**: the `__BP_IP__` module bridges the host's official IP-location info and its display toggle, with a dedicated `ip` settings card under Content governance and 11-language texts; playback-rate protection against fighting the player's native rate (`__IBILI_NATIVE_RATE__` 1.5-second truth window, native wins); danmaku toggle self-heals (previous-state record + retry on failure).
+- **4.1.10.0** — **Gamma complete / stable**: 764 units reduced to A 5 · D 759, B/C cleared; far lower idle cost (self-feeding loop cut, sweep slowed, `--ib-vh` writes −77%), no unstyled flash on page switches, real-scroll long tasks passing at all three card counts; Focus mode in 11 languages with its Dock button, card-scan ceiling removed, three-level settings rebuilt, IP location in three places. main and preview ship together, zero feature regressions (15 suites, 996 PASS).
+- **4.1.9.0** — **Iris named and protected**: assets folder renamed `assets/iris/`; ten languages transliterate from Chinese, marking (Iris) on first mention; a grand introduction in every README plus a [character profile](艾尔丽丝.md) and [copyright notice](版权声明.md). The standalone [Iris repository](https://github.com/ElioXBlaze/Iris-Aierlisi) holds her setting, model sheets and licensing under a proprietary all-rights-reserved license — the code's GPL-3.0 does not extend to her. Redundant docs cleaned up.
+- **4.1.8.0** — **Focus mode and two channels**: one name across all languages, rebuilt with a native Dock button, instant hiding, one-way no-flash-back decisions and customizable wording/artwork; four-segment `X.Y.Z.N` versions and separate main / preview releases landed, with tester onboarding and the QQ group in all 11 READMEs; a batch of real-device fixes for fullscreen, speed sync, misplaced card buttons and IP location.
 - **4.1.7** — **Performance & cross-environment compatibility**: the Delta plan lands Δ1 / Δ7 / Δ8'' (32 lines), removing two self-feeding DOM loops and restoring full-box order self-healing. Settings-window steady CPU −73%, home −31%, playback page −38%, 60s cumulative CPU −69%, interaction −34%, background churn to zero, no leak or instance build-up. Six environments 6/6, 11 languages, 315-field legacy save, six-layer official API sentinel and zero new contract regressions all pass; QQ entry now a plain group number.
 - **4.1.6** — **Every-device positioning and Android install guides**: script and project descriptions now cover phones, tablets and desktop browsers; Edge + Stay and Via install guides added, with a dedicated desktop edition planned. Also: unified brand icons, assets moved to the standalone `v4.1.6-assets` tag, neutral legacy-settings migration and missing `@connect` declarations.
 - **4.1.5** — **IP region**: bridges the host's official IP-location info and its display switch, adds a standalone `ip` card under Content, syncs copy across 11 languages; guards playback-rate against the native player (1.5s truth window, native wins); self-heals the danmaku toggle state.

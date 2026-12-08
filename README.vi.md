@@ -38,8 +38,33 @@ Bilibili bản web đầy đủ tính năng và dùng được bàn phím; app d
 |---|---|---|
 | **41 mức** tốc độ, 0.0312×–32× | **11 ngôn ngữ** giao diện | **30 phím tắt** |
 | **Không vào fullscreen hệ thống**, danmaku còn nguyên | **1 file**, không build, không phụ thuộc | **0** dữ liệu gửi đi |
+| **Dự án Gamma**: giảm mạnh tải khi rảnh | **A 5 · D 759**, hết B/C | **996** kiểm tra, không FAIL mới |
 
 Cài đặt không mở cửa sổ nổi riêng mà **nằm ngay trong cửa sổ cài đặt của chính trang**, kèm ô tìm kiếm bao phủ mọi mục.
+
+---
+
+## 4.1.10 mạnh ở đâu
+
+**Hiệu năng, nhẹ đi thật sự** — Năm chu kỳ Gamma: 764 đơn vị mã gom còn **A 5 · D 759**, B/C về 0. Cắt vòng tự khuếch đại «DOM đổi → inject toàn bộ style → Observer lại chạy»: cửa sổ ổn định 30 giây cải thiện **+0.4836** (qua kiểm định phương sai), ghi `--ib-vh` giảm **−77%**; quét layout từ 1100 xuống 2500ms; longtask khi cuộn thật với 60 / 120 / 240 thẻ **đạt cả ba mức**; tự hồi phục khi xóa node style từ ~0,52 giây về **147 / 152ms**, chuyển trang không còn chớp thiếu style. Không hồi quy: 15 bộ lịch sử 15/15, **996 PASS**.
+
+**Chế độ tập trung** — Một tên gọi trên cả 11 ngôn ngữ. Dock bên phải có thêm nút tròn nhân bản từ nút gốc (nằm giữa chế độ tối và Cài đặt), dùng chung hiển thị/ẩn, thứ tự, hover, tooltip, khung xanh chế độ chỉnh sửa và nhảy tới trang cài đặt. Bật là ẩn ngay, quyết định một chiều không hiện lại; thẻ thay dùng câu trung tính «Đã cất đi · giữ tập trung», cả câu lẫn ảnh minh họa đều tùy biến trong Cài đặt. Chặn theo chuyên mục và UP, 15 chuyên mục mặc định.
+
+**Aierlisi（Iris）** — Linh vật của chúng ta: con lai rồng và elf, bị xếp vào «Á nhân» và xem như hiện thân của lời nguyền trong thế giới loài người. Ba mặt thiết kế và ảnh trong suốt gốc nằm trong `assets/iris/`, chọn được từ lưới ảnh thu nhỏ; tiếng Anh viết Iris, mười ngôn ngữ còn lại phiên âm theo tiếng Trung và thêm（Iris）ở lần giới thiệu đầu. Thiết lập, ba mặt và cấp phép có một nguồn duy nhất: kho riêng [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (giấy phép độc quyền · bảo lưu mọi quyền) — không đăng lại, cải biên hay sáng tác phái sinh khi chưa có cho phép bằng văn bản. Hồ sơ đầy đủ ở [艾尔丽丝.md](艾尔丽丝.md).
+
+**Cài đặt & giao diện** — Cài đặt xếp lại ba cấp: cấp một 6 nhóm, cấp hai 30 mục mỗi mục chỉ một khối, cấp ba là thẻ với bộ icon nét thống nhất. «Ngôn ngữ giao diện» thành mục riêng, không còn chen trang hội viên; tìm kiếm chỉ chạy khi nhấn Enter hoặc kính lúp, không còn ngắt từng ký tự. Giao diện cổ điển, nút chuyển thanh trên cùng và trang «Giới thiệu & giấy phép» của bên thứ ba bị xóa cả trang; trang Giới thiệu của riêng Ibili (logo, menu kỹ thuật, mã ủng hộ, trang dự án, không gian B站, số nhóm) vẫn nguyên vẹn. Trong chế độ chỉnh sửa mọi nút đều có khung và nhảy đúng trang cài đặt.
+
+**Địa điểm IP** — Trang phát video, thẻ xem trước UP và không gian cá nhân hiển thị tỉnh / quốc gia do chính B站 phát; chỉ đọc thông tin đã có trên trang, không có thì bỏ qua lặng lẽ, không bịa thành phố hay IP thô, không thêm request nào.
+
+**Hai kênh** — Phiên bản `X.Y.Z.N`: chữ số thứ tư bằng 0 là bản chính thức, N>0 là beta thứ N của X.Y.Z. main chỉ phát bản chính thức, preview phát cả chính thức lẫn thử nghiệm; mỗi URL tự khai `@updateURL` / `@downloadURL`, đăng ký link nào thì chỉ cập nhật từ link đó, không lẫn kênh. Người thử nghiệm dùng link preview và báo lỗi trong nhóm QQ **1134860332**.
+
+Và vẫn còn đầy đủ: **41 mức tốc độ** (0,0312×–32×, một nguồn sự thật chung cho menu gốc, phím tắt, nhấn giữ và vùng đóng gói), PiP nền, tìm kiếm không điều hướng, ba连 một chạm, link MP4 không watermark và chụp khung `j`, làm đẹp toàn site với chế độ tối, cử chỉ chạm cấp app, 30 phím tắt, giao diện 11 ngôn ngữ, **0 dữ liệu gửi đi**, cài đặt chỉ lưu trên máy.
+
+### Ba bản chính thức gần nhất
+
+- **4.1.10.0** — Kết thúc dự án Gamma: giảm mạnh tải khi rảnh, hết cửa sổ thiếu style khi chuyển trang, chế độ tập trung 11 ngôn ngữ cùng nút Dock, bỏ giới hạn quét thẻ, cài đặt ba cấp làm lại, địa điểm IP ở ba nơi. main và preview đồng bộ, 996 kiểm tra không FAIL mới.
+- **4.1.9.0** — Đặt tên và bảo vệ Aierlisi（Iris）: đổi thư mục `assets/iris/`, phiên âm mười ngôn ngữ, thêm [hồ sơ nhân vật](艾尔丽丝.md) và [thông báo bản quyền](版权声明.md), bảo vệ hình ảnh bằng giấy phép độc quyền tại [kho Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
+- **4.1.8.0** — Đặt tên và làm lại chế độ tập trung (nút Dock gốc, ẩn tức thì, tùy biến câu chữ và ảnh), số phiên bản bốn đoạn và phát riêng main / preview, thêm hướng dẫn người thử nghiệm và số nhóm vào README 11 ngôn ngữ.
 
 ---
 

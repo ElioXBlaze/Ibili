@@ -119,6 +119,12 @@ def check_script(root: str) -> None:
 
 
 def check_docs(root: str) -> None:
+    # 当前正式版版本号从 main 脚本读取，发新版时不必再改校验器
+    cur_ver = None
+    sp = os.path.join(root, "Ibili.user.js")
+    if os.path.exists(sp):
+        mm = re.search(r"// @version\s+(\S+)", "\n".join(read(sp).split("\n")[:80]))
+        cur_ver = mm.group(1) if mm else None
     for f in READMES:
         p = os.path.join(root, f)
         if not os.path.exists(p):
@@ -134,8 +140,8 @@ def check_docs(root: str) -> None:
             fail("%s 缺少测试人员引导段落（%s）" % (f, TEST_MARK))
         if "1134860332" not in s:
             fail("%s 缺少反馈 QQ 群号" % f)
-        if "4.1.9.0" not in s:
-            fail("%s 测试引导未同步当前正式版版本号 4.1.9.0" % f)
+        if cur_ver and cur_ver not in s:
+            fail("%s 测试引导未同步当前正式版版本号 %s" % (f, cur_ver))
         for w in OLD_TERMS:
             if w in s:
                 fail("%s 含旧称: %s" % (f, w))

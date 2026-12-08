@@ -38,8 +38,33 @@ Bilibili versi web punya fitur lengkap dan keyboard nyata; aplikasi seluler puny
 |---|---|---|
 | **41 tingkat** kecepatan, 0.0312×–32× | **11 bahasa** antarmuka | **30 pintasan** keyboard |
 | **Tak masuk fullscreen sistem**, danmaku utuh | **1 berkas**, tanpa build, tanpa dependensi | **0** data dikirim |
+| **Proyek Gamma**: beban saat idle jauh turun | **A 5 · D 759**, tanpa B/C | **996** uji, nol FAIL baru |
 
 Pengaturan bukan jendela mengambang terpisah: **hidup di dalam jendela pengaturan situs sendiri**, lengkap dengan kotak pencarian yang mencakup semua opsi.
+
+---
+
+## Apa yang kuat di 4.1.10
+
+**Performa, benar-benar lebih ringan** — Lima siklus Gamma: 764 unit kode menyusut jadi **A 5 · D 759**, B/C nol. Rantai yang menyalakan dirinya sendiri «DOM berubah → inject seluruh style → observer terpicu lagi» diputus: jendela stabil 30 detik membaik **+0.4836** (lolos variansi), penulisan `--ib-vh` turun **−77%**; pemindaian layout dari 1100 jadi 2500ms; longtask saat scroll sungguhan dengan 60 / 120 / 240 kartu **lolos di ketiga ukuran**; pemulihan saat node style dihapus kembali dari ~0,52 detik ke **147 / 152ms**, berpindah halaman tak lagi berkedip tanpa style. Nol regresi: 15 suite historis 15/15, **996 PASS**.
+
+**Mode fokus** — Satu nama di 11 bahasa. Dock kanan mendapat tombol bulat hasil klon tombol asli (di antara mode gelap dan Pengaturan), dengan visibilitas, urutan, hover, tooltip, bingkai mode edit dan lompat ke pengaturan yang semuanya ikut serta. Aktifkan langsung sembunyikan, keputusan satu arah tak pernah muncul lagi; kartu pengganti memakai kalimat netral «Sudah disingkirkan · tetap fokus», baik teks maupun ilustrasi bisa diganti di Pengaturan. Blokir per分区 dan UP, 15分区 bawaan.
+
+**Aierlisi（Iris）** — Maskot kami: perpaduan naga dan elf, digolongkan sebagai «demi-human» dan dianggap perwujudan kutukan di dunia manusia. Tiga tampilan desain asli dan ilustrasi transparan tersimpan di `assets/iris/`, bisa dipilih lewat grid thumbnail; bahasa Inggris menulis Iris, sepuluh bahasa lain mengalihaksara dari Tionghoa dan menyertakan（Iris）pada perkenalan pertama. Satu-satunya rujukan resmi untuk设定, tiga tampilan dan lisensi adalah repositori terpisah [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (lisensi proprietari · seluruh hak dilindungi) — tanpa izin tertulis dilarang memuat ulang, mengubah atau membuat turunan. Profil lengkap di [艾尔丽丝.md](艾尔丽丝.md).
+
+**Pengaturan & UI** — Pengaturan disusun ulang tiga tingkat: 6 grup tingkat satu, 30 entri tingkat dua yang masing-masing cuma satu blok, kartu tingkat tiga dengan ikon garis seragam. «Bahasa antarmuka» jadi entri sendiri, tak lagi berbagi halaman keanggotaan; pencarian baru jalan saat Enter atau ikon kaca pembesar ditekan, tak lagi memotong setiap ketikan. UI klasik, tombol pengalih bilah atas dan sisa halaman «Tentang & Lisensi» pihak ketiga dihapus seluruh halamannya; halaman Tentang milik Ibili sendiri (logo, menu rekayasa, kode dukungan, beranda proyek, ruang B站, nomor grup) tetap utuh. Di mode edit setiap tombol punya bingkai dan melompat ke halaman pengaturannya.
+
+**Lokasi IP** — Halaman putar video, kartu pratinjau UP dan ruang pribadi menampilkan provinsi / negara yang dikirim resmi oleh B站; hanya membaca info yang sudah ada di halaman, kalau tak ada dilewati diam-diam, tak pernah mengarang kota atau IP mentah, nol request tambahan.
+
+**Dua kanal** — Versi `X.Y.Z.N`: digit keempat 0 berarti rilis, N>0 berarti beta ke-N dari X.Y.Z. main hanya merilis versi stabil, preview merilis stabil + uji coba; tiap URL menyatakan `@updateURL` / `@downloadURL` sendiri, jadi Anda hanya memperbarui dari link yang dipakai berlangganan, tak pernah tercampur. Penguji memakai link preview dan melapor ke grup QQ **1134860332**.
+
+Dan semua ini tetap ada: **41 tingkat kecepatan** (0,0312×–32×, satu sumber kebenaran untuk menu asli, pintasan, tekan lama dan kontrol paketan), PiP latar, pencarian tanpa navigasi, tiga连 satu ketuk, tautan MP4 tanpa watermark dan tangkapan `j`, perombakan seluruh situs dengan mode gelap, gestur sentuh setingkat aplikasi, 30 pintasan, UI 11 bahasa, **0 telemetri**, pengaturan hanya tersimpan di perangkat.
+
+### Tiga rilis stabil terakhir
+
+- **4.1.10.0** — Proyek Gamma selesai: beban idle jauh turun, tak ada jendela tanpa style saat pindah halaman, mode fokus 11 bahasa beserta tombol Dock, batas pemindaian kartu dihapus, pengaturan tiga tingkat disusun ulang, lokasi IP di tiga tempat. main dan preview selaras, 996 uji tanpa FAIL baru.
+- **4.1.9.0** — Aierlisi（Iris）dinamai dan dilindungi: folder jadi `assets/iris/`, sepuluh bahasa dialihaksarakan, [profil karakter](艾尔丽丝.md) dan [pemberitahuan hak cipta](版权声明.md) ditambahkan, gambar dilindungi lisensi proprietari di [repositori Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
+- **4.1.8.0** — Mode fokus dinamai dan dibangun ulang (tombol Dock asli, sembunyi seketika, teks dan ilustrasi khusus), nomor versi empat segmen dan rilis terpisah main / preview, panduan penguji serta nomor grup masuk ke README 11 bahasa.
 
 ---
 
