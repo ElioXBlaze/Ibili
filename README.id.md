@@ -8,7 +8,7 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Versi saat ini 4.2.1.1** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
+**Versi saat ini 4.2.2.0** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
 
 </div>
 
@@ -57,7 +57,7 @@ Dan semua ini tetap ada: **41 tingkat kecepatan** (0,0312×–32×, satu sumber 
 
 ### Tiga rilis stabil terakhir
 
-- **4.2.1.1** — **Malam berbulan resolusi tinggi / stabil**: kedua wallpaper diganti dengan unggahan baru pemilik hak pada path `.jpg` asli (2496×1664 / 1248×832). Karena CDN menolak menghapus cache tag lama, dipakai tag baru `v4.2.1.1-assets` agar wallpaper di dalam skrip ikut diperbarui. Tanpa base64 di skrip, tanpa perubahan fitur.
+- **4.2.2.0** — **Malam berbulan resolusi tinggi / stabil**: kedua wallpaper diganti dengan unggahan baru pemilik hak pada path `.jpg` asli (2496×1664 / 1248×832). Karena CDN menolak menghapus cache tag lama, dipakai tag baru `v4.2.2.0-assets` agar wallpaper di dalam skrip ikut diperbarui. Tanpa base64 di skrip, tanpa perubahan fitur.
 - **4.2.1.0** — **Wallpaper malam berbulan / stabil**: karya «Air di bawah rembulan» Aierlisi ditambahkan ke daftar wallpaper beranda & pencarian dan menjadi **bawaan halaman pencarian**; ditampilkan di awal README. Dimuat dari `assets/scenes/` lewat cache repo, tanpa base64 di skrip. Tanpa perubahan fitur.
 - **4.2.0.0** — **Karya baru / stabil**: kedua potongan transparan digambar ulang sesuai desain baru (path dan nama berkas tetap), teks dan profil disinkronkan dalam 11 bahasa; label menu Inggris `Study Mode` → `Focus Mode` diperbaiki; root aset dikunci ke tag `v4.2.0.0-assets` untuk menghindari cache CDN lama. Tanpa perubahan fitur.
 - **4.1.10.0** — Proyek Gamma selesai: beban idle jauh turun, tak ada jendela tanpa style saat pindah halaman, mode fokus 11 bahasa beserta tombol Dock, batas pemindaian kartu dihapus, pengaturan tiga tingkat disusun ulang, lokasi IP di tiga tempat. main dan preview selaras, 996 uji tanpa FAIL baru.
@@ -130,9 +130,9 @@ Metadata: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 izin `GM_*`; 
 > **Pembaruan otomatis terpisah**: setiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan, tidak tercampur.
 > **Ingin ikut uji coba?** Penguji pasang dari tautan preview di bawah (URL stabil hanya menerima versi final):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Rilis stabil saat ini **4.2.1.1**. Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
+> Rilis stabil saat ini **4.2.2.0**. Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
 > Laporkan masalah ke grup QQ **1134860332** dengan tangkapan layar dan hasil self-check.
-> Rilis ini: wallpaper malam berbulan naik ke resolusi tinggi (utama 2496×1664 / thumbnail 1248×832) dan tag cache diperbarui agar skrip memuat gambar baru; tetap dari repo, tidak disematkan. Stabil 4.2.1.1.
+> Rilis ini: wallpaper malam berbulan naik ke resolusi tinggi (utama 2496×1664 / thumbnail 1248×832) dan tag cache diperbarui agar skrip memuat gambar baru; tetap dari repo, tidak disematkan. Stabil 4.2.2.0.
 
 ---
 

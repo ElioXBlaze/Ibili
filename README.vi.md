@@ -8,7 +8,7 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Phiên bản hiện tại 4.2.1.1** · mã nguồn GPL-3.0 · linh vật © ElioXBlaze, cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản · userscript một file
+**Phiên bản hiện tại 4.2.2.0** · mã nguồn GPL-3.0 · linh vật © ElioXBlaze, cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản · userscript một file
 
 </div>
 
@@ -57,7 +57,7 @@ Và vẫn còn đầy đủ: **41 mức tốc độ** (0,0312×–32×, một ng
 
 ### Ba bản chính thức gần nhất
 
-- **4.2.1.1** — **Đêm trăng độ phân giải cao / chính thức**: thay cả hai ảnh nền bằng bản tải lại của chủ sở hữu tại đường dẫn `.jpg` gốc (2496×1664 / 1248×832). Vì CDN từ chối xóa bộ nhớ đệm của tag cũ, dùng tag mới `v4.2.1.1-assets` để ảnh nền trong script cũng được cập nhật. Không nhúng base64, không đổi tính năng.
+- **4.2.2.0** — **Đêm trăng độ phân giải cao / chính thức**: thay cả hai ảnh nền bằng bản tải lại của chủ sở hữu tại đường dẫn `.jpg` gốc (2496×1664 / 1248×832). Vì CDN từ chối xóa bộ nhớ đệm của tag cũ, dùng tag mới `v4.2.2.0-assets` để ảnh nền trong script cũng được cập nhật. Không nhúng base64, không đổi tính năng.
 - **4.2.1.0** — **Ảnh nền đêm trăng / chính thức**: tác phẩm «Mặt nước đêm trăng» của Aierlisi được thêm vào danh sách nền trang chủ & tìm kiếm vàlà **mặc định của trang tìm kiếm**; hiển thị đầu README. Tải từ `assets/scenes/` qua bộ nhớ đệm repo, không nhúng base64. Không đổi tính năng.
 - **4.2.0.0** — **Ảnh mới / chính thức**: vẽ lại cả hai ảnh cắt trong suốt theo tạo hình mới (giữ nguyên đường dẫn và tên tệp), đồng bộ giới thiệu 11 ngôn ngữ và hồ sơ nhân vật; sửa nhãn tiếng Anh `Study Mode` → `Focus Mode`; gốc tài nguyên ghim vào tag `v4.2.0.0-assets` để tránh cache ảnh cũ của CDN. Không đổi tính năng.
 - **4.1.10.0** — Kết thúc dự án Gamma: giảm mạnh tải khi rảnh, hết cửa sổ thiếu style khi chuyển trang, chế độ tập trung 11 ngôn ngữ cùng nút Dock, bỏ giới hạn quét thẻ, cài đặt ba cấp làm lại, địa điểm IP ở ba nơi. main và preview đồng bộ, 996 kiểm tra không FAIL mới.
@@ -130,9 +130,9 @@ Siêu dữ liệu: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 quy�
 > **Tự cập nhật riêng biệt**: mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký, hai kênh không lẫn nhau.
 > **Muốn thử nghiệm?** Người thử nghiệm cài từ liên kết preview bên dưới (URL ổn định chỉ nhận bản chính thức):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Bản ổn định hiện tại **4.2.1.1**. Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
+> Bản ổn định hiện tại **4.2.2.0**. Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
 > Báo lỗi trong nhóm QQ **1134860332** kèm ảnh chụp và kết quả tự kiểm tra.
-> Bản này: ảnh nền đêm trăng nâng độ phân giải cao (chính 2496×1664 / thu nhỏ 1248×832) và đổi tag bộ nhớ đệm để script tải ảnh mới; vẫn tải từ repo, không nhúng. Chính thức 4.2.1.1.
+> Bản này: ảnh nền đêm trăng nâng độ phân giải cao (chính 2496×1664 / thu nhỏ 1248×832) và đổi tag bộ nhớ đệm để script tải ảnh mới; vẫn tải từ repo, không nhúng. Chính thức 4.2.2.0.
 
 ---
 
