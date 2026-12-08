@@ -6,7 +6,7 @@
 
 [简体中文](README.md)　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　**English**　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)　·　by **Xi/ElioXBlaze**　·　QQ group **1134860332**
 
-**Current version 4.2.1.0** · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · single-file userscript
+**Current version 4.2.1.1** · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · single-file userscript
 
 </div>
 
@@ -149,9 +149,9 @@ Metadata: `@run-at document-start`, 11 `@match` patterns (search / messages / sp
 > **Auto-update is on**: stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to — the two channels never cross-update.
 > **Want to help test?** Testers install from the preview link below (the stable URL receives released builds only):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Current stable build **4.2.1.0**. Version rule: `X.Y.Z.0` = stable, `X.Y.Z.N` = beta N.
+> Current stable build **4.2.1.1**. Version rule: `X.Y.Z.0` = stable, `X.Y.Z.N` = beta N.
 > Report issues in QQ group **1134860332** with a screenshot + self-check output. Stable builds ship only on the main URL.
-> This build: Iris's moonlit wallpaper joins home & search (search default), visible at the top of the README; assets served from the repo cache, never embedded. Stable 4.2.1.0.
+> This build: the moonlit wallpaper is upgraded to high resolution (main 2496×1664 / thumbnail 1248×832) and the asset-cache tag is refreshed so the script actually loads it; still repo-served, never embedded. Stable 4.2.1.1.
 
 
 ---
@@ -254,6 +254,7 @@ The hard parts came from differences across browsers and userscript managers:
 Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x covered settings integration, languages, touch and on-device structural fixes; 4.0 unified everything into a single file. Highlights:
 
 - **4.1.5** — **IP location**: the `__BP_IP__` module bridges the host's official IP-location info and its display toggle, with a dedicated `ip` settings card under Content governance and 11-language texts; playback-rate protection against fighting the player's native rate (`__IBILI_NATIVE_RATE__` 1.5-second truth window, native wins); danmaku toggle self-heals (previous-state record + retry on failure).
+- **4.2.1.1** — **High-res moonlit art / stable**: both wallpaper assets replaced with the rights holder's new uploads at the original `.jpg` paths (2496×1664 / 1248×832). Because the CDN refuses to purge an existing tag, a fresh `v4.2.1.1-assets` tag is used so the wallpaper shown inside the script updates too. No base64 in the script; no feature changes.
 - **4.2.1.0** — **Moonlit wallpaper / stable**: Iris's moonlit-water artwork joins the built-in wallpaper list for home & search and becomes the **search page default**; the project README shows it up front. Artwork is served from `assets/scenes/` via the repo cache — no base64 embedded in the script. No feature changes.
 - **4.2.0.0** — **New artwork / stable**: both transparent cut-outs (crossed arms, surprised) redrawn to the new design, filenames unchanged; mascot copy synced across all 11 READMEs and the character profile; fixed the leftover `Study Mode` → `Focus Mode` English menu label; asset root pinned to the `v4.2.0.0-assets` tag to bypass stale CDN cache. No feature changes.
 - **4.1.10.0** — **Gamma complete / stable**: 764 units reduced to A 5 · D 759, B/C cleared; far lower idle cost (self-feeding loop cut, sweep slowed, `--ib-vh` writes −77%), no unstyled flash on page switches, real-scroll long tasks passing at all three card counts; Focus mode in 11 languages with its Dock button, card-scan ceiling removed, three-level settings rebuilt, IP location in three places. main and preview ship together, zero feature regressions (15 suites, 996 PASS).
