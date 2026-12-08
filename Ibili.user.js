@@ -222,7 +222,7 @@
   /* 4.1.9.0 · 虚拟形象定名 Iris。除英语外，各语一律按中文「艾尔丽丝」发音音译；
      第一次介绍时在音译名后标（Iris）。此表供角色预设、菜单描述与打包层角色列表共用。 */
   window.IB_IRIS_NAMES = {"zh-CN":"艾尔丽丝","zh-HK":"艾爾麗絲","zh-TW":"艾爾麗絲","en":"Iris","ja":"アイルリース","ko":"아이얼리스","es":"Aierlisi","th":"ไอเออร์ลิส","vi":"Aierlisi","id":"Aierlisi","ru":"Айэрлис"};
-var IB_ASSET_ROOT = "https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@v4.2.0.0/assets", IB_MEDIA = {}; /* 静态素材根地址 */
+var IB_ASSET_ROOT = "https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@v4.2.0.0-assets/assets", IB_MEDIA = {}; /* 静态素材根地址 */
 IB_MEDIA["/iris/iris-cross.png"] = IB_ASSET_ROOT + "/iris/iris-cross.png";
 IB_MEDIA["/iris/iris-surprise.png"] = IB_ASSET_ROOT + "/iris/iris-surprise.png";
 IB_MEDIA["/scenes/ib-scene-gala-thumbnail.jpg"] = IB_ASSET_ROOT + "/scenes/ib-scene-gala-thumbnail.jpg";
