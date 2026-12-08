@@ -6,7 +6,7 @@
 
 [简体中文](README.md)　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　**English**　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)　·　by **Xi/ElioXBlaze**　·　QQ group **1134860332**
 
-**Current version 4.1.10.0** · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · single-file userscript
+**Current version 4.2.0.0** · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · single-file userscript
 
 </div>
 
@@ -14,24 +14,12 @@
 
 She is not a sticker. She is the small, stubborn gentleness this project was built to protect.
 
-Silver-white hair past her knees, two thin braids at her temples, elven ears peeking through, and a pale-blue hairpin so tiny you almost miss it — it is always there. A white sailor collar, a light-blue pleated skirt, round ice-blue eyes, and a gaze that rests on the tip of your shoes instead of your face.
+A smoky-silver low ponytail falls over her shoulder, ashen at the roots, melting from gold into crimson at the tips; short strands frame her cheeks, and small pointed ears sit close to her hair. Her human eyes are mismatched round ones — left ice-blue, right warm gold — and only for an instant, when her ability stirs, does the right pupil narrow to a slit. A white short-sleeved sailor top, a light-blue pleated skirt, over-knee socks, buckled shoes, and that pale-blue hairpin, almost too small to see, always there.
 
-She is the child of a dragon mother and an elven father — the one between two kinds. The blood on her mother's side wants to rush toward a crowd; the blood on her father's side tucks its fingers back into a sleeve. Both live in her, and neither has won. The dragon shows nowhere: no horns, no tail, no scales, no wings, no change to her hair or eyes; the pointed ears, silver-white hair and pale ice-blue eyes are her father's, and both model sheets are untouched. In a human world she is filed under "demi-human", and that row is treated as a curse — an ill omen, a bringer of sickness, someone to walk around rather than toward. It was not her own kind who pushed her out; it was the whole human world that moved her one step to the side. Crowds frighten her, most likely because she grew up under exactly that kind of look. Praise makes her turn away with "I—I didn't!", and a very small thank-you follows a moment later.
-
-She has all the small human flaws: shy, awkward, quick to hide, quick to fall apart, fingers slipping into her sleeves when she is looked at. And she has the best of human qualities too — gentleness, kindness, refusing to take her goodwill back even while she is frightened; a very young courage, the willingness to try once more when everything is against her, and a quiet, unshowy hope. No prophecy, no grand design to become someone: she simply carries those human things with her, every one of them.
-
-That is why she is there when you want to be left alone: on the Focus mode placeholder, and for a moment above the search bar. Her full profile is in [艾尔丽丝.md](艾尔丽丝.md).
+Her mother is a dragon, her father an elf. The dragon half lives in the gold-to-crimson tips, the warm gold of her right eye, the slight roundness of her shoulders; the elf half gives her a slender waist, short pointed ears and ashen roots — neither has won. On our side of the world she belongs to a school-day spin-off: a corridor, the row by the window, the lamp still on after class, one panel where she glances up and looks back down at her book. She carries every small human flaw — shy, awkward, quick to hide, quick to break — and every best part too: gentleness, kindness, a naive courage, the stubbornness to try once more. That is why she appears when you want to be left alone: the focus-mode placeholder, the moment the search bar lights up. Full profile: [艾尔丽丝.md](艾尔丽丝.md).
 
 > © ElioXBlaze (晞 / Xi). The character's written setting, model sheets and all artwork belong to the author; no reposting, adaptation or derivative works without written permission. See [版权声明.md](版权声明.md).
 > The single authoritative source for her setting, model sheets and licensing: [Iris](https://github.com/ElioXBlaze/Iris-Aierlisi) (proprietary · all rights reserved). Ibili's use of her likeness rests on the author's written in-house permission and is limited to rendering inside this project's UI.
-
-
-Desktop Bilibili on the web has every feature and a real keyboard. The mobile app has gestures that feel right and an interface that looks right. **Ibili joins the two** — it keeps the whole web feature set, then gives it a modern interface and app-grade touch gestures.
-
-Version 4.0 moved everything into a single file: the interface, playback enhancements and unified settings now ship together. One file, one install, and a language picker the first time you open it.
-
----
-
 ## Decide in 30 seconds
 
 | | | |
@@ -50,7 +38,7 @@ Settings are not a floating panel — they **live inside the site's own settings
 
 **Focus mode** — One name across all 11 languages. The right Dock gains a native-cloned circular button (between Dark mode and Settings) with visibility, order, hover, tooltip, edit-mode frame and jump-to-settings all inherited. Cards hide immediately on enable, with one-way decisions that never flash back; the placeholder uses a neutral "Cleared away · stay focused", and both the wording and the illustration are customizable in settings. Zones + uploaders are blocked by a 15-zone factory list.
 
-**Iris** — Our mascot: a dragon–elf hybrid, filed as "demi-human" and treated as a curse in a human world. Original model sheets and transparent artwork live in `assets/iris/`, pickable from a thumbnail grid; English says Iris, the other ten languages transliterate from Chinese and mark (Iris) on first mention. Her setting, model sheets and licensing have a single authority: the standalone [Iris repository](https://github.com/ElioXBlaze/Iris-Aierlisi) (proprietary · all rights reserved) — no reposting, adaptation or derivative works without written permission. Full profile in [艾尔丽丝.md](艾尔丽丝.md).
+**Iris** — Our mascot: a dragon-mother / elf-father daughter with a low ponytail melting gold into crimson and mismatched round eyes, left ice-blue and right warm gold. Model sheets and transparent cut-outs live in `assets/iris/`; English writes Iris, every other language transliterates from Chinese and marks (Iris) on first mention. The [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) repository is the sole authority for setting, sheets and licensing.
 
 **Settings & UI** — Settings rebuilt into three levels: 6 top-level groups, 30 second-level entries each owning one block, third-level cards with one consistent line-icon set. "Interface language" is its own entry instead of sharing the membership page; setting search now runs on Enter or the magnifier, not on every keystroke. The classic layout, the top-bar switcher and a leftover third-party "About & License" page are gone for good; Ibili's own About (logo, engineering menu, support QR, project home, Bilibili space, group number) stays intact. In edit mode every button is frameable and jumps to its own settings page.
 
@@ -156,9 +144,9 @@ Metadata: `@run-at document-start`, 11 `@match` patterns (search / messages / sp
 > **Auto-update is on**: stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to — the two channels never cross-update.
 > **Want to help test?** Testers install from the preview link below (the stable URL receives released builds only):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Current stable build **4.1.10.0**. Version rule: `X.Y.Z.0` = stable, `X.Y.Z.N` = beta N.
+> Current stable build **4.2.0.0**. Version rule: `X.Y.Z.0` = stable, `X.Y.Z.N` = beta N.
 > Report issues in QQ group **1134860332** with a screenshot + self-check output. Stable builds ship only on the main URL.
-> This build: our mascot is officially named Iris and transliterated from Chinese in every other language; a [character profile](艾尔丽丝.md) and [copyright notice](版权声明.md) are added, and redundant docs are gone. Stable 4.1.10.0. Gamma project complete: lower idle cost, focus-mode i18n and card-scan fixes, no feature changes.
+> This build: new Iris cut-outs, 11-language copy and profile synced, English focus menu label fixed, assets pinned to the version tag. Stable 4.2.0.0.
 
 
 ---
@@ -261,6 +249,7 @@ The hard parts came from differences across browsers and userscript managers:
 Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x covered settings integration, languages, touch and on-device structural fixes; 4.0 unified everything into a single file. Highlights:
 
 - **4.1.5** — **IP location**: the `__BP_IP__` module bridges the host's official IP-location info and its display toggle, with a dedicated `ip` settings card under Content governance and 11-language texts; playback-rate protection against fighting the player's native rate (`__IBILI_NATIVE_RATE__` 1.5-second truth window, native wins); danmaku toggle self-heals (previous-state record + retry on failure).
+- **4.2.0.0** — **New artwork / stable**: both transparent cut-outs (crossed arms, surprised) redrawn to the new design, filenames unchanged; mascot copy synced across all 11 READMEs and the character profile; fixed the leftover `Study Mode` → `Focus Mode` English menu label; asset root pinned to the `v4.2.0.0` tag to bypass stale CDN cache. No feature changes.
 - **4.1.10.0** — **Gamma complete / stable**: 764 units reduced to A 5 · D 759, B/C cleared; far lower idle cost (self-feeding loop cut, sweep slowed, `--ib-vh` writes −77%), no unstyled flash on page switches, real-scroll long tasks passing at all three card counts; Focus mode in 11 languages with its Dock button, card-scan ceiling removed, three-level settings rebuilt, IP location in three places. main and preview ship together, zero feature regressions (15 suites, 996 PASS).
 - **4.1.9.0** — **Iris named and protected**: assets folder renamed `assets/iris/`; ten languages transliterate from Chinese, marking (Iris) on first mention; a grand introduction in every README plus a [character profile](艾尔丽丝.md) and [copyright notice](版权声明.md). The standalone [Iris repository](https://github.com/ElioXBlaze/Iris-Aierlisi) holds her setting, model sheets and licensing under a proprietary all-rights-reserved license — the code's GPL-3.0 does not extend to her. Redundant docs cleaned up.
 - **4.1.8.0** — **Focus mode and two channels**: one name across all languages, rebuilt with a native Dock button, instant hiding, one-way no-flash-back decisions and customizable wording/artwork; four-segment `X.Y.Z.N` versions and separate main / preview releases landed, with tester onboarding and the QQ group in all 11 READMEs; a batch of real-device fixes for fullscreen, speed sync, misplaced card buttons and IP location.

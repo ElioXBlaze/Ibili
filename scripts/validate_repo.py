@@ -58,6 +58,11 @@ def read(path: str) -> str:
     return io.open(path, encoding="utf-8", errors="ignore").read()
 
 
+def check_study_mode_case(head: str) -> None:
+    # 4.2.0.0：大小写变体也必须拦住（旧护栏只查小写 Study mode）
+    if re.search(r"Study\s+Mode", head, re.IGNORECASE):
+        fail("脚本头部残留 Study Mode（大小写不敏感）")
+
 def version_parts(v: str):
     m = VERSION_RE.match(v or "")
     if not m:
@@ -90,6 +95,7 @@ def check_script(root: str) -> None:
     if "// @namespace    https://ibili.app/" not in head:
         fail("@namespace 被改动（会丢失用户数据）")
     m = re.search(r"// @version\s+(\S+)", head)
+    check_study_mode_case(head)
     beta = version_parts(m.group(1) if m else None)
     if beta is None:
         fail("@version 不符合 X.Y.Z.N 规范: %s" % (m.group(1) if m else "缺失"))

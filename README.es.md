@@ -8,7 +8,7 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Versión actual 4.1.10.0** · código GPL-3.0 · mascota © ElioXBlaze, prohibido republicar o crear derivados sin permiso por escrito · userscript de un solo archivo
+**Versión actual 4.2.0.0** · código GPL-3.0 · mascota © ElioXBlaze, prohibido republicar o crear derivados sin permiso por escrito · userscript de un solo archivo
 
 </div>
 
@@ -16,22 +16,12 @@
 
 No es una pegatina. Es la ternura pequeña y terca que este proyecto quiso cuidar desde el principio.
 
-Cabello blanco plateado hasta más allá de las rodillas, dos trenzas finas en las sienes, orejas puntiagudas asomando entre el pelo y una horquilla azul pálido tan pequeña que casi no se ve — pero siempre está. Cuello marinero blanco, falda plisada azul claro, ojos redondos color hielo y la mirada fija en la punta de tus zapatos, no en tu cara.
+Una coleta baja color plata ahumada cae sobre su hombro: raíz ceniza, puntas que se derriten del oro al carmesí. Mechones cortos junto al rostro, orejas puntiagudas pequeñas y pegadas al cabello. Sus ojos humanos son redondos y de distinto color — izquierdo azul hielo, derecho oro cálido — y solo un instante, al activar su habilidad, la pupila derecha se vuelve vertical. Blusa marinera blanca de manga corta, falda plisada azul claro, calcetines altos, zapatos con hebilla y esa horquilla azul pálido, casi invisible, siempre en su sitio.
 
-Es hija de una madre dragón y un padre elfo: la que queda entre dos linajes. La sangre de su madre quiere lanzarse hacia la gente; la del padre le mete los dedos de nuevo en la manga. Las dos viven en ella y ninguna ha vencido. Lo dragón no se ve por fuera: sin cuernos, sin cola, sin escamas, sin alas, sin cambiarle el pelo ni los ojos; las orejas puntiagudas, el cabello blanco plateado y los ojos azul hielo son de su padre, y las dos hojas de modelo siguen intactas. En un mundo humano la archivan bajo «semihumano», y ese casillero se trata como una maldición: mal agüero, portadora de enfermedad, alguien a quien conviene rodear. No la apartaron los suyos; fue el mundo humano entero el que la corrió un paso hacia el margen. Le asusta la gente, seguramente porque creció bajo esa mirada. Si la elogian, se gira con un «¡Q-que no!» y al rato añade un gracias casi inaudible.
-
-Tiene todos los defectos pequeños de los humanos: timidez, torpeza, esconderse enseguida, quebrarse enseguida, meter los dedos en las mangas cuando la miran. Y también lo mejor de los humanos: la dulzura, la bondad, no retirar su buena voluntad aunque ella misma tenga miedo; un coraje todavía joven, las ganas de intentarlo una vez más cuando todo está en contra, y una esperanza que no hace ruido. Ni profecía ni gran designio de llegar a ser alguien: simplemente lleva consigo esa textura humana, sin que le falte nada.
-
-Aparece cuando quieres que te dejen tranquilo: en la tarjeta del modo Enfoque y un instante sobre la barra de búsqueda. Su historia completa, en [艾尔丽丝.md](艾尔丽丝.md).
+Su madre es dragón, su padre elfo. La mitad dragón vive en las puntas oro-carmesí, el oro cálido del ojo derecho y la leve redondez de los hombros; la mitad elfa le da la cintura fina, las orejas cortas y la raíz ceniza. Ninguna venció. En nuestro mundo pertenece a un episodio escolar: un pasillo, la fila junto a la ventana, la lámpara aún encendida después de clase; levanta la vista un momento y vuelve al libro. Tiene todos los pequeños defectos humanos —timidez, torpeza, esconderse, quebrarse— y también lo mejor: ternura, bondad, un coraje inocente y la terquedad de intentarlo una vez más. Por eso aparece cuando quieres que te dejen tranquilo: la tarjeta del modo enfoque, el instante en que se ilumina la barra de búsqueda. Perfil completo: [艾尔丽丝.md](艾尔丽丝.md).
 
 > © ElioXBlaze (晞 / Xi). El texto del personaje, las hojas de modelo y todas las ilustraciones pertenecen al autor; prohibido reproducir, adaptar o crear obras derivadas sin permiso por escrito. [版权声明.md](版权声明.md)
 > Fuente única y oficial de su ficha, hojas de modelo y licencia: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (licencia propietaria · todos los derechos reservados). El uso de su imagen en Ibili se ampara en el permiso escrito de uso interno del autor y se limita a la interfaz de este proyecto.
-
-
-La versión web de Bilibili tiene todas las funciones y un teclado real; la app móvil tiene gestos fluidos y una interfaz bonita. **Ibili une ambos mundos** — no recorta ninguna capacidad de la web y añade una interfaz moderna con gestos táctiles de nivel app.
-
----
-
 ## Decide en 30 segundos
 
 | | | |
@@ -50,7 +40,7 @@ Los ajustes no abren una ventana flotante aparte: **viven dentro de la propia ve
 
 **Modo enfoque** — Un solo nombre en los 11 idiomas. El Dock derecho gana un botón circular clonado de los nativos (entre modo oscuro y Ajustes), con visibilidad, orden, hover, tooltip, marco del modo edición y salto a ajustes compartidos. Las tarjetas se ocultan al activarlo, con decisiones de una sola vía que nunca reaparecen; el marcador usa el texto neutro «Apartado · mantén el enfoque», y tanto el texto como la ilustración se personalizan en Ajustes. Bloqueo por zonas y por UP, con 15 zonas de fábrica.
 
-**Aierlisi（Iris）** — Nuestra mascota: híbrida de dragón y elfo, clasificada como «semi-humana» y tratada como encarnación de una maldición en el mundo humano. Las tres vistas originales y las ilustraciones transparentes viven en `assets/iris/`, elegibles desde una cuadrícula de miniaturas; en inglés se escribe Iris, los otros diez idiomas transliteran desde el chino y añaden (Iris) en la primera mención. Su ambientación, las tres vistas y la licencia tienen una única autoridad: el repositorio independiente [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (licencia propietaria · todos los derechos reservados) — sin permiso por escrito no se permite republicar, adaptar ni crear derivados. El perfil completo está en [艾尔丽丝.md](艾尔丽丝.md).
+**Aierlisi（Iris）** — Nuestra mascota: hija de madre dragón y padre elfo, con coleta baja que funde en oro y carmesí y ojos redondos de distinto color, azul hielo el izquierdo y oro cálido el derecho. Hojas de diseño y recortes transparentes en `assets/iris/`; en inglés Iris, en los demás idiomas transliteración del chino con（Iris）la primera vez. El repositorio [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) es la única autoridad para diseño, láminas y licencia.
 
 **Ajustes e interfaz** — Ajustes reorganizados en tres niveles: 6 grupos de primer nivel, 30 entradas de segundo nivel con un solo bloque cada una, tarjetas de tercer nivel con iconos lineales uniformes. «Idioma de la interfaz» es una entrada propia en lugar de compartir la página de membresía; la búsqueda solo se ejecuta al pulsar Enter o la lupa, ya no interrumpe en cada tecla. El diseño clásico, el conmutador de la barra superior y una página residual de «Acerca de y licencia» de terceros se eliminaron por completo; la página «Acerca de» propia de Ibili (logo, menú de ingeniería, código de apoyo, página del proyecto, espacio en B站, número de grupo) sigue intacta. En el modo edición cada botón se puede enmarcar y salta a su propia página de ajustes.
 
@@ -62,6 +52,7 @@ Y sigue estando todo lo demás: **41 niveles de velocidad** (0,0312×–32×, un
 
 ### Las tres versiones estables más recientes
 
+- **4.2.0.0** — **Nuevo arte / estable**: ambos recortes transparentes redibujados con el nuevo diseño (rutas y nombres sin cambios), presentaciones y perfil sincronizados en 11 idiomas; corregida la etiqueta inglesa `Study Mode` → `Focus Mode`; raíz de recursos fijada al tag `v4.2.0.0` para esquivar la caché CDN. Sin cambios de funciones.
 - **4.1.10.0** — Proyecto Gamma concluido: mucho menos consumo en reposo, sin destello sin estilos al cambiar de página, modo enfoque en 11 idiomas con botón en el Dock, límite de escaneo de tarjetas eliminado, ajustes de tres niveles rehechos, ubicación IP en tres sitios. main y preview sincronizados, 996 pruebas sin fallos nuevos.
 - **4.1.9.0** — Aierlisi（Iris）nombrada y protegida: carpeta `assets/iris/`, transliteración en diez idiomas, [ficha del personaje](艾尔丽丝.md) y [aviso de copyright](版权声明.md) nuevos, imagen protegida por licencia propietaria en el [repositorio Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
 - **4.1.8.0** — Modo enfoque renombrado y rehecho (botón nativo en el Dock, ocultado instantáneo, texto e ilustración personalizables); versiones de cuatro segmentos y publicación separada main / preview, con guía para probadores y número de grupo en los 11 README.
@@ -132,9 +123,9 @@ Metadatos: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 permisos `GM
 > **Actualización automática independiente**: cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste, sin mezclar canales.
 > **¿Quieres probar las novedades?** Los testers instalan desde el enlace preview (el estable solo recibe versiones finales):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Versión estable actual: **4.1.10.0**. Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
+> Versión estable actual: **4.2.0.0**. Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
 > Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
-> Esta versión: nuestra mascota se llama oficialmente Aierlisi（Iris）, transliterada del chino en los demás idiomas; se añaden la [ficha del personaje](艾尔丽丝.md) y el [aviso de copyright](版权声明.md), y se retiran documentos redundantes. Estable 4.1.10.0. Proyecto Gamma concluido: menor coste en reposo, correcciones de i18n del modo enfoque y del límite de escaneo, sin cambios de funciones.
+> Esta versión: nuevos recortes de Iris, textos y perfil sincronizados en 11 idiomas, etiqueta del menú de enfoque corregida, recursos fijados al tag de versión. Estable 4.2.0.0.
 
 ---
 

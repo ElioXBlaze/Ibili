@@ -8,7 +8,7 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Phiên bản hiện tại 4.1.10.0** · mã nguồn GPL-3.0 · linh vật © ElioXBlaze, cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản · userscript một file
+**Phiên bản hiện tại 4.2.0.0** · mã nguồn GPL-3.0 · linh vật © ElioXBlaze, cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản · userscript một file
 
 </div>
 
@@ -16,22 +16,12 @@
 
 Cô không phải một miếng dán. Cô là sự dịu dàng nhỏ bé mà bướng bỉnh ở lại cùng dự án này từ đầu.
 
-Mái tóc bạc trắng dài quá đầu gối, hai bím tóc mảnh ở thái dương, đôi tai nhọn nhô ra giữa tóc và chiếc kẹp xanh nhạt bé đến mức dễ bỏ sót — nhưng nó luôn ở đó. Cổ áo thủy thủ trắng, chân váy xếp ly xanh nhạt, mắt tròn màu băng và ánh nhìn đặt vào mũi giày hơn là vào mặt bạn.
+Tóc đuôi ngựa thấp màu bạc khói phủ vai, chân tóc tro, đuôi tan từ vàng sang đỏ thắm. Vài lọn ngắn ôm má, tai nhọn ngắn ép sát tóc. Mắt người tròn nhưng khác màu — trái xanh băng, phải vàng ấm — và chỉ trong khoảnh khắc dùng năng lực, con ngươi bên phải mới hẹp thành đường dọc. Áo cổ thủy thủ tay ngắn màu trắng, chân váy xếp ly xanh nhạt, tất cao, giày có khóa và chiếc kẹp xanh nhạt bé đến mức khó thấy, nhưng luôn ở đó.
 
-Cô là con của một người mẹ rồng và một người cha elf — người đứng giữa hai giống loài. Dòng máu bên mẹ muốn lao vào đám đông, dòng máu bên cha lại giấu ngón tay vào ống tay áo; cả hai cùng lớn lên trong cô và chẳng bên nào thắng bên nào. Dòng máu rồng không lộ ra ngoài: không sừng, không đuôi, không vảy, không cánh, cũng chẳng đổi màu tóc hay màu mắt; tai nhọn, mái tóc bạc trắng và mắt xanh băng nhạt là của cha, và hai bản vẽ ba góc vẫn nguyên một nét. Trong thế giới loài người, cô bị xếp vào ô 「á nhân」, và ô ấy bị đối xử như hiện thân của lời nguyền: điềm xấu, mang bệnh tật, nên tránh hơn là lại gần. Không phải đồng tộc đẩy cô đi; chính thế giới loài người đã lùi cô sang một bên. Cô sợ đám đông, hẳn vì đã lớn lên dưới kiểu ánh mắt ấy. Được khen thì quay mặt đi «Kh-không có đâu», rồi một lúc sau thêm một câu cảm ơn rất nhỏ.
-
-Cô có đủ những khuyết điểm nhỏ của con người: nhát, vụng, dễ trốn, dễ gãy, và khi bị nhìn thì giấu ngón tay vào ống tay áo. Nhưng phần tốt nhất của con người cũng có đủ ở cô — dịu dàng, tử tế, dù chính mình cũng sợ vẫn không chịu rút lại thiện ý; một lòng dũng cảm còn non, sự muốn thử thêm một lần khi chẳng còn đường, và một niềm hy vọng không gây ồn. Chẳng có lời sấm, chẳng có bản thiết kế lớn để trở thành ai đó: cô chỉ mang theo cái chất người ấy, không sót một chút.
-
-Cô xuất hiện khi bạn muốn được yên: trên thẻ của chế độ Tập trung và trong khoảnh khắc ô tìm kiếm được focus. Toàn bộ hồ sơ ở [艾尔丽丝.md](艾尔丽丝.md).
+Mẹ là rồng, cha là elf. Nửa rồng nằm ở đuôi tóc vàng-đỏ, sắc vàng ấm của mắt phải và độ tròn rất nhẹ ở vai; nửa elf cho eo mảnh, tai nhọn ngắn và chân tóc bạc khói. Không bên nào thắng. Ở thế giới của chúng tôi cô thuộc một trang ngoại truyện đời thường ở trường: hành lang, dãy ghế cạnh cửa sổ, ngọn đèn chưa tắt sau giờ học; ngước lên một chút rồi lại cúi vào sách. Cô có mọi khuyết điểm nhỏ của con người — nhát, vụng, hay trốn, dễ gãy — và cũng có mọi phần tốt nhất: dịu dàng, lương thiện, can đảm ngây thơ và sự bướng bỉnh thử lại lần nữa. Vì thế cô xuất hiện khi bạn muốn được yên: thẻ giữ chỗ của chế độ tập trung, khoảnh khắc ô tìm kiếm sáng lên. Hồ sơ đầy đủ: [艾尔丽丝.md](艾尔丽丝.md).
 
 > © ElioXBlaze（晞 / Xi）· Toàn bộ thiết lập, bản vẽ ba góc và minh họa thuộc về tác giả; cấm đăng lại, cải biên, sáng tác phái sinh khi chưa có cho phép bằng văn bản. [版权声明.md](版权声明.md)
 > Nguồn chính thức duy nhất cho hồ sơ, bản vẽ ba góc và điều khoản cấp phép: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (giấy phép độc quyền · bảo lưu mọi quyền). Việc Ibili dùng hình ảnh của cô dựa trên sự cho phép bằng văn bản của chủ sở hữu và chỉ giới hạn trong giao diện của dự án này.
-
-
-Bilibili bản web đầy đủ tính năng và dùng được bàn phím; app di động có cử chỉ mượt và giao diện đẹp. **Ibili nối hai đầu lại** — không cắt bỏ năng lực nào của bản web, rồi khoác lên một giao diện hiện đại cùng cử chỉ chạm cấp app.
-
----
-
 ## Quyết định trong 30 giây
 
 | | | |
@@ -50,7 +40,7 @@ Cài đặt không mở cửa sổ nổi riêng mà **nằm ngay trong cửa s�
 
 **Chế độ tập trung** — Một tên gọi trên cả 11 ngôn ngữ. Dock bên phải có thêm nút tròn nhân bản từ nút gốc (nằm giữa chế độ tối và Cài đặt), dùng chung hiển thị/ẩn, thứ tự, hover, tooltip, khung xanh chế độ chỉnh sửa và nhảy tới trang cài đặt. Bật là ẩn ngay, quyết định một chiều không hiện lại; thẻ thay dùng câu trung tính «Đã cất đi · giữ tập trung», cả câu lẫn ảnh minh họa đều tùy biến trong Cài đặt. Chặn theo chuyên mục và UP, 15 chuyên mục mặc định.
 
-**Aierlisi（Iris）** — Linh vật của chúng ta: con lai rồng và elf, bị xếp vào «Á nhân» và xem như hiện thân của lời nguyền trong thế giới loài người. Ba mặt thiết kế và ảnh trong suốt gốc nằm trong `assets/iris/`, chọn được từ lưới ảnh thu nhỏ; tiếng Anh viết Iris, mười ngôn ngữ còn lại phiên âm theo tiếng Trung và thêm（Iris）ở lần giới thiệu đầu. Thiết lập, ba mặt và cấp phép có một nguồn duy nhất: kho riêng [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (giấy phép độc quyền · bảo lưu mọi quyền) — không đăng lại, cải biên hay sáng tác phái sinh khi chưa có cho phép bằng văn bản. Hồ sơ đầy đủ ở [艾尔丽丝.md](艾尔丽丝.md).
+**Aierlisi（Iris）** — Linh vật của chúng ta: con gái của mẹ rồng và cha elf, đuôi tóc thấp tan từ vàng sang đỏ, mắt tròn khác màu, trái xanh băng và phải vàng ấm. Ảnh ba góc và ảnh cắt trong suốt nằm trong `assets/iris/`; tiếng Anh viết Iris, các ngôn ngữ khác phiên âm từ tiếng Trung và thêm（Iris）ở lần giới thiệu đầu. [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) là nguồn duy nhất cho thiết kế, ảnh và cấp phép.
 
 **Cài đặt & giao diện** — Cài đặt xếp lại ba cấp: cấp một 6 nhóm, cấp hai 30 mục mỗi mục chỉ một khối, cấp ba là thẻ với bộ icon nét thống nhất. «Ngôn ngữ giao diện» thành mục riêng, không còn chen trang hội viên; tìm kiếm chỉ chạy khi nhấn Enter hoặc kính lúp, không còn ngắt từng ký tự. Giao diện cổ điển, nút chuyển thanh trên cùng và trang «Giới thiệu & giấy phép» của bên thứ ba bị xóa cả trang; trang Giới thiệu của riêng Ibili (logo, menu kỹ thuật, mã ủng hộ, trang dự án, không gian B站, số nhóm) vẫn nguyên vẹn. Trong chế độ chỉnh sửa mọi nút đều có khung và nhảy đúng trang cài đặt.
 
@@ -62,6 +52,7 @@ Và vẫn còn đầy đủ: **41 mức tốc độ** (0,0312×–32×, một ng
 
 ### Ba bản chính thức gần nhất
 
+- **4.2.0.0** — **Ảnh mới / chính thức**: vẽ lại cả hai ảnh cắt trong suốt theo tạo hình mới (giữ nguyên đường dẫn và tên tệp), đồng bộ giới thiệu 11 ngôn ngữ và hồ sơ nhân vật; sửa nhãn tiếng Anh `Study Mode` → `Focus Mode`; gốc tài nguyên ghim vào tag `v4.2.0.0` để tránh cache ảnh cũ của CDN. Không đổi tính năng.
 - **4.1.10.0** — Kết thúc dự án Gamma: giảm mạnh tải khi rảnh, hết cửa sổ thiếu style khi chuyển trang, chế độ tập trung 11 ngôn ngữ cùng nút Dock, bỏ giới hạn quét thẻ, cài đặt ba cấp làm lại, địa điểm IP ở ba nơi. main và preview đồng bộ, 996 kiểm tra không FAIL mới.
 - **4.1.9.0** — Đặt tên và bảo vệ Aierlisi（Iris）: đổi thư mục `assets/iris/`, phiên âm mười ngôn ngữ, thêm [hồ sơ nhân vật](艾尔丽丝.md) và [thông báo bản quyền](版权声明.md), bảo vệ hình ảnh bằng giấy phép độc quyền tại [kho Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
 - **4.1.8.0** — Đặt tên và làm lại chế độ tập trung (nút Dock gốc, ẩn tức thì, tùy biến câu chữ và ảnh), số phiên bản bốn đoạn và phát riêng main / preview, thêm hướng dẫn người thử nghiệm và số nhóm vào README 11 ngôn ngữ.
@@ -132,9 +123,9 @@ Siêu dữ liệu: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 quy�
 > **Tự cập nhật riêng biệt**: mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký, hai kênh không lẫn nhau.
 > **Muốn thử nghiệm?** Người thử nghiệm cài từ liên kết preview bên dưới (URL ổn định chỉ nhận bản chính thức):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Bản ổn định hiện tại **4.1.10.0**. Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
+> Bản ổn định hiện tại **4.2.0.0**. Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
 > Báo lỗi trong nhóm QQ **1134860332** kèm ảnh chụp và kết quả tự kiểm tra.
-> Bản này: linh vật mang tên Aierlisi（Iris）, các ngôn ngữ khác phiên âm theo tiếng Trung; thêm [hồ sơ nhân vật](艾尔丽丝.md) và [thông báo bản quyền](版权声明.md), dọn tài liệu thừa. Bản ổn định 4.1.10.0. Kết thúc dự án Gamma: giảm tải khi rảnh, sửa đa ngôn ngữ chế độ tập trung và giới hạn quét thẻ, không đổi tính năng.
+> Bản này: ảnh cắt mới của Aierlisi, đồng bộ 11 ngôn ngữ và hồ sơ, sửa nhãn menu tiếng Anh, tài nguyên ghim vào tag phiên bản. Chính thức 4.2.0.0.
 
 ---
 

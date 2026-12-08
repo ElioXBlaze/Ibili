@@ -8,7 +8,7 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Versi saat ini 4.1.10.0** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
+**Versi saat ini 4.2.0.0** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
 
 </div>
 
@@ -16,22 +16,12 @@
 
 Ia bukan sekadar stiker. Ia adalah kelembutan kecil yang keras kepala untuk tetap tinggal di proyek ini sejak awal.
 
-Rambut putih perak melewati lutut, dua kepangan tipis di pelipis, telinga runcing menyembul dari sela rambut, dan jepit biru pucat yang kecil sampai hampir tak terlihat — tapi selalu ada. Kerah pelaut putih, rok lipit biru muda, mata bulat sewarnai es, dan pandangan yang jatuh ke ujung sepatumu, bukan ke wajahmu.
+Kuda poni rendah warna perak asap jatuh di bahu, akar abu-abu, ujungnya meleleh dari emas menjadi merah padam. Beberapa helai pendek menempel di pipi, telinga runcing pendek rapat ke rambut. Matanya bulat seperti manusia tapi beda warna — kiri biru es, kanan emas hangat — dan hanya sesaat saat kemampuan aktif pupil kanan menyempit menjadi garis vertikal. Atasan kerah pelaut lengan pendek putih, rok lipit biru muda, kaus kaki panjang, sepatu gesper, dan jepit biru pucat yang hampir tak terlihat, namun selalu ada.
 
-Ia anak dari ibu naga dan ayah elf — satu-satunya yang berada di antara dua kaum. Darah dari ibu ingin menerobos ke keramaian; darah dari ayah menyelipkan jari kembali ke lengan baju. Keduanya tumbuh di dalam dirinya, dan tak ada yang menang. Sisi naganya tak tampak di luar: tak ada tanduk, ekor, sisik, sayap, dan tak mengubah warna rambut atau mata; telinga runcing, rambut putih perak dan mata biru es pucat mengikuti ayahnya, dan kedua lembar model tetap tak tersentuh satu goresan pun. Di dunia manusia ia dimasukkan ke golongan 「demi-human」, dan golongan itu diperlakukan sebagai kutukan: pertanda buruk, pembawa penyakit, sebaiknya dihindari. Bukan kaumnya yang mendorongnya keluar; dunia manusialah yang menggesernya satu langkah ke pinggir. Ia takut keramaian, barangkali karena ia besar di bawah tatapan seperti itu. Bila dipuji, ia memalingkan muka dengan «B-bukan», lalu sejenak kemudian menambahkan terima kasih yang pelan sekali.
-
-Ia punya semua kekurangan kecil manusia: pemalu, canggung, cepat bersembunyi, cepat rapuh, dan menyelipkan jari ke dalam lengan baju saat diperhatikan. Tapi bagian terbaik manusia juga ada penuh padanya — kelembutan, kebaikan, tetap tidak menarik kembali niat baiknya meski ia sendiri takut; keberanian yang masih muda, kemauan mencoba sekali lagi saat tak ada jalan, dan harapan yang tidak berisik. Tak ada ramalan, tak ada rancangan besar untuk menjadi siapa-siapa: ia cuma membawa serta tekstur manusia itu, tanpa ada yang tertinggal.
-
-Ia hadir saat kamu ingin dibiarkan sendiri: di kartu mode Fokus dan sekejap di atas kolom cari. Kisah lengkapnya di [艾尔丽丝.md](艾尔丽丝.md).
+Ibunya naga, ayahnya elf. Separuh naga hidup di ujung rambut emas-merah, emas hangat di mata kanan, dan sedikit kebulatan bahu; separuh elf memberi pinggang ramping, telinga runcing pendek, dan akar rambut perak asap. Tak ada yang menang. Di dunia kami ia ada di halaman samping keseharian sekolah: koridor, deretan dekat jendela, lampu yang masih menyala sepulang sekolah; ia mengangkat mata sebentar lalu kembali ke buku. Ia punya semua kekurangan kecil manusia — pemalu, canggung, suka sembunyi, mudah patah — dan juga yang terbaik: kelembutan, kebaikan, keberanian polos, serta keras kepala untuk mencoba sekali lagi. Karena itu ia muncul saat kamu ingin dibiarkan sendiri: kartu pengganti mode fokus, saat bilah pencarian menyala. Profil lengkap: [艾尔丽丝.md](艾尔丽丝.md).
 
 > © ElioXBlaze（晞 / Xi）· Seluruh setting, lembar model, dan ilustrasi milik penulis; dilarang menyalin, mengadaptasi, atau membuat karya turunan tanpa izin tertulis. [版权声明.md](版权声明.md)
 > Satu-satunya sumber resmi untuk profil, lembar model, dan ketentuan lisensi: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (lisensi proprietari · semua hak dilindungi). Penggunaan wajahnya di Ibili berdasar izin tertulis pemakaian internal dari pemegang hak cipta dan terbatas pada tampilan UI proyek ini.
-
-
-Bilibili versi web punya fitur lengkap dan keyboard nyata; aplikasi seluler punya gestur mulus dan tampilan rapi. **Ibili menyatukan keduanya** — tidak memangkas kemampuan web sedikit pun, lalu menambahkan UI modern dan gestur sentuh setingkat aplikasi.
-
----
-
 ## Putuskan dalam 30 detik
 
 | | | |
@@ -50,7 +40,7 @@ Pengaturan bukan jendela mengambang terpisah: **hidup di dalam jendela pengatura
 
 **Mode fokus** — Satu nama di 11 bahasa. Dock kanan mendapat tombol bulat hasil klon tombol asli (di antara mode gelap dan Pengaturan), dengan visibilitas, urutan, hover, tooltip, bingkai mode edit dan lompat ke pengaturan yang semuanya ikut serta. Aktifkan langsung sembunyikan, keputusan satu arah tak pernah muncul lagi; kartu pengganti memakai kalimat netral «Sudah disingkirkan · tetap fokus», baik teks maupun ilustrasi bisa diganti di Pengaturan. Blokir per分区 dan UP, 15分区 bawaan.
 
-**Aierlisi（Iris）** — Maskot kami: perpaduan naga dan elf, digolongkan sebagai «demi-human» dan dianggap perwujudan kutukan di dunia manusia. Tiga tampilan desain asli dan ilustrasi transparan tersimpan di `assets/iris/`, bisa dipilih lewat grid thumbnail; bahasa Inggris menulis Iris, sepuluh bahasa lain mengalihaksara dari Tionghoa dan menyertakan（Iris）pada perkenalan pertama. Satu-satunya rujukan resmi untuk设定, tiga tampilan dan lisensi adalah repositori terpisah [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (lisensi proprietari · seluruh hak dilindungi) — tanpa izin tertulis dilarang memuat ulang, mengubah atau membuat turunan. Profil lengkap di [艾尔丽丝.md](艾尔丽丝.md).
+**Aierlisi（Iris）** — Maskot kami: putri dari ibu naga dan ayah elf, kuda poni rendah yang ujungnya meleleh dari emas ke merah, mata bulat beda warna, kiri biru es dan kanan emas hangat. Lembar model dan potongan transparan ada di `assets/iris/`; bahasa Inggris menulis Iris, bahasa lain mengalihaksara dari Mandarin dengan（Iris）pada perkenalan pertama. [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) adalah satu-satunya rujukan untuk desain, lembar gambar, dan lisensi.
 
 **Pengaturan & UI** — Pengaturan disusun ulang tiga tingkat: 6 grup tingkat satu, 30 entri tingkat dua yang masing-masing cuma satu blok, kartu tingkat tiga dengan ikon garis seragam. «Bahasa antarmuka» jadi entri sendiri, tak lagi berbagi halaman keanggotaan; pencarian baru jalan saat Enter atau ikon kaca pembesar ditekan, tak lagi memotong setiap ketikan. UI klasik, tombol pengalih bilah atas dan sisa halaman «Tentang & Lisensi» pihak ketiga dihapus seluruh halamannya; halaman Tentang milik Ibili sendiri (logo, menu rekayasa, kode dukungan, beranda proyek, ruang B站, nomor grup) tetap utuh. Di mode edit setiap tombol punya bingkai dan melompat ke halaman pengaturannya.
 
@@ -62,6 +52,7 @@ Dan semua ini tetap ada: **41 tingkat kecepatan** (0,0312×–32×, satu sumber 
 
 ### Tiga rilis stabil terakhir
 
+- **4.2.0.0** — **Karya baru / stabil**: kedua potongan transparan digambar ulang sesuai desain baru (path dan nama berkas tetap), teks dan profil disinkronkan dalam 11 bahasa; label menu Inggris `Study Mode` → `Focus Mode` diperbaiki; root aset dikunci ke tag `v4.2.0.0` untuk menghindari cache CDN lama. Tanpa perubahan fitur.
 - **4.1.10.0** — Proyek Gamma selesai: beban idle jauh turun, tak ada jendela tanpa style saat pindah halaman, mode fokus 11 bahasa beserta tombol Dock, batas pemindaian kartu dihapus, pengaturan tiga tingkat disusun ulang, lokasi IP di tiga tempat. main dan preview selaras, 996 uji tanpa FAIL baru.
 - **4.1.9.0** — Aierlisi（Iris）dinamai dan dilindungi: folder jadi `assets/iris/`, sepuluh bahasa dialihaksarakan, [profil karakter](艾尔丽丝.md) dan [pemberitahuan hak cipta](版权声明.md) ditambahkan, gambar dilindungi lisensi proprietari di [repositori Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
 - **4.1.8.0** — Mode fokus dinamai dan dibangun ulang (tombol Dock asli, sembunyi seketika, teks dan ilustrasi khusus), nomor versi empat segmen dan rilis terpisah main / preview, panduan penguji serta nomor grup masuk ke README 11 bahasa.
@@ -132,9 +123,9 @@ Metadata: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 izin `GM_*`; 
 > **Pembaruan otomatis terpisah**: setiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan, tidak tercampur.
 > **Ingin ikut uji coba?** Penguji pasang dari tautan preview di bawah (URL stabil hanya menerima versi final):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Rilis stabil saat ini **4.1.10.0**. Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
+> Rilis stabil saat ini **4.2.0.0**. Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
 > Laporkan masalah ke grup QQ **1134860332** dengan tangkapan layar dan hasil self-check.
-> Rilis ini: maskot bernama Aierlisi（Iris）, bahasa lain mengalihaksara dari lafal Tionghoa; [profil karakter](艾尔丽丝.md) dan [pemberitahuan hak cipta](版权声明.md) ditambahkan, dokumen berlebih dibersihkan. Stabil 4.1.10.0. Proyek Gamma selesai: beban idle lebih rendah, perbaikan i18n mode fokus dan batas pemindaian kartu, tanpa perubahan fitur.
+> Rilis ini: potongan baru Aierlisi, sinkronisasi 11 bahasa dan profil, perbaikan label menu Inggris, aset dikunci ke tag versi. Stabil 4.2.0.0.
 
 ---
 
