@@ -1,4 +1,4 @@
-/* Ibili 4.1.7 · src/bridge.js
+/* Ibili 4.2.2.0 · src/bridge.js
  * ISOLATED world：window.postMessage <-> chrome.* 的唯一转发点。
  * MAIN world 没有任何 chrome API，所有扩展能力都必须经过这里。
  */

@@ -1,6 +1,6 @@
-# Ibili 4.1.7 · Chromium MV3 扩展壳
+# Ibili 4.2.2.0 · Chromium MV3 扩展壳
 
-这是从正式 4.1.7 单文件用户脚本（8.86 MB / 26,619 行 / 59 个顶层 IIFE）拆出来的**可加载扩展框架**。
+这是从正式 4.2.2.0 单文件用户脚本（8.86 MB / 26,619 行 / 59 个顶层 IIFE）拆出来的**可加载扩展框架**。
 主脚本本体没有被重写，只做了 3 处必要手术，其余按原顺序切片。
 
 ## 目录
@@ -11,12 +11,12 @@ src/00-gm-shim.js             MAIN world：GM_* + unsafeWindow + __IB_GET_EXT_UR
 src/01-config.js              素材与版本配置（原 220-276 行，assetRoot 改为可注入）
 src/02-prelude.js             启动迁移与字段兼容（原 72-219 行）
 src/core/ibili.core.js        主体，单文件（与油猴版执行顺序完全等价）
-src/01-config.js              20 张壁纸/角色图内嵌 data URI + 素材别名解析
+src/01-config.js              24 张壁纸/角色图内嵌 data URI + 素材别名解析
 src/bridge.js                 ISOLATED world：postMessage <-> chrome.* 唯一转发点
 service-worker.js             菜单 / 下载 / 跨站兜底 / 导出导入 / 恢复出厂
 options.html · options.js · options.css   工程菜单与数据入口
 icons/16|32|48|128.png        从 @icon base64 解出
-（20 张原始素材与下载校验记录为开发留档，已内嵌进 `src/01-config.js`，不随商店包分发）
+（24 张原始素材与下载校验记录为开发留档，已内嵌进 `src/01-config.js`，不随商店包分发）
 _locales/<11 语>/messages.json   manifest 的 __MSG_ 文案（与脚本版 @description 逐字一致）
 build-info.json                切分与改动记录
 PRIVACY.md                     提交商店用的隐私说明
@@ -36,9 +36,9 @@ PRIVACY.md                     提交商店用的隐私说明
 |---|---|---|---|
 | webpack runtime ×2 | `new Function("return this")()` | `(function(){return globalThis})()` | MV3 默认 CSP 无 `unsafe-eval` |
 | `Fme()` | `import(qr.runtime.getURL(e))` | **保持原样** | 脚本自带 `installIbBridge` 把该路径映射到内嵌 `__IB_FLV_SOURCE__` 的 Blob URL，真实 flv.js 已内嵌 |
-| 素材根 | 硬编码 CDN | 20 张图内嵌为 `data:image/*;base64` | 零远程、零 CSP 风险、零注入时序竞态 |
+| 素材根 | 硬编码 CDN | 24 张图内嵌为 `data:image/*;base64` | 零远程、零 CSP 风险、零注入时序竞态 |
 | manifest 文案 | 硬编码 name / description | `__MSG_extensionName__` / `__MSG_extensionDescription__` + `default_locale: zh_CN` + 11 份 `_locales/` | Partner Center 从包里读出 11 种商店语言 |
-| 随机风景 | `picsum.photos` | 从随包 8 张场景图随机取一张 | 保持「每次随机」语义 |
+| 随机风景 | `picsum.photos` | 从随包 9 张场景图随机取一张 | 保持「每次随机」语义 |
 | 贡献者图 | `contrib.rocks` | 内嵌 `contributors.svg` | 零远程 |
 
 `installIbBridge(globalThis, __IB_ASSETS__, __IB_FLV_SOURCE__)` 会在 document-start 设置
@@ -65,7 +65,7 @@ PRIVACY.md                     提交商店用的隐私说明
 - **远程素材**：已全部本地化。`manifest.host_permissions` 只剩 B 站相关域名；
   `cdn.jsdelivr.net`、`picsum.photos`、`contrib.rocks` 三条外链已从代码中移除。
 - **GM 存储**：同步 API 只能落到 `localStorage` 的 `ib:gm:` 命名空间；导出/导入会连同页面 `ib:*` 键一起收。
-- **包体积**：20 张原图共约 12 MB，base64 后 `src/01-config.js` 约 18 MB，zip 约 9 MB（高度可压缩）。
+- **包体积**：24 张原图共约 12 MB，base64 后 `src/01-config.js` 约 18 MB，zip 约 9 MB（高度可压缩）。
 - **许可证**：主脚本头为 `GPL-3.0-or-later`，与商店提交材料保持一致。
 
 ## 商店提交要点
@@ -87,10 +87,15 @@ PRIVACY.md                     提交商店用的隐私说明
 逐项应答见本分支 `EXTENSION_SUBMISSION.md`。
 
 
-## 4.1.7 相对上一版扩展包的变化
+## 4.2.2.0 相对 4.1.7 扩展包的变化
 
-- core 换为正式 4.1.7：语言选择弹窗 4 处 `textContent` 同值免写；卡片操作盒新增 `needOrder` 顺序预判（26 行），稳态下不再无条件 `appendChild`，切断「1.1 s 定时扫描 + MutationObserver 回写」自激链。
-- 版本号全包升至 4.1.7（manifest 必须递增，上一版已上传 Partner Center）；`sig` 布局缓存键同步升级，旧缓存自然失效一次。
-- 11 语 `_locales/*/messages.json` 的短描述同步正式 4.1.7 的 12 行性能兼容口径。
+- **24 张素材随包内嵌**：取自 `v4.2.2.0-assets` 的 `assets/`，24 张与 4.1.7 包逐字节一致，新增 2 张 Iris 角色图 + 2 张月夜场景图（含缩略图）。
+- 新增 `IB_IRIS_NAMES` 11 语命名表与 45 行 `document-start` 顶栏遮罩 IIFE。
+- 重放 2 行发布态补丁：`picsum` → `__IB_RANDOM_SCENE__`、GitHub 版本检查停用；`contrib.rocks` → 包内 getURL。
+- 随包附 4 份权利文本（LICENSE / 版权声明.md / 艾尔丽丝.md / assets-iris-版权.txt）。
+
+- core 换为正式 4.2.2.0 主脚本（L332 起），跨 4.1.8.0 / 4.1.9.0 / 4.1.10.0 / 4.2.0.0 / 4.2.1.0 全量带入，单文件保持执行等价。
+- 版本号全包升至 4.2.2.0（manifest 必须递增）；`sig` 布局缓存键同步升级，旧缓存自然失效一次。
+- 11 语 `_locales/*/messages.json` 改为扩展版口径短描述（素材随包内嵌、设置只存本机），逐语 ≤132。
 - 重放 2 行发布态补丁：`picsum.photos` → 随包随机场景图、`api.github.com` 版本检查停用、`contrib.rocks` → 包内 `contributors.svg`。
-- 权限、主机权限、matches/excludes、图标、20 张内嵌素材、隐私口径均未变化。
+- 权限、主机权限、matches/excludes、图标、24 张内嵌素材、隐私口径均未变化。

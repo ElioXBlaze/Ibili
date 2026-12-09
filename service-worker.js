@@ -1,9 +1,9 @@
-/* Ibili 4.1.7 · MV3 Service Worker
+/* Ibili 4.2.2.0 · MV3 Service Worker
  * 只做：消息路由、右键菜单、下载、跨站兜底请求、全局设定导出/导入。
  * 业务写操作（三连 / 不感兴趣 / 稍后再看）留在 MAIN world 用页面 fetch，以保留 B 站登录 Cookie。
  */
 'use strict';
-const VERSION = '4.1.7';
+const VERSION = '4.2.2.0';
 const MENUS = new Map();
 
 function cmCreate(o) { return new Promise((res, rej) => chrome.contextMenus.create(o, () => {

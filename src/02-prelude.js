@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────
- * Ibili 4.1.7 · 代码导览
+ * Ibili 4.2.2.0 · 代码导览
  *
  *  引导与资源 元数据、素材地址、菜单命令
  *  页面渲染           Vue3 应用：首页改版、Dock、动态、设置窗口
@@ -144,5 +144,50 @@
         return _set.apply(this, arguments);
       };
     } catch (e) {}
+  } catch (e) {}
+})();
+  window.IB_IRIS_NAMES = {"zh-CN":"艾尔丽丝","zh-HK":"艾爾麗絲","zh-TW":"艾爾麗絲","en":"Iris","ja":"アイルリース","ko":"아이얼리스","es":"Aierlisi","th":"ไอเออร์ลิส","vi":"Aierlisi","id":"Aierlisi","ru":"Айэрлис"};
+/* 原生顶栏小电视与首页入口图标：document-start 即刻遮住，避免刷新瞬间闪现。
+   主文档 CSS 不进入 #ib 的 shadowRoot，因此不会误伤脚本自己的字标。 */
+(function () {
+  var SEL = '.top-bar-mode-switch, [component-key="topBarSwitcher"], ' +
+    '[data-component-key="topBarSwitcher"], [class*="top-bar-mode-switch"], ' +
+    '.bili-logo, .bili-header__logo, .mini-header__logo, ' +
+    '[class*="bili-logo"], [class*="header-logo"], [class*="logo-icon"], ' +
+    '.left-entry .bili-logo, .left-entry__home, [class*="home-entry"], ' +
+    '.top-bar-logo, [class*="top-bar-logo"], .ib-bili-logo-entry';
+  var CSS = SEL + '{display:none!important;visibility:hidden!important;' +
+    'opacity:0!important;pointer-events:none!important}';
+  function inject(doc) {
+    try {
+      if (!doc || doc.getElementById('ib-early-logo-css')) return;
+      var st = doc.createElement('style');
+      st.id = 'ib-early-logo-css'; st.textContent = CSS;
+      (doc.head || doc.documentElement).appendChild(st);
+    } catch (e) {}
+  }
+  try { inject(document); } catch (e) {}
+  try {
+    if (typeof MutationObserver === 'function') {
+      var mo = new MutationObserver(function (recs) {
+        for (var i = 0; i < recs.length; i++) {
+          var add = recs[i].addedNodes;
+          for (var j = 0; j < add.length; j++) {
+            var n = add[j];
+            if (!n || n.nodeType !== 1) continue;
+            try {
+              inject(n.ownerDocument || document);
+              if (n.matches && n.matches(SEL)) { try { n.remove(); } catch (e) {} }
+              if (n.querySelectorAll) {
+                var kids = n.querySelectorAll(SEL);
+                for (var k = 0; k < kids.length; k++) { try { kids[k].remove(); } catch (e) {} }
+              }
+            } catch (e) {}
+          }
+        }
+      });
+      mo.observe(document.documentElement || document, { childList: true, subtree: true });
+      window.__IB_EARLY_LOGO_MO__ = mo;
+    }
   } catch (e) {}
 })();

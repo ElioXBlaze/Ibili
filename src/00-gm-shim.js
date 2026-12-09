@@ -1,4 +1,4 @@
-/* Ibili 4.1.7 · 00-gm-shim.js
+/* Ibili 4.2.2.0 · 00-gm-shim.js
  * MAIN world 宿主适配层：把油猴 GM_* / unsafeWindow 翻译成扩展消息 + 本地存储。
  * 必须在 01-config / 02-prelude / core 之前执行。
  */
@@ -22,7 +22,7 @@
   };
 
   /* 想完全离线：把 assetRoot 改成 __IB_GET_EXT_URL__(\'assets\')，并把仓库 assets/ 的图片放进包内 assets/ */
-  W.__IB_CONFIG__ = W.__IB_CONFIG__ || { version: '4.1.7', assetRoot: '', useLocalAssets: false };
+  W.__IB_CONFIG__ = W.__IB_CONFIG__ || { version: '4.2.2.0', assetRoot: '', useLocalAssets: false };
   W.__IB_CONFIG__.extBase = EXT_BASE;
 
   function request(op, args, timeout) {
@@ -82,8 +82,8 @@
       (document.head || document.documentElement || document).appendChild(st); return st; } catch (e) { return null; }
   });
   define('GM_log', function () { try { console.log.apply(console, ['[Ibili]'].concat([].slice.call(arguments))); } catch (e) {} });
-  define('GM_info', { scriptHandler: 'Ibili Extension', version: '4.1.7',
-    script: { name: 'Ibili', version: '4.1.7', namespace: 'https://github.com/ElioXBlaze/Ibili' } });
+  define('GM_info', { scriptHandler: 'Ibili Extension', version: '4.2.2.0',
+    script: { name: 'Ibili', version: '4.2.2.0', namespace: 'https://github.com/ElioXBlaze/Ibili' } });
 
   /* ---- 网络：页面 fetch 优先（保 B 站登录 Cookie），CORS 失败才转后台 ---- */
   define('GM_xmlhttpRequest', function (d) {
@@ -125,7 +125,7 @@
   var GMObj = W.GM || {};
   GMObj.registerMenuCommand = reg;
   GMObj.unregisterMenuCommand = unreg;
-  GMObj.info = { scriptHandler: 'Ibili Extension', version: '4.1.7' };
+  GMObj.info = { scriptHandler: 'Ibili Extension', version: '4.2.2.0' };
   GMObj.getValue = W.GM_getValue; GMObj.setValue = W.GM_setValue;
   GMObj.deleteValue = W.GM_deleteValue; GMObj.listValues = W.GM_listValues;
   GMObj.xmlHttpRequest = W.GM_xmlhttpRequest; GMObj.addStyle = W.GM_addStyle;

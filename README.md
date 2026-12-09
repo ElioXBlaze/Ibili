@@ -51,14 +51,14 @@ X . Y . Z . N
 
 ## 3. 这里有什么
 
-源码基线来自 4.1.7 发布包。本轮按 `extension` 命名口径做了 **4 处纯文本对齐**（`PRIVACY.md`、`README-EXTENSION.md`、`EXTENSION_SUBMISSION.md` 文件名与内容、`src/00-gm-shim.js` 的显示名），其余文件逐字节未动；**已发布的 4.1.7 包不受影响**。
+初始源码基线来自 4.1.7 发布包；本轮按正式版 4.2.2.0 主脚本（`main` / `v4.2.2.0`，sha `fd012961…`）重建 core，并从 `v4.2.2.0-assets` 取 24 张素材逐字节内嵌。命名仍用 `extension` 口径；**已发布的 4.1.7 包不受影响**。
 
-28 个**进包**的文件：
+33 个**进包**的文件：
 
 ```
-manifest.json              MV3 清单，version 4.1.7（下一个版本起改为 X.Y.Z.0）
+manifest.json              MV3 清单，version 4.2.2.0（四位版本号 X.Y.Z.0）
 src/00-gm-shim.js          MAIN world 的 GM_* / unsafeWindow 适配
-src/01-config.js           20 张素材内嵌 data URI（18 MB）
+src/01-config.js           24 张素材内嵌 data URI（21 MB）
 src/02-prelude.js          启动迁移
 src/core/ibili.core.js     主逻辑，必须保持单文件
 src/bridge.js              ISOLATED world 消息桥
@@ -66,13 +66,15 @@ service-worker.js          菜单 / 下载 / 导出导入
 options.html · js · css    工程与数据入口
 icons/16|32|48|128.png
 _locales/<11 语>/messages.json
+LICENSE · 版权声明.md       许可与权利声明（随包）
+艾尔丽丝.md · assets-iris-版权.txt   角色设定与 Iris 素材授权条款（随包）
 build-info.json            拆分与改动记录
 PRIVACY.md                 商店提交用的隐私说明（打包模板）
 README-EXTENSION.md        构建与加载说明
 EXTENSION_SUBMISSION.md    商店「隐私」页逐项应答策略（由 main 迁入）
 ```
 
-4 个**分支自有、不进包**的文件：
+3 个**分支自有、不进包**的文件：
 
 ```
 README.md        本说明
@@ -86,7 +88,7 @@ publish.py       本分支专用发布器
 
 - `manifest.json` 必须在 zip 根目录，不套外层文件夹
 - zip 内不要目录条目，只放文件（Python `zipfile` 写入即可）
-- 打包时只收 28 个进包文件，`README.md` / `publish.py` / `.gitignore` 不进包
+- 打包时只收 33 个进包文件，`README.md` / `publish.py` / `.gitignore` 不进包
 - **不要**把 `.zip` 放进 `main` 根目录；产物只挂 Release 附件
 - 权限固定 `storage` / `downloads` / `contextMenus`，主机权限只 B 站三域
 - 素材全部内嵌；包内不得出现 `eval`、`new Function`、远程 script、外部 CDN 域名
@@ -153,7 +155,7 @@ python3 publish.py --version 4.1.8.0 \
 ## 8. 当前状态
 
 - 分支 `extension`，HEAD 见 git log；**本分支从未创建过任何 tag 或 Release**
-- 4.1.7 基线，尚未升级到四位版本号；`manifest.version` 仍是 `4.1.7`，**自下一个版本起改为 `X.Y.Z.0`**
+- 已升级到 **4.2.2.0**，`manifest.version` 为四位版本号 `4.2.2.0`；24 张素材随包内嵌，4 份权利文本随包附
 - 仓库里唯一的 `edge-v4.1.7` Release 指向 `main` 的 `4bcbb2ad`，是 immutable 历史归档，不能移动或删除
 - `main` / `preview` / 所有既有 Release 与 tag 一律只读，本分支的改动不触碰它们
 - 发布器已做只读演练（读 HEAD、查 tag 名占用），**本轮没有创建任何 Release 或 tag**

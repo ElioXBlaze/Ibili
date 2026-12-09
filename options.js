@@ -22,7 +22,7 @@ async function refresh() {
     log('扩展已就绪 · 基址 ' + chrome.runtime.getURL('') + '\n已注册菜单 ' + list.length + ' 项');
   } catch (e) { log(String(e)); }
 }
-$('btn-export').onclick = async () => { try { log('导出中…'); await call('export'); log('已生成下载：ibili-settings-4.1.7.json'); } catch (e) { log(String(e)); } };
+$('btn-export').onclick = async () => { try { log('导出中…'); await call('export'); log('已生成下载：ibili-settings-4.2.2.0.json'); } catch (e) { log(String(e)); } };
 $('btn-import').onclick = () => $('file').click();
 $('file').onchange = async ev => {
   const f = ev.target.files && ev.target.files[0]; if (!f) return;
