@@ -26,7 +26,7 @@ Tóc đuôi ngựa thấp màu bạc khói phủ vai, chân tóc tro, đuôi tan
 Mẹ là rồng, cha là elf. Nửa rồng nằm ở đuôi tóc vàng-đỏ, sắc vàng ấm của mắt phải và độ tròn rất nhẹ ở vai; nửa elf cho eo mảnh, tai nhọn ngắn và chân tóc bạc khói. Không bên nào thắng. Ở thế giới của chúng tôi cô thuộc một trang ngoại truyện đời thường ở trường: hành lang, dãy ghế cạnh cửa sổ, ngọn đèn chưa tắt sau giờ học; ngước lên một chút rồi lại cúi vào sách. Cô có mọi khuyết điểm nhỏ của con người — nhát, vụng, hay trốn, dễ gãy — và cũng có mọi phần tốt nhất: dịu dàng, lương thiện, can đảm ngây thơ và sự bướng bỉnh thử lại lần nữa. Vì thế cô xuất hiện khi bạn muốn được yên: thẻ giữ chỗ của chế độ tập trung, khoảnh khắc ô tìm kiếm sáng lên. Hồ sơ đầy đủ: [艾尔丽丝.md](艾尔丽丝.md).
 
 > © ElioXBlaze（晞 / Xi）· Toàn bộ thiết lập, bản vẽ ba góc và minh họa thuộc về tác giả; cấm đăng lại, cải biên, sáng tác phái sinh khi chưa có cho phép bằng văn bản. [版权声明.md](版权声明.md)
-> Nguồn chính thức duy nhất cho hồ sơ, bản vẽ ba góc và điều khoản cấp phép: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (giấy phép độc quyền · bảo lưu mọi quyền). Việc Ibili dùng hình ảnh của cô dựa trên sự cho phép bằng văn bản của chủ sở hữu và chỉ giới hạn trong giao diện của dự án này.
+> Nguồn chính thức duy nhất cho hồ sơ, bản vẽ ba góc và điều khoản cấp phép: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (giấy phép độc quyền · bảo lưu mọi quyền). Ibili có **giấy phép bằng văn bản đầy đủ** từ chủ sở hữu: sử dụng, cải biên, sáng tác phái sinh, phân phối lại, cấp phép lại và sử dụng thương mại, không giới hạn số lượng, hạng mục hay kênh.
 ## Quyết định trong 30 giây
 
 | | | |

@@ -26,7 +26,7 @@ Kuda poni rendah warna perak asap jatuh di bahu, akar abu-abu, ujungnya meleleh 
 Ibunya naga, ayahnya elf. Separuh naga hidup di ujung rambut emas-merah, emas hangat di mata kanan, dan sedikit kebulatan bahu; separuh elf memberi pinggang ramping, telinga runcing pendek, dan akar rambut perak asap. Tak ada yang menang. Di dunia kami ia ada di halaman samping keseharian sekolah: koridor, deretan dekat jendela, lampu yang masih menyala sepulang sekolah; ia mengangkat mata sebentar lalu kembali ke buku. Ia punya semua kekurangan kecil manusia — pemalu, canggung, suka sembunyi, mudah patah — dan juga yang terbaik: kelembutan, kebaikan, keberanian polos, serta keras kepala untuk mencoba sekali lagi. Karena itu ia muncul saat kamu ingin dibiarkan sendiri: kartu pengganti mode fokus, saat bilah pencarian menyala. Profil lengkap: [艾尔丽丝.md](艾尔丽丝.md).
 
 > © ElioXBlaze（晞 / Xi）· Seluruh setting, lembar model, dan ilustrasi milik penulis; dilarang menyalin, mengadaptasi, atau membuat karya turunan tanpa izin tertulis. [版权声明.md](版权声明.md)
-> Satu-satunya sumber resmi untuk profil, lembar model, dan ketentuan lisensi: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (lisensi proprietari · semua hak dilindungi). Penggunaan wajahnya di Ibili berdasar izin tertulis pemakaian internal dari pemegang hak cipta dan terbatas pada tampilan UI proyek ini.
+> Satu-satunya sumber resmi untuk profil, lembar model, dan ketentuan lisensi: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (lisensi proprietari · semua hak dilindungi). Ibili memegang **izin tertulis penuh** dari pemegang hak cipta: penggunaan, adaptasi, turunan, redistribusi, sublicensi, dan penggunaan komersial, tanpa batas jumlah, kategori, maupun kanal.
 ## Putuskan dalam 30 detik
 
 | | | |
