@@ -8,7 +8,7 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Versión actual 4.2.2.0** · código GPL-3.0 · mascota © ElioXBlaze, prohibido republicar o crear derivados sin permiso por escrito · userscript de un solo archivo
+**Versión actual 4.2.6.0** · código GPL-3.0 · mascota © ElioXBlaze, prohibido republicar o crear derivados sin permiso por escrito · userscript de un solo archivo
 
 </div>
 
@@ -57,6 +57,7 @@ Y sigue estando todo lo demás: **41 niveles de velocidad** (0,0312×–32×, un
 
 ### Las tres versiones estables más recientes
 
+- **4.2.6.0** — **Compensación de reproducción en triple toque / estable**: El triple toque a pantalla completa ya no cambia la reproducción: el primer toque guarda el estado original y, tras alternar pantalla completa, se aplica un play/pausa adicional solo si hace falta — un número par de cambios en total, así que la reproducción vuelve exactamente a como estaba. Tres comprobaciones cubren la detección retardada del doble toque de Bilibili.
 - **4.2.2.0** — **Arte nocturno en alta resolución / estable**: ambos fondos se sustituyen por las nuevas subidas del titular en las rutas `.jpg` originales (2496×1664 / 1248×832). Como la CDN rechaza purgar un tag existente, se usa un tag nuevo `v4.2.2.0-assets` para que el fondo dentro del script también se actualice. Sin base64 en el script; sin cambios de funciones.
 - **4.2.1.0** — **Fondo nocturno / estable**: el arte «Noche de luna» de Aierlisi se añade a los fondos integrados de inicio y búsqueda y pasa a ser el **fondo predeterminado de búsqueda**; el README lo muestra al inicio. Servido desde `assets/scenes/` por la caché del repositorio, sin base64 en el script. Sin cambios de funciones.
 - **4.2.0.0** — **Nuevo arte / estable**: ambos recortes transparentes redibujados con el nuevo diseño (rutas y nombres sin cambios), presentaciones y perfil sincronizados en 11 idiomas; corregida la etiqueta inglesa `Study Mode` → `Focus Mode`; raíz de recursos fijada al tag `v4.2.0.0-assets` para esquivar la caché CDN. Sin cambios de funciones.
@@ -130,9 +131,9 @@ Metadatos: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 permisos `GM
 > **Actualización automática independiente**: cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste, sin mezclar canales.
 > **¿Quieres probar las novedades?** Los testers instalan desde el enlace preview (el estable solo recibe versiones finales):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Versión estable actual: **4.2.2.0**. Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
+> Versión estable actual: **4.2.6.0**. Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
 > Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
-> Esta versión: el fondo nocturno sube a alta resolución (principal 2496×1664 / miniatura 1248×832) y se renueva la etiqueta de caché para que el script lo cargue; sigue servido desde el repositorio, nunca incrustado. Estable 4.2.2.0.
+> Esta versión: El triple toque a pantalla completa ya no cambia la reproducción: el primer toque guarda el estado original y, tras alternar pantalla completa, se aplica un play/pausa adicional solo si hace falta — un número par de cambios en total, así que la reproducción vuelve exactamente a como estaba. Tres comprobaciones cubren la detección retardada del doble toque de Bilibili. (estable 4.2.6.0)
 
 ---
 
