@@ -8,9 +8,9 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Versión actual 4.2.9.0 (stable)** · código GPL-3.0 · mascota © ElioXBlaze, prohibido republicar o crear derivados sin permiso por escrito · userscript de un solo archivo
+**Versión actual 4.2.10.0 (stable)** · código GPL-3.0 · mascota © ElioXBlaze, prohibido republicar o crear derivados sin permiso por escrito · userscript de un solo archivo
 
-> Stable release **4.2.9.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
+> Stable release **4.2.10.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
 
 </div>
 
@@ -59,6 +59,7 @@ Y sigue estando todo lo demás: **35 niveles de velocidad** (0,0312×–32×, un
 
 ### Las tres versiones estables más recientes
 
+- **4.2.10.0** — **Stable · settings recovery & update-notice fix**: no longer overwrites user settings with defaults when the script manager storage is empty after an update or channel switch; snapshots legacy localStorage keys to `ib.recovery.*` and adds a "Restore last settings" maintenance action. The bottom-left version reminder no longer depends on the settings module being ready.
 - **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
 - **4.2.7.0** — **Compensación de reproducción en triple toque / estable**: El triple toque a pantalla completa ya no cambia la reproducción: el primer toque guarda el estado original y, tras alternar pantalla completa, se aplica un play/pausa adicional solo si hace falta — un número par de cambios en total, así que la reproducción vuelve exactamente a como estaba. Tres comprobaciones cubren la detección retardada del doble toque de Bilibili.
 - **4.2.2.0** — **Arte nocturno en alta resolución / estable**: ambos fondos se sustituyen por las nuevas subidas del titular en las rutas `.jpg` originales (2496×1664 / 1248×832). Como la CDN rechaza purgar un tag existente, se usa un tag nuevo `v4.2.2.0-assets` para que el fondo dentro del script también se actualice. Sin base64 en el script; sin cambios de funciones.
@@ -134,9 +135,9 @@ Metadatos: `@run-at document-start`, 11 `@match`, 10 `@connect`, 11 permisos `GM
 > **Actualización automática independiente**: cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste, sin mezclar canales.
 > **¿Quieres probar las novedades?** Los testers instalan desde el enlace preview (el estable solo recibe versiones finales):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Versión estable actual: **4.2.9.0**. Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
+> Versión estable actual: **4.2.10.0**. Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
 > Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
-> Esta versión: El triple toque a pantalla completa ya no cambia la reproducción: el primer toque guarda el estado original y, tras alternar pantalla completa, se aplica un play/pausa adicional solo si hace falta — un número par de cambios en total, así que la reproducción vuelve exactamente a como estaba. Tres comprobaciones cubren la detección retardada del doble toque de Bilibili. (estable 4.2.9.0)
+> Esta versión: El triple toque a pantalla completa ya no cambia la reproducción: el primer toque guarda el estado original y, tras alternar pantalla completa, se aplica un play/pausa adicional solo si hace falta — un número par de cambios en total, así que la reproducción vuelve exactamente a como estaba. Tres comprobaciones cubren la detección retardada del doble toque de Bilibili. (estable 4.2.10.0)
 
 ---
 

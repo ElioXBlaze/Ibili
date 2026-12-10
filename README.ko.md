@@ -8,9 +8,9 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**현재 버전 4.2.9.0 (stable)** · 코드 GPL-3.0 · 마스코트 © ElioXBlaze, 서면 허가 없이 전재·2차 창작 금지 · 단일 파일 사용자 스크립트
+**현재 버전 4.2.10.0 (stable)** · 코드 GPL-3.0 · 마스코트 © ElioXBlaze, 서면 허가 없이 전재·2차 창작 금지 · 단일 파일 사용자 스크립트
 
-> Stable release **4.2.9.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
+> Stable release **4.2.10.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
 
 </div>
 
@@ -59,6 +59,7 @@
 
 ### 최근 세 번의 정식판
 
+- **4.2.10.0** — **Stable · settings recovery & update-notice fix**: no longer overwrites user settings with defaults when the script manager storage is empty after an update or channel switch; snapshots legacy localStorage keys to `ib.recovery.*` and adds a "Restore last settings" maintenance action. The bottom-left version reminder no longer depends on the settings module being ready.
 - **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
 - **4.2.7.0** — **세 번 탭 재생 상태 보정 / 정식**: 세 번 탭 전체화면이 재생 상태를 더 이상 바꾸지 않습니다: 첫 탭에서 원래 상태를 기록하고, 전체화면 전환 후 필요할 때만 재생/일시정지를 한 번 보태 누적 짝수 회전으로 원상 복구합니다. B站의 지연 더블탭 판정까지 3회 재확인합니다.
 - **4.2.2.0** — **고해상도 달밤 / 정식**: 저작권자가 다시 올린 원본으로 배경화면 2장을 교체하고 원래 `.jpg` 경로에 배치(2496×1664 / 1248×832). CDN이 기존 tag 캐시 갱신을 거부해 새 `v4.2.2.0-assets` 태그를 사용, 스크립트 속 배경화면도 함께 갱신. base64 없음, 기능 변경 없음.
@@ -134,9 +135,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **자동 업데이트 적용**: 안정판과 프리뷰가 각각 `@updateURL` / `@downloadURL`을 선언하므로, 구독한 주소만 확인합니다. 두 채널은 섞이지 않습니다.
 > **테스트에 참여하시겠어요?** 테스터는 아래 프리뷰 링크로 설치하세요 (안정판 주소는 정식 버전만 받습니다):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 현재 정식 빌드 **4.2.9.0**. 버전 규칙: `X.Y.Z.0` = 정식, `X.Y.Z.N` = beta N.
+> 현재 정식 빌드 **4.2.10.0**. 버전 규칙: `X.Y.Z.0` = 정식, `X.Y.Z.N` = beta N.
 > 문제는 QQ 그룹 **1134860332** 에 스크린샷과 자체 진단 결과를 첨부해 제보해 주세요.
-> 이번 빌드: 세 번 탭 전체화면이 재생 상태를 더 이상 바꾸지 않습니다: 첫 탭에서 원래 상태를 기록하고, 전체화면 전환 후 필요할 때만 재생/일시정지를 한 번 보태 누적 짝수 회전으로 원상 복구합니다. B站의 지연 더블탭 판정까지 3회 재확인합니다. (정식 4.2.9.0)
+> 이번 빌드: 세 번 탭 전체화면이 재생 상태를 더 이상 바꾸지 않습니다: 첫 탭에서 원래 상태를 기록하고, 전체화면 전환 후 필요할 때만 재생/일시정지를 한 번 보태 누적 짝수 회전으로 원상 복구합니다. B站의 지연 더블탭 판정까지 3회 재확인합니다. (정식 4.2.10.0)
 
 ---
 

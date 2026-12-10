@@ -6,9 +6,9 @@
 
 **简体中文**　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　[English](README.en.md)　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)　·　作者 **Xi/ElioXBlaze**　·　QQ 群 **1134860332**
 
-**当前正式版 4.2.9.0**（main / preview 双通道同步） · 代码 GPL-3.0 · 虚拟形象 © ElioXBlaze，未经书面授权禁止转载与二创 · 单文件用户脚本
+**当前正式版 4.2.10.0**（main / preview 双通道同步） · 代码 GPL-3.0 · 虚拟形象 © ElioXBlaze，未经书面授权禁止转载与二创 · 单文件用户脚本
 
-> Stable release **4.2.9.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
+> Stable release **4.2.10.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
 
 </div>
 
@@ -151,9 +151,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **自动更新已开启**：稳定版与先行版脚本各自声明 `@updateURL` / `@downloadURL`，订阅哪条地址就只从哪条检查更新，互不串版。
 > **想帮忙测试？** 测试人员请用下面的先行版链接安装（稳定版地址只收正式版）：
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 当前正式版 **4.2.9.0**（main 正式版 4.2.9.0）；版本规则：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 个 beta。
+> 当前正式版 **4.2.10.0**（main 正式版 4.2.10.0）；版本规则：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 个 beta。
 > 发现问题请加 QQ 群 **1134860332** 反馈，附上截图与自检输出；正式版同时发布到 main 与 preview 两条订阅地址。
-> 本版重点：清理脚本内嵌的冗余资源与运行时死代码（正式版 4.2.9.0）。
+> 本版重点：清理脚本内嵌的冗余资源与运行时死代码（正式版 4.2.10.0）。
 
 
 ---
@@ -264,6 +264,7 @@ __BP_I18N_AUDIT__()                // 遍历全页，列出仍未覆盖的可见
 
 - **4.2.8.3 r4** — **预览版 · 语言包韧性修订**：回应外部评审 4 点 —— ① 网络主通道由原生 `fetch` 改为 `GM_xmlhttpRequest`（`@connect` 对它生效、绕开 B 站 CSP `connect-src`），`fetch` 只作次选；② 语言包 ROOT 由单点硬编码改为三根故障转移（r4 tag → `@preview` 分支 → GitHub contents API），去掉 `force-cache` 改 `no-store`，失败响应不落缓存并校验 `id/schema/assetsTag`；③ 缓存键改为只含 schema 版本 `ib.i18n.v1.<lang>`（升版不再整体作废），失效靠包内 `assetsTag`，只写 GM storage、移除 localStorage 双写（避开 5MB 配额）；④ 全根失败时沿用 last-success 包并标记 stale、不闪回英文，新增 `__IB_I18N_RELOAD__` 手动回源。实测 fastly / gcore / testingcf / zzko 镜像均 403、`raw.githubusercontent.com` 超时，故未采用；`settings stay local` 不变（只拉公开静态包，无用户数据上报）。仅发 preview 分支。
 - **4.2.8.3 r3** — **预览版 · 外部拉取清零 / 全资源自托管**：把运行时从 B 站 CDN、占位域名 `example.com` 与上游项目引用的静态素材，统一搬到本项目 `v4.2.8.3-assets` tag（24 张场景/形象图 + 11 语语言包 + 装饰背景）；脚本内 `IB_ASSET_ROOT`、语言包根、`assetUrl()` 兜底、设置页壁纸示例、CSS 背景与 About 图全部改指本项目；上游授权说明链接换成本项目 `LICENSE`；补 `@connect api.github.com`。B 站 API、站点页面、搜索历史同步 iframe 与内嵌库特性检测等业务依赖保留。仅发 preview 分支。
+- **4.2.10.0** — **正式版 · 设置现场保护与更新提示修复**：更新 / 换通道 / 重装导致脚本管理器存储为空时，不再把 315 项默认值灌回去覆盖用户设置；启动即把 `localStorage` 历史键留快照到 `ib.recovery.*`，工程菜单新增「恢复上次设置」。左下角版本提醒不再依赖设置模块就绪，缺失时回退本地存档并迟到补跑。
 - **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
 - **4.2.8.3** — **预览版 · 翻译表纯血化**：全项目统一为 **11 语翻译表**（`assets/locales/*.json`），脚本内只常驻简体中文与英文，其余 9 语按当前界面语言从仓库按需拉取并本地缓存；删除 7 语 / 4 语字典与两处派生补丁，打包层 4 语私有文案收敛为简中 + 英。脚本 −1.74 MB。仅发 preview 分支。
 - **4.2.8.3** — **预览版 · P1 清算**：修 4.2.8.1 引入的贡献者空图回归；6 处常驻轮询补后台守卫；1200ms 路由轮询改 popstate/hashchange/pushState 事件驱动；与上游 About 整体断开 3 份内嵌许可证的 fetch 链（零伪 origin 请求，脚本 −145 KB）；12 语 `@description` 统一尾注并去重；删 Esc 链重复状态调用。仅发 preview 分支。

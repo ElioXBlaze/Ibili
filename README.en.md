@@ -6,9 +6,9 @@
 
 [简体中文](README.md)　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　**English**　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)　·　by **Xi/ElioXBlaze**　·　QQ group **1134860332**
 
-**Current stable 4.2.9.0** (main / preview dual channel) · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · single-file userscript
+**Current stable 4.2.10.0** (main / preview dual channel) · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · single-file userscript
 
-> Stable release **4.2.9.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
+> Stable release **4.2.10.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
 
 </div>
 
@@ -151,9 +151,9 @@ Metadata: `@run-at document-start`, 11 `@match` patterns (search / messages / sp
 > **Auto-update is on**: stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to — the two channels never cross-update.
 > **Want to help test?** Testers install from the preview link below (the stable URL receives released builds only):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Current stable **4.2.9.0** (main stable 4.2.9.0). Version rule: `X.Y.Z.0` = stable, `X.Y.Z.N` = beta N.
+> Current stable **4.2.10.0** (main stable 4.2.10.0). Version rule: `X.Y.Z.0` = stable, `X.Y.Z.N` = beta N.
 > Report issues in QQ group **1134860332** with a screenshot + self-check output. Stable builds ship only on the main URL.
-> This build: Triple-tap fullscreen no longer changes playback: the first tap records the original paused state, and after the fullscreen toggle one extra play/pause is applied only when needed — an even number of flips in total, so playback returns to exactly how it was. Three checks cover Bilibili’s delayed double-tap detection. (stable 4.2.9.0)
+> This build: Triple-tap fullscreen no longer changes playback: the first tap records the original paused state, and after the fullscreen toggle one extra play/pause is applied only when needed — an even number of flips in total, so playback returns to exactly how it was. Three checks cover Bilibili’s delayed double-tap detection. (stable 4.2.10.0)
 
 
 ---
@@ -256,6 +256,7 @@ The hard parts came from differences across browsers and userscript managers:
 Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x covered settings integration, languages, touch and on-device structural fixes; 4.0 unified everything into a single file. Highlights:
 
 - **4.1.5** — **IP location**: the `__BP_IP__` module bridges the host's official IP-location info and its display toggle, with a dedicated `ip` settings card under Content governance and 11-language texts; playback-rate protection against fighting the player's native rate (`__IBILI_NATIVE_RATE__` 1.5-second truth window, native wins); danmaku toggle self-heals (previous-state record + retry on failure).
+- **4.2.10.0** — **Stable · settings recovery & update-notice fix**: no longer overwrites user settings with defaults when the script manager storage is empty after an update or channel switch; snapshots legacy localStorage keys to `ib.recovery.*` and adds a "Restore last settings" maintenance action. The bottom-left version reminder no longer depends on the settings module being ready.
 - **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
 - **4.2.7.0** — **Triple-tap playback parity / stable**: Triple-tap fullscreen no longer changes playback: the first tap records the original paused state, and after the fullscreen toggle one extra play/pause is applied only when needed — an even number of flips in total, so playback returns to exactly how it was. Three checks cover Bilibili’s delayed double-tap detection.
 - **4.2.2.0** — **High-res moonlit art / stable**: both wallpaper assets replaced with the rights holder's new uploads at the original `.jpg` paths (2496×1664 / 1248×832). Because the CDN refuses to purge an existing tag, a fresh `v4.2.2.0-assets` tag is used so the wallpaper shown inside the script updates too. No base64 in the script; no feature changes.

@@ -8,9 +8,9 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**現在のバージョン 4.2.9.0 (stable)** · コードは GPL-3.0 · マスコット © ElioXBlaze、書面許諾なしに転載・二次創作禁止 · 単一ファイルのユーザースクリプト
+**現在のバージョン 4.2.10.0 (stable)** · コードは GPL-3.0 · マスコット © ElioXBlaze、書面許諾なしに転載・二次創作禁止 · 単一ファイルのユーザースクリプト
 
-> Stable release **4.2.9.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
+> Stable release **4.2.10.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
 
 </div>
 
@@ -59,6 +59,7 @@
 
 ### 最近の三回の正式版
 
+- **4.2.10.0** — **Stable · settings recovery & update-notice fix**: no longer overwrites user settings with defaults when the script manager storage is empty after an update or channel switch; snapshots legacy localStorage keys to `ib.recovery.*` and adds a "Restore last settings" maintenance action. The bottom-left version reminder no longer depends on the settings module being ready.
 - **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
 - **4.2.7.0** — **三タップ全画面の再生状態配平 / 正式版**：三タップの全画面切り替えで再生状態が変わらなくなりました：1 回目のタップで元の状態を記録し、全画面切り替え後に必要なときだけ再生/一時停止を 1 回補います。累計が偶数回になり再生状態は元通り。3 回の再確認で B 站の遅延ダブルタップ判定にも対応。
 - **4.2.2.0** — **高解像度の月夜 / 正式版**：権利者が再アップロードした原図で壁紙 2 枚を差し替え、元の `.jpg` パスに帰位（2496×1664 / 1248×832）。CDN が既存 tag のキャッシュ破棄を拒んだため、新しい `v4.2.2.0-assets` タグを使いスクリプト内の壁紙も更新。base64 は埋め込まず、機能変更なし。
@@ -134,9 +135,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **自動更新は有効です**：安定版・先行版それぞれが独自の `@updateURL` / `@downloadURL` を宣言し、購読した URL だけを確認します。両チャネルが混ざることはありません。
 > **テストに参加しますか？** テスト担当者は下の先行版リンクからインストールしてください（安定版 URL は正式版のみ）：
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 現在の正式版 **4.2.9.0**。版規則：`X.Y.Z.0` = 正式版、`X.Y.Z.N` = beta N。
+> 現在の正式版 **4.2.10.0**。版規則：`X.Y.Z.0` = 正式版、`X.Y.Z.N` = beta N。
 > 不具合は QQ グループ **1134860332** へ、スクリーンショットと自己診断結果を添えて報告してください。
-> 今回：三タップの全画面切り替えで再生状態が変わらなくなりました：1 回目のタップで元の状態を記録し、全画面切り替え後に必要なときだけ再生/一時停止を 1 回補います。累計が偶数回になり再生状態は元通り。3 回の再確認で B 站の遅延ダブルタップ判定にも対応。（正式版 4.2.9.0）
+> 今回：三タップの全画面切り替えで再生状態が変わらなくなりました：1 回目のタップで元の状態を記録し、全画面切り替え後に必要なときだけ再生/一時停止を 1 回補います。累計が偶数回になり再生状態は元通り。3 回の再確認で B 站の遅延ダブルタップ判定にも対応。（正式版 4.2.10.0）
 
 ---
 

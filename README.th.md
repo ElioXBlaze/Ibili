@@ -8,9 +8,9 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**เวอร์ชันปัจจุบัน 4.2.9.0 (stable)** · โค้ด GPL-3.0 · มาสคอต © ElioXBlaze ห้ามเผยแพร่ซ้ำหรือดัดแปลงโดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร · userscript ไฟล์เดียว
+**เวอร์ชันปัจจุบัน 4.2.10.0 (stable)** · โค้ด GPL-3.0 · มาสคอต © ElioXBlaze ห้ามเผยแพร่ซ้ำหรือดัดแปลงโดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร · userscript ไฟล์เดียว
 
-> Stable release **4.2.9.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
+> Stable release **4.2.10.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
 
 </div>
 
@@ -59,6 +59,7 @@
 
 ### สามรุ่นทางการล่าสุด
 
+- **4.2.10.0** — **Stable · settings recovery & update-notice fix**: no longer overwrites user settings with defaults when the script manager storage is empty after an update or channel switch; snapshots legacy localStorage keys to `ib.recovery.*` and adds a "Restore last settings" maintenance action. The bottom-left version reminder no longer depends on the settings module being ready.
 - **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
 - **4.2.7.0** — **ปรับสมดุลสถานะเล่นแตะสามครั้ง / รุ่นทางการ**: แตะสามครั้งเข้าออกเต็มจอไม่เปลี่ยนสถานะเล่นอีกต่อไป: แตะครั้งแรกจำสถานะเดิม หลังสลับเต็มจอจะเพิ่มเล่น/หยุดอีกครั้งเฉพาะเมื่อจำเป็น รวมเป็นจำนวนครั้งคู่ สถานะเล่นกลับค่าเดิม ตรวจสอบ 3 รอบรองรับการตัดสินแตะสองครั้งแบบหน่วงของ B站
 - **4.2.2.0** — **ภาพคืนเดือนความละเอียดสูง / รุ่นทางการ**: แทนที่วอลเปเปอร์ทั้งสองด้วยภาพที่เจ้าของลิขสิทธิ์อัปโหลดใหม่ บน path `.jpg` เดิม (2496×1664 / 1248×832) เนื่องจาก CDN ปฏิเสธการล้างแคชของ tag เดิม จึงใช้ tag ใหม่ `v4.2.2.0-assets` เพื่อให้วอลเปเปอร์ในสคริปต์อัปเดตด้วย ไม่ฝัง base64 ไม่เปลี่ยนฟีเจอร์
@@ -134,9 +135,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **อัปเดตอัตโนมัติแยกช่องทาง**: แต่ละช่องประกาศ `@updateURL` / `@downloadURL` ของตัวเอง ตัวจัดการจะเช็กเฉพาะ URL ที่คุณสมัคร ไม่ปนกัน
 > **อยากช่วยทดสอบ?** ผู้ทดสอบติดตั้งจากลิงก์ preview ด้านล่าง (URL เสถียรรับเฉพาะรุ่นทางการ):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> รุ่นเสถียรปัจจุบัน **4.2.9.0** กฎรุ่น: `X.Y.Z.0` = เสถียร, `X.Y.Z.N` = beta N
+> รุ่นเสถียรปัจจุบัน **4.2.10.0** กฎรุ่น: `X.Y.Z.0` = เสถียร, `X.Y.Z.N` = beta N
 > รายงานปัญหาที่กลุ่ม QQ **1134860332** พร้อมภาพหน้าจอและผลตรวจสอบตัวเอง
-> รุ่นนี้: แตะสามครั้งเข้าออกเต็มจอไม่เปลี่ยนสถานะเล่นอีกต่อไป: แตะครั้งแรกจำสถานะเดิม หลังสลับเต็มจอจะเพิ่มเล่น/หยุดอีกครั้งเฉพาะเมื่อจำเป็น รวมเป็นจำนวนครั้งคู่ สถานะเล่นกลับค่าเดิม ตรวจสอบ 3 รอบรองรับการตัดสินแตะสองครั้งแบบหน่วงของ B站 (รุ่นทางการ 4.2.9.0)
+> รุ่นนี้: แตะสามครั้งเข้าออกเต็มจอไม่เปลี่ยนสถานะเล่นอีกต่อไป: แตะครั้งแรกจำสถานะเดิม หลังสลับเต็มจอจะเพิ่มเล่น/หยุดอีกครั้งเฉพาะเมื่อจำเป็น รวมเป็นจำนวนครั้งคู่ สถานะเล่นกลับค่าเดิม ตรวจสอบ 3 รอบรองรับการตัดสินแตะสองครั้งแบบหน่วงของ B站 (รุ่นทางการ 4.2.10.0)
 
 ---
 

@@ -8,9 +8,9 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Versi saat ini 4.2.9.0 (stable)** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
+**Versi saat ini 4.2.10.0 (stable)** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
 
-> Stable release **4.2.9.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
+> Stable release **4.2.10.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
 
 </div>
 
@@ -59,6 +59,7 @@ Dan semua ini tetap ada: **35 tingkat kecepatan** (0,0312×–32×, satu sumber 
 
 ### Tiga rilis stabil terakhir
 
+- **4.2.10.0** — **Stable · settings recovery & update-notice fix**: no longer overwrites user settings with defaults when the script manager storage is empty after an update or channel switch; snapshots legacy localStorage keys to `ib.recovery.*` and adds a "Restore last settings" maintenance action. The bottom-left version reminder no longer depends on the settings module being ready.
 - **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
 - **4.2.7.0** — **Penyeimbangan status putar tiga ketuk / stabil**: Tiga ketuk layar penuh tak lagi mengubah status pemutaran: ketukan pertama mencatat keadaan semula, setelah perpindahan layar penuh ditambahkan satu play/jeda hanya bila perlu — total jumlah balikan genap sehingga pemutaran kembali seperti semula. Tiga pemeriksaan menutup deteksi ketuk ganda tertunda B站.
 - **4.2.2.0** — **Malam berbulan resolusi tinggi / stabil**: kedua wallpaper diganti dengan unggahan baru pemilik hak pada path `.jpg` asli (2496×1664 / 1248×832). Karena CDN menolak menghapus cache tag lama, dipakai tag baru `v4.2.2.0-assets` agar wallpaper di dalam skrip ikut diperbarui. Tanpa base64 di skrip, tanpa perubahan fitur.
@@ -134,9 +135,9 @@ Metadata: `@run-at document-start`, 11 `@match`, 10 `@connect`, 11 izin `GM_*`; 
 > **Pembaruan otomatis terpisah**: setiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan, tidak tercampur.
 > **Ingin ikut uji coba?** Penguji pasang dari tautan preview di bawah (URL stabil hanya menerima versi final):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Rilis stabil saat ini **4.2.9.0**. Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
+> Rilis stabil saat ini **4.2.10.0**. Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
 > Laporkan masalah ke grup QQ **1134860332** dengan tangkapan layar dan hasil self-check.
-> Rilis ini: Tiga ketuk layar penuh tak lagi mengubah status pemutaran: ketukan pertama mencatat keadaan semula, setelah perpindahan layar penuh ditambahkan satu play/jeda hanya bila perlu — total jumlah balikan genap sehingga pemutaran kembali seperti semula. Tiga pemeriksaan menutup deteksi ketuk ganda tertunda B站. (stabil 4.2.9.0)
+> Rilis ini: Tiga ketuk layar penuh tak lagi mengubah status pemutaran: ketukan pertama mencatat keadaan semula, setelah perpindahan layar penuh ditambahkan satu play/jeda hanya bila perlu — total jumlah balikan genap sehingga pemutaran kembali seperti semula. Tiga pemeriksaan menutup deteksi ketuk ganda tertunda B站. (stabil 4.2.10.0)
 
 ---
 

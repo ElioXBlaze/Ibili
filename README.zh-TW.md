@@ -8,9 +8,9 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**目前版本 4.2.9.0 (stable)** · 程式碼 GPL-3.0 · 虛擬形象 © ElioXBlaze，未經書面授權禁止轉載與二創 · 單一檔案使用者腳本
+**目前版本 4.2.10.0 (stable)** · 程式碼 GPL-3.0 · 虛擬形象 © ElioXBlaze，未經書面授權禁止轉載與二創 · 單一檔案使用者腳本
 
-> Stable release **4.2.9.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
+> Stable release **4.2.10.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
 
 </div>
 
@@ -59,6 +59,7 @@
 
 ### 最近三次正式版
 
+- **4.2.10.0** — **Stable · settings recovery & update-notice fix**: no longer overwrites user settings with defaults when the script manager storage is empty after an update or channel switch; snapshots legacy localStorage keys to `ib.recovery.*` and adds a "Restore last settings" maintenance action. The bottom-left version reminder no longer depends on the settings module being ready.
 - **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
 - **4.2.7.0** — **三擊全螢幕播放狀態配平 / 正式版**：三擊全螢幕/退出全螢幕不再連帶改變播放狀態：序列第一擊記下原狀，切換全螢幕完成後按需補一次暫停/播放，累計偶數次翻轉，播放狀態恢復原樣；三次覆核可覆蓋 B 站延遲的雙擊判定。
 - **4.2.2.0** — **高像素月夜圖 / 正式版**：按著作權人重新上傳的原圖替換兩張桌布素材，歸位到原 `.jpg` 路徑（2496×1664 / 1248×832）；因 CDN 拒絕刷新既有 tag 的快取，改用全新 `v4.2.2.0-assets` 素材位址，腳本內顯示的桌布隨之更新。圖片不進腳本，功能不變。
@@ -134,9 +135,9 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > **自動更新已開啟**：穩定版與先行版各自宣告 `@updateURL` / `@downloadURL`，訂閱哪條就只從哪條檢查更新，不會串版。
 > **想幫忙測試？** 測試人員請用下面的先行版連結安裝（穩定版位址只收正式版）：
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 目前正式版 **4.2.9.0**；版本規則：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 個 beta。
+> 目前正式版 **4.2.10.0**；版本規則：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 個 beta。
 > 發現問題請加 QQ 群 **1134860332** 回報，附截圖與自檢輸出；正式版仍然只從 main 穩定版位址發佈。
-> 本版重點：三擊全螢幕/退出全螢幕不再連帶改變播放狀態：序列第一擊記下原狀，切換全螢幕完成後按需補一次暫停/播放，累計偶數次翻轉，播放狀態恢復原樣；三次覆核可覆蓋 B 站延遲的雙擊判定。（正式版 4.2.9.0）
+> 本版重點：三擊全螢幕/退出全螢幕不再連帶改變播放狀態：序列第一擊記下原狀，切換全螢幕完成後按需補一次暫停/播放，累計偶數次翻轉，播放狀態恢復原樣；三次覆核可覆蓋 B 站延遲的雙擊判定。（正式版 4.2.10.0）
 
 ---
 
