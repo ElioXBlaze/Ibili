@@ -8,13 +8,15 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Versi saat ini 4.2.7.0** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
+**Versi saat ini 4.2.9.0 (stable)** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
+
+> Stable release **4.2.9.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
 
 </div>
 
 ## Maskot kami · Aierlisi（Iris）
 
-<p align="center"><img src="assets/scenes/ib-scene-iris-moonlight.jpg" alt="Iris" width="720"></p>
+<p align="center"><img src="assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
 
 > Aierlisi · Air di bawah rembulan (juga wallpaper bawaan halaman pencarian)
 
@@ -23,15 +25,15 @@ Ia bukan sekadar stiker. Ia adalah kelembutan kecil yang keras kepala untuk teta
 
 Kuda poni rendah warna perak asap jatuh di bahu, akar abu-abu, ujungnya meleleh dari emas menjadi merah padam. Beberapa helai pendek menempel di pipi, telinga runcing pendek rapat ke rambut. Matanya bulat seperti manusia tapi beda warna — kiri biru es, kanan emas hangat — dan hanya sesaat saat kemampuan aktif pupil kanan menyempit menjadi garis vertikal. Atasan kerah pelaut lengan pendek putih, rok lipit biru muda, kaus kaki panjang, sepatu gesper, dan jepit biru pucat yang hampir tak terlihat, namun selalu ada.
 
-Ibunya naga, ayahnya elf. Separuh naga hidup di ujung rambut emas-merah, emas hangat di mata kanan, dan sedikit kebulatan bahu; separuh elf memberi pinggang ramping, telinga runcing pendek, dan akar rambut perak asap. Tak ada yang menang. Di dunia kami ia ada di halaman samping keseharian sekolah: koridor, deretan dekat jendela, lampu yang masih menyala sepulang sekolah; ia mengangkat mata sebentar lalu kembali ke buku. Ia punya semua kekurangan kecil manusia — pemalu, canggung, suka sembunyi, mudah patah — dan juga yang terbaik: kelembutan, kebaikan, keberanian polos, serta keras kepala untuk mencoba sekali lagi. Karena itu ia muncul saat kamu ingin dibiarkan sendiri: kartu pengganti mode fokus, saat bilah pencarian menyala. Profil lengkap: [艾尔丽丝.md](艾尔丽丝.md).
+Ibunya naga, ayahnya elf. Separuh naga hidup di ujung rambut emas-merah, emas hangat di mata kanan, dan sedikit kebulatan bahu; separuh elf memberi pinggang ramping, telinga runcing pendek, dan akar rambut perak asap. Tak ada yang menang. Di dunia kami ia ada di halaman samping keseharian sekolah: koridor, deretan dekat jendela, lampu yang masih menyala sepulang sekolah; ia mengangkat mata sebentar lalu kembali ke buku. Ia punya semua kekurangan kecil manusia — pemalu, canggung, suka sembunyi, mudah patah — dan juga yang terbaik: kelembutan, kebaikan, keberanian polos, serta keras kepala untuk mencoba sekali lagi. Karena itu ia muncul saat kamu ingin dibiarkan sendiri: kartu pengganti mode fokus, saat bilah pencarian menyala. Profil lengkap: [docs/iris.md](docs/iris.md).
 
-> © ElioXBlaze（晞 / Xi）· Seluruh setting, lembar model, dan ilustrasi milik penulis; dilarang menyalin, mengadaptasi, atau membuat karya turunan tanpa izin tertulis. [版权声明.md](版权声明.md)
+> © ElioXBlaze（晞 / Xi）· Seluruh setting, lembar model, dan ilustrasi milik penulis; dilarang menyalin, mengadaptasi, atau membuat karya turunan tanpa izin tertulis. [docs/copyright.md](docs/copyright.md)
 > Satu-satunya sumber resmi untuk profil, lembar model, dan ketentuan lisensi: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (lisensi proprietari · semua hak dilindungi). Ibili memegang **izin tertulis penuh** dari pemegang hak cipta: penggunaan, adaptasi, turunan, redistribusi, sublicensi, dan penggunaan komersial, tanpa batas jumlah, kategori, maupun kanal.
 ## Putuskan dalam 30 detik
 
 | | | |
 |---|---|---|
-| **41 tingkat** kecepatan, 0.0312×–32× | **11 bahasa** antarmuka | **30 pintasan** keyboard |
+| **35 tingkat** kecepatan, 0.0312×–32× | **11 bahasa** antarmuka | **30 pintasan** keyboard |
 | **Tak masuk fullscreen sistem**, danmaku utuh | **1 berkas**, tanpa build, tanpa dependensi | **0** data dikirim |
 | **Proyek Gamma**: beban saat idle jauh turun | **A 5 · D 759**, tanpa B/C | **996** uji, nol FAIL baru |
 
@@ -45,7 +47,7 @@ Pengaturan bukan jendela mengambang terpisah: **hidup di dalam jendela pengatura
 
 **Mode fokus** — Satu nama di 11 bahasa. Dock kanan mendapat tombol bulat hasil klon tombol asli (di antara mode gelap dan Pengaturan), dengan visibilitas, urutan, hover, tooltip, bingkai mode edit dan lompat ke pengaturan yang semuanya ikut serta. Aktifkan langsung sembunyikan, keputusan satu arah tak pernah muncul lagi; kartu pengganti memakai kalimat netral «Sudah disingkirkan · tetap fokus», baik teks maupun ilustrasi bisa diganti di Pengaturan. Blokir per分区 dan UP, 15分区 bawaan.
 
-**Aierlisi（Iris）** — Maskot kami: putri dari ibu naga dan ayah elf, kuda poni rendah yang ujungnya meleleh dari emas ke merah, mata bulat beda warna, kiri biru es dan kanan emas hangat. Dua potongan transparan ada di `assets/iris/`; bahasa Inggris menulis Iris, bahasa lain mengalihaksara dari Mandarin dengan（Iris）pada perkenalan pertama. [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) adalah satu-satunya rujukan untuk desain, lembar gambar, dan lisensi.
+**Aierlisi（Iris）** — Maskot kami: putri dari ibu naga dan ayah elf, kuda poni rendah yang ujungnya meleleh dari emas ke merah, mata bulat beda warna, kiri biru es dan kanan emas hangat. Dua potongan transparan ada di `assets/characters/iris/`; bahasa Inggris menulis Iris, bahasa lain mengalihaksara dari Mandarin dengan（Iris）pada perkenalan pertama. [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) adalah satu-satunya rujukan untuk desain, lembar gambar, dan lisensi.
 
 **Pengaturan & UI** — Pengaturan disusun ulang tiga tingkat: 6 grup tingkat satu, 30 entri tingkat dua yang masing-masing cuma satu blok, kartu tingkat tiga dengan ikon garis seragam. «Bahasa antarmuka» jadi entri sendiri, tak lagi berbagi halaman keanggotaan; pencarian baru jalan saat Enter atau ikon kaca pembesar ditekan, tak lagi memotong setiap ketikan. UI klasik, tombol pengalih bilah atas dan sisa halaman «Tentang & Lisensi» pihak ketiga dihapus seluruh halamannya; halaman Tentang milik Ibili sendiri (logo, menu rekayasa, kode dukungan, beranda proyek, ruang B站, nomor grup) tetap utuh. Di mode edit setiap tombol punya bingkai dan melompat ke halaman pengaturannya.
 
@@ -53,16 +55,17 @@ Pengaturan bukan jendela mengambang terpisah: **hidup di dalam jendela pengatura
 
 **Dua kanal** — Versi `X.Y.Z.N`: digit keempat 0 berarti rilis, N>0 berarti beta ke-N dari X.Y.Z. main hanya merilis versi stabil, preview merilis stabil + uji coba; tiap URL menyatakan `@updateURL` / `@downloadURL` sendiri, jadi Anda hanya memperbarui dari link yang dipakai berlangganan, tak pernah tercampur. Penguji memakai link preview dan melapor ke grup QQ **1134860332**.
 
-Dan semua ini tetap ada: **41 tingkat kecepatan** (0,0312×–32×, satu sumber kebenaran untuk menu asli, pintasan, tekan lama dan kontrol paketan), PiP latar, pencarian tanpa navigasi, tiga连 satu ketuk, tautan MP4 tanpa watermark dan tangkapan `j`, perombakan seluruh situs dengan mode gelap, gestur sentuh setingkat aplikasi, 30 pintasan, UI 11 bahasa, **0 telemetri**, pengaturan hanya tersimpan di perangkat.
+Dan semua ini tetap ada: **35 tingkat kecepatan** (0,0312×–32×, satu sumber kebenaran untuk menu asli, pintasan, tekan lama dan kontrol paketan), PiP latar, pencarian tanpa navigasi, tiga连 satu ketuk, tautan MP4 tanpa watermark dan tangkapan `j`, perombakan seluruh situs dengan mode gelap, gestur sentuh setingkat aplikasi, 30 pintasan, UI 11 bahasa, **0 telemetri**, pengaturan hanya tersimpan di perangkat.
 
 ### Tiga rilis stabil terakhir
 
+- **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
 - **4.2.7.0** — **Penyeimbangan status putar tiga ketuk / stabil**: Tiga ketuk layar penuh tak lagi mengubah status pemutaran: ketukan pertama mencatat keadaan semula, setelah perpindahan layar penuh ditambahkan satu play/jeda hanya bila perlu — total jumlah balikan genap sehingga pemutaran kembali seperti semula. Tiga pemeriksaan menutup deteksi ketuk ganda tertunda B站.
 - **4.2.2.0** — **Malam berbulan resolusi tinggi / stabil**: kedua wallpaper diganti dengan unggahan baru pemilik hak pada path `.jpg` asli (2496×1664 / 1248×832). Karena CDN menolak menghapus cache tag lama, dipakai tag baru `v4.2.2.0-assets` agar wallpaper di dalam skrip ikut diperbarui. Tanpa base64 di skrip, tanpa perubahan fitur.
 - **4.2.1.0** — **Wallpaper malam berbulan / stabil**: karya «Air di bawah rembulan» Aierlisi ditambahkan ke daftar wallpaper beranda & pencarian dan menjadi **bawaan halaman pencarian**; ditampilkan di awal README. Dimuat dari `assets/scenes/` lewat cache repo, tanpa base64 di skrip. Tanpa perubahan fitur.
 - **4.2.0.0** — **Karya baru / stabil**: kedua potongan transparan digambar ulang sesuai desain baru (path dan nama berkas tetap), teks dan profil disinkronkan dalam 11 bahasa; label menu Inggris `Study Mode` → `Focus Mode` diperbaiki; root aset dikunci ke tag `v4.2.0.0-assets` untuk menghindari cache CDN lama. Tanpa perubahan fitur.
 - **4.1.10.0** — Proyek Gamma selesai: beban idle jauh turun, tak ada jendela tanpa style saat pindah halaman, mode fokus 11 bahasa beserta tombol Dock, batas pemindaian kartu dihapus, pengaturan tiga tingkat disusun ulang, lokasi IP di tiga tempat. main dan preview selaras, 996 uji tanpa FAIL baru.
-- **4.1.9.0** — Aierlisi（Iris）dinamai dan dilindungi: folder jadi `assets/iris/`, sepuluh bahasa dialihaksarakan, [profil karakter](艾尔丽丝.md) dan [pemberitahuan hak cipta](版权声明.md) ditambahkan, gambar dilindungi lisensi proprietari di [repositori Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
+- **4.1.9.0** — Aierlisi（Iris）dinamai dan dilindungi: folder jadi `assets/iris/`, sepuluh bahasa dialihaksarakan, [profil karakter](docs/iris.md) dan [pemberitahuan hak cipta](docs/copyright.md) ditambahkan, gambar dilindungi lisensi proprietari di [repositori Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
 - **4.1.8.0** — Mode fokus dinamai dan dibangun ulang (tombol Dock asli, sembunyi seketika, teks dan ilustrasi khusus), nomor versi empat segmen dan rilis terpisah main / preview, panduan penguji serta nomor grup masuk ke README 11 bahasa.
 
 ---
@@ -70,7 +73,7 @@ Dan semua ini tetap ada: **41 tingkat kecepatan** (0,0312×–32×, satu sumber 
 ## Lihat yang ini dulu
 
 ### ① Pemutaran: keyboard lengkap, semua kecepatan, danmaku tetap ada
-Autoplay mencoba bersuara dulu; bila browser menolak, dibisukan lalu suara dikembalikan pada sentuhan pertama. **41 tingkat kecepatan**, tahan sebentar 2× sementara, kunci, naik-turun per tingkat, dan memori. `F` hanya meneruskan tombol «fullscreen web» milik Bilibili sendiri; fullscreen sistem selalu dicegah karena di sana danmaku, bilah kontrol, dan gestur tahan hilang semua. Putar latar belakang dan PiP aktif lewat deteksi kemampuan.
+Autoplay mencoba bersuara dulu; bila browser menolak, dibisukan lalu suara dikembalikan pada sentuhan pertama. **35 tingkat kecepatan**, tahan sebentar 2× sementara, kunci, naik-turun per tingkat, dan memori. `F` hanya meneruskan tombol «fullscreen web» milik Bilibili sendiri; fullscreen sistem selalu dicegah karena di sana danmaku, bilah kontrol, dan gestur tahan hilang semua. Putar latar belakang dan PiP aktif lewat deteksi kemampuan.
 
 ### ② Sentuh: terasa seperti aplikasi, bukan web
 Semua gestur dibuat di lapisan web; video tidak pernah diserahkan ke pemutar sistem. Tahan 2× sementara, tahan untuk mengunci, geser naik untuk naik tingkat / turun untuk buka kunci, paruh kiri mengatur kecerahan, paruh kanan mengatur volume halaman; geser mendatar diserahkan ke percepatan bawaan Bilibili. HUD vertikal kapsul kaca 0–100% mengikuti tema dan tidak menutup tengah layar.
@@ -125,15 +128,15 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 ```
 Bisa juga mengunduh `Ibili.user.js` versi bersangkutan dari [Releases](https://github.com/ElioXBlaze/Ibili/releases) lalu impor sebagai berkas.
 
-Metadata: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 izin `GM_*`; bila pengelola kekurangan API, otomatis turun kemampuan tanpa layar putih.
+Metadata: `@run-at document-start`, 11 `@match`, 10 `@connect`, 11 izin `GM_*`; bila pengelola kekurangan API, otomatis turun kemampuan tanpa layar putih.
 
 <!-- IB_TEST_CHANNEL -->
 > **Pembaruan otomatis terpisah**: setiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan, tidak tercampur.
 > **Ingin ikut uji coba?** Penguji pasang dari tautan preview di bawah (URL stabil hanya menerima versi final):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Rilis stabil saat ini **4.2.7.0**. Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
+> Rilis stabil saat ini **4.2.9.0**. Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
 > Laporkan masalah ke grup QQ **1134860332** dengan tangkapan layar dan hasil self-check.
-> Rilis ini: Tiga ketuk layar penuh tak lagi mengubah status pemutaran: ketukan pertama mencatat keadaan semula, setelah perpindahan layar penuh ditambahkan satu play/jeda hanya bila perlu — total jumlah balikan genap sehingga pemutaran kembali seperti semula. Tiga pemeriksaan menutup deteksi ketuk ganda tertunda B站. (stabil 4.2.7.0)
+> Rilis ini: Tiga ketuk layar penuh tak lagi mengubah status pemutaran: ketukan pertama mencatat keadaan semula, setelah perpindahan layar penuh ditambahkan satu play/jeda hanya bila perlu — total jumlah balikan genap sehingga pemutaran kembali seperti semula. Tiga pemeriksaan menutup deteksi ketuk ganda tertunda B站. (stabil 4.2.9.0)
 
 ---
 
@@ -155,7 +158,7 @@ Bawaan pabrik ada **30 pintasan**, semuanya bisa diubah di «Pengaturan → Ubah
 
 ## Daftar fitur lengkap
 
-**Pemutaran**: autoplay (bersuara dulu → ditolak jadi bisu → gestur pertama memulihkan), memori volume, 41 kecepatan, memori kecepatan, tahan 2× sementara, putar latar dan PiP, tautan MP4 tanpa watermark, tangkap frame dengan `j`.
+**Pemutaran**: autoplay (bersuara dulu → ditolak jadi bisu → gestur pertama memulihkan), memori volume, 35 kecepatan, memori kecepatan, tahan 2× sementara, putar latar dan PiP, tautan MP4 tanpa watermark, tangkap frame dengan `j`.
 **Sentuh**: tahan kunci / geser naik naik tingkat / geser turun buka kunci, kiri terang kanan volume, HUD vertikal, geser mendatar diserahkan ke percepatan bawaan, ambang dan durasi bisa diatur.
 **Pencarian**: `s` kotak pencarian asli, `Shift+S` lapisan mengambang (saran, tren, kategori, tanpa navigasi).
 **Kelola konten**: tiga aksi sekali ketuk, mode belajar, 15 kategori blokir bawaan dan daftar UP, panel kategori, × kanan bawah «tidak tertarik» resmi, ＋ kiri bawah daftar lokal.
@@ -203,4 +206,4 @@ Skrip optimalisasi pengalaman menjelajah untuk penggunaan pribadi, tidak berafil
 
 ---
 
-> Karakter 「Aierlisi（Iris）」 — teks dan ilustrasinya — berada di luar lisensi kode; dilarang menyalin ulang atau membuat turunan tanpa izin tertulis. [版权声明.md](版权声明.md) —— [proyek Iris: kepemilikan & lisensi](https://github.com/ElioXBlaze/Iris-Aierlisi)
+> Karakter 「Aierlisi（Iris）」 — teks dan ilustrasinya — berada di luar lisensi kode; dilarang menyalin ulang atau membuat turunan tanpa izin tertulis. [docs/copyright.md](docs/copyright.md) —— [proyek Iris: kepemilikan & lisensi](https://github.com/ElioXBlaze/Iris-Aierlisi)

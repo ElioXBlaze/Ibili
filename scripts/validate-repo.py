@@ -3,7 +3,7 @@
 """Ibili 仓库规范校验。本地与 CI 共用，退出码 0 = 合规。
 
 用法：
-    python3 scripts/validate_repo.py [--root .] [--check-preview]
+    python3 scripts/validate-repo.py [--root .] [--check-preview]
 
 护栏要点：
   * 版本 X.Y.Z.N（N=0 正式 / N>0 第 N 个 beta）；三位 X.Y.Z 只读兼容历史正式版
@@ -74,8 +74,8 @@ def check_root(root: str) -> None:
     zips = [f for f in os.listdir(root) if f.endswith(".zip")]
     if zips:
         fail("main 根目录不允许放置扩展包: %s" % zips)
-    for name in ["Ibili.user.js", "LICENSE", "PRIVACY.md",
-                 "艾尔丽丝.md", "版权声明.md", "scripts/publish.py", "scripts/validate_repo.py",
+    for name in ["Ibili.user.js", "LICENSE", "docs/privacy.md",
+                 "docs/iris.md", "docs/copyright.md", "scripts/publish.py", "scripts/validate-repo.py",
                  ".github/workflows/release.yml", ".github/workflows/validate.yml"]:
         if not os.path.exists(os.path.join(root, name)):
             fail("缺少必需文件: %s" % name)
@@ -163,12 +163,12 @@ def check_docs(root: str) -> None:
                 fail("%s 介绍节仍是旧身世（应同步 Iris 仓库龙×精灵混血设定）: %s" % (f, w[:24]))
     # 角色资产必须始终指向唯一权属仓库，防止镜像副本被误读成 Ibili 自有资产
     iris_url = "https://github.com/ElioXBlaze/Iris-Aierlisi"
-    for f in READMES + ["版权声明.md", "艾尔丽丝.md", "LICENSE",
-                        "assets/iris/版权.txt"]:
+    for f in READMES + ["docs/copyright.md", "docs/iris.md", "LICENSE",
+                        "docs/attribution.md"]:
         p = os.path.join(root, f)
         if os.path.exists(p) and iris_url not in read(p):
             fail("%s 未引用 Iris 权属仓库（角色资产与 Ibili 必须绑定）" % f)
-    for f in ["PRIVACY.md"]:
+    for f in ["docs/privacy.md"]:
         p = os.path.join(root, f)
         if os.path.exists(p):
             s = read(p)

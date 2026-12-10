@@ -8,13 +8,15 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Phiên bản hiện tại 4.2.7.0** · mã nguồn GPL-3.0 · linh vật © ElioXBlaze, cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản · userscript một file
+**Phiên bản hiện tại 4.2.9.0 (stable)** · mã nguồn GPL-3.0 · linh vật © ElioXBlaze, cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản · userscript một file
+
+> Stable release **4.2.9.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
 
 </div>
 
 ## Linh vật của chúng tôi · Aierlisi（Iris）
 
-<p align="center"><img src="assets/scenes/ib-scene-iris-moonlight.jpg" alt="Iris" width="720"></p>
+<p align="center"><img src="assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
 
 > Aierlisi · Mặt nước đêm trăng (cũng là hình nền mặc định của trang tìm kiếm)
 
@@ -23,15 +25,15 @@ Cô không phải một miếng dán. Cô là sự dịu dàng nhỏ bé mà bư
 
 Tóc đuôi ngựa thấp màu bạc khói phủ vai, chân tóc tro, đuôi tan từ vàng sang đỏ thắm. Vài lọn ngắn ôm má, tai nhọn ngắn ép sát tóc. Mắt người tròn nhưng khác màu — trái xanh băng, phải vàng ấm — và chỉ trong khoảnh khắc dùng năng lực, con ngươi bên phải mới hẹp thành đường dọc. Áo cổ thủy thủ tay ngắn màu trắng, chân váy xếp ly xanh nhạt, tất cao, giày có khóa và chiếc kẹp xanh nhạt bé đến mức khó thấy, nhưng luôn ở đó.
 
-Mẹ là rồng, cha là elf. Nửa rồng nằm ở đuôi tóc vàng-đỏ, sắc vàng ấm của mắt phải và độ tròn rất nhẹ ở vai; nửa elf cho eo mảnh, tai nhọn ngắn và chân tóc bạc khói. Không bên nào thắng. Ở thế giới của chúng tôi cô thuộc một trang ngoại truyện đời thường ở trường: hành lang, dãy ghế cạnh cửa sổ, ngọn đèn chưa tắt sau giờ học; ngước lên một chút rồi lại cúi vào sách. Cô có mọi khuyết điểm nhỏ của con người — nhát, vụng, hay trốn, dễ gãy — và cũng có mọi phần tốt nhất: dịu dàng, lương thiện, can đảm ngây thơ và sự bướng bỉnh thử lại lần nữa. Vì thế cô xuất hiện khi bạn muốn được yên: thẻ giữ chỗ của chế độ tập trung, khoảnh khắc ô tìm kiếm sáng lên. Hồ sơ đầy đủ: [艾尔丽丝.md](艾尔丽丝.md).
+Mẹ là rồng, cha là elf. Nửa rồng nằm ở đuôi tóc vàng-đỏ, sắc vàng ấm của mắt phải và độ tròn rất nhẹ ở vai; nửa elf cho eo mảnh, tai nhọn ngắn và chân tóc bạc khói. Không bên nào thắng. Ở thế giới của chúng tôi cô thuộc một trang ngoại truyện đời thường ở trường: hành lang, dãy ghế cạnh cửa sổ, ngọn đèn chưa tắt sau giờ học; ngước lên một chút rồi lại cúi vào sách. Cô có mọi khuyết điểm nhỏ của con người — nhát, vụng, hay trốn, dễ gãy — và cũng có mọi phần tốt nhất: dịu dàng, lương thiện, can đảm ngây thơ và sự bướng bỉnh thử lại lần nữa. Vì thế cô xuất hiện khi bạn muốn được yên: thẻ giữ chỗ của chế độ tập trung, khoảnh khắc ô tìm kiếm sáng lên. Hồ sơ đầy đủ: [docs/iris.md](docs/iris.md).
 
-> © ElioXBlaze（晞 / Xi）· Toàn bộ thiết lập, bản vẽ ba góc và minh họa thuộc về tác giả; cấm đăng lại, cải biên, sáng tác phái sinh khi chưa có cho phép bằng văn bản. [版权声明.md](版权声明.md)
+> © ElioXBlaze（晞 / Xi）· Toàn bộ thiết lập, bản vẽ ba góc và minh họa thuộc về tác giả; cấm đăng lại, cải biên, sáng tác phái sinh khi chưa có cho phép bằng văn bản. [docs/copyright.md](docs/copyright.md)
 > Nguồn chính thức duy nhất cho hồ sơ, bản vẽ ba góc và điều khoản cấp phép: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (giấy phép độc quyền · bảo lưu mọi quyền). Ibili có **giấy phép bằng văn bản đầy đủ** từ chủ sở hữu: sử dụng, cải biên, sáng tác phái sinh, phân phối lại, cấp phép lại và sử dụng thương mại, không giới hạn số lượng, hạng mục hay kênh.
 ## Quyết định trong 30 giây
 
 | | | |
 |---|---|---|
-| **41 mức** tốc độ, 0.0312×–32× | **11 ngôn ngữ** giao diện | **30 phím tắt** |
+| **35 mức** tốc độ, 0.0312×–32× | **11 ngôn ngữ** giao diện | **30 phím tắt** |
 | **Không vào fullscreen hệ thống**, danmaku còn nguyên | **1 file**, không build, không phụ thuộc | **0** dữ liệu gửi đi |
 | **Dự án Gamma**: giảm mạnh tải khi rảnh | **A 5 · D 759**, hết B/C | **996** kiểm tra, không FAIL mới |
 
@@ -45,7 +47,7 @@ Cài đặt không mở cửa sổ nổi riêng mà **nằm ngay trong cửa s�
 
 **Chế độ tập trung** — Một tên gọi trên cả 11 ngôn ngữ. Dock bên phải có thêm nút tròn nhân bản từ nút gốc (nằm giữa chế độ tối và Cài đặt), dùng chung hiển thị/ẩn, thứ tự, hover, tooltip, khung xanh chế độ chỉnh sửa và nhảy tới trang cài đặt. Bật là ẩn ngay, quyết định một chiều không hiện lại; thẻ thay dùng câu trung tính «Đã cất đi · giữ tập trung», cả câu lẫn ảnh minh họa đều tùy biến trong Cài đặt. Chặn theo chuyên mục và UP, 15 chuyên mục mặc định.
 
-**Aierlisi（Iris）** — Linh vật của chúng ta: con gái của mẹ rồng và cha elf, đuôi tóc thấp tan từ vàng sang đỏ, mắt tròn khác màu, trái xanh băng và phải vàng ấm. Hai ảnh cắt trong suốt nằm trong `assets/iris/`; tiếng Anh viết Iris, các ngôn ngữ khác phiên âm từ tiếng Trung và thêm（Iris）ở lần giới thiệu đầu. [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) là nguồn duy nhất cho thiết kế, ảnh và cấp phép.
+**Aierlisi（Iris）** — Linh vật của chúng ta: con gái của mẹ rồng và cha elf, đuôi tóc thấp tan từ vàng sang đỏ, mắt tròn khác màu, trái xanh băng và phải vàng ấm. Hai ảnh cắt trong suốt nằm trong `assets/characters/iris/`; tiếng Anh viết Iris, các ngôn ngữ khác phiên âm từ tiếng Trung và thêm（Iris）ở lần giới thiệu đầu. [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) là nguồn duy nhất cho thiết kế, ảnh và cấp phép.
 
 **Cài đặt & giao diện** — Cài đặt xếp lại ba cấp: cấp một 6 nhóm, cấp hai 30 mục mỗi mục chỉ một khối, cấp ba là thẻ với bộ icon nét thống nhất. «Ngôn ngữ giao diện» thành mục riêng, không còn chen trang hội viên; tìm kiếm chỉ chạy khi nhấn Enter hoặc kính lúp, không còn ngắt từng ký tự. Giao diện cổ điển, nút chuyển thanh trên cùng và trang «Giới thiệu & giấy phép» của bên thứ ba bị xóa cả trang; trang Giới thiệu của riêng Ibili (logo, menu kỹ thuật, mã ủng hộ, trang dự án, không gian B站, số nhóm) vẫn nguyên vẹn. Trong chế độ chỉnh sửa mọi nút đều có khung và nhảy đúng trang cài đặt.
 
@@ -53,16 +55,17 @@ Cài đặt không mở cửa sổ nổi riêng mà **nằm ngay trong cửa s�
 
 **Hai kênh** — Phiên bản `X.Y.Z.N`: chữ số thứ tư bằng 0 là bản chính thức, N>0 là beta thứ N của X.Y.Z. main chỉ phát bản chính thức, preview phát cả chính thức lẫn thử nghiệm; mỗi URL tự khai `@updateURL` / `@downloadURL`, đăng ký link nào thì chỉ cập nhật từ link đó, không lẫn kênh. Người thử nghiệm dùng link preview và báo lỗi trong nhóm QQ **1134860332**.
 
-Và vẫn còn đầy đủ: **41 mức tốc độ** (0,0312×–32×, một nguồn sự thật chung cho menu gốc, phím tắt, nhấn giữ và vùng đóng gói), PiP nền, tìm kiếm không điều hướng, ba连 một chạm, link MP4 không watermark và chụp khung `j`, làm đẹp toàn site với chế độ tối, cử chỉ chạm cấp app, 30 phím tắt, giao diện 11 ngôn ngữ, **0 dữ liệu gửi đi**, cài đặt chỉ lưu trên máy.
+Và vẫn còn đầy đủ: **35 mức tốc độ** (0,0312×–32×, một nguồn sự thật chung cho menu gốc, phím tắt, nhấn giữ và vùng đóng gói), PiP nền, tìm kiếm không điều hướng, ba连 một chạm, link MP4 không watermark và chụp khung `j`, làm đẹp toàn site với chế độ tối, cử chỉ chạm cấp app, 30 phím tắt, giao diện 11 ngôn ngữ, **0 dữ liệu gửi đi**, cài đặt chỉ lưu trên máy.
 
 ### Ba bản chính thức gần nhất
 
+- **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
 - **4.2.7.0** — **Cân bằng trạng thái phát chạm ba lần / chính thức**: Chạm ba lần toàn màn hình không còn làm đổi trạng thái phát: lần chạm đầu ghi lại trạng thái gốc, sau khi chuyển toàn màn hình chỉ bù thêm một lần phát/tạm dừng khi cần — tổng số lần lật chẵn nên trạng thái phát trở về nguyên dạng. Ba lần kiểm tra phù hợp với cú đúp có độ trễ của B站.
 - **4.2.2.0** — **Đêm trăng độ phân giải cao / chính thức**: thay cả hai ảnh nền bằng bản tải lại của chủ sở hữu tại đường dẫn `.jpg` gốc (2496×1664 / 1248×832). Vì CDN từ chối xóa bộ nhớ đệm của tag cũ, dùng tag mới `v4.2.2.0-assets` để ảnh nền trong script cũng được cập nhật. Không nhúng base64, không đổi tính năng.
 - **4.2.1.0** — **Ảnh nền đêm trăng / chính thức**: tác phẩm «Mặt nước đêm trăng» của Aierlisi được thêm vào danh sách nền trang chủ & tìm kiếm vàlà **mặc định của trang tìm kiếm**; hiển thị đầu README. Tải từ `assets/scenes/` qua bộ nhớ đệm repo, không nhúng base64. Không đổi tính năng.
 - **4.2.0.0** — **Ảnh mới / chính thức**: vẽ lại cả hai ảnh cắt trong suốt theo tạo hình mới (giữ nguyên đường dẫn và tên tệp), đồng bộ giới thiệu 11 ngôn ngữ và hồ sơ nhân vật; sửa nhãn tiếng Anh `Study Mode` → `Focus Mode`; gốc tài nguyên ghim vào tag `v4.2.0.0-assets` để tránh cache ảnh cũ của CDN. Không đổi tính năng.
 - **4.1.10.0** — Kết thúc dự án Gamma: giảm mạnh tải khi rảnh, hết cửa sổ thiếu style khi chuyển trang, chế độ tập trung 11 ngôn ngữ cùng nút Dock, bỏ giới hạn quét thẻ, cài đặt ba cấp làm lại, địa điểm IP ở ba nơi. main và preview đồng bộ, 996 kiểm tra không FAIL mới.
-- **4.1.9.0** — Đặt tên và bảo vệ Aierlisi（Iris）: đổi thư mục `assets/iris/`, phiên âm mười ngôn ngữ, thêm [hồ sơ nhân vật](艾尔丽丝.md) và [thông báo bản quyền](版权声明.md), bảo vệ hình ảnh bằng giấy phép độc quyền tại [kho Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
+- **4.1.9.0** — Đặt tên và bảo vệ Aierlisi（Iris）: đổi thư mục `assets/iris/`, phiên âm mười ngôn ngữ, thêm [hồ sơ nhân vật](docs/iris.md) và [thông báo bản quyền](docs/copyright.md), bảo vệ hình ảnh bằng giấy phép độc quyền tại [kho Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
 - **4.1.8.0** — Đặt tên và làm lại chế độ tập trung (nút Dock gốc, ẩn tức thì, tùy biến câu chữ và ảnh), số phiên bản bốn đoạn và phát riêng main / preview, thêm hướng dẫn người thử nghiệm và số nhóm vào README 11 ngôn ngữ.
 
 ---
@@ -70,7 +73,7 @@ Và vẫn còn đầy đủ: **41 mức tốc độ** (0,0312×–32×, một ng
 ## Xem cái này trước
 
 ### ① Phát: đủ bàn phím, đủ tốc độ, không mất danmaku
-Tự động phát thử bật tiếng trước; nếu trình duyệt chặn thì tắt tiếng và trả lại tiếng ở lần chạm đầu. **41 mức tốc độ mở rộng**, nhấn giữ 2× tạm thời, khóa, chỉnh từng nấc và ghi nhớ. `F` chỉ chuyển tiếp nút «toàn màn hình web» của chính Bilibili; fullscreen hệ thống luôn bị chặn vì vào đó là mất danmaku, thanh điều khiển và cử chỉ nhấn giữ. Phát nền và PiP bật theo dò năng lực.
+Tự động phát thử bật tiếng trước; nếu trình duyệt chặn thì tắt tiếng và trả lại tiếng ở lần chạm đầu. **35 mức tốc độ mở rộng**, nhấn giữ 2× tạm thời, khóa, chỉnh từng nấc và ghi nhớ. `F` chỉ chuyển tiếp nút «toàn màn hình web» của chính Bilibili; fullscreen hệ thống luôn bị chặn vì vào đó là mất danmaku, thanh điều khiển và cử chỉ nhấn giữ. Phát nền và PiP bật theo dò năng lực.
 
 ### ② Cảm ứng: giống app, không giống web
 Mọi cử chỉ làm ở tầng web, không giao video cho trình phát hệ thống. Nhấn giữ 2× tạm, giữ để khóa, vuốt lên tăng nấc / vuốt xuống mở khóa, nửa trái chỉnh độ sáng, nửa phải chỉnh âm lượng trang; vuốt ngang nhường cho tua nhanh gốc. Thanh HUD dọc dạng viên thủy tinh 0–100% đi theo chủ đề và không che giữa màn hình.
@@ -125,15 +128,15 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 ```
 Cũng có thể tải `Ibili.user.js` của bản tương ứng từ [Releases](https://github.com/ElioXBlaze/Ibili/releases) rồi nhập dạng file.
 
-Siêu dữ liệu: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 quyền `GM_*`; trình quản lý thiếu API nào sẽ tự hạ cấp, không màn hình trắng.
+Siêu dữ liệu: `@run-at document-start`, 11 `@match`, 10 `@connect`, 11 quyền `GM_*`; trình quản lý thiếu API nào sẽ tự hạ cấp, không màn hình trắng.
 
 <!-- IB_TEST_CHANNEL -->
 > **Tự cập nhật riêng biệt**: mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký, hai kênh không lẫn nhau.
 > **Muốn thử nghiệm?** Người thử nghiệm cài từ liên kết preview bên dưới (URL ổn định chỉ nhận bản chính thức):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Bản ổn định hiện tại **4.2.7.0**. Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
+> Bản ổn định hiện tại **4.2.9.0**. Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
 > Báo lỗi trong nhóm QQ **1134860332** kèm ảnh chụp và kết quả tự kiểm tra.
-> Bản này: Chạm ba lần toàn màn hình không còn làm đổi trạng thái phát: lần chạm đầu ghi lại trạng thái gốc, sau khi chuyển toàn màn hình chỉ bù thêm một lần phát/tạm dừng khi cần — tổng số lần lật chẵn nên trạng thái phát trở về nguyên dạng. Ba lần kiểm tra phù hợp với cú đúp có độ trễ của B站. (chính thức 4.2.7.0)
+> Bản này: Chạm ba lần toàn màn hình không còn làm đổi trạng thái phát: lần chạm đầu ghi lại trạng thái gốc, sau khi chuyển toàn màn hình chỉ bù thêm một lần phát/tạm dừng khi cần — tổng số lần lật chẵn nên trạng thái phát trở về nguyên dạng. Ba lần kiểm tra phù hợp với cú đúp có độ trễ của B站. (chính thức 4.2.9.0)
 
 ---
 
@@ -155,7 +158,7 @@ Mặc định từ nhà máy có **30 phím tắt**, sửa được hết trong 
 
 ## Toàn bộ tính năng
 
-**Phát**: tự phát (ưu tiên có tiếng → bị chặn thì tắt tiếng → cử chỉ đầu khôi phục), nhớ âm lượng, 41 tốc độ, nhớ tốc độ, nhấn giữ 2× tạm, phát nền và PiP, link MP4 không watermark, chụp khung bằng `j`.
+**Phát**: tự phát (ưu tiên có tiếng → bị chặn thì tắt tiếng → cử chỉ đầu khôi phục), nhớ âm lượng, 35 tốc độ, nhớ tốc độ, nhấn giữ 2× tạm, phát nền và PiP, link MP4 không watermark, chụp khung bằng `j`.
 **Cảm ứng**: nhấn giữ khóa / vuốt lên tăng nấc / vuốt xuống mở khóa, trái sáng phải âm lượng, HUD dọc, vuốt ngang nhường tua nhanh gốc, ngưỡng và thời gian chỉnh được.
 **Tìm kiếm**: `s` ô tìm gốc, `Shift+S` lớp nổi (gợi ý, hot search, chuyên mục, không điều hướng).
 **Quản trị nội dung**: ba tác vụ một chạm, chế độ học, 15 chuyên mục chặn mặc định và danh sách UP, bảng chuyên mục, × phải dưới «không quan tâm» chính thức, ＋ trái dưới danh sách cục bộ.
@@ -203,4 +206,4 @@ Script tối ưu trải nghiệm duyệt web dùng cá nhân, không liên quan 
 
 ---
 
-> Nhân vật 「Aierlisi（Iris）」 — phần thiết lập và minh họa — nằm ngoài giấy phép mã nguồn; cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản. [版权声明.md](版权声明.md) —— [dự án Iris: quyền sở hữu và cấp phép](https://github.com/ElioXBlaze/Iris-Aierlisi)
+> Nhân vật 「Aierlisi（Iris）」 — phần thiết lập và minh họa — nằm ngoài giấy phép mã nguồn; cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản. [docs/copyright.md](docs/copyright.md) —— [dự án Iris: quyền sở hữu và cấp phép](https://github.com/ElioXBlaze/Iris-Aierlisi)

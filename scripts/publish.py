@@ -277,19 +277,24 @@ def publish_stable(version: str, path: str, title: str, notes: str) -> None:
 
 
 def publish_sync_main(root: str, message: str) -> None:
-    names = ["Ibili.user.js", "艾尔丽丝.md", "版权声明.md", ".gitignore", "scripts/publish.py",
-             "scripts/validate_repo.py", ".github/workflows/release.yml",
-             ".github/workflows/validate.yml"]
-    names += sorted(os.path.basename(p) for p in glob.glob(os.path.join(root, "README*.md")))
+    names = ["Ibili.user.js", "LICENSE", ".gitignore", ".gitattributes", ".mailmap",
+             "scripts/publish.py", "scripts/validate-repo.py",
+             ".github/workflows/release.yml", ".github/workflows/validate.yml"]
+    names += sorted(os.path.basename(x) for x in glob.glob(os.path.join(root, "README*.md")))
+    # 4.2.9.0 · docs/ 与 assets/ 全量随 sync-main 同步（旧清单完全不含资源）
+    for sub in ("docs", "assets"):
+        base = os.path.join(root, sub)
+        for dirpath, _, fnames in os.walk(base):
+            for fn in fnames:
+                names.append(os.path.relpath(os.path.join(dirpath, fn), root).replace(os.sep, "/"))
     files = {}
-    for n in names:
-        p = os.path.join(root, n)
-        if not os.path.exists(p):
+    for n in sorted(set(names)):
+        path = os.path.join(root, n)
+        if not os.path.exists(path):
             sys.exit("sync-main 缺少文件: " + n)
-        files[n] = open(p, "rb").read()
+        files[n] = open(path, "rb").read()
     commit_files("main", files, message)
-    print("main 同步完成（无新 tag / Release，稳定版不升级）")
-
+    print("main 同步完成（%d 个文件，无新 tag / Release，稳定版不升级）" % len(files))
 
 def publish_extension(version: str, path: str, title: str, notes: str) -> None:
     base, beta = version_info(version)

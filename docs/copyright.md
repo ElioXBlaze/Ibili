@@ -18,8 +18,9 @@
 ## 权利客体
 
 - 角色名「艾尔丽丝（Iris）」与作者署名的绑定关系；
-- 《艾尔丽丝.md》全文、角色设定档案中的文字表达、定稿描述语与章节编排；
-- 权威仓库 `model-sheets/` 下两张美术设定三视图（正常比例版 / Q 版，正面 / 侧面 / 背面），以及本仓库 `assets/iris/` 下两张插画（`iris-cross.png` 比叉、`iris-surprise.png` 捧脸）；
+- 《iris.md》全文、角色设定档案中的文字表达、定稿描述语与章节编排；
+- 权威仓库 `model-sheets/` 下两张美术设定三视图（正常比例版 / Q 版，正面 / 侧面 / 背面），以及本仓库 `assets/characters/iris/` 下两张插画（`cross.png` 比叉、`surprise.png` 捧脸）；
+- 本仓库 `assets/scenes/full/moonlight.jpg` 及其缩略图中含 Iris 形象的壁纸；
 - 稳定识别特征（不随外观版本变化）：
   · 脸部特征：左眼浅冰蓝、右眼暖金的一双异色圆瞳（发动能力时右眼显现竖瞳）、
     短而贴发的尖耳、淡腮红；
@@ -54,7 +55,7 @@
 ## 已授予的书面许可
 
 **唯一权威权属与授权仓库**：[Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi)
-（首次公示 tag `v1.0.0`）。本仓库《艾尔丽丝.md》是该设定的镜像摘要；
+（首次公示 tag `v1.0.0`）。本仓库《iris.md》是该设定的镜像摘要；
 角色的数据、稳定识别特征、三视图、定稿描述语与授权条款一律以 Iris 仓库为准。
 
 ### 一、Ibili 项目
@@ -89,4 +90,4 @@ Ibili 的源代码依 GPL-3.0 授权，**代码许可不延伸至角色资产**�
 
 ---
 
-**English summary.** The virtual character "Iris", her written setting, model sheets and all artwork in `assets/iris/` are © ElioXBlaze (晞 / Xi), all rights reserved. The definitive ownership and licensing repository is https://github.com/ElioXBlaze/Iris-Aierlisi. The copyright holder's **own account matrix** (all accounts registered or verified with 18704784805 / ElioXBlaze@outlook.com, including Aliyun Drive, Xiaohongshu and later platforms) and the **Ibili project** each hold a full written permission covering use, reproduction, display, adaptation, derivative works, redistribution, sublicensing and commercial use; Ibili may sublicense to third parties, with no limit on asset count, category or channel. These permissions do not extend to the general public. Protected subject matter is limited to the character's **stable identifiers** (facial features, body data, parentage, birthday and star sign, name/signature binding, written setting and the specific expression of every released look); clothing, hairstyle, hair colour, accessories and fashion looks are variable between releases and remain protected. The repository's GPL-3.0 license covers source code only and does not extend to character assets. All other parties require prior written permission; no non-profit exception applies.
+**English summary.** The virtual character "Iris", her written setting, model sheets and all artwork in `assets/characters/iris/` are © ElioXBlaze (晞 / Xi), all rights reserved. The definitive ownership and licensing repository is https://github.com/ElioXBlaze/Iris-Aierlisi. The copyright holder's **own account matrix** (all accounts registered or verified with 18704784805 / ElioXBlaze@outlook.com, including Aliyun Drive, Xiaohongshu and later platforms) and the **Ibili project** each hold a full written permission covering use, reproduction, display, adaptation, derivative works, redistribution, sublicensing and commercial use; Ibili may sublicense to third parties, with no limit on asset count, category or channel. These permissions do not extend to the general public. Protected subject matter is limited to the character's **stable identifiers** (facial features, body data, parentage, birthday and star sign, name/signature binding, written setting and the specific expression of every released look); clothing, hairstyle, hair colour, accessories and fashion looks are variable between releases and remain protected. The repository's GPL-3.0 license covers source code only and does not extend to character assets. All other parties require prior written permission; no non-profit exception applies.

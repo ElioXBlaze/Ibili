@@ -8,13 +8,15 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Versión actual 4.2.7.0** · código GPL-3.0 · mascota © ElioXBlaze, prohibido republicar o crear derivados sin permiso por escrito · userscript de un solo archivo
+**Versión actual 4.2.9.0 (stable)** · código GPL-3.0 · mascota © ElioXBlaze, prohibido republicar o crear derivados sin permiso por escrito · userscript de un solo archivo
+
+> Stable release **4.2.9.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
 
 </div>
 
 ## Nuestra mascota · Aierlisi（Iris）
 
-<p align="center"><img src="assets/scenes/ib-scene-iris-moonlight.jpg" alt="Iris" width="720"></p>
+<p align="center"><img src="assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
 
 > Aierlisi · Agua bajo la luna (también el fondo predeterminado de la búsqueda)
 
@@ -23,15 +25,15 @@ No es una pegatina. Es la ternura pequeña y terca que este proyecto quiso cuida
 
 Una coleta baja color plata ahumada cae sobre su hombro: raíz ceniza, puntas que se derriten del oro al carmesí. Mechones cortos junto al rostro, orejas puntiagudas pequeñas y pegadas al cabello. Sus ojos humanos son redondos y de distinto color — izquierdo azul hielo, derecho oro cálido — y solo un instante, al activar su habilidad, la pupila derecha se vuelve vertical. Blusa marinera blanca de manga corta, falda plisada azul claro, calcetines altos, zapatos con hebilla y esa horquilla azul pálido, casi invisible, siempre en su sitio.
 
-Su madre es dragón, su padre elfo. La mitad dragón vive en las puntas oro-carmesí, el oro cálido del ojo derecho y la leve redondez de los hombros; la mitad elfa le da la cintura fina, las orejas cortas y la raíz ceniza. Ninguna venció. En nuestro mundo pertenece a un episodio escolar: un pasillo, la fila junto a la ventana, la lámpara aún encendida después de clase; levanta la vista un momento y vuelve al libro. Tiene todos los pequeños defectos humanos —timidez, torpeza, esconderse, quebrarse— y también lo mejor: ternura, bondad, un coraje inocente y la terquedad de intentarlo una vez más. Por eso aparece cuando quieres que te dejen tranquilo: la tarjeta del modo enfoque, el instante en que se ilumina la barra de búsqueda. Perfil completo: [艾尔丽丝.md](艾尔丽丝.md).
+Su madre es dragón, su padre elfo. La mitad dragón vive en las puntas oro-carmesí, el oro cálido del ojo derecho y la leve redondez de los hombros; la mitad elfa le da la cintura fina, las orejas cortas y la raíz ceniza. Ninguna venció. En nuestro mundo pertenece a un episodio escolar: un pasillo, la fila junto a la ventana, la lámpara aún encendida después de clase; levanta la vista un momento y vuelve al libro. Tiene todos los pequeños defectos humanos —timidez, torpeza, esconderse, quebrarse— y también lo mejor: ternura, bondad, un coraje inocente y la terquedad de intentarlo una vez más. Por eso aparece cuando quieres que te dejen tranquilo: la tarjeta del modo enfoque, el instante en que se ilumina la barra de búsqueda. Perfil completo: [docs/iris.md](docs/iris.md).
 
-> © ElioXBlaze (晞 / Xi). El texto del personaje, las hojas de modelo y todas las ilustraciones pertenecen al autor; prohibido reproducir, adaptar o crear obras derivadas sin permiso por escrito. [版权声明.md](版权声明.md)
+> © ElioXBlaze (晞 / Xi). El texto del personaje, las hojas de modelo y todas las ilustraciones pertenecen al autor; prohibido reproducir, adaptar o crear obras derivadas sin permiso por escrito. [docs/copyright.md](docs/copyright.md)
 > Fuente única y oficial de su ficha, hojas de modelo y licencia: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (licencia propietaria · todos los derechos reservados). Ibili cuenta con el **permiso escrito completo** del autor: uso, adaptación, obra derivada, redistribución, sublicencia y uso comercial, sin límite de piezas, categorías o canales.
 ## Decide en 30 segundos
 
 | | | |
 |---|---|---|
-| **41 niveles** de velocidad, 0.0312× a 32× | **11 idiomas** de interfaz | **30 atajos** de teclado |
+| **35 niveles** de velocidad, 0.0312× a 32× | **11 idiomas** de interfaz | **30 atajos** de teclado |
 | **Sin pantalla completa del sistema**, danmaku intacto | **1 archivo**, sin build ni dependencias | **0** datos enviados |
 | **Proyecto Gamma**: mucho menos consumo en reposo | **A 5 · D 759**, sin B/C | **996** pruebas, cero fallos nuevos |
 
@@ -45,7 +47,7 @@ Los ajustes no abren una ventana flotante aparte: **viven dentro de la propia ve
 
 **Modo enfoque** — Un solo nombre en los 11 idiomas. El Dock derecho gana un botón circular clonado de los nativos (entre modo oscuro y Ajustes), con visibilidad, orden, hover, tooltip, marco del modo edición y salto a ajustes compartidos. Las tarjetas se ocultan al activarlo, con decisiones de una sola vía que nunca reaparecen; el marcador usa el texto neutro «Apartado · mantén el enfoque», y tanto el texto como la ilustración se personalizan en Ajustes. Bloqueo por zonas y por UP, con 15 zonas de fábrica.
 
-**Aierlisi（Iris）** — Nuestra mascota: hija de madre dragón y padre elfo, con coleta baja que funde en oro y carmesí y ojos redondos de distinto color, azul hielo el izquierdo y oro cálido el derecho. Dos recortes transparentes en `assets/iris/`; en inglés Iris, en los demás idiomas transliteración del chino con（Iris）la primera vez. El repositorio [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) es la única autoridad para diseño, láminas y licencia.
+**Aierlisi（Iris）** — Nuestra mascota: hija de madre dragón y padre elfo, con coleta baja que funde en oro y carmesí y ojos redondos de distinto color, azul hielo el izquierdo y oro cálido el derecho. Dos recortes transparentes en `assets/characters/iris/`; en inglés Iris, en los demás idiomas transliteración del chino con（Iris）la primera vez. El repositorio [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) es la única autoridad para diseño, láminas y licencia.
 
 **Ajustes e interfaz** — Ajustes reorganizados en tres niveles: 6 grupos de primer nivel, 30 entradas de segundo nivel con un solo bloque cada una, tarjetas de tercer nivel con iconos lineales uniformes. «Idioma de la interfaz» es una entrada propia en lugar de compartir la página de membresía; la búsqueda solo se ejecuta al pulsar Enter o la lupa, ya no interrumpe en cada tecla. El diseño clásico, el conmutador de la barra superior y una página residual de «Acerca de y licencia» de terceros se eliminaron por completo; la página «Acerca de» propia de Ibili (logo, menú de ingeniería, código de apoyo, página del proyecto, espacio en B站, número de grupo) sigue intacta. En el modo edición cada botón se puede enmarcar y salta a su propia página de ajustes.
 
@@ -53,16 +55,17 @@ Los ajustes no abren una ventana flotante aparte: **viven dentro de la propia ve
 
 **Dos canales** — Las versiones son `X.Y.Z.N`: un cuarto dígito 0 es estable, N>0 es el beta N de X.Y.Z. main publica solo versiones estables, preview publica estables + pruebas; cada URL declara su propio `@updateURL` / `@downloadURL`, así que solo te actualizas desde la que suscribiste. Los probadores usan el enlace preview y reportan en el grupo QQ **1134860332**.
 
-Y sigue estando todo lo demás: **41 niveles de velocidad** (0,0312×–32×, una sola fuente de verdad entre el menú nativo, los atajos, la pulsación larga y los controles empaquetados), PiP en segundo plano, búsqueda sin navegación, triple acción en un toque, enlaces MP4 sin marca de agua y captura con `j`, rediseño completo con modo oscuro, gestos táctiles de nivel app, 30 atajos, 11 idiomas de interfaz, **0 telemetría**, ajustes solo en el dispositivo.
+Y sigue estando todo lo demás: **35 niveles de velocidad** (0,0312×–32×, una sola fuente de verdad entre el menú nativo, los atajos, la pulsación larga y los controles empaquetados), PiP en segundo plano, búsqueda sin navegación, triple acción en un toque, enlaces MP4 sin marca de agua y captura con `j`, rediseño completo con modo oscuro, gestos táctiles de nivel app, 30 atajos, 11 idiomas de interfaz, **0 telemetría**, ajustes solo en el dispositivo.
 
 ### Las tres versiones estables más recientes
 
+- **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
 - **4.2.7.0** — **Compensación de reproducción en triple toque / estable**: El triple toque a pantalla completa ya no cambia la reproducción: el primer toque guarda el estado original y, tras alternar pantalla completa, se aplica un play/pausa adicional solo si hace falta — un número par de cambios en total, así que la reproducción vuelve exactamente a como estaba. Tres comprobaciones cubren la detección retardada del doble toque de Bilibili.
 - **4.2.2.0** — **Arte nocturno en alta resolución / estable**: ambos fondos se sustituyen por las nuevas subidas del titular en las rutas `.jpg` originales (2496×1664 / 1248×832). Como la CDN rechaza purgar un tag existente, se usa un tag nuevo `v4.2.2.0-assets` para que el fondo dentro del script también se actualice. Sin base64 en el script; sin cambios de funciones.
 - **4.2.1.0** — **Fondo nocturno / estable**: el arte «Noche de luna» de Aierlisi se añade a los fondos integrados de inicio y búsqueda y pasa a ser el **fondo predeterminado de búsqueda**; el README lo muestra al inicio. Servido desde `assets/scenes/` por la caché del repositorio, sin base64 en el script. Sin cambios de funciones.
 - **4.2.0.0** — **Nuevo arte / estable**: ambos recortes transparentes redibujados con el nuevo diseño (rutas y nombres sin cambios), presentaciones y perfil sincronizados en 11 idiomas; corregida la etiqueta inglesa `Study Mode` → `Focus Mode`; raíz de recursos fijada al tag `v4.2.0.0-assets` para esquivar la caché CDN. Sin cambios de funciones.
 - **4.1.10.0** — Proyecto Gamma concluido: mucho menos consumo en reposo, sin destello sin estilos al cambiar de página, modo enfoque en 11 idiomas con botón en el Dock, límite de escaneo de tarjetas eliminado, ajustes de tres niveles rehechos, ubicación IP en tres sitios. main y preview sincronizados, 996 pruebas sin fallos nuevos.
-- **4.1.9.0** — Aierlisi（Iris）nombrada y protegida: carpeta `assets/iris/`, transliteración en diez idiomas, [ficha del personaje](艾尔丽丝.md) y [aviso de copyright](版权声明.md) nuevos, imagen protegida por licencia propietaria en el [repositorio Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
+- **4.1.9.0** — Aierlisi（Iris）nombrada y protegida: carpeta `assets/iris/`, transliteración en diez idiomas, [ficha del personaje](docs/iris.md) y [aviso de copyright](docs/copyright.md) nuevos, imagen protegida por licencia propietaria en el [repositorio Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
 - **4.1.8.0** — Modo enfoque renombrado y rehecho (botón nativo en el Dock, ocultado instantáneo, texto e ilustración personalizables); versiones de cuatro segmentos y publicación separada main / preview, con guía para probadores y número de grupo en los 11 README.
 
 ---
@@ -70,7 +73,7 @@ Y sigue estando todo lo demás: **41 niveles de velocidad** (0,0312×–32×, un
 ## Lo mejor, primero
 
 ### ① Reproducción: teclado y velocidades, sin perder danmaku
-El autoplay intenta primero con sonido; si el navegador lo bloquea, silencia y devuelve el volumen al primer toque. **41 niveles de velocidad**, 2× temporal con pulsación larga, bloqueo, cambios por paso y memoria. `F` solo reenvía el botón de «pantalla completa web» del propio sitio: la pantalla completa del sistema se intercepta siempre, porque ahí se pierden danmaku, controles y gestos. La reproducción en segundo plano y PiP se activan por detección de capacidades.
+El autoplay intenta primero con sonido; si el navegador lo bloquea, silencia y devuelve el volumen al primer toque. **35 niveles de velocidad**, 2× temporal con pulsación larga, bloqueo, cambios por paso y memoria. `F` solo reenvía el botón de «pantalla completa web» del propio sitio: la pantalla completa del sistema se intercepta siempre, porque ahí se pierden danmaku, controles y gestos. La reproducción en segundo plano y PiP se activan por detección de capacidades.
 
 ### ② Táctil: se siente como una app, no como una web
 Todos los gestos se implementan en la capa web; el vídeo nunca se entrega al reproductor del sistema. Pulsación larga 2× temporal, mantener para bloquear, deslizar arriba para subir de nivel / abajo para desbloquear, mitad izquierda para brillo, mitad derecha para volumen de página; el deslizamiento horizontal se cede al avance nativo. El HUD vertical de cápsula de cristal 0–100% sigue al tema y no tapa el centro.
@@ -125,15 +128,15 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 ```
 También puedes descargar el `Ibili.user.js` de la versión correspondiente desde [Releases](https://github.com/ElioXBlaze/Ibili/releases) e importarlo como archivo.
 
-Metadatos: `@run-at document-start`, 11 `@match`, 11 `@connect`, 11 permisos `GM_*`; si al gestor le falta una API, degrada automáticamente sin pantalla en blanco.
+Metadatos: `@run-at document-start`, 11 `@match`, 10 `@connect`, 11 permisos `GM_*`; si al gestor le falta una API, degrada automáticamente sin pantalla en blanco.
 
 <!-- IB_TEST_CHANNEL -->
 > **Actualización automática independiente**: cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste, sin mezclar canales.
 > **¿Quieres probar las novedades?** Los testers instalan desde el enlace preview (el estable solo recibe versiones finales):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Versión estable actual: **4.2.7.0**. Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
+> Versión estable actual: **4.2.9.0**. Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
 > Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
-> Esta versión: El triple toque a pantalla completa ya no cambia la reproducción: el primer toque guarda el estado original y, tras alternar pantalla completa, se aplica un play/pausa adicional solo si hace falta — un número par de cambios en total, así que la reproducción vuelve exactamente a como estaba. Tres comprobaciones cubren la detección retardada del doble toque de Bilibili. (estable 4.2.7.0)
+> Esta versión: El triple toque a pantalla completa ya no cambia la reproducción: el primer toque guarda el estado original y, tras alternar pantalla completa, se aplica un play/pausa adicional solo si hace falta — un número par de cambios en total, así que la reproducción vuelve exactamente a como estaba. Tres comprobaciones cubren la detección retardada del doble toque de Bilibili. (estable 4.2.9.0)
 
 ---
 
@@ -203,4 +206,4 @@ Script personal de mejora de la experiencia de navegación, sin relación con Bi
 
 ---
 
-> El personaje «Aierlisi（Iris）» —su texto e ilustraciones— queda fuera de la licencia del código; sin permiso por escrito no se permite republicar ni crear derivados. [版权声明.md](版权声明.md) —— [proyecto Iris: titularidad y licencia](https://github.com/ElioXBlaze/Iris-Aierlisi)
+> El personaje «Aierlisi（Iris）» —su texto e ilustraciones— queda fuera de la licencia del código; sin permiso por escrito no se permite republicar ni crear derivados. [docs/copyright.md](docs/copyright.md) —— [proyecto Iris: titularidad y licencia](https://github.com/ElioXBlaze/Iris-Aierlisi)

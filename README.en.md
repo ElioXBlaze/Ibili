@@ -6,13 +6,15 @@
 
 [简体中文](README.md)　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　**English**　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)　·　by **Xi/ElioXBlaze**　·　QQ group **1134860332**
 
-**Current version 4.2.7.0** · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · single-file userscript
+**Current stable 4.2.9.0** (main / preview dual channel) · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · single-file userscript
+
+> Stable release **4.2.9.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
 
 </div>
 
 ## Our mascot · Iris
 
-<p align="center"><img src="assets/scenes/ib-scene-iris-moonlight.jpg" alt="Iris" width="720"></p>
+<p align="center"><img src="assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
 
 > Iris · Moonlit water (also the search page's default wallpaper)
 
@@ -21,15 +23,15 @@ She is not a sticker. She is the small, stubborn gentleness this project was bui
 
 A smoky-silver low ponytail falls over her shoulder, ashen at the roots, melting from gold into crimson at the tips; short strands frame her cheeks, and small pointed ears sit close to her hair. Her human eyes are mismatched round ones — left ice-blue, right warm gold — and only for an instant, when her ability stirs, does the right pupil narrow to a slit. A white short-sleeved sailor top, a light-blue pleated skirt, over-knee socks, buckled shoes, and that pale-blue hairpin, almost too small to see, always there.
 
-Her mother is a dragon, her father an elf. The dragon half lives in the gold-to-crimson tips, the warm gold of her right eye, the slight roundness of her shoulders; the elf half gives her a slender waist, short pointed ears and ashen roots — neither has won. On our side of the world she belongs to a school-day spin-off: a corridor, the row by the window, the lamp still on after class, one panel where she glances up and looks back down at her book. She carries every small human flaw — shy, awkward, quick to hide, quick to break — and every best part too: gentleness, kindness, a naive courage, the stubbornness to try once more. That is why she appears when you want to be left alone: the focus-mode placeholder, the moment the search bar lights up. Full profile: [艾尔丽丝.md](艾尔丽丝.md).
+Her mother is a dragon, her father an elf. The dragon half lives in the gold-to-crimson tips, the warm gold of her right eye, the slight roundness of her shoulders; the elf half gives her a slender waist, short pointed ears and ashen roots — neither has won. On our side of the world she belongs to a school-day spin-off: a corridor, the row by the window, the lamp still on after class, one panel where she glances up and looks back down at her book. She carries every small human flaw — shy, awkward, quick to hide, quick to break — and every best part too: gentleness, kindness, a naive courage, the stubbornness to try once more. That is why she appears when you want to be left alone: the focus-mode placeholder, the moment the search bar lights up. Full profile: [docs/iris.md](docs/iris.md).
 
-> © ElioXBlaze (晞 / Xi). The character's written setting, model sheets and all artwork belong to the author; no reposting, adaptation or derivative works without written permission. See [版权声明.md](版权声明.md).
+> © ElioXBlaze (晞 / Xi). The character's written setting, model sheets and all artwork belong to the author; no reposting, adaptation or derivative works without written permission. See [docs/copyright.md](docs/copyright.md).
 > The single authoritative source for her setting, model sheets and licensing: [Iris](https://github.com/ElioXBlaze/Iris-Aierlisi) (proprietary · all rights reserved). Ibili holds the author's **full written permission** covering use, adaptation, derivative works, redistribution, sublicensing and commercial use, with no limit on asset count, category or channel.
 ## Decide in 30 seconds
 
 | | | |
 |---|---|---|
-| **41** speed steps, 0.0312×–32× | **11** UI languages | **30** shortcuts |
+| **35** speed steps, 0.0312×–32× | **11** UI languages | **30** shortcuts |
 | **No system fullscreen**, danmaku intact | **1 file**, no build, no deps | **0** telemetry |
 | **Gamma**: far lower idle cost | **A 5 · D 759**, no B/C left | **996** regression checks, zero new fails |
 
@@ -43,7 +45,7 @@ Settings are not a floating panel — they **live inside the site's own settings
 
 **Focus mode** — One name across all 11 languages. The right Dock gains a native-cloned circular button (between Dark mode and Settings) with visibility, order, hover, tooltip, edit-mode frame and jump-to-settings all inherited. Cards hide immediately on enable, with one-way decisions that never flash back; the placeholder uses a neutral "Cleared away · stay focused", and both the wording and the illustration are customizable in settings. Zones + uploaders are blocked by a 15-zone factory list.
 
-**Iris** — Our mascot: a dragon-mother / elf-father daughter with a low ponytail melting gold into crimson and mismatched round eyes, left ice-blue and right warm gold. Two transparent cut-outs live in `assets/iris/`; English writes Iris, every other language transliterates from Chinese and marks (Iris) on first mention. The [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) repository is the sole authority for setting, sheets and licensing.
+**Iris** — Our mascot: a dragon-mother / elf-father daughter with a low ponytail melting gold into crimson and mismatched round eyes, left ice-blue and right warm gold. Two transparent cut-outs live in `assets/characters/iris/`; English writes Iris, every other language transliterates from Chinese and marks (Iris) on first mention. The [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) repository is the sole authority for setting, sheets and licensing.
 
 **Settings & UI** — Settings rebuilt into three levels: 6 top-level groups, 30 second-level entries each owning one block, third-level cards with one consistent line-icon set. "Interface language" is its own entry instead of sharing the membership page; setting search now runs on Enter or the magnifier, not on every keystroke. The classic layout, the top-bar switcher and a leftover third-party "About & License" page are gone for good; Ibili's own About (logo, engineering menu, support QR, project home, Bilibili space, group number) stays intact. In edit mode every button is frameable and jumps to its own settings page.
 
@@ -51,7 +53,7 @@ Settings are not a floating panel — they **live inside the site's own settings
 
 **Two channels** — Versions are `X.Y.Z.N`: a fourth digit of 0 means stable, N>0 is beta N of X.Y.Z. main ships stable only, preview ships stable + test builds; each URL declares its own `@updateURL` / `@downloadURL`, so whichever you subscribe to is the only one you update from. Testers use the preview link and report in QQ group **1134860332**.
 
-Still there, all of it: **41 speed steps** (0.0312×–32×, one source of truth across the native menu, shortcuts, long-press and packaged controls), background PiP, zero-navigation search, one-tap triple, watermark-free MP4 links and `j` frame capture, full-site redesign with dark mode, app-grade touch gestures, 30 shortcuts, 11 UI languages, **0 telemetry**, settings stored on-device only.
+Still there, all of it: **35 speed steps** (0.0312×–32×, one source of truth across the native menu, shortcuts, long-press and packaged controls), background PiP, zero-navigation search, one-tap triple, watermark-free MP4 links and `j` frame capture, full-site redesign with dark mode, app-grade touch gestures, 30 shortcuts, 11 UI languages, **0 telemetry**, settings stored on-device only.
 
 ---
 
@@ -59,7 +61,7 @@ Still there, all of it: **41 speed steps** (0.0312×–32×, one source of truth
 
 ### ① Playback: full keyboard, full speed range, danmaku intact
 
-Autoplay tries with sound first, falls back to muted only when the browser refuses, and quietly restores audio on your first gesture. Volume is remembered. **41 extended speed steps** (full range on keyboard, touch hold capped at 6×), with hold, lock, step-through and memory.
+Autoplay tries with sound first, falls back to muted only when the browser refuses, and quietly restores audio on your first gesture. Volume is remembered. **35 extended speed steps** (full range on keyboard, touch hold capped at 6×), with hold, lock, step-through and memory.
 
 `F` forwards to **Bilibili's own web-fullscreen button only**. System fullscreen / AVKit paths are intercepted and redirected, because that layer drops danmaku, the control bar and every long-press gesture. `Shift+F` adjusts picture fill: crop black bars in landscape, keep the whole frame (and faces) in portrait.
 
@@ -143,15 +145,15 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 
 You can also download the `Ibili.user.js` asset from the matching version on [Releases](https://github.com/ElioXBlaze/Ibili/releases) and install it via the *Import from file* path above.
 
-Metadata: `@run-at document-start`, 11 `@match` patterns (search / messages / space / member / music subdomains included), 11 `@connect` entries (including `cdn.jsdelivr.net` and `picsum.photos`), 11 `GM_*` grants. Missing manager APIs degrade gracefully instead of white-screening.
+Metadata: `@run-at document-start`, 11 `@match` patterns (search / messages / space / member / music subdomains included), 10 `@connect` entries (including `cdn.jsdelivr.net`), 11 `GM_*` grants. Missing manager APIs degrade gracefully instead of white-screening.
 
 <!-- IB_TEST_CHANNEL -->
 > **Auto-update is on**: stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to — the two channels never cross-update.
 > **Want to help test?** Testers install from the preview link below (the stable URL receives released builds only):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Current stable build **4.2.7.0**. Version rule: `X.Y.Z.0` = stable, `X.Y.Z.N` = beta N.
+> Current stable **4.2.9.0** (main stable 4.2.9.0). Version rule: `X.Y.Z.0` = stable, `X.Y.Z.N` = beta N.
 > Report issues in QQ group **1134860332** with a screenshot + self-check output. Stable builds ship only on the main URL.
-> This build: Triple-tap fullscreen no longer changes playback: the first tap records the original paused state, and after the fullscreen toggle one extra play/pause is applied only when needed — an even number of flips in total, so playback returns to exactly how it was. Three checks cover Bilibili’s delayed double-tap detection. (stable 4.2.7.0)
+> This build: Triple-tap fullscreen no longer changes playback: the first tap records the original paused state, and after the fullscreen toggle one extra play/pause is applied only when needed — an even number of flips in total, so playback returns to exactly how it was. Three checks cover Bilibili’s delayed double-tap detection. (stable 4.2.9.0)
 
 
 ---
@@ -182,7 +184,7 @@ The `Shift+S` overlay carries suggestions, hot searches and category navigation 
 
 ## Full feature list
 
-**Playback** — autoplay (sound first → muted on refusal → unmute on first gesture), remembered volume, 41 speed steps, remembered rate, temporary 2× on long-press and cancel, optional pitch preservation, background playback and PiP (capability-detected, auto-exit on return, MediaSession metadata, prewarm), watermark-free MP4 direct links (read-only, GM_download first), `j` frame capture (canvas taint probe, max side 1920).
+**Playback** — autoplay (sound first → muted on refusal → unmute on first gesture), remembered volume, 35 speed steps, remembered rate, temporary 2× on long-press and cancel, optional pitch preservation, background playback and PiP (capability-detected, auto-exit on return, MediaSession metadata, prewarm), watermark-free MP4 direct links (read-only, GM_download first), `j` frame capture (canvas taint probe, max side 1920).
 
 **Touch** — hold-to-lock / slide-up stepping / slide-down unlock, left brightness (0–100%) and right volume, glass HUD, horizontal swipe yielding to native seek, rate lock, 160ms coalescing, 340ms hold threshold, 280ms / 10s / 44px touch parameters, all adjustable; the bottom-right 140px is reserved for tablet window-resize corner gestures.
 
@@ -254,12 +256,13 @@ The hard parts came from differences across browsers and userscript managers:
 Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x covered settings integration, languages, touch and on-device structural fixes; 4.0 unified everything into a single file. Highlights:
 
 - **4.1.5** — **IP location**: the `__BP_IP__` module bridges the host's official IP-location info and its display toggle, with a dedicated `ip` settings card under Content governance and 11-language texts; playback-rate protection against fighting the player's native rate (`__IBILI_NATIVE_RATE__` 1.5-second truth window, native wins); danmaku toggle self-heals (previous-state record + retry on failure).
+- **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
 - **4.2.7.0** — **Triple-tap playback parity / stable**: Triple-tap fullscreen no longer changes playback: the first tap records the original paused state, and after the fullscreen toggle one extra play/pause is applied only when needed — an even number of flips in total, so playback returns to exactly how it was. Three checks cover Bilibili’s delayed double-tap detection.
 - **4.2.2.0** — **High-res moonlit art / stable**: both wallpaper assets replaced with the rights holder's new uploads at the original `.jpg` paths (2496×1664 / 1248×832). Because the CDN refuses to purge an existing tag, a fresh `v4.2.2.0-assets` tag is used so the wallpaper shown inside the script updates too. No base64 in the script; no feature changes.
 - **4.2.1.0** — **Moonlit wallpaper / stable**: Iris's moonlit-water artwork joins the built-in wallpaper list for home & search and becomes the **search page default**; the project README shows it up front. Artwork is served from `assets/scenes/` via the repo cache — no base64 embedded in the script. No feature changes.
 - **4.2.0.0** — **New artwork / stable**: both transparent cut-outs (crossed arms, surprised) redrawn to the new design, filenames unchanged; mascot copy synced across all 11 READMEs and the character profile; fixed the leftover `Study Mode` → `Focus Mode` English menu label; asset root pinned to the `v4.2.0.0-assets` tag to bypass stale CDN cache. No feature changes.
 - **4.1.10.0** — **Gamma complete / stable**: 764 units reduced to A 5 · D 759, B/C cleared; far lower idle cost (self-feeding loop cut, sweep slowed, `--ib-vh` writes −77%), no unstyled flash on page switches, real-scroll long tasks passing at all three card counts; Focus mode in 11 languages with its Dock button, card-scan ceiling removed, three-level settings rebuilt, IP location in three places. main and preview ship together, zero feature regressions (15 suites, 996 PASS).
-- **4.1.9.0** — **Iris named and protected**: assets folder renamed `assets/iris/`; ten languages transliterate from Chinese, marking (Iris) on first mention; a grand introduction in every README plus a [character profile](艾尔丽丝.md) and [copyright notice](版权声明.md). The standalone [Iris repository](https://github.com/ElioXBlaze/Iris-Aierlisi) holds her setting, model sheets and licensing under a proprietary all-rights-reserved license — the code's GPL-3.0 does not extend to her. Redundant docs cleaned up.
+- **4.1.9.0** — **Iris named and protected**: assets folder renamed `assets/iris/`; ten languages transliterate from Chinese, marking (Iris) on first mention; a grand introduction in every README plus a [character profile](docs/iris.md) and [copyright notice](docs/copyright.md). The standalone [Iris repository](https://github.com/ElioXBlaze/Iris-Aierlisi) holds her setting, model sheets and licensing under a proprietary all-rights-reserved license — the code's GPL-3.0 does not extend to her. Redundant docs cleaned up.
 - **4.1.8.0** — **Focus mode and two channels**: one name across all languages, rebuilt with a native Dock button, instant hiding, one-way no-flash-back decisions and customizable wording/artwork; four-segment `X.Y.Z.N` versions and separate main / preview releases landed, with tester onboarding and the QQ group in all 11 READMEs; a batch of real-device fixes for fullscreen, speed sync, misplaced card buttons and IP location.
 - **4.1.7** — **Performance & cross-environment compatibility**: the Delta plan lands Δ1 / Δ7 / Δ8'' (32 lines), removing two self-feeding DOM loops and restoring full-box order self-healing. Settings-window steady CPU −73%, home −31%, playback page −38%, 60s cumulative CPU −69%, interaction −34%, background churn to zero, no leak or instance build-up. Six environments 6/6, 11 languages, 315-field legacy save, six-layer official API sentinel and zero new contract regressions all pass; QQ entry now a plain group number.
 - **4.1.6** — **Every-device positioning and Android install guides**: script and project descriptions now cover phones, tablets and desktop browsers; Edge + Stay and Via install guides added, with a dedicated desktop edition planned. Also: unified brand icons, assets moved to the standalone `v4.1.6-assets` tag, neutral legacy-settings migration and missing `@connect` declarations.
@@ -314,4 +317,4 @@ Third-party license headers are kept with their respective code inside the scrip
 
 ---
 
-> The character "Iris" — her written setting and artwork — is outside the code license; no reposting or derivative works without written permission. [版权声明.md](版权声明.md) —— [Iris project: ownership & licensing](https://github.com/ElioXBlaze/Iris-Aierlisi)
+> The character "Iris" — her written setting and artwork — is outside the code license; no reposting or derivative works without written permission. [docs/copyright.md](docs/copyright.md) —— [Iris project: ownership & licensing](https://github.com/ElioXBlaze/Iris-Aierlisi)

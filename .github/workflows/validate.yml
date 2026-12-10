@@ -28,6 +28,6 @@ jobs:
         run: node --check Ibili.user.js
 
       - name: Repository layout, 4-part version, channel URLs, 11-language docs, preview branch
-        run: python3 scripts/validate_repo.py --check-preview
+        run: python3 scripts/validate-repo.py --check-preview
         env:
           GH_TOKEN: ${{ github.token }}
