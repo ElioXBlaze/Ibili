@@ -2,7 +2,7 @@
  "schema": 1,
  "versions": {
   "main": "4.2.10.0",
-  "preview": "4.3.0.7"
+  "preview": "4.3.0.8"
  },
  "assets_tag": "v4.2.9.0-assets",
  "locales": [
@@ -18,5 +18,5 @@
   "id",
   "ru"
  ],
- "note": "Ibili 版本指针。About 页据此判断是否有新版；两通道各比各的，main 不会被 preview beta 误报。"
+ "note": "Ibili 版本指针（可变）：@main 根 12h 最终一致，脚本用 semver 大于判定 + raw.githubusercontent.com 应急根纠正 CDN 冻结。main 通道独立比较，不会被 preview beta 误报。"
 }
