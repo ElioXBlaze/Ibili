@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "versions": {
+  "main": "4.2.10.0",
+  "preview": "4.3.0.6"
+ },
+ "assets_tag": "v4.2.9.0-assets",
+ "locales": [
+  "zh-CN",
+  "zh-HK",
+  "zh-TW",
+  "en",
+  "ja",
+  "ko",
+  "es",
+  "th",
+  "vi",
+  "id",
+  "ru"
+ ],
+ "note": "Ibili 版本指针。About 页据此判断是否有新版；两通道各比各的，main 不会被 preview beta 误报。"
+}
