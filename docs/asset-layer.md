@@ -1,11 +1,11 @@
-# Ibili 4.3.1.0 资源层（彻底去 CDN）
+# Ibili 资源层（直连仓库 / 容器级缓存 / ETag 校验）
 
 ## 一句话
 脚本里 **`cdn.jsdelivr.net` 0 处**。资源全部直连 GitHub 仓库 `main` 分支，拉一次缓存到
 **页面 origin 容器**（localStorage + IndexedDB），之后每次启动静默校验一次 ETag。
 
-## 为什么改
-4.3.0.9 及以前的四根全挂在 jsdelivr 上，实测：
+## 为什么改（历史诊断）
+改用直连前的四根全挂在第三方 CDN 上，实测：
 - 不可变 tag 根 `v4.2.9.0-assets` 缓存 `immutable / 1 年` → 永远返回**旧语包**
   （`ja.json` 269,847 B / `aliasClear` 缺失），4.3.0.9 补的 91 条译文到不了用户
 - `@main` 根 `s-maxage=43200` + 浏览器 7 天 → 发布后长期拿不到新内容
@@ -57,12 +57,16 @@ textHit / blobHit / prefetched`。
 - ⚠️ **诚实边界**：`full/stars.jpg` 6.6 MB，实测 raw 单根 35s 超时。首次后台补缓存可能慢，
   期间 CSS fallback 直连 URL 仍能显示；拉到后即变本地。弱网可重试，或在工程面板点 `assetSync`
 
+## 配置文件
+`assets/manifest.json` 的 `assets_tag` 保留为 `main`（与脚本 `ASSETS_TAG` 对齐，仅作兼容键）；
+`assets_root` 指向仓库直连根，不再有不可变素材 tag。
+
 ## 升级兼容
 - `validPack` 去掉 `assetsTag` strict 判废 → 旧缓存不被 tag 变更整体作废
 - `readWrap` 优先读 localStorage，读不到仍回退旧 `GM_getValue` 缓存顶一次
 - `cacheSet` 双写：localStorage（主）+ GM（兼容备份）
 - manifest 仍读（`assets_tag` 字段仅作记录），不再触发 `__IB_SET_ASSETS_TAG__` 重拉
-- `v4.2.9.0-assets` tag 保留作历史档案，**运行时不再引用**（本版起弃用）
+- 旧的不变素材 tag 保留作历史档案，**运行时不再引用**
 
 ## 验证口径
 真跑把 `cdn.jsdelivr.net` 全部 `abort('failed')`，仍应满足：切语言拿到新语包、

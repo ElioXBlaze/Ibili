@@ -8,9 +8,9 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**현재 버전 4.2.10.0 (stable)** · 코드 GPL-3.0 · 마스코트 © ElioXBlaze, 서면 허가 없이 전재·2차 창작 금지 · 단일 파일 사용자 스크립트
+**최신 정식版: `@version` / Releases 참조** · 코드 GPL-3.0 · 마스코트 © ElioXBlaze, 서면 허가 없이 전재·2차 창작 금지 · 단일 파일 사용자 스크립트
 
-> Stable release **4.2.10.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
+> Stable builds ship to both `main` and `preview`; test builds ship to `preview` first. The two channels update independently. See [Versioning](docs/versioning.md).
 
 </div>
 
@@ -53,23 +53,11 @@
 
 **IP 지역** — 동영상 재생 페이지, UP 주 미리보기 카드, 개인 공간 세 곳에 B站이 공식으로 내려주는 성/국가 문자열을 표시. 페이지에 이미 있는 정보만 읽고, 없으면 조용히 건너뛰며 도시나 원본 IP를 지어내지 않고 추가 요청도 없습니다.
 
-**두 채널** — 버전은 `X.Y.Z.N`: 네 번째 자리 0이 정식, N>0은 X.Y.Z의 N번째 beta. main 안정판은 정식만, preview 선행판은 정식 + 테스트판. 두 주소가 각자 `@updateURL` / `@downloadURL`을 선언해 구독한 주소에서만 갱신되고 섞이지 않습니다. 테스터는 preview 링크로 설치하고 QQ 그룹 **1134860332**로 보고해 주세요.
+**두 채널** — 버전은 `X.Y.Z.N`: 네 번째 자리 0은 `X.Y.Z`의 정식版, 0이 아니면 **다음** 정식版 `X.Y.(Z+1).0`의 N번째 beta이며, 번호가 공개 순서대로 오름차순입니다([Versioning](docs/versioning.md) 참조). 정식版은 `main`과 `preview` 모두, 시험版은 `preview`에만 배포합니다. 두 주소가 각자 `@updateURL` / `@downloadURL`을 선언해 구독한 주소에서만 갱신되고 섞이지 않습니다. 테스터는 preview 링크를 쓰고 QQ 그룹 **1134860332** 로 제보하세요.
 
 처음부터 있던 것도 전부: **35단계 배속**(0.0312×–32×, 네이티브 메뉴·단축키·길게 누르기·패키지 영역이 같은 진값源), 백그라운드 PiP, 이동 없는 검색, 원탭 삼连, 워터마크 없는 MP4 직링크와 `j` 캡처, 사이트 전체 미화와 다크 모드, 앱급 터치 제스처, 단축키 30개, 11개 언어 UI, **데이터 전송 0**, 설정은 기기에만 저장.
 
-### 최근 세 번의 정식판
-
-- **4.2.10.0** — **Stable · settings recovery & update-notice fix**: no longer overwrites user settings with defaults when the script manager storage is empty after an update or channel switch; snapshots legacy localStorage keys to `ib.recovery.*` and adds a "Restore last settings" maintenance action. The bottom-left version reminder no longer depends on the settings module being ready.
-- **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
-- **4.2.7.0** — **세 번 탭 재생 상태 보정 / 정식**: 세 번 탭 전체화면이 재생 상태를 더 이상 바꾸지 않습니다: 첫 탭에서 원래 상태를 기록하고, 전체화면 전환 후 필요할 때만 재생/일시정지를 한 번 보태 누적 짝수 회전으로 원상 복구합니다. B站의 지연 더블탭 판정까지 3회 재확인합니다.
-- **4.2.2.0** — **고해상도 달밤 / 정식**: 저작권자가 다시 올린 원본으로 배경화면 2장을 교체하고 원래 `.jpg` 경로에 배치(2496×1664 / 1248×832). CDN이 기존 tag 캐시 갱신을 거부해 새 `v4.2.2.0-assets` 태그를 사용, 스크립트 속 배경화면도 함께 갱신. base64 없음, 기능 변경 없음.
-- **4.2.1.0** — **달밤 배경화면 / 정식**: 아이얼리스 「달빛 수면」을 홈과 검색 페이지 내장 목록에 추가하고 **검색 페이지 기본값**으로 설정. README 첫 화면에 게시. `assets/scenes/` 저장소 캐시로 불러오며 스크립트에 base64를 넣지 않음. 기능 변경 없음.
-- **4.2.0.0** — **새 일러스트 / 정식**: 팔짱과 놀란 표정 투명 일러스트를 새 설정으로 다시 그려 교체(경로·파일명 불변), 11개 언어 소개와 캐릭터 설정 동기화; 영문 메뉴에 남은 `Study Mode` → `Focus Mode` 수정; CDN 구 이미지 캐시를 피하려고 리소스 루트를 `v4.2.0.0-assets` tag에 고정. 기능 변경 없음.
-- **4.1.10.0** — 감마 프로젝트 완료: 유휴 부하 대폭 감소, 페이지 전환 무스타일 창 해소, 집중 모드 11개 언어와 Dock 버튼, 카드 스캔 상한 제거, 설정 3단계 재편, IP 지역 세 곳. main과 preview 동기화, 996개 회귀 신규 FAIL 없음.
-- **4.1.9.0** — 아이얼리스（Iris）정식 명명과 권리 보호: `assets/iris/`로 개명, 열 언어 음역, [캐릭터 설정](docs/iris.md)과 [저작권 선언](docs/copyright.md) 추가, [Iris 권리 저장소](https://github.com/ElioXBlaze/Iris-Aierlisi)의 독점 라이선스로 이미지 보호.
-- **4.1.8.0** — 집중 모드 명명·재설계(네이티브 Dock 버튼·즉시 가리기·사용자 문구와 일러스트), 네 자리 버전 번호와 main / preview 분리 배포 정착, 11개 언어 README에 테스트 안내와 군 번호 추가.
-
----
+> 전체 릴리스 기록은 [Releases](https://github.com/ElioXBlaze/Ibili/releases), 버전 규칙은 [docs/versioning.md](docs/versioning.md) 참조.
 
 ## 먼저 볼 것
 
@@ -129,15 +117,14 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 ```
 이 저장소의 [Releases](https://github.com/ElioXBlaze/Ibili/releases)에서 해당 버전 `Ibili.user.js`를 받아 '파일에서 가져오기'로 설치해도 됩니다.
 
-메타데이터: `@run-at document-start`, `@match` 10개, `@connect` 11개, `GM_*` 권한 11개. 관리자에 없는 API는 자동으로 축소되며 화이트 스크린이 되지 않습니다.
+메타데이터: `@run-at document-start` 및 스크립트 헤더의 `@match` / `@connect` / `GM_*` 선언(현재 목록은 헤더 참조). 관리자에 없는 API는 자동으로 축소되며 화이트 스크린이 되지 않습니다.
 
 <!-- IB_TEST_CHANNEL -->
 > **자동 업데이트 적용**: 안정판과 프리뷰가 각각 `@updateURL` / `@downloadURL`을 선언하므로, 구독한 주소만 확인합니다. 두 채널은 섞이지 않습니다.
 > **테스트에 참여하시겠어요?** 테스터는 아래 프리뷰 링크로 설치하세요 (안정판 주소는 정식 버전만 받습니다):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 현재 정식 빌드 **4.2.10.0**. 버전 규칙: `X.Y.Z.0` = 정식, `X.Y.Z.N` = beta N.
+> 버전 규칙은 [docs/versioning.md](docs/versioning.md) 참조. 현재 버전은 `@version`이 선언한 값이며, 이 문서에 고정 번호를 적지 않습니다.
 > 문제는 QQ 그룹 **1134860332** 에 스크린샷과 자체 진단 결과를 첨부해 제보해 주세요.
-> 이번 빌드: 세 번 탭 전체화면이 재생 상태를 더 이상 바꾸지 않습니다: 첫 탭에서 원래 상태를 기록하고, 전체화면 전환 후 필요할 때만 재생/일시정지를 한 번 보태 누적 짝수 회전으로 원상 복구합니다. B站의 지연 더블탭 판정까지 3회 재확인합니다. (정식 4.2.10.0)
 
 ---
 

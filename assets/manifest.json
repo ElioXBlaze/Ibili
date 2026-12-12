@@ -1,9 +1,8 @@
 {
  "schema": 1,
- "assets_tag": "v4.2.9.0-assets",
- "tag_sha": "eab807d2eded",
- "assets_root": "https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@v4.2.9.0-assets",
- "locales_root": "@main/assets/locales",
+ "assets_tag": "main",
+ "assets_root": "https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/assets",
+ "locales_root": "assets/locales",
  "langs": [
   "zh-CN",
   "zh-HK",
@@ -21,5 +20,5 @@
   "stable": "main",
   "preview": "preview"
  },
- "note": "语言包 tag 根由脚本 __IB_SET_ASSETS_TAG__ 接管；素材根仍锁不可变 tag。逐文件 sha256 基线由发布核验产出。"
+ "note": "资源直连仓库 main 分支，随分支内容更新；脚本每次启动静默校验 ETag。版本规则见 docs/versioning.md。"
 }

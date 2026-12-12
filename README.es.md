@@ -8,9 +8,9 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Versión actual 4.2.10.0 (stable)** · código GPL-3.0 · mascota © ElioXBlaze, prohibido republicar o crear derivados sin permiso por escrito · userscript de un solo archivo
+**Estable más reciente: ver `@version` / Releases** · código GPL-3.0 · mascota © ElioXBlaze, prohibido republicar o crear derivados sin permiso por escrito · userscript de un solo archivo
 
-> Stable release **4.2.10.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
+> Stable builds ship to both `main` and `preview`; test builds ship to `preview` first. The two channels update independently. See [Versioning](docs/versioning.md).
 
 </div>
 
@@ -53,23 +53,11 @@ Los ajustes no abren una ventana flotante aparte: **viven dentro de la propia ve
 
 **Ubicación IP** — Página de vídeo, tarjeta de vista previa del UP y espacio personal muestran la provincia / país que publica el propio B站; solo se lee lo que ya hay en la página, si no está se omite en silencio, nunca se inventa una ciudad ni la IP original, y no hay peticiones adicionales.
 
-**Dos canales** — Las versiones son `X.Y.Z.N`: un cuarto dígito 0 es estable, N>0 es el beta N de X.Y.Z. main publica solo versiones estables, preview publica estables + pruebas; cada URL declara su propio `@updateURL` / `@downloadURL`, así que solo te actualizas desde la que suscribiste. Los probadores usan el enlace preview y reportan en el grupo QQ **1134860332**.
+**Dos canales** — Las versiones son `X.Y.Z.N`: el cuarto dígito 0 es la versión estable de `X.Y.Z`; un cuarto dígito distinto de 0 es el beta N de la **siguiente** versión estable `X.Y.(Z+1).0`, así los números ascienden en orden de publicación (ver [Versioning](docs/versioning.md)). Las versiones estables se publican en `main` y `preview`; las de prueba solo en `preview`. Cada URL declara su propio `@updateURL` / `@downloadURL`, de modo que solo te actualizas desde la URL que suscribiste. Los testers usan el enlace preview y reportan en el grupo QQ **1134860332**.
 
 Y sigue estando todo lo demás: **35 niveles de velocidad** (0,0312×–32×, una sola fuente de verdad entre el menú nativo, los atajos, la pulsación larga y los controles empaquetados), PiP en segundo plano, búsqueda sin navegación, triple acción en un toque, enlaces MP4 sin marca de agua y captura con `j`, rediseño completo con modo oscuro, gestos táctiles de nivel app, 30 atajos, 11 idiomas de interfaz, **0 telemetría**, ajustes solo en el dispositivo.
 
-### Las tres versiones estables más recientes
-
-- **4.2.10.0** — **Stable · settings recovery & update-notice fix**: no longer overwrites user settings with defaults when the script manager storage is empty after an update or channel switch; snapshots legacy localStorage keys to `ib.recovery.*` and adds a "Restore last settings" maintenance action. The bottom-left version reminder no longer depends on the settings module being ready.
-- **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
-- **4.2.7.0** — **Compensación de reproducción en triple toque / estable**: El triple toque a pantalla completa ya no cambia la reproducción: el primer toque guarda el estado original y, tras alternar pantalla completa, se aplica un play/pausa adicional solo si hace falta — un número par de cambios en total, así que la reproducción vuelve exactamente a como estaba. Tres comprobaciones cubren la detección retardada del doble toque de Bilibili.
-- **4.2.2.0** — **Arte nocturno en alta resolución / estable**: ambos fondos se sustituyen por las nuevas subidas del titular en las rutas `.jpg` originales (2496×1664 / 1248×832). Como la CDN rechaza purgar un tag existente, se usa un tag nuevo `v4.2.2.0-assets` para que el fondo dentro del script también se actualice. Sin base64 en el script; sin cambios de funciones.
-- **4.2.1.0** — **Fondo nocturno / estable**: el arte «Noche de luna» de Aierlisi se añade a los fondos integrados de inicio y búsqueda y pasa a ser el **fondo predeterminado de búsqueda**; el README lo muestra al inicio. Servido desde `assets/scenes/` por la caché del repositorio, sin base64 en el script. Sin cambios de funciones.
-- **4.2.0.0** — **Nuevo arte / estable**: ambos recortes transparentes redibujados con el nuevo diseño (rutas y nombres sin cambios), presentaciones y perfil sincronizados en 11 idiomas; corregida la etiqueta inglesa `Study Mode` → `Focus Mode`; raíz de recursos fijada al tag `v4.2.0.0-assets` para esquivar la caché CDN. Sin cambios de funciones.
-- **4.1.10.0** — Proyecto Gamma concluido: mucho menos consumo en reposo, sin destello sin estilos al cambiar de página, modo enfoque en 11 idiomas con botón en el Dock, límite de escaneo de tarjetas eliminado, ajustes de tres niveles rehechos, ubicación IP en tres sitios. main y preview sincronizados, 996 pruebas sin fallos nuevos.
-- **4.1.9.0** — Aierlisi（Iris）nombrada y protegida: carpeta `assets/iris/`, transliteración en diez idiomas, [ficha del personaje](docs/iris.md) y [aviso de copyright](docs/copyright.md) nuevos, imagen protegida por licencia propietaria en el [repositorio Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
-- **4.1.8.0** — Modo enfoque renombrado y rehecho (botón nativo en el Dock, ocultado instantáneo, texto e ilustración personalizables); versiones de cuatro segmentos y publicación separada main / preview, con guía para probadores y número de grupo en los 11 README.
-
----
+> El registro completo de versiones está en [Releases](https://github.com/ElioXBlaze/Ibili/releases); la regla de versiones en [docs/versioning.md](docs/versioning.md).
 
 ## Lo mejor, primero
 
@@ -129,15 +117,14 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 ```
 También puedes descargar el `Ibili.user.js` de la versión correspondiente desde [Releases](https://github.com/ElioXBlaze/Ibili/releases) e importarlo como archivo.
 
-Metadatos: `@run-at document-start`, 11 `@match`, 10 `@connect`, 11 permisos `GM_*`; si al gestor le falta una API, degrada automáticamente sin pantalla en blanco.
+Metadatos: `@run-at document-start` y las declaraciones `@match` / `@connect` / `GM_*` de la cabecera del script (consulta la cabecera para la lista vigente). Si al gestor le falta una API, degrada automáticamente sin pantalla en blanco.
 
 <!-- IB_TEST_CHANNEL -->
 > **Actualización automática independiente**: cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste, sin mezclar canales.
 > **¿Quieres probar las novedades?** Los testers instalan desde el enlace preview (el estable solo recibe versiones finales):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Versión estable actual: **4.2.10.0**. Regla: `X.Y.Z.0` = estable, `X.Y.Z.N` = beta N.
+> La regla de versiones está en [docs/versioning.md](docs/versioning.md); la versión actual es la que declara `@version`, no un número fijo en este texto.
 > Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
-> Esta versión: El triple toque a pantalla completa ya no cambia la reproducción: el primer toque guarda el estado original y, tras alternar pantalla completa, se aplica un play/pausa adicional solo si hace falta — un número par de cambios en total, así que la reproducción vuelve exactamente a como estaba. Tres comprobaciones cubren la detección retardada del doble toque de Bilibili. (estable 4.2.10.0)
 
 ---
 

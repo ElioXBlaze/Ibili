@@ -4,7 +4,6 @@
   "main": "4.3.1.0",
   "preview": "4.3.1.0"
  },
- "assets_tag": "v4.2.9.0-assets",
  "locales": [
   "zh-CN",
   "zh-HK",
@@ -18,5 +17,5 @@
   "id",
   "ru"
  ],
- "note": "Ibili 版本指针（可变）：4.3.1.0 起资源直连 GitHub 仓库 main 分支，不再使用 jsdelivr；本地容器级缓存 + 每次启动静默 ETag 校验。main / preview 双通道同版本。"
+ "note": "Ibili 版本指针（可变）：资源直连 GitHub 仓库 main 分支，本地容器级缓存 + 每次启动静默 ETag 校验。main / preview 双通道同版本。版本规则见 docs/versioning.md。"
 }

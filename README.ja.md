@@ -8,9 +8,9 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**現在のバージョン 4.2.10.0 (stable)** · コードは GPL-3.0 · マスコット © ElioXBlaze、書面許諾なしに転載・二次創作禁止 · 単一ファイルのユーザースクリプト
+**最新の正式版は `@version` / Releases を参照** · コードは GPL-3.0 · マスコット © ElioXBlaze、書面許諾なしに転載・二次創作禁止 · 単一ファイルのユーザースクリプト
 
-> Stable release **4.2.10.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
+> Stable builds ship to both `main` and `preview`; test builds ship to `preview` first. The two channels update independently. See [Versioning](docs/versioning.md).
 
 </div>
 
@@ -53,23 +53,11 @@
 
 **IP 属地** — 動画再生頁・UP 主プレビューカード・個人スペースの三箇所に、B 站が公式に渡す省／国の文字列を表示。ページ既存の情報だけを読み、取れなければ黙ってスキップ、都市や生 IP をでっち上げず、追加リクエストはゼロです。
 
-**二つのチャネル** — 版番号は `X.Y.Z.N`：第四桁 0 が正式版、N>0 が X.Y.Z の第 N 個 beta。main 安定版は正式版のみ、preview 先行版は正式＋テスト版。二つの URL がそれぞれ `@updateURL` / `@downloadURL` を宣言し、購読した方からのみ更新され、混ざりません。テスト担当は preview リンクから導入し、QQ グループ **1134860332** へ報告を。
+**二つのチャネル** — 版番号は `X.Y.Z.N`：第四桁 0 が `X.Y.Z` の正式版、0 以外は**次の**正式版 `X.Y.(Z+1).0` の第 N 個テスト版で、番号は公開順に単調増加します（[版本規則](docs/versioning.md) 参照）。正式版は `main` と `preview` の両方、テスト版は `preview` のみに公開。二つの URL がそれぞれ `@updateURL` / `@downloadURL` を宣言し、購読した方からのみ更新され、混ざりません。テスト担当は preview リンクから導入し、QQ グループ **1134860332** へ報告してください。
 
 ずっとあるものも全部：**35 段階倍速**（0.0312×–32×、原生メニュー／ shortcut／長押し／梱包エリアで同一の真値源）、バックグラウンド PiP、遷移ゼロ検索、ワンタップ三連、透かしなし MP4 直リンクと `j` キャプチャ、サイト全体の美化と深色モード、アプリ級タッチジェスチャ、30 ショートカット、11 言語 UI、**データ送信 0**、設定は端末内のみ。
 
-### 最近の三回の正式版
-
-- **4.2.10.0** — **Stable · settings recovery & update-notice fix**: no longer overwrites user settings with defaults when the script manager storage is empty after an update or channel switch; snapshots legacy localStorage keys to `ib.recovery.*` and adds a "Restore last settings" maintenance action. The bottom-left version reminder no longer depends on the settings module being ready.
-- **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
-- **4.2.7.0** — **三タップ全画面の再生状態配平 / 正式版**：三タップの全画面切り替えで再生状態が変わらなくなりました：1 回目のタップで元の状態を記録し、全画面切り替え後に必要なときだけ再生/一時停止を 1 回補います。累計が偶数回になり再生状態は元通り。3 回の再確認で B 站の遅延ダブルタップ判定にも対応。
-- **4.2.2.0** — **高解像度の月夜 / 正式版**：権利者が再アップロードした原図で壁紙 2 枚を差し替え、元の `.jpg` パスに帰位（2496×1664 / 1248×832）。CDN が既存 tag のキャッシュ破棄を拒んだため、新しい `v4.2.2.0-assets` タグを使いスクリプト内の壁紙も更新。base64 は埋め込まず、機能変更なし。
-- **4.2.1.0** — **月夜の壁紙 / 正式版**：アイルリース「月夜の水面」をホームと検索ページの内蔵壁紙に追加し、**検索ページの既定**に設定。README 冒頭に掲載。`assets/scenes/` からリポジトリ配信で読み込み、スクリプトに base64 は埋め込みません。機能変更なし。
-- **4.2.0.0** — **新形象 / 正式版**：比叉と捧顔の透明立絵を新設定で描き直して差し替え（パス・ファイル名不変）、11 言語の紹介と設定資料を同期；英文メニューに残った `Study Mode` を `Focus Mode` に修正；素材ルートを `v4.2.0.0-assets` tag に固定し CDN の旧画像キャッシュを回避。機能変更なし。
-- **4.1.10.0** — ガンマ計画完結：待機負荷を大幅低減、切替時の無様式窓を解消、集中モード 11 言語と Dock ボタン、カード走査上限を撤去、設定三階層を再編、IP 属地を三箇所へ。main と preview 同期、996 件の回帰で新規 FAIL なし。
-- **4.1.9.0** — アイルリース（Iris）の正式命名と権利保護：`assets/iris/` へ改名、十言語を音写、[設定資料](docs/iris.md) と [著作権声明](docs/copyright.md) を追加、[Iris 権属リポジトリ](https://github.com/ElioXBlaze/Iris-Aierlisi) の専有許可で形象を保護。
-- **4.1.8.0** — 集中モードの定名と作り直し（原生 Dock ボタン・即時屏蔽・自訂文言と挿絵）、四桁版番号と main / preview の分離公開が着地、11 言語 README にテスト案内と群番号を追加。
-
----
+> 完全なリリース履歴は [Releases](https://github.com/ElioXBlaze/Ibili/releases)、版規則は [docs/versioning.md](docs/versioning.md) にあります。
 
 ## まずここを見て
 
@@ -129,15 +117,14 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 ```
 本リポジトリの [Releases](https://github.com/ElioXBlaze/Ibili/releases) から該当バージョンの `Ibili.user.js` をダウンロードし、「ファイルからインポート」しても構いません。
 
-メタデータ：`@run-at document-start`、11 個の `@match`、10 個の `@connect`、11 個の `GM_*` 権限。マネージャに無い API は自動的に縮退し、白画面になりません。
+メタデータ：`@run-at document-start` とスクリプト先頭の `@match` / `@connect` / `GM_*` 宣言（最新の一覧は先頭を参照）。マネージャに無い API は自動的に縮退し、白画面になりません。
 
 <!-- IB_TEST_CHANNEL -->
 > **自動更新は有効です**：安定版・先行版それぞれが独自の `@updateURL` / `@downloadURL` を宣言し、購読した URL だけを確認します。両チャネルが混ざることはありません。
 > **テストに参加しますか？** テスト担当者は下の先行版リンクからインストールしてください（安定版 URL は正式版のみ）：
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 現在の正式版 **4.2.10.0**。版規則：`X.Y.Z.0` = 正式版、`X.Y.Z.N` = beta N。
+> 版規則は [docs/versioning.md](docs/versioning.md) を参照。現在の版は `@version` が示す値であり、説明文に固定の番号は書きません。
 > 不具合は QQ グループ **1134860332** へ、スクリーンショットと自己診断結果を添えて報告してください。
-> 今回：三タップの全画面切り替えで再生状態が変わらなくなりました：1 回目のタップで元の状態を記録し、全画面切り替え後に必要なときだけ再生/一時停止を 1 回補います。累計が偶数回になり再生状態は元通り。3 回の再確認で B 站の遅延ダブルタップ判定にも対応。（正式版 4.2.10.0）
 
 ---
 

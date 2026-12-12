@@ -6,9 +6,9 @@
 
 **简体中文**　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　[English](README.en.md)　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)　·　作者 **Xi/ElioXBlaze**　·　QQ 群 **1134860332**
 
-**当前正式版 4.2.10.0**（main / preview 双通道同步） · 代码 GPL-3.0 · 虚拟形象 © ElioXBlaze，未经书面授权禁止转载与二创 · 单文件用户脚本
+**最新正式版见脚本 `@version` 与 Releases** · 代码 GPL-3.0 · 虚拟形象 © ElioXBlaze，未经书面授权禁止转载与二创 · 单文件用户脚本
 
-> Stable release **4.2.10.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
+> Stable builds ship to both `main` and `preview`; test builds ship to `preview` first. The two channels update independently. See [Versioning](docs/versioning.md).
 
 </div>
 
@@ -51,7 +51,7 @@
 
 **IP 属地** — 视频播放页、UP 主预览卡、个人空间三处显示官方下发的省 / 国家字符串；只读页面已有信息，拿不到就静默跳过，绝不编造城市或原始 IP，零新增请求。
 
-**双通道订阅** — 版本号 `X.Y.Z.N`：第四位 0 是正式版，N>0 是 X.Y.Z 的第 N 个 beta。末位 0 的正式版同时发布到 main 与 preview 两条分支、各自独立订阅；末位非 0 的预览版只发布到 preview，且早于同系列正式版；两个地址各自声明 `@updateURL` / `@downloadURL`，订阅哪条就只从哪条更新，互不串版。测试人员走 preview 链接，加 QQ 群 **1134860332** 反馈。
+**双通道订阅** — 版本号 `X.Y.Z.N`：末位 0 是 `X.Y.Z` 的正式版，末位非 0 是**下一个正式版** `X.Y.(Z+1).0` 的第 N 个测试版，数字严格升序（详见 [版本规则](docs/versioning.md)）。正式版同时发布到 main 与 preview 两条分支、各自独立订阅；测试版只发布到 preview。两个地址各自声明 `@updateURL` / `@downloadURL`，订阅哪条就只从哪条更新，互不串版。测试人员走 preview 链接，加 QQ 群 **1134860332** 反馈。
 
 还有这些一直都在：**35 档倍速**（0.0312×–32×，原生菜单 / 快捷键 / 长按 / 打包区同一个真值源）、后台画中画、零导航搜索、一键三连、无水印 MP4 直链与 `j` 截帧、整站美化与深色模式、App 级触控手势、30 个快捷键、11 语界面、**0 数据上报**，设置只存本机。
 
@@ -145,15 +145,14 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 
 也可以直接在本仓库 [Releases](https://github.com/ElioXBlaze/Ibili/releases) 下载对应版本的 `Ibili.user.js` 附件，再按上面的「文件导入」路径安装。
 
-元数据：`@run-at document-start`、11 个 `@match`（含搜索 / 消息 / 空间 / 投稿 / 音乐等子域）、10 个 `@connect`（含 `cdn.jsdelivr.net`）、11 个 `GM_*` 权限；脚本管理器缺哪个 API 会自动降级，不会白屏。
+元数据：`@run-at document-start`、若干 `@match` / `@connect` / `GM_*` 声明，具体条目以脚本头为准；脚本管理器缺哪个 API 会自动降级，不会白屏。
 
 <!-- IB_TEST_CHANNEL -->
 > **自动更新已开启**：稳定版与先行版脚本各自声明 `@updateURL` / `@downloadURL`，订阅哪条地址就只从哪条检查更新，互不串版。
 > **想帮忙测试？** 测试人员请用下面的先行版链接安装（稳定版地址只收正式版）：
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 当前正式版 **4.2.10.0**（main 正式版 4.2.10.0）；版本规则：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 个 beta。
+> 版本规则见 [docs/versioning.md](docs/versioning.md)；当前正式版以脚本 `@version` 与 Releases 为准，不在说明文字里写死版本号。
 > 发现问题请加 QQ 群 **1134860332** 反馈，附上截图与自检输出；正式版同时发布到 main 与 preview 两条订阅地址。
-> 本版重点：清理脚本内嵌的冗余资源与运行时死代码（正式版 4.2.10.0）。
 
 
 ---

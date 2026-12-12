@@ -1,6 +1,7 @@
 name: Publish
 
 # 两条通道独立发布：main 只发正式版（vX.Y.Z.0），preview 发测试版与正式版（preview-vX.Y.Z.N）。
+# 版本规则见 docs/versioning.md：末位非 0 是下一个正式版的测试版。
 # tag 前缀不同，互不抢名；脚本各自声明 @updateURL / @downloadURL，订阅者分开自动更新。
 
 on:
@@ -12,7 +13,7 @@ on:
         type: choice
         options: [preview, stable, sync-main, extension]
       version:
-        description: 'X.Y.Z.N（N=0 正式 / N>0 第 N 个 beta）；sync-main 可留空'
+        description: 'X.Y.Z.N（N=0 正式 / N>0 下一位正式版的第 N 个测试版）；sync-main 可留空'
         required: false
         default: ''
         type: string

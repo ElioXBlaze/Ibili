@@ -6,7 +6,7 @@
     python3 scripts/validate-repo.py [--root .] [--check-preview]
 
 护栏要点：
-  * 版本 X.Y.Z.N（N=0 正式 / N>0 第 N 个 beta）；三位 X.Y.Z 只读兼容历史正式版
+  * 版本 X.Y.Z.N（N=0 正式 / N>0 下一位正式版的第 N 个测试版；见 docs/versioning.md）
   * main 上的脚本必须 beta=0 且 @updateURL / @downloadURL 指向 main
   * preview 分支脚本必须指向 preview，且分支只含 Ibili.user.js
   * 11 语 README 均含测试人员引导标记、两条订阅地址与反馈群号
@@ -59,7 +59,7 @@ def read(path: str) -> str:
 
 
 def check_study_mode_case(head: str) -> None:
-    # 4.2.0.0：大小写变体也必须拦住（旧护栏只查小写 Study mode）
+    # 大小写变体也必须拦住（旧护栏只查小写 Study mode）
     if re.search(r"Study\s+Mode", head, re.IGNORECASE):
         fail("脚本头部残留 Study Mode（大小写不敏感）")
 
@@ -74,7 +74,7 @@ def check_root(root: str) -> None:
     zips = [f for f in os.listdir(root) if f.endswith(".zip")]
     if zips:
         fail("main 根目录不允许放置扩展包: %s" % zips)
-    for name in ["Ibili.user.js", "LICENSE", "docs/privacy.md",
+    for name in ["Ibili.user.js", "LICENSE", "docs/versioning.md", "docs/privacy.md",
                  "docs/iris.md", "docs/copyright.md", "scripts/publish.py", "scripts/validate-repo.py",
                  ".github/workflows/release.yml", ".github/workflows/validate.yml"]:
         if not os.path.exists(os.path.join(root, name)):
@@ -100,7 +100,7 @@ def check_script(root: str) -> None:
     if beta is None:
         fail("@version 不符合 X.Y.Z.N 规范: %s" % (m.group(1) if m else "缺失"))
     elif beta != 0:
-        fail("main 只放正式版（第四位 0），当前是 beta %d" % beta)
+        fail("main 只放正式版（末位 0），当前是测试版 N=%d" % beta)
     if head.count("// @description") != 12:
         fail("@description 应为 1 条默认 + 11 语，实际 %d 条" % head.count("// @description"))
     for key, want in [("// @updateURL", STABLE), ("// @downloadURL", STABLE)]:
@@ -109,7 +109,7 @@ def check_script(root: str) -> None:
             fail("main 脚本缺少 %s（两条通道靠各自地址分开更新）" % key)
         elif mm.group(1) != want:
             fail("main 脚本 %s 指向 %s，应为 %s" % (key, mm.group(1), want))
-    # 术语护栏只对 4.1.8.2 起的新版脚本强制；main 上的历史稳定版 4.1.7 只读保留。
+    # 术语护栏只对 4.1.8.2 起的新版脚本强制；更早的历史脚本只读保留。
     mv = re.search(r"// @version\s+(\S+)", head)
     if mv:
         try: parts = tuple(int(x) for x in mv.group(1).split("."))
@@ -125,12 +125,7 @@ def check_script(root: str) -> None:
 
 
 def check_docs(root: str) -> None:
-    # 当前正式版版本号从 main 脚本读取，发新版时不必再改校验器
-    cur_ver = None
-    sp = os.path.join(root, "Ibili.user.js")
-    if os.path.exists(sp):
-        mm = re.search(r"// @version\s+(\S+)", "\n".join(read(sp).split("\n")[:80]))
-        cur_ver = mm.group(1) if mm else None
+    # 说明性文字不再读取当前版本号；规则与版本真值分别见 docs/versioning.md / @version
     for f in READMES:
         p = os.path.join(root, f)
         if not os.path.exists(p):
@@ -146,8 +141,10 @@ def check_docs(root: str) -> None:
             fail("%s 缺少测试人员引导段落（%s）" % (f, TEST_MARK))
         if "1134860332" not in s:
             fail("%s 缺少反馈 QQ 群号" % f)
-        if cur_ver and cur_ver not in s:
-            fail("%s 测试引导未同步当前正式版版本号 %s" % (f, cur_ver))
+        # 说明性文字不再挂钩版本号：当前正式版以脚本 @version / Releases 为准。
+        # 测试引导只需指向唯一权威规则文档，避免发新版时漏改某一语 README。
+        if "docs/versioning.md" not in s:
+            fail("%s 测试引导未引用版本规则文档 docs/versioning.md" % f)
         for w in OLD_TERMS:
             if w in s:
                 fail("%s 含旧称: %s" % (f, w))
@@ -175,6 +172,14 @@ def check_docs(root: str) -> None:
             for w in FORBIDDEN_DOCS:
                 if w in s:
                     fail("%s 含不规范措辞: %s" % (f, w))
+    # 版本规则文档自身防回退：末位非 0 必须归给「下一个正式版」
+    vp = os.path.join(root, "docs/versioning.md")
+    if os.path.exists(vp):
+        v = read(vp)
+        if "X.Y.(Z+1).0" not in v or "下一个正式版" not in v:
+            fail("docs/versioning.md 不含现行规则（末位非 0 归给下一个正式版）")
+        if "beta1 of X.Y.Z" in v or "X.Y.Z 的 beta1" in v:
+            fail("docs/versioning.md 残留旧规则表述")
 
 
 def check_preview_branch(repo: str) -> None:
@@ -231,7 +236,7 @@ def main() -> int:
             print("[FAIL] " + e)
         print("\n校验失败：%d 项" % len(errors))
         return 1
-    print("校验通过：版本规则、双通道更新地址、11 语测试引导、目录结构全部合规")
+    print("校验通过：版本规则（docs/versioning.md）、双通道更新地址、11 语测试引导、目录结构全部合规")
     return 0
 
 

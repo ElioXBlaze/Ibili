@@ -8,9 +8,9 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**目前版本 4.2.10.0 (stable)** · 程式碼 GPL-3.0 · 虛擬形象 © ElioXBlaze，未經書面授權禁止轉載與二創 · 單一檔案使用者腳本
+**最新正式版見 `@version` 與 Releases** · 程式碼 GPL-3.0 · 虛擬形象 © ElioXBlaze，未經書面授權禁止轉載與二創 · 單一檔案使用者腳本
 
-> Stable release **4.2.10.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
+> Stable builds ship to both `main` and `preview`; test builds ship to `preview` first. The two channels update independently. See [Versioning](docs/versioning.md).
 
 </div>
 
@@ -53,23 +53,11 @@
 
 **IP 屬地** — 影片播放頁、UP 主預覽卡、個人空間三處顯示官方下發的省 / 國家字串；只讀頁面已有資訊，拿不到就靜默跳過，絕不編造城市或原始 IP，零新增請求。
 
-**雙通道訂閱** — 版本號 `X.Y.Z.N`：第四位 0 是正式版，N>0 是 X.Y.Z 的第 N 個 beta。main 穩定版只發正式版，preview 先行版發正式 + 測試版；兩個地址各自宣告 `@updateURL` / `@downloadURL`，訂閱哪條就只從哪條更新，互不串版。測試人員走 preview 連結，加 QQ 群 **1134860332** 回報。
+**雙通道訂閱** — 版本號 `X.Y.Z.N`：末位 0 是 `X.Y.Z` 的正式版，末位非 0 是**下一個正式版** `X.Y.(Z+1).0` 的第 N 個測試版，數字隨發佈順序嚴格升序（詳見 [版本規則](docs/versioning.md)）。正式版同時發佈到 main 與 preview、各自獨立訂閱；測試版只發佈到 preview。兩個地址各自宣告 `@updateURL` / `@downloadURL`，訂閱哪條就只從哪條更新，互不串版。測試人員走 preview 連結，加 QQ 群 **1134860332** 回報。
 
 還有這些一直都在：**35 段倍速**（0.0312×–32×，原生選單 / 快捷鍵 / 長按 / 打包區同一真值源）、背景子母畫面、零導航搜尋、一鍵三連、無水印 MP4 直鏈與 `j` 擷圖、全站美化與深色模式、App 級觸控手勢、30 個快捷鍵、11 語介面、**0 數據回報**，設定只存本機。
 
-### 最近三次正式版
-
-- **4.2.10.0** — **Stable · settings recovery & update-notice fix**: no longer overwrites user settings with defaults when the script manager storage is empty after an update or channel switch; snapshots legacy localStorage keys to `ib.recovery.*` and adds a "Restore last settings" maintenance action. The bottom-left version reminder no longer depends on the settings module being ready.
-- **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
-- **4.2.7.0** — **三擊全螢幕播放狀態配平 / 正式版**：三擊全螢幕/退出全螢幕不再連帶改變播放狀態：序列第一擊記下原狀，切換全螢幕完成後按需補一次暫停/播放，累計偶數次翻轉，播放狀態恢復原樣；三次覆核可覆蓋 B 站延遲的雙擊判定。
-- **4.2.2.0** — **高像素月夜圖 / 正式版**：按著作權人重新上傳的原圖替換兩張桌布素材，歸位到原 `.jpg` 路徑（2496×1664 / 1248×832）；因 CDN 拒絕刷新既有 tag 的快取，改用全新 `v4.2.2.0-assets` 素材位址，腳本內顯示的桌布隨之更新。圖片不進腳本，功能不變。
-- **4.2.1.0** — **月夜桌布 / 正式版**：艾爾麗絲「月夜水面」加入首頁與搜尋頁內建桌布，並設為**搜尋頁預設桌布**；專案 README 首頁直接展示。圖片經 `assets/scenes/` 走倉庫快取外鏈，腳本不內嵌 base64。功能不變。
-- **4.2.0.0** — **新形象 / 正式版**：艾爾麗絲比叉與捧臉兩張透明切圖按新設定重繪替換（路徑檔名不變），11 語介紹與角色檔案同步；修正英文設定選單殘留 `Study Mode` → `Focus Mode`；素材根固定到 `v4.2.0.0-assets` tag，避開 CDN 舊圖快取。功能不變。
-- **4.1.10.0** — 伽馬計畫完結：穩態開銷大幅下降、切頁無樣式視窗關閉、專注模式 11 語與 Dock 按鈕、卡片掃描上限移除、設定三級重做、IP 屬地三場景；main 與 preview 同步，996 項回歸零新 FAIL。
-- **4.1.9.0** — 艾爾麗絲（Iris）定名與版權：`assets/iris/` 改名、十語音譯、[角色檔案](docs/iris.md) 與 [版權聲明](docs/copyright.md) 新增，[Iris 權屬倉庫](https://github.com/ElioXBlaze/Iris-Aierlisi) 專有許可保護形象。
-- **4.1.8.0** — 專注模式定名重做（原生 Dock 按鈕、即時屏蔽、自訂提示詞與插畫）；四段版本號與 main / preview 分開發布落地，11 語 README 加測試引導與群號。
-
----
+> 完整發佈記錄見 [Releases](https://github.com/ElioXBlaze/Ibili/releases)；版本規則見 [docs/versioning.md](docs/versioning.md)。
 
 ## 先看這幾個，最上頭
 
@@ -129,15 +117,14 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 ```
 也可以直接在本倉庫 [Releases](https://github.com/ElioXBlaze/Ibili/releases) 下載對應版本的 `Ibili.user.js` 附件，再走「檔案匯入」。
 
-元資料：`@run-at document-start`、11 個 `@match`、10 個 `@connect`、11 個 `GM_*` 權限；管理器缺哪個 API 會自動降級，不會白屏。
+元資料：`@run-at document-start` 與腳本頭的 `@match` / `@connect` / `GM_*` 聲明，實際條目以腳本頭為準；管理器缺哪個 API 會自動降級，不會白屏。
 
 <!-- IB_TEST_CHANNEL -->
 > **自動更新已開啟**：穩定版與先行版各自宣告 `@updateURL` / `@downloadURL`，訂閱哪條就只從哪條檢查更新，不會串版。
 > **想幫忙測試？** 測試人員請用下面的先行版連結安裝（穩定版位址只收正式版）：
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> 目前正式版 **4.2.10.0**；版本規則：`X.Y.Z.0` 正式版、`X.Y.Z.N` 第 N 個 beta。
+> 版本規則見 [docs/versioning.md](docs/versioning.md)；目前正式版以腳本 `@version` 與 Releases 為準，不在說明文字寫死版本號。
 > 發現問題請加 QQ 群 **1134860332** 回報，附截圖與自檢輸出；正式版仍然只從 main 穩定版位址發佈。
-> 本版重點：三擊全螢幕/退出全螢幕不再連帶改變播放狀態：序列第一擊記下原狀，切換全螢幕完成後按需補一次暫停/播放，累計偶數次翻轉，播放狀態恢復原樣；三次覆核可覆蓋 B 站延遲的雙擊判定。（正式版 4.2.10.0）
 
 ---
 

@@ -2,12 +2,14 @@
 # -*- coding: utf-8 -*-
 """Ibili 发布器 · 双通道独立更新版。
 
-版本规则（项目自定义，非 semver）：
-    X.Y.Z.N   N = 0 → 正式版；N > 0 → X.Y.Z 的第 N 个 beta（先行版）
+版本规则（项目自定义，非 semver；权威说明见 docs/versioning.md）：
+    X.Y.Z.N   N = 0 → X.Y.Z 的正式版
+              N > 0 → 下一个正式版 X.Y.(Z+1).0 的第 N 个测试版（beta）
     X.Y.Z     历史正式版写法，等价 N = 0，只读兼容，不再新发
+    数字严格升序且与发布顺序一致：X.Y.Z.0 < X.Y.Z.1 < … < X.Y.(Z+1).0
 
 通道：
-    preview    X.Y.Z.N(N>0 测试版 / N=0 正式版) → 推 preview 分支 + 发 preview Release
+    preview    X.Y.Z.N(N>0 下一位正式版的测试版 / N=0 正式版) → 推 preview 分支 + 发 preview Release
                tag = preview-vX.Y.Z.N，prerelease = (N>0)，make_latest 恒 false
     stable     X.Y.Z.0 → 推 main + preview 两份脚本 + 分别发 Release
                main tag = vX.Y.Z.0（latest）；preview tag = preview-vX.Y.Z.0
@@ -79,10 +81,10 @@ def die(status, body, what):
 
 
 def version_info(version: str):
-    """返回 (三段前缀, beta 序号)；三位历史写法视为 beta=0。"""
+    """返回 (三段前缀, 测试序号 N)；三位历史写法视为 N=0。"""
     m = VERSION_RE.match(version)
     if not m:
-        sys.exit("版本号不符合 X.Y.Z.N（N=0 正式 / N>0 第 N 个 beta）: " + version)
+        sys.exit("版本号不符合 X.Y.Z.N（N=0 正式 / N>0 下一位正式版的第 N 个测试版；见 docs/versioning.md）: " + version)
     return "%s.%s.%s" % (m.group(1), m.group(2), m.group(3)), int(m.group(4) or 0)
 
 
@@ -236,9 +238,10 @@ def release(tag: str, title: str, body: str, target: str, asset_name: str,
 
 
 def common_body(version: str, beta: int, extra: str = "") -> str:
-    kind = "正式版" if beta == 0 else "第 %d 个 beta（先行版）" % beta
+    kind = "正式版" if beta == 0 else "奔向下一个正式版的第 %d 个测试版（先行版）" % beta
     return ("版本号 %s · %s\n\n"
-            "版本规则：`X.Y.Z.N`，N=0 为正式版，N>0 为 X.Y.Z 的第 N 个 beta。\n\n"
+            "版本规则见 docs/versioning.md：末位 0 为 X.Y.Z 正式版，"
+            "末位 N>0 为下一个正式版 X.Y.(Z+1).0 的第 N 个测试版。\n\n"
             "稳定版订阅（自动更新）：%s\n"
             "先行版订阅（自动更新）：%s\n\n"
             "两个地址各自声明 @updateURL / @downloadURL，订阅哪条就只从哪条更新，互不串版。\n"
@@ -262,7 +265,7 @@ def publish_preview(version: str, path: str, title: str, notes: str) -> None:
 def publish_stable(version: str, path: str, title: str, notes: str) -> None:
     base, beta = version_info(version)
     if beta != 0:
-        sys.exit("stable 通道只接受正式版 X.Y.Z.0；测试版请用 preview 通道")
+        sys.exit("stable 通道只接受正式版 X.Y.Z.0；测试版（末位非 0）请用 preview 通道")
     main_js = load_bytes(path)
     check_channel_meta(main_js, version, "main")
     preview_js = to_branch_variant(main_js, "preview")
@@ -281,7 +284,7 @@ def publish_sync_main(root: str, message: str) -> None:
              "scripts/publish.py", "scripts/validate-repo.py",
              ".github/workflows/release.yml", ".github/workflows/validate.yml"]
     names += sorted(os.path.basename(x) for x in glob.glob(os.path.join(root, "README*.md")))
-    # 4.2.9.0 · docs/ 与 assets/ 全量随 sync-main 同步（旧清单完全不含资源）
+    # docs/ 与 assets/ 全量随 sync-main 同步（旧清单完全不含资源）
     for sub in ("docs", "assets"):
         base = os.path.join(root, sub)
         for dirpath, _, fnames in os.walk(base):
@@ -311,7 +314,7 @@ def main() -> int:
     for name in ["preview", "stable", "extension"]:
         p = sub.add_parser(name)
         p.add_argument("--version", required=True,
-                       help="X.Y.Z.N（N=0 正式 / N>0 第 N 个 beta）")
+                       help="X.Y.Z.N（N=0 正式 / N>0 下一位正式版的第 N 个测试版；见 docs/versioning.md）")
         p.add_argument("--file", required=True)
         p.add_argument("--title", default="功能与兼容更新")
         p.add_argument("--notes", default="")

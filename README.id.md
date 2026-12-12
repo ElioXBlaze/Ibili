@@ -8,9 +8,9 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Versi saat ini 4.2.10.0 (stable)** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
+**Rilis stabil terbaru: lihat `@version` / Releases** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
 
-> Stable release **4.2.10.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
+> Stable builds ship to both `main` and `preview`; test builds ship to `preview` first. The two channels update independently. See [Versioning](docs/versioning.md).
 
 </div>
 
@@ -53,23 +53,11 @@ Pengaturan bukan jendela mengambang terpisah: **hidup di dalam jendela pengatura
 
 **Lokasi IP** — Halaman putar video, kartu pratinjau UP dan ruang pribadi menampilkan provinsi / negara yang dikirim resmi oleh B站; hanya membaca info yang sudah ada di halaman, kalau tak ada dilewati diam-diam, tak pernah mengarang kota atau IP mentah, nol request tambahan.
 
-**Dua kanal** — Versi `X.Y.Z.N`: digit keempat 0 berarti rilis, N>0 berarti beta ke-N dari X.Y.Z. main hanya merilis versi stabil, preview merilis stabil + uji coba; tiap URL menyatakan `@updateURL` / `@downloadURL` sendiri, jadi Anda hanya memperbarui dari link yang dipakai berlangganan, tak pernah tercampur. Penguji memakai link preview dan melapor ke grup QQ **1134860332**.
+**Dua kanal** — Versi `X.Y.Z.N`: digit keempat 0 adalah rilis stabil `X.Y.Z`; digit keempat bukan 0 adalah beta N dari rilis stabil **berikutnya** `X.Y.(Z+1).0`, sehingga nomor versi naik sesuai urutan rilis (lihat [Versioning](docs/versioning.md)). Rilis stabil dikirim ke `main` dan `preview`; versi uji hanya ke `preview`. Tiap URL menyatakan `@updateURL` / `@downloadURL` sendiri, jadi pembaruan hanya dari URL yang Anda langgan. Penguji memakai tautan preview dan melapor ke grup QQ **1134860332**.
 
 Dan semua ini tetap ada: **35 tingkat kecepatan** (0,0312×–32×, satu sumber kebenaran untuk menu asli, pintasan, tekan lama dan kontrol paketan), PiP latar, pencarian tanpa navigasi, tiga连 satu ketuk, tautan MP4 tanpa watermark dan tangkapan `j`, perombakan seluruh situs dengan mode gelap, gestur sentuh setingkat aplikasi, 30 pintasan, UI 11 bahasa, **0 telemetri**, pengaturan hanya tersimpan di perangkat.
 
-### Tiga rilis stabil terakhir
-
-- **4.2.10.0** — **Stable · settings recovery & update-notice fix**: no longer overwrites user settings with defaults when the script manager storage is empty after an update or channel switch; snapshots legacy localStorage keys to `ib.recovery.*` and adds a "Restore last settings" maintenance action. The bottom-left version reminder no longer depends on the settings module being ready.
-- **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
-- **4.2.7.0** — **Penyeimbangan status putar tiga ketuk / stabil**: Tiga ketuk layar penuh tak lagi mengubah status pemutaran: ketukan pertama mencatat keadaan semula, setelah perpindahan layar penuh ditambahkan satu play/jeda hanya bila perlu — total jumlah balikan genap sehingga pemutaran kembali seperti semula. Tiga pemeriksaan menutup deteksi ketuk ganda tertunda B站.
-- **4.2.2.0** — **Malam berbulan resolusi tinggi / stabil**: kedua wallpaper diganti dengan unggahan baru pemilik hak pada path `.jpg` asli (2496×1664 / 1248×832). Karena CDN menolak menghapus cache tag lama, dipakai tag baru `v4.2.2.0-assets` agar wallpaper di dalam skrip ikut diperbarui. Tanpa base64 di skrip, tanpa perubahan fitur.
-- **4.2.1.0** — **Wallpaper malam berbulan / stabil**: karya «Air di bawah rembulan» Aierlisi ditambahkan ke daftar wallpaper beranda & pencarian dan menjadi **bawaan halaman pencarian**; ditampilkan di awal README. Dimuat dari `assets/scenes/` lewat cache repo, tanpa base64 di skrip. Tanpa perubahan fitur.
-- **4.2.0.0** — **Karya baru / stabil**: kedua potongan transparan digambar ulang sesuai desain baru (path dan nama berkas tetap), teks dan profil disinkronkan dalam 11 bahasa; label menu Inggris `Study Mode` → `Focus Mode` diperbaiki; root aset dikunci ke tag `v4.2.0.0-assets` untuk menghindari cache CDN lama. Tanpa perubahan fitur.
-- **4.1.10.0** — Proyek Gamma selesai: beban idle jauh turun, tak ada jendela tanpa style saat pindah halaman, mode fokus 11 bahasa beserta tombol Dock, batas pemindaian kartu dihapus, pengaturan tiga tingkat disusun ulang, lokasi IP di tiga tempat. main dan preview selaras, 996 uji tanpa FAIL baru.
-- **4.1.9.0** — Aierlisi（Iris）dinamai dan dilindungi: folder jadi `assets/iris/`, sepuluh bahasa dialihaksarakan, [profil karakter](docs/iris.md) dan [pemberitahuan hak cipta](docs/copyright.md) ditambahkan, gambar dilindungi lisensi proprietari di [repositori Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
-- **4.1.8.0** — Mode fokus dinamai dan dibangun ulang (tombol Dock asli, sembunyi seketika, teks dan ilustrasi khusus), nomor versi empat segmen dan rilis terpisah main / preview, panduan penguji serta nomor grup masuk ke README 11 bahasa.
-
----
+> Riwayat rilis lengkap ada di [Releases](https://github.com/ElioXBlaze/Ibili/releases); aturan versi di [docs/versioning.md](docs/versioning.md).
 
 ## Lihat yang ini dulu
 
@@ -129,15 +117,14 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 ```
 Bisa juga mengunduh `Ibili.user.js` versi bersangkutan dari [Releases](https://github.com/ElioXBlaze/Ibili/releases) lalu impor sebagai berkas.
 
-Metadata: `@run-at document-start`, 11 `@match`, 10 `@connect`, 11 izin `GM_*`; bila pengelola kekurangan API, otomatis turun kemampuan tanpa layar putih.
+Metadata: `@run-at document-start` serta deklarasi `@match` / `@connect` / `GM_*` di header skrip (lihat header untuk daftar terkini). Bila pengelola kekurangan API, otomatis turun kemampuan tanpa layar putih.
 
 <!-- IB_TEST_CHANNEL -->
 > **Pembaruan otomatis terpisah**: setiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan, tidak tercampur.
 > **Ingin ikut uji coba?** Penguji pasang dari tautan preview di bawah (URL stabil hanya menerima versi final):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Rilis stabil saat ini **4.2.10.0**. Aturan versi: `X.Y.Z.0` = stabil, `X.Y.Z.N` = beta N.
+> Aturan versi ada di [docs/versioning.md](docs/versioning.md); versi saat ini mengikuti `@version`, bukan angka yang ditulis tetap di sini.
 > Laporkan masalah ke grup QQ **1134860332** dengan tangkapan layar dan hasil self-check.
-> Rilis ini: Tiga ketuk layar penuh tak lagi mengubah status pemutaran: ketukan pertama mencatat keadaan semula, setelah perpindahan layar penuh ditambahkan satu play/jeda hanya bila perlu — total jumlah balikan genap sehingga pemutaran kembali seperti semula. Tiga pemeriksaan menutup deteksi ketuk ganda tertunda B站. (stabil 4.2.10.0)
 
 ---
 

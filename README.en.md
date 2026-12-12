@@ -6,9 +6,9 @@
 
 [简体中文](README.md)　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　**English**　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)　·　by **Xi/ElioXBlaze**　·　QQ group **1134860332**
 
-**Current stable 4.2.10.0** (main / preview dual channel) · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · single-file userscript
+**Latest stable: see `@version` / Releases** · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · single-file userscript
 
-> Stable release **4.2.10.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
+> Stable builds ship to both `main` and `preview`; test builds ship to `preview` first. The two channels update independently. See [Versioning](docs/versioning.md).
 
 </div>
 
@@ -51,7 +51,7 @@ Settings are not a floating panel — they **live inside the site's own settings
 
 **IP location** — Video page, uploader hover card and user space show the province / country string Bilibili itself publishes; read-only from data already on the page, silently skipped when absent, never inventing a city or raw IP, zero extra requests.
 
-**Two channels** — Versions are `X.Y.Z.N`: a fourth digit of 0 means stable, N>0 is beta N of X.Y.Z. main ships stable only, preview ships stable + test builds; each URL declares its own `@updateURL` / `@downloadURL`, so whichever you subscribe to is the only one you update from. Testers use the preview link and report in QQ group **1134860332**.
+**Two channels** — Versions are `X.Y.Z.N`: a final digit of 0 is the stable release of `X.Y.Z`; a non-zero final digit is beta N of the **next** stable release `X.Y.(Z+1).0`, so version numbers ascend in release order (see [Versioning](docs/versioning.md)). Stable builds ship to both `main` and `preview`; test builds ship to `preview` only. Each URL declares its own `@updateURL` / `@downloadURL`, so whichever you subscribe to is the only one you update from. Testers use the preview link and report in QQ group **1134860332**.
 
 Still there, all of it: **35 speed steps** (0.0312×–32×, one source of truth across the native menu, shortcuts, long-press and packaged controls), background PiP, zero-navigation search, one-tap triple, watermark-free MP4 links and `j` frame capture, full-site redesign with dark mode, app-grade touch gestures, 30 shortcuts, 11 UI languages, **0 telemetry**, settings stored on-device only.
 
@@ -145,15 +145,14 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 
 You can also download the `Ibili.user.js` asset from the matching version on [Releases](https://github.com/ElioXBlaze/Ibili/releases) and install it via the *Import from file* path above.
 
-Metadata: `@run-at document-start`, 11 `@match` patterns (search / messages / space / member / music subdomains included), 10 `@connect` entries (including `cdn.jsdelivr.net`), 11 `GM_*` grants. Missing manager APIs degrade gracefully instead of white-screening.
+Metadata: `@run-at document-start` plus the `@match` / `@connect` / `GM_*` declarations in the script header (see the header for the current list). Missing manager APIs degrade gracefully instead of white-screening.
 
 <!-- IB_TEST_CHANNEL -->
 > **Auto-update is on**: stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to — the two channels never cross-update.
 > **Want to help test?** Testers install from the preview link below (the stable URL receives released builds only):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Current stable **4.2.10.0** (main stable 4.2.10.0). Version rule: `X.Y.Z.0` = stable, `X.Y.Z.N` = beta N.
+> See [Versioning](docs/versioning.md) for the version rule; the current build is whatever `@version` declares, not a number hard-coded here.
 > Report issues in QQ group **1134860332** with a screenshot + self-check output. Stable builds ship only on the main URL.
-> This build: Triple-tap fullscreen no longer changes playback: the first tap records the original paused state, and after the fullscreen toggle one extra play/pause is applied only when needed — an even number of flips in total, so playback returns to exactly how it was. Three checks cover Bilibili’s delayed double-tap detection. (stable 4.2.10.0)
 
 
 ---
@@ -257,7 +256,7 @@ Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x cove
 
 - **4.1.5** — **IP location**: the `__BP_IP__` module bridges the host's official IP-location info and its display toggle, with a dedicated `ip` settings card under Content governance and 11-language texts; playback-rate protection against fighting the player's native rate (`__IBILI_NATIVE_RATE__` 1.5-second truth window, native wins); danmaku toggle self-heals (previous-state record + retry on failure).
 - **4.2.10.0** — **Stable · settings recovery & update-notice fix**: no longer overwrites user settings with defaults when the script manager storage is empty after an update or channel switch; snapshots legacy localStorage keys to `ib.recovery.*` and adds a "Restore last settings" maintenance action. The bottom-left version reminder no longer depends on the settings module being ready.
-- **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
+- **4.2.9.0** — **Stable · naming cleanup & asset relocation**: unified naming across the project (`assets/locales/`, `assets/scenes/{full,thumbs}/`, `assets/characters/{iris,figures}/`, `docs/`); all static assets and 11 language packs moved to the `main` stable branch, with `preview` keeping only the main script; asset root switched to `@main` with an immutable tag and GitHub contents as fallbacks; legacy asset URLs remapped transparently so settings never reset. Both channels ship from the same source, differing only in subscription URL.
 - **4.2.7.0** — **Triple-tap playback parity / stable**: Triple-tap fullscreen no longer changes playback: the first tap records the original paused state, and after the fullscreen toggle one extra play/pause is applied only when needed — an even number of flips in total, so playback returns to exactly how it was. Three checks cover Bilibili’s delayed double-tap detection.
 - **4.2.2.0** — **High-res moonlit art / stable**: both wallpaper assets replaced with the rights holder's new uploads at the original `.jpg` paths (2496×1664 / 1248×832). Because the CDN refuses to purge an existing tag, a fresh `v4.2.2.0-assets` tag is used so the wallpaper shown inside the script updates too. No base64 in the script; no feature changes.
 - **4.2.1.0** — **Moonlit wallpaper / stable**: Iris's moonlit-water artwork joins the built-in wallpaper list for home & search and becomes the **search page default**; the project README shows it up front. Artwork is served from `assets/scenes/` via the repo cache — no base64 embedded in the script. No feature changes.

@@ -8,9 +8,9 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Phiên bản hiện tại 4.2.10.0 (stable)** · mã nguồn GPL-3.0 · linh vật © ElioXBlaze, cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản · userscript một file
+**Bản ổn định mới nhất: xem `@version` / Releases** · mã nguồn GPL-3.0 · linh vật © ElioXBlaze, cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản · userscript một file
 
-> Stable release **4.2.10.0** — shipped to both `main` (stable) and `preview` (early) channels; they differ only in update frequency.
+> Stable builds ship to both `main` and `preview`; test builds ship to `preview` first. The two channels update independently. See [Versioning](docs/versioning.md).
 
 </div>
 
@@ -53,23 +53,11 @@ Cài đặt không mở cửa sổ nổi riêng mà **nằm ngay trong cửa s�
 
 **Địa điểm IP** — Trang phát video, thẻ xem trước UP và không gian cá nhân hiển thị tỉnh / quốc gia do chính B站 phát; chỉ đọc thông tin đã có trên trang, không có thì bỏ qua lặng lẽ, không bịa thành phố hay IP thô, không thêm request nào.
 
-**Hai kênh** — Phiên bản `X.Y.Z.N`: chữ số thứ tư bằng 0 là bản chính thức, N>0 là beta thứ N của X.Y.Z. main chỉ phát bản chính thức, preview phát cả chính thức lẫn thử nghiệm; mỗi URL tự khai `@updateURL` / `@downloadURL`, đăng ký link nào thì chỉ cập nhật từ link đó, không lẫn kênh. Người thử nghiệm dùng link preview và báo lỗi trong nhóm QQ **1134860332**.
+**Hai kênh** — Phiên bản `X.Y.Z.N`: chữ số thứ tư bằng 0 là bản ổn định của `X.Y.Z`; khác 0 là beta thứ N của bản ổn định **tiếp theo** `X.Y.(Z+1).0`, nên số tăng đúng thứ tự phát hành (xem [Versioning](docs/versioning.md)). Bản ổn định phát hành ở cả `main` và `preview`; bản thử nghiệm chỉ ở `preview`. Mỗi URL tự khai `@updateURL` / `@downloadURL`, nên chỉ cập nhật từ URL bạn đăng ký. Người thử nghiệm dùng liên kết preview và báo lỗi trong nhóm QQ **1134860332**.
 
 Và vẫn còn đầy đủ: **35 mức tốc độ** (0,0312×–32×, một nguồn sự thật chung cho menu gốc, phím tắt, nhấn giữ và vùng đóng gói), PiP nền, tìm kiếm không điều hướng, ba连 một chạm, link MP4 không watermark và chụp khung `j`, làm đẹp toàn site với chế độ tối, cử chỉ chạm cấp app, 30 phím tắt, giao diện 11 ngôn ngữ, **0 dữ liệu gửi đi**, cài đặt chỉ lưu trên máy.
 
-### Ba bản chính thức gần nhất
-
-- **4.2.10.0** — **Stable · settings recovery & update-notice fix**: no longer overwrites user settings with defaults when the script manager storage is empty after an update or channel switch; snapshots legacy localStorage keys to `ib.recovery.*` and adds a "Restore last settings" maintenance action. The bottom-left version reminder no longer depends on the settings module being ready.
-- **4.2.9.0** — **正式版 · 命名统一与资源归位**：全项目按一套命名规范重整 （`assets/locales/` / `assets/scenes/{full,thumbs}/` / `assets/characters/{iris,figures}/` / `docs/`）；所有静态素材与 11 语语言包全部托管在 **main 稳定分支**，preview 先行分支只保留一个主脚本；资源主根改指 `@main`，另有不可变 tag 与 GitHub contents 双备根；旧存档素材 URL 由脚本内兼容层自动重定位，设置不会回退。main 与 preview 双通道同源发布，仅订阅地址不同。
-- **4.2.7.0** — **Cân bằng trạng thái phát chạm ba lần / chính thức**: Chạm ba lần toàn màn hình không còn làm đổi trạng thái phát: lần chạm đầu ghi lại trạng thái gốc, sau khi chuyển toàn màn hình chỉ bù thêm một lần phát/tạm dừng khi cần — tổng số lần lật chẵn nên trạng thái phát trở về nguyên dạng. Ba lần kiểm tra phù hợp với cú đúp có độ trễ của B站.
-- **4.2.2.0** — **Đêm trăng độ phân giải cao / chính thức**: thay cả hai ảnh nền bằng bản tải lại của chủ sở hữu tại đường dẫn `.jpg` gốc (2496×1664 / 1248×832). Vì CDN từ chối xóa bộ nhớ đệm của tag cũ, dùng tag mới `v4.2.2.0-assets` để ảnh nền trong script cũng được cập nhật. Không nhúng base64, không đổi tính năng.
-- **4.2.1.0** — **Ảnh nền đêm trăng / chính thức**: tác phẩm «Mặt nước đêm trăng» của Aierlisi được thêm vào danh sách nền trang chủ & tìm kiếm vàlà **mặc định của trang tìm kiếm**; hiển thị đầu README. Tải từ `assets/scenes/` qua bộ nhớ đệm repo, không nhúng base64. Không đổi tính năng.
-- **4.2.0.0** — **Ảnh mới / chính thức**: vẽ lại cả hai ảnh cắt trong suốt theo tạo hình mới (giữ nguyên đường dẫn và tên tệp), đồng bộ giới thiệu 11 ngôn ngữ và hồ sơ nhân vật; sửa nhãn tiếng Anh `Study Mode` → `Focus Mode`; gốc tài nguyên ghim vào tag `v4.2.0.0-assets` để tránh cache ảnh cũ của CDN. Không đổi tính năng.
-- **4.1.10.0** — Kết thúc dự án Gamma: giảm mạnh tải khi rảnh, hết cửa sổ thiếu style khi chuyển trang, chế độ tập trung 11 ngôn ngữ cùng nút Dock, bỏ giới hạn quét thẻ, cài đặt ba cấp làm lại, địa điểm IP ở ba nơi. main và preview đồng bộ, 996 kiểm tra không FAIL mới.
-- **4.1.9.0** — Đặt tên và bảo vệ Aierlisi（Iris）: đổi thư mục `assets/iris/`, phiên âm mười ngôn ngữ, thêm [hồ sơ nhân vật](docs/iris.md) và [thông báo bản quyền](docs/copyright.md), bảo vệ hình ảnh bằng giấy phép độc quyền tại [kho Iris](https://github.com/ElioXBlaze/Iris-Aierlisi).
-- **4.1.8.0** — Đặt tên và làm lại chế độ tập trung (nút Dock gốc, ẩn tức thì, tùy biến câu chữ và ảnh), số phiên bản bốn đoạn và phát riêng main / preview, thêm hướng dẫn người thử nghiệm và số nhóm vào README 11 ngôn ngữ.
-
----
+> Lịch sử phát hành đầy đủ xem [Releases](https://github.com/ElioXBlaze/Ibili/releases); quy tắc phiên bản xem [docs/versioning.md](docs/versioning.md).
 
 ## Xem cái này trước
 
@@ -129,15 +117,14 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 ```
 Cũng có thể tải `Ibili.user.js` của bản tương ứng từ [Releases](https://github.com/ElioXBlaze/Ibili/releases) rồi nhập dạng file.
 
-Siêu dữ liệu: `@run-at document-start`, 11 `@match`, 10 `@connect`, 11 quyền `GM_*`; trình quản lý thiếu API nào sẽ tự hạ cấp, không màn hình trắng.
+Siêu dữ liệu: `@run-at document-start` cùng các khai báo `@match` / `@connect` / `GM_*` ở đầu script (xem đầu script để có danh sách hiện hành). Trình quản lý thiếu API nào sẽ tự hạ cấp, không màn hình trắng.
 
 <!-- IB_TEST_CHANNEL -->
 > **Tự cập nhật riêng biệt**: mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký, hai kênh không lẫn nhau.
 > **Muốn thử nghiệm?** Người thử nghiệm cài từ liên kết preview bên dưới (URL ổn định chỉ nhận bản chính thức):
 > `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
-> Bản ổn định hiện tại **4.2.10.0**. Quy tắc: `X.Y.Z.0` = ổn định, `X.Y.Z.N` = beta N.
+> Quy tắc phiên bản xem [docs/versioning.md](docs/versioning.md); phiên bản hiện tại theo `@version`, không ghi số cố định trong văn bản.
 > Báo lỗi trong nhóm QQ **1134860332** kèm ảnh chụp và kết quả tự kiểm tra.
-> Bản này: Chạm ba lần toàn màn hình không còn làm đổi trạng thái phát: lần chạm đầu ghi lại trạng thái gốc, sau khi chuyển toàn màn hình chỉ bù thêm một lần phát/tạm dừng khi cần — tổng số lần lật chẵn nên trạng thái phát trở về nguyên dạng. Ba lần kiểm tra phù hợp với cú đúp có độ trễ của B站. (chính thức 4.2.10.0)
 
 ---
 

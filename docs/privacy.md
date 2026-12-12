@@ -51,7 +51,7 @@ Advertising, credit or lending decisions, selling data, cross-site tracking, or 
 
 ## 适用范围 / Scope
 
-本说明适用于仓库的 **`Ibili.user.js`**（单文件用户脚本，供 Stay / Via / Tampermonkey 等脚本管理器使用），即 `main` 稳定分支与 `preview` 先行分支所发布的正式 / 预览版本。Ibili 不再分发 Edge / Chromium MV3 扩展包；历史上的 `edge-v4.1.7` 附件仅作存档，其说明以该版本随包文档为准。
+本说明适用于仓库的 **`Ibili.user.js`**（单文件用户脚本，供 Stay / Via / Tampermonkey 等脚本管理器使用），即 `main` 稳定分支与 `preview` 先行分支所发布的正式 / 测试版本。Ibili 不再分发浏览器扩展包；历史扩展附件仅作存档，其说明以该版本随包文档为准。
 
 本版本的静态素材（壁纸、角色图、11 语界面语言包）全部托管在**本项目 main 分支**，通过 `cdn.jsdelivr.net` 只读拉取、`api.github.com` 作为备用根；版本检查读取本项目的公开 Release 元数据。这些请求不携带 Cookie、登录凭据或任何用户数据，不加载或执行远程代码。
 
