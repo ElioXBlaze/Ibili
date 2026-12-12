@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "versions": {
-  "main": "4.2.10.0",
-  "preview": "4.3.0.9"
+  "main": "4.3.1.0",
+  "preview": "4.3.1.0"
  },
  "assets_tag": "v4.2.9.0-assets",
  "locales": [
@@ -18,5 +18,5 @@
   "id",
   "ru"
  ],
- "note": "Ibili 版本指针（可变）：@main 根 12h 最终一致，脚本用 semver 大于判定 + raw.githubusercontent.com 应急根纠正 CDN 冻结。main 通道独立比较，不会被 preview beta 误报。4.3.0.9 为奥密克戎 P0 落实版（preview only）。"
+ "note": "Ibili 版本指针（可变）：4.3.1.0 起资源直连 GitHub 仓库 main 分支，不再使用 jsdelivr；本地容器级缓存 + 每次启动静默 ETag 校验。main / preview 双通道同版本。"
 }
