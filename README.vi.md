@@ -33,31 +33,13 @@ Mẹ là rồng, cha là elf. Nửa rồng nằm ở đuôi tóc vàng-đỏ, s�
 
 | | | |
 |---|---|---|
-| **35 mức** tốc độ, 0.0312×–32× | **11 ngôn ngữ** giao diện | **30 phím tắt** |
+| **35 mức** tốc độ, 1/180×–32× | **11 ngôn ngữ** giao diện | **30 phím tắt** |
 | **Không vào fullscreen hệ thống**, danmaku còn nguyên | **1 file**, không build, không phụ thuộc | **0** dữ liệu gửi đi |
 | **Dự án Gamma**: giảm mạnh tải khi rảnh | **A 5 · D 759**, hết B/C | **996** kiểm tra, không FAIL mới |
 
 Cài đặt không mở cửa sổ nổi riêng mà **nằm ngay trong cửa sổ cài đặt của chính trang**, kèm ô tìm kiếm bao phủ mọi mục.
 
 ---
-
-## 4.1.10 mạnh ở đâu
-
-**Hiệu năng, nhẹ đi thật sự** — Năm chu kỳ Gamma: 764 đơn vị mã gom còn **A 5 · D 759**, B/C về 0. Cắt vòng tự khuếch đại «DOM đổi → inject toàn bộ style → Observer lại chạy»: cửa sổ ổn định 30 giây cải thiện **+0.4836** (qua kiểm định phương sai), ghi `--ib-vh` giảm **−77%**; quét layout từ 1100 xuống 2500ms; longtask khi cuộn thật với 60 / 120 / 240 thẻ **đạt cả ba mức**; tự hồi phục khi xóa node style từ ~0,52 giây về **147 / 152ms**, chuyển trang không còn chớp thiếu style. Không hồi quy: 15 bộ lịch sử 15/15, **996 PASS**.
-
-**Chế độ tập trung** — Một tên gọi trên cả 11 ngôn ngữ. Dock bên phải có thêm nút tròn nhân bản từ nút gốc (nằm giữa chế độ tối và Cài đặt), dùng chung hiển thị/ẩn, thứ tự, hover, tooltip, khung xanh chế độ chỉnh sửa và nhảy tới trang cài đặt. Bật là ẩn ngay, quyết định một chiều không hiện lại; thẻ thay dùng câu trung tính «Đã cất đi · giữ tập trung», cả câu lẫn ảnh minh họa đều tùy biến trong Cài đặt. Chặn theo chuyên mục và UP, 15 chuyên mục mặc định.
-
-**Aierlisi（Iris）** — Linh vật của chúng ta: con gái của mẹ rồng và cha elf, đuôi tóc thấp tan từ vàng sang đỏ, mắt tròn khác màu, trái xanh băng và phải vàng ấm. Hai ảnh cắt trong suốt nằm trong `assets/characters/iris/`; tiếng Anh viết Iris, các ngôn ngữ khác phiên âm từ tiếng Trung và thêm（Iris）ở lần giới thiệu đầu. [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) là nguồn duy nhất cho thiết kế, ảnh và cấp phép.
-
-**Cài đặt & giao diện** — Cài đặt xếp lại ba cấp: cấp một 6 nhóm, cấp hai 30 mục mỗi mục chỉ một khối, cấp ba là thẻ với bộ icon nét thống nhất. «Ngôn ngữ giao diện» thành mục riêng, không còn chen trang hội viên; tìm kiếm chỉ chạy khi nhấn Enter hoặc kính lúp, không còn ngắt từng ký tự. Giao diện cổ điển, nút chuyển thanh trên cùng và trang «Giới thiệu & giấy phép» của bên thứ ba bị xóa cả trang; trang Giới thiệu của riêng Ibili (logo, menu kỹ thuật, mã ủng hộ, trang dự án, không gian B站, số nhóm) vẫn nguyên vẹn. Trong chế độ chỉnh sửa mọi nút đều có khung và nhảy đúng trang cài đặt.
-
-**Địa điểm IP** — Trang phát video, thẻ xem trước UP và không gian cá nhân hiển thị tỉnh / quốc gia do chính B站 phát; chỉ đọc thông tin đã có trên trang, không có thì bỏ qua lặng lẽ, không bịa thành phố hay IP thô, không thêm request nào.
-
-**Hai kênh** — Phiên bản `X.Y.Z.N`: chữ số thứ tư bằng 0 là bản ổn định của `X.Y.Z`; khác 0 là beta thứ N của bản ổn định **tiếp theo** `X.Y.(Z+1).0`, nên số tăng đúng thứ tự phát hành (xem [Versioning](docs/versioning.md)). Bản ổn định phát hành ở cả `main` và `preview`; bản thử nghiệm chỉ ở `preview`. Mỗi URL tự khai `@updateURL` / `@downloadURL`, nên chỉ cập nhật từ URL bạn đăng ký. Người thử nghiệm dùng liên kết preview và báo lỗi trong nhóm QQ **1134860332**.
-
-Và vẫn còn đầy đủ: **35 mức tốc độ** (0,0312×–32×, một nguồn sự thật chung cho menu gốc, phím tắt, nhấn giữ và vùng đóng gói), PiP nền, tìm kiếm không điều hướng, ba连 một chạm, link MP4 không watermark và chụp khung `j`, làm đẹp toàn site với chế độ tối, cử chỉ chạm cấp app, 30 phím tắt, giao diện 11 ngôn ngữ, **0 dữ liệu gửi đi**, cài đặt chỉ lưu trên máy.
-
-> Lịch sử phát hành đầy đủ xem [Releases](https://github.com/ElioXBlaze/Ibili/releases); quy tắc phiên bản xem [docs/versioning.md](docs/versioning.md).
 
 ## Xem cái này trước
 
@@ -81,7 +63,7 @@ Khởi động đầu: carousel chào → chọn ngôn ngữ → hộp ủng h�
 > Tầng này chỉ quản lý văn bản giao diện của Ibili. Ngôn ngữ trang Bilibili, tiêu đề video / tên UP / bình luận là nội dung và cài đặt riêng của Bilibili; script không dịch, không sửa.
 
 ### ⑥ Link thẳng không watermark và chụp khung
-Trang phát liệt kê link MP4 thẳng không watermark của video hiện tại (chỉ đọc luồng gốc mà trang có quyền phát). `j` chụp khung một chạm (tự dò nhiễm canvas, cạnh dài tối đa 1920).
+Trang phát liệt kê link MP4 thẳng không watermark của video hiện tại (chỉ đọc luồng gốc mà trang có quyền phát). `c` chụp khung một chạm (tự dò nhiễm canvas, cạnh dài tối đa 1920).
 
 ---
 
@@ -146,7 +128,7 @@ Mặc định từ nhà máy có **30 phím tắt**, sửa được hết trong 
 
 ## Toàn bộ tính năng
 
-**Phát**: tự phát (ưu tiên có tiếng → bị chặn thì tắt tiếng → cử chỉ đầu khôi phục), nhớ âm lượng, 35 tốc độ, nhớ tốc độ, nhấn giữ 2× tạm, phát nền và PiP, link MP4 không watermark, chụp khung bằng `j`.
+**Phát**: tự phát (ưu tiên có tiếng → bị chặn thì tắt tiếng → cử chỉ đầu khôi phục), nhớ âm lượng, 35 tốc độ, nhớ tốc độ, nhấn giữ 2× tạm, phát nền và PiP, link MP4 không watermark, chụp khung bằng `c`.
 **Cảm ứng**: nhấn giữ khóa / vuốt lên tăng nấc / vuốt xuống mở khóa, trái sáng phải âm lượng, HUD dọc, vuốt ngang nhường tua nhanh gốc, ngưỡng và thời gian chỉnh được.
 **Tìm kiếm**: `s` ô tìm gốc, `Shift+S` lớp nổi (gợi ý, hot search, chuyên mục, không điều hướng).
 **Quản trị nội dung**: ba tác vụ một chạm, chế độ học, 15 chuyên mục chặn mặc định và danh sách UP, bảng chuyên mục, × phải dưới «không quan tâm» chính thức, ＋ trái dưới danh sách cục bộ.
@@ -154,6 +136,15 @@ Mặc định từ nhà máy có **30 phím tắt**, sửa được hết trong 
 **Kỹ thuật và dữ liệu**: tự kiểm tra tạo log chẩn đoán và tự sao chép, ép gắn Dock, xóa cache về mặc định, xuất / nhập toàn bộ cài đặt (tự liệt kê mọi khóa lưu), chọn lại ngôn ngữ / xem lại lời chào.
 
 ---
+
+### Bổ sung tính năng
+
+- **Quyền lợi hội viên**: nhắc / tự nhận phiếu B-coin, tự nhận kinh nghiệm VIP hằng ngày, trạng thái hội viên và thông báo (chỉ API chính thức, bật tắt riêng).
+- **Trình phát**: cân bằng âm lượng cục bộ, xoay / lật gương / đồng bộ âm-hình, ánh sáng môi trường quanh trình phát theo khung hình.
+- **Duyệtweb**: tăng cường bình luận, module và bộ lọc trang động gốc, sắp xếp thư mục yêu thích và tự đồng bộ sau ba tác vụ.
+- **Tương thích**: lịch sử trang chủ gốc, tìm kiếm không cá nhân hoá, chặn quảng cáo, làm sạch liên kết.
+- **Tài nguyên**: không CDN bên thứ ba, tài nguyên trực tiếp từ `main`, bộ nhớ đệm cấp container (localStorage / IndexedDB), một lần kiểm tra ETag im lặng khi khởi động, 34 SVG nội tuyến thống nhất.
+- **Tốc độ và phím tắt**: 35 mức 1/180×–32× từ một nguồn sự thật; `c` chụp khung, `;` chế độ tập trung, `,` làm mới gợi ý. Phím tắt theo trang cài đặt và bảng mặc định.
 
 ## Giới hạn đã biết
 
@@ -195,3 +186,25 @@ Script tối ưu trải nghiệm duyệt web dùng cá nhân, không liên quan 
 ---
 
 > Nhân vật 「Aierlisi（Iris）」 — phần thiết lập và minh họa — nằm ngoài giấy phép mã nguồn; cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản. [docs/copyright.md](docs/copyright.md) —— [dự án Iris: quyền sở hữu và cấp phép](https://github.com/ElioXBlaze/Iris-Aierlisi)
+
+---
+
+## 4.1.10 mạnh ở đâu
+
+**Hiệu năng, nhẹ đi thật sự** — Năm chu kỳ Gamma: 764 đơn vị mã gom còn **A 5 · D 759**, B/C về 0. Cắt vòng tự khuếch đại «DOM đổi → inject toàn bộ style → Observer lại chạy»: cửa sổ ổn định 30 giây cải thiện **+0.4836** (qua kiểm định phương sai), ghi `--ib-vh` giảm **−77%**; quét layout từ 1100 xuống 2500ms; longtask khi cuộn thật với 60 / 120 / 240 thẻ **đạt cả ba mức**; tự hồi phục khi xóa node style từ ~0,52 giây về **147 / 152ms**, chuyển trang không còn chớp thiếu style. Không hồi quy: 15 bộ lịch sử 15/15, **996 PASS**.
+
+**Chế độ tập trung** — Một tên gọi trên cả 11 ngôn ngữ. Dock bên phải có thêm nút tròn nhân bản từ nút gốc (nằm giữa chế độ tối và Cài đặt), dùng chung hiển thị/ẩn, thứ tự, hover, tooltip, khung xanh chế độ chỉnh sửa và nhảy tới trang cài đặt. Bật là ẩn ngay, quyết định một chiều không hiện lại; thẻ thay dùng câu trung tính «Đã cất đi · giữ tập trung», cả câu lẫn ảnh minh họa đều tùy biến trong Cài đặt. Chặn theo chuyên mục và UP, 15 chuyên mục mặc định.
+
+**Aierlisi（Iris）** — Linh vật của chúng ta: con gái của mẹ rồng và cha elf, đuôi tóc thấp tan từ vàng sang đỏ, mắt tròn khác màu, trái xanh băng và phải vàng ấm. Hai ảnh cắt trong suốt nằm trong `assets/characters/iris/`; tiếng Anh viết Iris, các ngôn ngữ khác phiên âm từ tiếng Trung và thêm（Iris）ở lần giới thiệu đầu. [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) là nguồn duy nhất cho thiết kế, ảnh và cấp phép.
+
+**Cài đặt & giao diện** — Cài đặt xếp lại ba cấp: cấp một 6 nhóm, cấp hai 30 mục mỗi mục chỉ một khối, cấp ba là thẻ với bộ icon nét thống nhất. «Ngôn ngữ giao diện» thành mục riêng, không còn chen trang hội viên; tìm kiếm chỉ chạy khi nhấn Enter hoặc kính lúp, không còn ngắt từng ký tự. Giao diện cổ điển, nút chuyển thanh trên cùng và trang «Giới thiệu & giấy phép» của bên thứ ba bị xóa cả trang; trang Giới thiệu của riêng Ibili (logo, menu kỹ thuật, mã ủng hộ, trang dự án, không gian B站, số nhóm) vẫn nguyên vẹn. Trong chế độ chỉnh sửa mọi nút đều có khung và nhảy đúng trang cài đặt.
+
+**Địa điểm IP** — Trang phát video, thẻ xem trước UP và không gian cá nhân hiển thị tỉnh / quốc gia do chính B站 phát; chỉ đọc thông tin đã có trên trang, không có thì bỏ qua lặng lẽ, không bịa thành phố hay IP thô, không thêm request nào.
+
+**Hai kênh** — Phiên bản `X.Y.Z.N`: chữ số thứ tư bằng 0 là bản ổn định của `X.Y.Z`; khác 0 là beta thứ N của bản ổn định **tiếp theo** `X.Y.(Z+1).0`, nên số tăng đúng thứ tự phát hành (xem [Versioning](docs/versioning.md)). Bản ổn định phát hành ở cả `main` và `preview`; bản thử nghiệm chỉ ở `preview`. Mỗi URL tự khai `@updateURL` / `@downloadURL`, nên chỉ cập nhật từ URL bạn đăng ký. Người thử nghiệm dùng liên kết preview và báo lỗi trong nhóm QQ **1134860332**.
+
+Và vẫn còn đầy đủ: **35 mức tốc độ** (0,0312×–32×, một nguồn sự thật chung cho menu gốc, phím tắt, nhấn giữ và vùng đóng gói), PiP nền, tìm kiếm không điều hướng, ba连 một chạm, link MP4 không watermark và chụp khung `j`, làm đẹp toàn site với chế độ tối, cử chỉ chạm cấp app, 30 phím tắt, giao diện 11 ngôn ngữ, **0 dữ liệu gửi đi**, cài đặt chỉ lưu trên máy.
+
+> Lịch sử phát hành đầy đủ xem [Releases](https://github.com/ElioXBlaze/Ibili/releases); quy tắc phiên bản xem [docs/versioning.md](docs/versioning.md).
+
+> Tóm tắt phiên bản cũ (4.1.10). Bản ổn định hiện tại: `@version` của script và Releases. Lịch sử đầy đủ: Releases. Quy tắc phiên bản: docs/versioning.md.

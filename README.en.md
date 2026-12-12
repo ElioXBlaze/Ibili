@@ -31,29 +31,11 @@ Her mother is a dragon, her father an elf. The dragon half lives in the gold-to-
 
 | | | |
 |---|---|---|
-| **35** speed steps, 0.0312×–32× | **11** UI languages | **30** shortcuts |
+| **35** speed steps, 1/180×–32× | **11** UI languages | **30** shortcuts |
 | **No system fullscreen**, danmaku intact | **1 file**, no build, no deps | **0** telemetry |
 | **Gamma**: far lower idle cost | **A 5 · D 759**, no B/C left | **996** regression checks, zero new fails |
 
 Settings are not a floating panel — they **live inside the site's own settings window**, with a search box that finds every setting. Videos you dislike disappear in one tap. Videos you want are always within reach.
-
----
-
-## What 4.1.10 brings
-
-**Performance, genuinely lighter** — Five Gamma cycles, 764 code units reduced to **A 5 · D 759** with B/C cleared. The self-feeding loop "DOM change → full style injection → observer fires again" is cut: steady-state 30s window improves **+0.4836** (variance passed), `--ib-vh` writes **−77%**; the layout sweep dropped from 1100ms to 2500ms; real-scroll long tasks at 60 / 120 / 240 cards **pass at all three sizes**; style-node self-heal came back from ~0.52s to **147 / 152ms**, so switching pages no longer flashes unstyled. No feature regressions: 15 historical suites 15/15, **996 PASS**.
-
-**Focus mode** — One name across all 11 languages. The right Dock gains a native-cloned circular button (between Dark mode and Settings) with visibility, order, hover, tooltip, edit-mode frame and jump-to-settings all inherited. Cards hide immediately on enable, with one-way decisions that never flash back; the placeholder uses a neutral "Cleared away · stay focused", and both the wording and the illustration are customizable in settings. Zones + uploaders are blocked by a 15-zone factory list.
-
-**Iris** — Our mascot: a dragon-mother / elf-father daughter with a low ponytail melting gold into crimson and mismatched round eyes, left ice-blue and right warm gold. Two transparent cut-outs live in `assets/characters/iris/`; English writes Iris, every other language transliterates from Chinese and marks (Iris) on first mention. The [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) repository is the sole authority for setting, sheets and licensing.
-
-**Settings & UI** — Settings rebuilt into three levels: 6 top-level groups, 30 second-level entries each owning one block, third-level cards with one consistent line-icon set. "Interface language" is its own entry instead of sharing the membership page; setting search now runs on Enter or the magnifier, not on every keystroke. The classic layout, the top-bar switcher and a leftover third-party "About & License" page are gone for good; Ibili's own About (logo, engineering menu, support QR, project home, Bilibili space, group number) stays intact. In edit mode every button is frameable and jumps to its own settings page.
-
-**IP location** — Video page, uploader hover card and user space show the province / country string Bilibili itself publishes; read-only from data already on the page, silently skipped when absent, never inventing a city or raw IP, zero extra requests.
-
-**Two channels** — Versions are `X.Y.Z.N`: a final digit of 0 is the stable release of `X.Y.Z`; a non-zero final digit is beta N of the **next** stable release `X.Y.(Z+1).0`, so version numbers ascend in release order (see [Versioning](docs/versioning.md)). Stable builds ship to both `main` and `preview`; test builds ship to `preview` only. Each URL declares its own `@updateURL` / `@downloadURL`, so whichever you subscribe to is the only one you update from. Testers use the preview link and report in QQ group **1134860332**.
-
-Still there, all of it: **35 speed steps** (0.0312×–32×, one source of truth across the native menu, shortcuts, long-press and packaged controls), background PiP, zero-navigation search, one-tap triple, watermark-free MP4 links and `j` frame capture, full-site redesign with dark mode, app-grade touch gestures, 30 shortcuts, 11 UI languages, **0 telemetry**, settings stored on-device only.
 
 ---
 
@@ -80,7 +62,7 @@ Plus `b` one-tap triple (auto-substitutes like/favorite when coins run out), `g`
 
 ### ④ A full redesign — settings you can search
 
-Home, search, zones, dynamics, spaces, Watch Later and favorites are all re-laid-out: top bar and Dock, card grid, wallpaper and glass, Search Page Mode (large logo + large search bar + 22-娘). Theme color defaults to `#22c55e`; light and dark modes included.
+Home, search, zones, dynamics, spaces, Watch Later and favorites are all re-laid-out: top bar and Dock, card grid, wallpaper and glass, Search Page Mode (large logo + large search bar). Theme color defaults to `#22c55e`; light and dark modes included.
 
 Ibili's settings are **merged into the site's native settings window**, organized as a three-level information architecture: 7 top-level categories (General / Playback / Pages / Appearance / Interaction / Content / About), second levels mounted on the native sidebar, and a centered "Find settings" search box on top — **it searches every setting, results really navigate there, breadcrumbs stay in sync**. After a category switch or a Vue rebuild the index rescans automatically; no reload needed.
 
@@ -94,7 +76,7 @@ First run: hello carousel → language picker → a one-time support dialog → 
 
 ### ⑥ Clean direct links and frame capture
 
-On any playback page, Ibili lists the **watermark-free MP4 direct links** of the current video (read-only, only streams the page is allowed to play; the userscript manager's download capability takes over first), and `j` captures a frame (with a canvas-taint probe — if the canvas is untouchable, it says so instead of failing silently; max side 1920).
+On any playback page, Ibili lists the **watermark-free MP4 direct links** of the current video (read-only, only streams the page is allowed to play; the userscript manager's download capability takes over first), and `c` captures a frame (with a canvas-taint probe — if the canvas is untouchable, it says so instead of failing silently; max side 1920).
 
 ---
 
@@ -183,7 +165,7 @@ The `Shift+S` overlay carries suggestions, hot searches and category navigation 
 
 ## Full feature list
 
-**Playback** — autoplay (sound first → muted on refusal → unmute on first gesture), remembered volume, 35 speed steps, remembered rate, temporary 2× on long-press and cancel, optional pitch preservation, background playback and PiP (capability-detected, auto-exit on return, MediaSession metadata, prewarm), watermark-free MP4 direct links (read-only, GM_download first), `j` frame capture (canvas taint probe, max side 1920).
+**Playback** — autoplay (sound first → muted on refusal → unmute on first gesture), remembered volume, 35 speed steps, remembered rate, temporary 2× on long-press and cancel, optional pitch preservation, background playback and PiP (capability-detected, auto-exit on return, MediaSession metadata, prewarm), watermark-free MP4 direct links (read-only, GM_download first), `c` frame capture (canvas taint probe, max side 1920).
 
 **Touch** — hold-to-lock / slide-up stepping / slide-down unlock, left brightness (0–100%) and right volume, glass HUD, horizontal swipe yielding to native seek, rate lock, 160ms coalescing, 340ms hold threshold, 280ms / 10s / 44px touch parameters, all adjustable; the bottom-right 140px is reserved for tablet window-resize corner gestures.
 
@@ -193,7 +175,7 @@ The `Shift+S` overlay carries suggestions, hot searches and category navigation 
 
 **IP location** — the `__BP_IP__` module bridges the host's official IP-location info and its display toggle (since 4.1.5), with a dedicated `ip` settings card under Feed control and 11-language texts.
 
-**Interface** — full redesign, wallpaper and mask (Rocky Mountains by default, 60% mask), light / dark modes, theme color `#22c55e`, right Dock, Search Page Mode (large logo + large search bar + 22-娘), adjustable glass and opacity, secondary navigation forced visible + unified "Level › Sub-level" breadcrumbs, eleven UI languages, first-run flow and support dialog (donation codes embedded in the script, no external image host).
+**Interface** — full redesign, wallpaper and mask (Rocky Mountains by default, 60% mask), light / dark modes, theme color `#22c55e`, right Dock, Search Page Mode (large logo + large search bar), adjustable glass and opacity, secondary navigation forced visible + unified "Level › Sub-level" breadcrumbs, eleven UI languages, first-run flow and support dialog (donation codes embedded in the script, no external image host).
 
 **Engineering & data** — Script-menu commands registered synchronously at document-start (root-fixes the "no registered menu items" popup): one-tap self-checks generate a unified diagnostic log and **copy it to the clipboard** (all / touch / autoplay / refresh / volume / background PiP / login state / languages / danmaku / theme / search), Force-mount Dock, Factory reset, Export / Import all settings (export **auto-enumerates every storage key** via `GM_listValues` since 4.0.6 — one JSON, auto-copied and downloaded), re-pick language / replay the welcome flow.
 
@@ -208,6 +190,15 @@ __BP_I18N_AUDIT__()                // walks the whole page, lists uncovered visi
 ```
 
 ---
+
+### Also in settings (feature addendum)
+
+- **VIP benefits**: B-coin coupon reminder / auto-claim, daily VIP XP auto-claim, membership status and notifications (official endpoints only, each toggleable).
+- **Player**: local loudness balancing, picture rotation / mirroring / audio sync, ambient light that follows the picture.
+- **Browsing**: comment enhancements, original moments-page modules and filtering, favorite-folder organizer with auto-sync after a triple action.
+- **Compatibility**: original homepage history navigation, depersonalized search, ad blocking, link cleanup.
+- **Assets**: zero third-party CDN, resources served directly from `main`, container-level cache (localStorage / IndexedDB), one silent ETag check at startup, 34 inline SVG icons unified.
+- **Speed & keys**: 35 steps from 1/180× to 32× from one source of truth; `c` captures a frame, `;` toggles Focus Mode, `,` refreshes recommendations. Shortcuts follow the settings page and the script default table.
 
 ## How it is built
 
@@ -250,39 +241,6 @@ The hard parts came from differences across browsers and userscript managers:
 
 ---
 
-## Changelog
-
-Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x covered settings integration, languages, touch and on-device structural fixes; 4.0 unified everything into a single file. Highlights:
-
-- **4.1.5** — **IP location**: the `__BP_IP__` module bridges the host's official IP-location info and its display toggle, with a dedicated `ip` settings card under Content governance and 11-language texts; playback-rate protection against fighting the player's native rate (`__IBILI_NATIVE_RATE__` 1.5-second truth window, native wins); danmaku toggle self-heals (previous-state record + retry on failure).
-- **4.2.10.0** — **Stable · settings recovery & update-notice fix**: no longer overwrites user settings with defaults when the script manager storage is empty after an update or channel switch; snapshots legacy localStorage keys to `ib.recovery.*` and adds a "Restore last settings" maintenance action. The bottom-left version reminder no longer depends on the settings module being ready.
-- **4.2.9.0** — **Stable · naming cleanup & asset relocation**: unified naming across the project (`assets/locales/`, `assets/scenes/{full,thumbs}/`, `assets/characters/{iris,figures}/`, `docs/`); all static assets and 11 language packs moved to the `main` stable branch, with `preview` keeping only the main script; asset root switched to `@main` with an immutable tag and GitHub contents as fallbacks; legacy asset URLs remapped transparently so settings never reset. Both channels ship from the same source, differing only in subscription URL.
-- **4.2.7.0** — **Triple-tap playback parity / stable**: Triple-tap fullscreen no longer changes playback: the first tap records the original paused state, and after the fullscreen toggle one extra play/pause is applied only when needed — an even number of flips in total, so playback returns to exactly how it was. Three checks cover Bilibili’s delayed double-tap detection.
-- **4.2.2.0** — **High-res moonlit art / stable**: both wallpaper assets replaced with the rights holder's new uploads at the original `.jpg` paths (2496×1664 / 1248×832). Because the CDN refuses to purge an existing tag, a fresh `v4.2.2.0-assets` tag is used so the wallpaper shown inside the script updates too. No base64 in the script; no feature changes.
-- **4.2.1.0** — **Moonlit wallpaper / stable**: Iris's moonlit-water artwork joins the built-in wallpaper list for home & search and becomes the **search page default**; the project README shows it up front. Artwork is served from `assets/scenes/` via the repo cache — no base64 embedded in the script. No feature changes.
-- **4.2.0.0** — **New artwork / stable**: both transparent cut-outs (crossed arms, surprised) redrawn to the new design, filenames unchanged; mascot copy synced across all 11 READMEs and the character profile; fixed the leftover `Study Mode` → `Focus Mode` English menu label; asset root pinned to the `v4.2.0.0-assets` tag to bypass stale CDN cache. No feature changes.
-- **4.1.10.0** — **Gamma complete / stable**: 764 units reduced to A 5 · D 759, B/C cleared; far lower idle cost (self-feeding loop cut, sweep slowed, `--ib-vh` writes −77%), no unstyled flash on page switches, real-scroll long tasks passing at all three card counts; Focus mode in 11 languages with its Dock button, card-scan ceiling removed, three-level settings rebuilt, IP location in three places. main and preview ship together, zero feature regressions (15 suites, 996 PASS).
-- **4.1.9.0** — **Iris named and protected**: assets folder renamed `assets/iris/`; ten languages transliterate from Chinese, marking (Iris) on first mention; a grand introduction in every README plus a [character profile](docs/iris.md) and [copyright notice](docs/copyright.md). The standalone [Iris repository](https://github.com/ElioXBlaze/Iris-Aierlisi) holds her setting, model sheets and licensing under a proprietary all-rights-reserved license — the code's GPL-3.0 does not extend to her. Redundant docs cleaned up.
-- **4.1.8.0** — **Focus mode and two channels**: one name across all languages, rebuilt with a native Dock button, instant hiding, one-way no-flash-back decisions and customizable wording/artwork; four-segment `X.Y.Z.N` versions and separate main / preview releases landed, with tester onboarding and the QQ group in all 11 READMEs; a batch of real-device fixes for fullscreen, speed sync, misplaced card buttons and IP location.
-- **4.1.7** — **Performance & cross-environment compatibility**: the Delta plan lands Δ1 / Δ7 / Δ8'' (32 lines), removing two self-feeding DOM loops and restoring full-box order self-healing. Settings-window steady CPU −73%, home −31%, playback page −38%, 60s cumulative CPU −69%, interaction −34%, background churn to zero, no leak or instance build-up. Six environments 6/6, 11 languages, 315-field legacy save, six-layer official API sentinel and zero new contract regressions all pass; QQ entry now a plain group number.
-- **4.1.6** — **Every-device positioning and Android install guides**: script and project descriptions now cover phones, tablets and desktop browsers; Edge + Stay and Via install guides added, with a dedicated desktop edition planned. Also: unified brand icons, assets moved to the standalone `v4.1.6-assets` tag, neutral legacy-settings migration and missing `@connect` declarations.
-- **4.1.5** — **IP region**: bridges the host's official IP-location info and its display switch, adds a standalone `ip` card under Content, syncs copy across 11 languages; guards playback-rate against the native player (1.5s truth window, native wins); self-heals the danmaku toggle state.
-- **4.1.4** — **keyboard system convergence**: 22 official player actions folded into Ibili commands sharing one source of truth with native keys; conflict overview + one-tap avoidance, key guard (BP_KEY414) prevents double-firing; the two search-page switches merged into their feature card; factory defaults taken from a user-confirmed export snapshot.
-- **4.1.3** — settings pages homed: the danmaku page keeps only danmaku items, 10 danmaku presets merged into card 0; triple-tap fullscreen / keyboard volume bar / smooth brightness moved to "Gestures" and "Playback & volume".
-- **4.1.2** — danmaku presets / triple-tap fullscreen / keyboard volume bar / auto-pause added; smooth brightness: same-frame merged writes + removal of the 0.01 quantization ladder, with a switch to revert.
-- **4.1.1** — portrait adaptation: portrait orientation renders "video width = screen width" with letterboxing top/bottom, no longer judged by landscape ratio alone.
-- **4.1.0** — **purely Ibili**: version and naming globally synced to the single `__IBILI_VER__` source of truth, diagnostics detail restored; branding, identity, console prefixes and `current_contributors` all consolidated to Ibili (by Xi/ElioXBlaze); third-party credits, manifests and license texts at the tail of the script were removed by author decision — the script belongs to Ibili alone.
-- **4.0.7** — unified version source of truth: every version readout now derives from a single `__IBILI_VER__` (one line per release; display, bookkeeping and backups sync automatically); the version-reminder dialog drops its Release-style layout and centers all elements; the help bar is removed — backup/restore lives only on the About page.
-- **4.0.6** — official release (three batches of verifiable fixes folded in): Stay menu registration root-fixed, export auto-enumerates all storage keys, autoplay gesture finalized, About-page donation images restored.
-- **4.0.5** — settings-page UI stacking root-fixed: nine legacy injection functions short-circuit when V5 is active; bewlycat leftover settings entries and the duplicate bottom-right icon removed; one search box in the settings window with results on real IA paths; 14 secondary pages forced visible, breadcrumbs unified to "Level › Sub-level"; center gesture HUD removed, only left-brightness / right-volume bars remain; the "Engineering" settings page deleted, entries live only in the Stay userscript menu.
-- **4.0.0** — **single-file consolidation**: interface and settings unified into one file; settings rebuilt as a three-level IA (7 top categories / second level on the native sidebar / centered "Find settings" box); UI languages expanded from 9 to 11 (Korean, Thai, Vietnamese, Indonesian added).
-- **3.1.0** — viewport convergence: one `--ibili-vh` source of truth, root-fixes recurring bottom white/black strips, ghost text and residue; adds `viewportState()`.
-- **3.0.22** — bottom-right × becomes a real one-tap "Not interested"; uploader names read from redesign cards.
-- **3.0.20** — five legacy panel render functions deleted; settings fully merged into the native window.
-- **3.0.13** — factory baseline lands: one state for first load / factory reset / restore defaults.
-
----
-
 ## Feedback
 
 Search QQ for **1134860332** to join (feedback). No invite link is provided. A screenshot plus `__BP_UI_API__.deviceCheck()` output makes bug reports much faster.
@@ -318,3 +276,54 @@ Third-party license headers are kept with their respective code inside the scrip
 ---
 
 > The character "Iris" — her written setting and artwork — is outside the code license; no reposting or derivative works without written permission. [docs/copyright.md](docs/copyright.md) —— [Iris project: ownership & licensing](https://github.com/ElioXBlaze/Iris-Aierlisi)
+
+---
+
+## Changelog
+
+Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x covered settings integration, languages, touch and on-device structural fixes; 4.0 unified everything into a single file. Highlights:
+
+- **4.1.5** — **IP location**: the `__BP_IP__` module bridges the host's official IP-location info and its display toggle, with a dedicated `ip` settings card under Content governance and 11-language texts; playback-rate protection against fighting the player's native rate (`__IBILI_NATIVE_RATE__` 1.5-second truth window, native wins); danmaku toggle self-heals (previous-state record + retry on failure).
+- **4.2.10.0** — **Stable · settings recovery & update-notice fix**: no longer overwrites user settings with defaults when the script manager storage is empty after an update or channel switch; snapshots legacy localStorage keys to `ib.recovery.*` and adds a "Restore last settings" maintenance action. The bottom-left version reminder no longer depends on the settings module being ready.
+- **4.2.9.0** — **Stable · naming cleanup & asset relocation**: unified naming across the project (`assets/locales/`, `assets/scenes/{full,thumbs}/`, `assets/characters/{iris,figures}/`, `docs/`); all static assets and 11 language packs moved to the `main` stable branch, with `preview` keeping only the main script; asset root switched to `@main` with an immutable tag and GitHub contents as fallbacks; legacy asset URLs remapped transparently so settings never reset. Both channels ship from the same source, differing only in subscription URL.
+- **4.2.7.0** — **Triple-tap playback parity / stable**: Triple-tap fullscreen no longer changes playback: the first tap records the original paused state, and after the fullscreen toggle one extra play/pause is applied only when needed — an even number of flips in total, so playback returns to exactly how it was. Three checks cover Bilibili’s delayed double-tap detection.
+- **4.2.2.0** — **High-res moonlit art / stable**: both wallpaper assets replaced with the rights holder's new uploads at the original `.jpg` paths (2496×1664 / 1248×832). Because the CDN refuses to purge an existing tag, a fresh `v4.2.2.0-assets` tag is used so the wallpaper shown inside the script updates too. No base64 in the script; no feature changes.
+- **4.2.1.0** — **Moonlit wallpaper / stable**: Iris's moonlit-water artwork joins the built-in wallpaper list for home & search and becomes the **search page default**; the project README shows it up front. Artwork is served from `assets/scenes/` via the repo cache — no base64 embedded in the script. No feature changes.
+- **4.2.0.0** — **New artwork / stable**: both transparent cut-outs (crossed arms, surprised) redrawn to the new design, filenames unchanged; mascot copy synced across all 11 READMEs and the character profile; fixed the leftover `Study Mode` → `Focus Mode` English menu label; asset root pinned to the `v4.2.0.0-assets` tag to bypass stale CDN cache. No feature changes.
+- **4.1.10.0** — **Gamma complete / stable**: 764 units reduced to A 5 · D 759, B/C cleared; far lower idle cost (self-feeding loop cut, sweep slowed, `--ib-vh` writes −77%), no unstyled flash on page switches, real-scroll long tasks passing at all three card counts; Focus mode in 11 languages with its Dock button, card-scan ceiling removed, three-level settings rebuilt, IP location in three places. main and preview ship together, zero feature regressions (15 suites, 996 PASS).
+- **4.1.9.0** — **Iris named and protected**: assets folder renamed `assets/iris/`; ten languages transliterate from Chinese, marking (Iris) on first mention; a grand introduction in every README plus a [character profile](docs/iris.md) and [copyright notice](docs/copyright.md). The standalone [Iris repository](https://github.com/ElioXBlaze/Iris-Aierlisi) holds her setting, model sheets and licensing under a proprietary all-rights-reserved license — the code's GPL-3.0 does not extend to her. Redundant docs cleaned up.
+- **4.1.8.0** — **Focus mode and two channels**: one name across all languages, rebuilt with a native Dock button, instant hiding, one-way no-flash-back decisions and customizable wording/artwork; four-segment `X.Y.Z.N` versions and separate main / preview releases landed, with tester onboarding and the QQ group in all 11 READMEs; a batch of real-device fixes for fullscreen, speed sync, misplaced card buttons and IP location.
+- **4.1.7** — **Performance & cross-environment compatibility**: the Delta plan lands Δ1 / Δ7 / Δ8'' (32 lines), removing two self-feeding DOM loops and restoring full-box order self-healing. Settings-window steady CPU −73%, home −31%, playback page −38%, 60s cumulative CPU −69%, interaction −34%, background churn to zero, no leak or instance build-up. Six environments 6/6, 11 languages, 315-field legacy save, six-layer official API sentinel and zero new contract regressions all pass; QQ entry now a plain group number.
+- **4.1.6** — **Every-device positioning and Android install guides**: script and project descriptions now cover phones, tablets and desktop browsers; Edge + Stay and Via install guides added, with a dedicated desktop edition planned. Also: unified brand icons, assets moved to the standalone `v4.1.6-assets` tag, neutral legacy-settings migration and missing `@connect` declarations.
+- **4.1.5** — **IP region**: bridges the host's official IP-location info and its display switch, adds a standalone `ip` card under Content, syncs copy across 11 languages; guards playback-rate against the native player (1.5s truth window, native wins); self-heals the danmaku toggle state.
+- **4.1.4** — **keyboard system convergence**: 22 official player actions folded into Ibili commands sharing one source of truth with native keys; conflict overview + one-tap avoidance, key guard (BP_KEY414) prevents double-firing; the two search-page switches merged into their feature card; factory defaults taken from a user-confirmed export snapshot.
+- **4.1.3** — settings pages homed: the danmaku page keeps only danmaku items, 10 danmaku presets merged into card 0; triple-tap fullscreen / keyboard volume bar / smooth brightness moved to "Gestures" and "Playback & volume".
+- **4.1.2** — danmaku presets / triple-tap fullscreen / keyboard volume bar / auto-pause added; smooth brightness: same-frame merged writes + removal of the 0.01 quantization ladder, with a switch to revert.
+- **4.1.1** — portrait adaptation: portrait orientation renders "video width = screen width" with letterboxing top/bottom, no longer judged by landscape ratio alone.
+- **4.1.0** — **purely Ibili**: version and naming globally synced to the single `__IBILI_VER__` source of truth, diagnostics detail restored; branding, identity, console prefixes and `current_contributors` all consolidated to Ibili (by Xi/ElioXBlaze); third-party credits, manifests and license texts at the tail of the script were removed by author decision — the script belongs to Ibili alone.
+- **4.0.7** — unified version source of truth: every version readout now derives from a single `__IBILI_VER__` (one line per release; display, bookkeeping and backups sync automatically); the version-reminder dialog drops its Release-style layout and centers all elements; the help bar is removed — backup/restore lives only on the About page.
+- **4.0.6** — official release (three batches of verifiable fixes folded in): Stay menu registration root-fixed, export auto-enumerates all storage keys, autoplay gesture finalized, About-page donation images restored.
+- **4.0.5** — settings-page UI stacking root-fixed: nine legacy injection functions short-circuit when V5 is active; bewlycat leftover settings entries and the duplicate bottom-right icon removed; one search box in the settings window with results on real IA paths; 14 secondary pages forced visible, breadcrumbs unified to "Level › Sub-level"; center gesture HUD removed, only left-brightness / right-volume bars remain; the "Engineering" settings page deleted, entries live only in the Stay userscript menu.
+- **4.0.0** — **single-file consolidation**: interface and settings unified into one file; settings rebuilt as a three-level IA (7 top categories / second level on the native sidebar / centered "Find settings" box); UI languages expanded from 9 to 11 (Korean, Thai, Vietnamese, Indonesian added).
+- **3.1.0** — viewport convergence: one `--ibili-vh` source of truth, root-fixes recurring bottom white/black strips, ghost text and residue; adds `viewportState()`.
+- **3.0.22** — bottom-right × becomes a real one-tap "Not interested"; uploader names read from redesign cards.
+- **3.0.20** — five legacy panel render functions deleted; settings fully merged into the native window.
+- **3.0.13** — factory baseline lands: one state for first load / factory reset / restore defaults.
+
+## What 4.1.10 brings
+
+**Performance, genuinely lighter** — Five Gamma cycles, 764 code units reduced to **A 5 · D 759** with B/C cleared. The self-feeding loop "DOM change → full style injection → observer fires again" is cut: steady-state 30s window improves **+0.4836** (variance passed), `--ib-vh` writes **−77%**; the layout sweep dropped from 1100ms to 2500ms; real-scroll long tasks at 60 / 120 / 240 cards **pass at all three sizes**; style-node self-heal came back from ~0.52s to **147 / 152ms**, so switching pages no longer flashes unstyled. No feature regressions: 15 historical suites 15/15, **996 PASS**.
+
+**Focus mode** — One name across all 11 languages. The right Dock gains a native-cloned circular button (between Dark mode and Settings) with visibility, order, hover, tooltip, edit-mode frame and jump-to-settings all inherited. Cards hide immediately on enable, with one-way decisions that never flash back; the placeholder uses a neutral "Cleared away · stay focused", and both the wording and the illustration are customizable in settings. Zones + uploaders are blocked by a 15-zone factory list.
+
+**Iris** — Our mascot: a dragon-mother / elf-father daughter with a low ponytail melting gold into crimson and mismatched round eyes, left ice-blue and right warm gold. Two transparent cut-outs live in `assets/characters/iris/`; English writes Iris, every other language transliterates from Chinese and marks (Iris) on first mention. The [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) repository is the sole authority for setting, sheets and licensing.
+
+**Settings & UI** — Settings rebuilt into three levels: 6 top-level groups, 30 second-level entries each owning one block, third-level cards with one consistent line-icon set. "Interface language" is its own entry instead of sharing the membership page; setting search now runs on Enter or the magnifier, not on every keystroke. The classic layout, the top-bar switcher and a leftover third-party "About & License" page are gone for good; Ibili's own About (logo, engineering menu, support QR, project home, Bilibili space, group number) stays intact. In edit mode every button is frameable and jumps to its own settings page.
+
+**IP location** — Video page, uploader hover card and user space show the province / country string Bilibili itself publishes; read-only from data already on the page, silently skipped when absent, never inventing a city or raw IP, zero extra requests.
+
+**Two channels** — Versions are `X.Y.Z.N`: a final digit of 0 is the stable release of `X.Y.Z`; a non-zero final digit is beta N of the **next** stable release `X.Y.(Z+1).0`, so version numbers ascend in release order (see [Versioning](docs/versioning.md)). Stable builds ship to both `main` and `preview`; test builds ship to `preview` only. Each URL declares its own `@updateURL` / `@downloadURL`, so whichever you subscribe to is the only one you update from. Testers use the preview link and report in QQ group **1134860332**.
+
+Still there, all of it: **35 speed steps** (0.0312×–32×, one source of truth across the native menu, shortcuts, long-press and packaged controls), background PiP, zero-navigation search, one-tap triple, watermark-free MP4 links and `j` frame capture, full-site redesign with dark mode, app-grade touch gestures, 30 shortcuts, 11 UI languages, **0 telemetry**, settings stored on-device only.
+
+> Historical release highlights (4.1.10). Current stable build: see the script `@version` and Releases. Full record: Releases. Version rules: docs/versioning.md.

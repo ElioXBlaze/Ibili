@@ -33,31 +33,13 @@ Su madre es dragón, su padre elfo. La mitad dragón vive en las puntas oro-carm
 
 | | | |
 |---|---|---|
-| **35 niveles** de velocidad, 0.0312× a 32× | **11 idiomas** de interfaz | **30 atajos** de teclado |
+| **35 niveles** de velocidad, 1/180× a 32× | **11 idiomas** de interfaz | **30 atajos** de teclado |
 | **Sin pantalla completa del sistema**, danmaku intacto | **1 archivo**, sin build ni dependencias | **0** datos enviados |
 | **Proyecto Gamma**: mucho menos consumo en reposo | **A 5 · D 759**, sin B/C | **996** pruebas, cero fallos nuevos |
 
 Los ajustes no abren una ventana flotante aparte: **viven dentro de la propia ventana de ajustes del sitio**, con un buscador que cubre todas las opciones.
 
 ---
-
-## Qué trae 4.1.10
-
-**Rendimiento, de verdad más ligero** — Cinco ciclos del proyecto Gamma: 764 unidades de código reducidas a **A 5 · D 759**, sin B/C. Se cortó el bucle "cambio en el DOM → inyección completa de estilos → el observador vuelve a dispararse": la ventana estable de 30 s mejora **+0.4836** (varianza superada), las escrituras de `--ib-vh` bajan **−77%**; el barrido de布局 pasó de 1100 a 2500 ms; las long tasks al desplazarse con 60 / 120 / 240 tarjetas **pasan en los tres tamaños**; la autorreparación al borrar nodos de estilo volvió de ~0,52 s a **147 / 152 ms**, así que cambiar de página ya no muestra un destello sin estilos. Cero regresiones: 15 suites históricas 15/15, **996 PASS**.
-
-**Modo enfoque** — Un solo nombre en los 11 idiomas. El Dock derecho gana un botón circular clonado de los nativos (entre modo oscuro y Ajustes), con visibilidad, orden, hover, tooltip, marco del modo edición y salto a ajustes compartidos. Las tarjetas se ocultan al activarlo, con decisiones de una sola vía que nunca reaparecen; el marcador usa el texto neutro «Apartado · mantén el enfoque», y tanto el texto como la ilustración se personalizan en Ajustes. Bloqueo por zonas y por UP, con 15 zonas de fábrica.
-
-**Aierlisi（Iris）** — Nuestra mascota: hija de madre dragón y padre elfo, con coleta baja que funde en oro y carmesí y ojos redondos de distinto color, azul hielo el izquierdo y oro cálido el derecho. Dos recortes transparentes en `assets/characters/iris/`; en inglés Iris, en los demás idiomas transliteración del chino con（Iris）la primera vez. El repositorio [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) es la única autoridad para diseño, láminas y licencia.
-
-**Ajustes e interfaz** — Ajustes reorganizados en tres niveles: 6 grupos de primer nivel, 30 entradas de segundo nivel con un solo bloque cada una, tarjetas de tercer nivel con iconos lineales uniformes. «Idioma de la interfaz» es una entrada propia en lugar de compartir la página de membresía; la búsqueda solo se ejecuta al pulsar Enter o la lupa, ya no interrumpe en cada tecla. El diseño clásico, el conmutador de la barra superior y una página residual de «Acerca de y licencia» de terceros se eliminaron por completo; la página «Acerca de» propia de Ibili (logo, menú de ingeniería, código de apoyo, página del proyecto, espacio en B站, número de grupo) sigue intacta. En el modo edición cada botón se puede enmarcar y salta a su propia página de ajustes.
-
-**Ubicación IP** — Página de vídeo, tarjeta de vista previa del UP y espacio personal muestran la provincia / país que publica el propio B站; solo se lee lo que ya hay en la página, si no está se omite en silencio, nunca se inventa una ciudad ni la IP original, y no hay peticiones adicionales.
-
-**Dos canales** — Las versiones son `X.Y.Z.N`: el cuarto dígito 0 es la versión estable de `X.Y.Z`; un cuarto dígito distinto de 0 es el beta N de la **siguiente** versión estable `X.Y.(Z+1).0`, así los números ascienden en orden de publicación (ver [Versioning](docs/versioning.md)). Las versiones estables se publican en `main` y `preview`; las de prueba solo en `preview`. Cada URL declara su propio `@updateURL` / `@downloadURL`, de modo que solo te actualizas desde la URL que suscribiste. Los testers usan el enlace preview y reportan en el grupo QQ **1134860332**.
-
-Y sigue estando todo lo demás: **35 niveles de velocidad** (0,0312×–32×, una sola fuente de verdad entre el menú nativo, los atajos, la pulsación larga y los controles empaquetados), PiP en segundo plano, búsqueda sin navegación, triple acción en un toque, enlaces MP4 sin marca de agua y captura con `j`, rediseño completo con modo oscuro, gestos táctiles de nivel app, 30 atajos, 11 idiomas de interfaz, **0 telemetría**, ajustes solo en el dispositivo.
-
-> El registro completo de versiones está en [Releases](https://github.com/ElioXBlaze/Ibili/releases); la regla de versiones en [docs/versioning.md](docs/versioning.md).
 
 ## Lo mejor, primero
 
@@ -81,7 +63,7 @@ Primer inicio: carrusel de bienvenida → elegir idioma → diálogo de apoyo ú
 > Esta capa solo gestiona los textos de la interfaz de Ibili. El idioma del sitio, los títulos de vídeo, nombres de UP y comentarios son contenido y ajustes propios de Bilibili: el script no los traduce ni los modifica.
 
 ### ⑥ Enlace directo sin marca de agua y captura de fotograma
-En la página de reproducción se listan los enlaces MP4 directos sin marca de agua del vídeo actual (solo los flujos originales que la página puede reproducir). `j` captura un fotograma con un toque (detecta contaminación de canvas, lado máximo 1920).
+En la página de reproducción se listan los enlaces MP4 directos sin marca de agua del vídeo actual (solo los flujos originales que la página puede reproducir). `c` captura un fotograma con un toque (detecta contaminación de canvas, lado máximo 1920).
 
 ---
 
@@ -146,7 +128,7 @@ De fábrica hay **30 atajos**, todos editables en «Ajustes → Cambiar atajos»
 
 ## Funciones completas
 
-**Reproducción**: autoplay (con sonido → mute si se bloquea → se restaura al primer gesto), memoria de volumen, 35 velocidades, memoria de velocidad, 2× temporal, reproducción en segundo plano y PiP, enlace MP4 sin marca de agua, captura con `j`.
+**Reproducción**: autoplay (con sonido → mute si se bloquea → se restaura al primer gesto), memoria de volumen, 35 velocidades, memoria de velocidad, 2× temporal, reproducción en segundo plano y PiP, enlace MP4 sin marca de agua, captura con `c`.
 **Táctil**: bloqueo por pulsación larga / subir de nivel / desbloquear, brillo a la izquierda y volumen a la derecha, HUD vertical, deslizamiento horizontal cedido al avance nativo, umbrales y tiempos ajustables.
 **Búsqueda**: `s` abre el buscador nativo, `Shift+S` abre la capa flotante (sugerencias, tendencias, categorías, sin navegación).
 **Gestión de contenido**: triple acción en un toque, modo aprendizaje, 15 categorías bloqueadas por defecto y lista de UP, panel de categorías, × oficial «no me interesa», ＋ lista local.
@@ -154,6 +136,15 @@ De fábrica hay **30 atajos**, todos editables en «Ajustes → Cambiar atajos»
 **Ingeniería y datos**: autodiagnóstico que genera y copia un registro unificado, montaje forzado del Dock, restauración de fábrica, exportación / importación de ajustes (enumera todas las claves), reelegir idioma y repetir la bienvenida.
 
 ---
+
+### Funciones añadidas
+
+- **Beneficios VIP**: recordatorio / cobro automático de cupones B-coin, cobro automático de la XP diaria de VIP, estado de membresía y notificaciones (solo endpoints oficiales, activables por separado).
+- **Reproductor**: equilibrado de sonoridad local, rotación / espejo / sincronización audio-vídeo, luz ambiental que sigue la imagen.
+- **Navegación**: mejora de comentarios, módulos y filtros de la página de dynamic original, organizador de favoritos con sincronización tras la triple acción.
+- **Compatibilidad**: historial de inicio original, búsqueda despersonalizada, bloqueo de anuncios, limpieza de enlaces.
+- **Recursos**: cero CDN de terceros, recursos directos desde `main`, caché a nivel de contenedor (localStorage / IndexedDB), una comprobación ETag silenciosa al iniciar, 34 SVG en línea unificados.
+- **Velocidad y atajos**: 35 niveles de 1/180× a 32× con una sola fuente de verdad; `c` captura, `;` modo enfoque, `,` actualiza recomendaciones. Los atajos siguen la página de ajustes y la tabla por defecto del script.
 
 ## Límites conocidos
 
@@ -195,3 +186,25 @@ Script personal de mejora de la experiencia de navegación, sin relación con Bi
 ---
 
 > El personaje «Aierlisi（Iris）» —su texto e ilustraciones— queda fuera de la licencia del código; sin permiso por escrito no se permite republicar ni crear derivados. [docs/copyright.md](docs/copyright.md) —— [proyecto Iris: titularidad y licencia](https://github.com/ElioXBlaze/Iris-Aierlisi)
+
+---
+
+## Qué trae 4.1.10
+
+**Rendimiento, de verdad más ligero** — Cinco ciclos del proyecto Gamma: 764 unidades de código reducidas a **A 5 · D 759**, sin B/C. Se cortó el bucle "cambio en el DOM → inyección completa de estilos → el observador vuelve a dispararse": la ventana estable de 30 s mejora **+0.4836** (varianza superada), las escrituras de `--ib-vh` bajan **−77%**; el barrido de布局 pasó de 1100 a 2500 ms; las long tasks al desplazarse con 60 / 120 / 240 tarjetas **pasan en los tres tamaños**; la autorreparación al borrar nodos de estilo volvió de ~0,52 s a **147 / 152 ms**, así que cambiar de página ya no muestra un destello sin estilos. Cero regresiones: 15 suites históricas 15/15, **996 PASS**.
+
+**Modo enfoque** — Un solo nombre en los 11 idiomas. El Dock derecho gana un botón circular clonado de los nativos (entre modo oscuro y Ajustes), con visibilidad, orden, hover, tooltip, marco del modo edición y salto a ajustes compartidos. Las tarjetas se ocultan al activarlo, con decisiones de una sola vía que nunca reaparecen; el marcador usa el texto neutro «Apartado · mantén el enfoque», y tanto el texto como la ilustración se personalizan en Ajustes. Bloqueo por zonas y por UP, con 15 zonas de fábrica.
+
+**Aierlisi（Iris）** — Nuestra mascota: hija de madre dragón y padre elfo, con coleta baja que funde en oro y carmesí y ojos redondos de distinto color, azul hielo el izquierdo y oro cálido el derecho. Dos recortes transparentes en `assets/characters/iris/`; en inglés Iris, en los demás idiomas transliteración del chino con（Iris）la primera vez. El repositorio [Iris 艾尔丽丝](https://github.com/ElioXBlaze/Iris-Aierlisi) es la única autoridad para diseño, láminas y licencia.
+
+**Ajustes e interfaz** — Ajustes reorganizados en tres niveles: 6 grupos de primer nivel, 30 entradas de segundo nivel con un solo bloque cada una, tarjetas de tercer nivel con iconos lineales uniformes. «Idioma de la interfaz» es una entrada propia en lugar de compartir la página de membresía; la búsqueda solo se ejecuta al pulsar Enter o la lupa, ya no interrumpe en cada tecla. El diseño clásico, el conmutador de la barra superior y una página residual de «Acerca de y licencia» de terceros se eliminaron por completo; la página «Acerca de» propia de Ibili (logo, menú de ingeniería, código de apoyo, página del proyecto, espacio en B站, número de grupo) sigue intacta. En el modo edición cada botón se puede enmarcar y salta a su propia página de ajustes.
+
+**Ubicación IP** — Página de vídeo, tarjeta de vista previa del UP y espacio personal muestran la provincia / país que publica el propio B站; solo se lee lo que ya hay en la página, si no está se omite en silencio, nunca se inventa una ciudad ni la IP original, y no hay peticiones adicionales.
+
+**Dos canales** — Las versiones son `X.Y.Z.N`: el cuarto dígito 0 es la versión estable de `X.Y.Z`; un cuarto dígito distinto de 0 es el beta N de la **siguiente** versión estable `X.Y.(Z+1).0`, así los números ascienden en orden de publicación (ver [Versioning](docs/versioning.md)). Las versiones estables se publican en `main` y `preview`; las de prueba solo en `preview`. Cada URL declara su propio `@updateURL` / `@downloadURL`, de modo que solo te actualizas desde la URL que suscribiste. Los testers usan el enlace preview y reportan en el grupo QQ **1134860332**.
+
+Y sigue estando todo lo demás: **35 niveles de velocidad** (0,0312×–32×, una sola fuente de verdad entre el menú nativo, los atajos, la pulsación larga y los controles empaquetados), PiP en segundo plano, búsqueda sin navegación, triple acción en un toque, enlaces MP4 sin marca de agua y captura con `j`, rediseño completo con modo oscuro, gestos táctiles de nivel app, 30 atajos, 11 idiomas de interfaz, **0 telemetría**, ajustes solo en el dispositivo.
+
+> El registro completo de versiones está en [Releases](https://github.com/ElioXBlaze/Ibili/releases); la regla de versiones en [docs/versioning.md](docs/versioning.md).
+
+> Resumen histórico (4.1.10). La versión estable actual: `@version` del script y Releases. Registro completo: Releases. Reglas de versión: docs/versioning.md.
