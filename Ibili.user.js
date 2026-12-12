@@ -18,8 +18,8 @@
 // @license      GPL-3.0-or-later
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImliIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDBBRUVDIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzdCNjFGRiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZCNzI5OSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiByeD0iMTgwIiBmaWxsPSIjZmZmIi8+PHRleHQgeD0iNDAwIiB5PSI0NzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjIyMCIgZmlsbD0idXJsKCNpYikiPmliaWxpPC90ZXh0Pjwvc3ZnPg==
 // @version      4.3.2.0
-// @updateURL    https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
-// @downloadURL    https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+// @updateURL    https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+// @downloadURL    https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 // @description  Ibili · 全设备 B 站增强：11 语界面、35 档倍速、手势、画中画、页内搜索、三连、屏蔽、截帧、IP 属地。direct-repo assets / zero CDN / persistent local cache / startup ETag check · all assets hosted on main · 11 langs (zh-CN/en resident, 9 on demand) · settings stay local
 // @description:en  Ibili · Bilibili enhancer: 11 langs, 35 speeds, gestures, PiP, capture, IP location. direct-repo assets / zero CDN / persistent local cache / startup ETag check · all assets hosted on main · 11 langs (zh-CN/en resident, 9 on demand) · settings stay local
 // @description:zh-CN  Ibili · 全设备 B 站增强：11 语、35 档倍速、手势、画中画、页内搜索、三连、屏蔽、截帧、IP 属地。direct-repo assets / zero CDN / persistent local cache / startup ETag check · all assets hosted on main · 11 langs (zh-CN/en resident, 9 on demand) · settings stay local
