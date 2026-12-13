@@ -78,6 +78,8 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 
 - 两分支的 `docs/release-spec.md` 必须**逐字相同**（sha256 相等），由
   `scripts/validate-repo.py --check-preview` 走远端 API 强制比对。
+  校验一律读 **recursive tree**（`?recursive=1`）并只筛 `type=blob`：非 recursive 时
+  `docs/` 只显示为一条 `tree` 条目，会误判成"缺文件"或"多文件"。
 - preview 不放置 `assets/`、`README`、脚本产物副本、任何运行时可拉取资源；
   规范文件是**开发者文档**，不是运行时资源，`@connect` / 资源层不得引用它。
 - `scripts/publish.py` 的 `push_preview_file()` 每次重建 preview 树时**必须带上规范镜像**，

@@ -211,14 +211,15 @@ def check_preview_branch(repo: str) -> None:
         return
     hdr = {"Authorization": "Bearer " + token,
            "Accept": "application/vnd.github+json", "User-Agent": "Ibili-validate"}
-    url = "https://api.github.com/repos/%s/git/trees/preview" % repo
+    # 必须 recursive：非 recursive 时 docs/ 只显示为一条 tree 条目，会漏掉规范镜像
+    url = "https://api.github.com/repos/%s/git/trees/preview?recursive=1" % repo
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=30) as resp:
             tree = json.loads(resp.read().decode())
     except urllib.error.HTTPError as e:
         fail("preview 分支读取失败: HTTP %s" % e.code)
         return
-    paths = [x["path"] for x in tree.get("tree", [])]
+    paths = [x["path"] for x in tree.get("tree", []) if x["type"] == "blob"]
     if sorted(paths) != sorted(PREVIEW_TREE):
         fail("preview 分支树应为白名单 %s，实际: %s" % (PREVIEW_TREE, paths))
         return
