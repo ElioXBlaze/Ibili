@@ -8,7 +8,8 @@
 护栏要点：
   * 版本 X.Y.Z.N（N=0 正式 / N>0 下一位正式版的第 N 个测试版；见 docs/versioning.md）
   * main 上的脚本必须 beta=0 且 @updateURL / @downloadURL 指向 main
-  * preview 分支脚本必须指向 preview，且分支只含 Ibili.user.js
+  * preview 分支脚本必须指向 preview，分支树恰好为白名单 2 条
+    （Ibili.user.js + docs/release-spec.md），且两分支规范逐字相同
   * 11 语 README 均含测试人员引导标记、两条订阅地址与反馈群号
 """
 from __future__ import annotations
@@ -27,6 +28,12 @@ PREVIEW = "https://raw.githubusercontent.com/%s/preview/Ibili.user.js" % REPO
 LANGUAGES = ["", ".en", ".zh-HK", ".zh-TW", ".ja", ".ko", ".es", ".th", ".vi", ".id", ".ru"]
 READMES = ["README%s.md" % s for s in LANGUAGES]
 VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?$")
+SPEC_PATH = "docs/release-spec.md"
+PREVIEW_TREE = ["Ibili.user.js", SPEC_PATH]
+# 开发者总纲必备锚点（docs/release-spec.md 权威内容防回退）
+SPEC_MARKS = ["# Ibili 发布与仓库规范", "## 1 单一真值源", "## 2 版本号规则",
+              "## 3 命名规则", "## 4 Releases 规则", "## 5 描述规则",
+              "[先行版·测试]", "make_latest", "恰好 2 条", "不与版本号挂钩"]
 TEST_MARK = "<!-- IB_TEST_CHANNEL -->"
 OLD_TERMS = ["学习模式", "學習模式", "与学习无关", "與學習無關",
              "Study mode", "学習モード", "학습 모드", "学習と無関係"]
@@ -76,7 +83,8 @@ def check_root(root: str) -> None:
         fail("main 根目录不允许放置扩展包: %s" % zips)
     for name in ["Ibili.user.js", "LICENSE", "docs/versioning.md", "docs/privacy.md",
                  "docs/iris.md", "docs/copyright.md", "scripts/publish.py", "scripts/validate-repo.py",
-                 ".github/workflows/release.yml", ".github/workflows/validate.yml"]:
+                 ".github/workflows/release.yml", ".github/workflows/validate.yml",
+                 SPEC_PATH]:
         if not os.path.exists(os.path.join(root, name)):
             fail("缺少必需文件: %s" % name)
     for f in READMES:
@@ -182,6 +190,20 @@ def check_docs(root: str) -> None:
             fail("docs/versioning.md 残留旧规则表述")
 
 
+def check_release_spec(root: str) -> None:
+    """开发者总纲：必须存在、章节齐备、且不与当前版本号挂钩。"""
+    p = os.path.join(root, SPEC_PATH)
+    if not os.path.exists(p):
+        fail("缺少开发者总纲: " + SPEC_PATH)
+        return
+    s = read(p)
+    for m in SPEC_MARKS:
+        if m not in s:
+            fail("%s 缺少章节/锚点: %s" % (SPEC_PATH, m))
+    if re.search(r"当前正式版\s+\d+\.\d+", s):
+        fail("%s 说明性文字挂钩了当前版本号" % SPEC_PATH)
+
+
 def check_preview_branch(repo: str) -> None:
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if not token:
@@ -197,8 +219,23 @@ def check_preview_branch(repo: str) -> None:
         fail("preview 分支读取失败: HTTP %s" % e.code)
         return
     paths = [x["path"] for x in tree.get("tree", [])]
-    if paths != ["Ibili.user.js"]:
-        fail("preview 分支应只含 Ibili.user.js，实际: %s" % paths)
+    if sorted(paths) != sorted(PREVIEW_TREE):
+        fail("preview 分支树应为白名单 %s，实际: %s" % (PREVIEW_TREE, paths))
+        return
+    # 规范镜像：两分支 docs/release-spec.md 的 git blob sha 必须完全相同
+    try:
+        u2 = "https://api.github.com/repos/%s/git/trees/main?recursive=1" % repo
+        with urllib.request.urlopen(urllib.request.Request(u2, headers=hdr), timeout=30) as r2:
+            mt = json.loads(r2.read().decode())
+        main_spec = [x["sha"] for x in mt.get("tree", [])
+                    if x["path"] == SPEC_PATH and x["type"] == "blob"]
+        prev_spec = [x["sha"] for x in tree.get("tree", [])
+                    if x["path"] == SPEC_PATH and x["type"] == "blob"]
+        if len(main_spec) != 1 or len(prev_spec) != 1 or main_spec[0] != prev_spec[0]:
+            fail("两分支 %s 必须逐字相同（blob sha: main=%s preview=%s）"
+                 % (SPEC_PATH, main_spec, prev_spec))
+    except urllib.error.HTTPError as e:
+        fail("规范镜像比对失败: HTTP %s" % e.code)
         return
     raw = "https://raw.githubusercontent.com/%s/preview/Ibili.user.js" % repo
     try:
@@ -227,6 +264,7 @@ def main() -> int:
     check_root(root)
     check_script(root)
     check_docs(root)
+    check_release_spec(root)
     if a.check_preview:
         check_preview_branch(a.repo)
     for n in notes:
@@ -236,7 +274,7 @@ def main() -> int:
             print("[FAIL] " + e)
         print("\n校验失败：%d 项" % len(errors))
         return 1
-    print("校验通过：版本规则（docs/versioning.md）、双通道更新地址、11 语测试引导、目录结构全部合规")
+    print("校验通过：版本规则、开发者总纲、双通道更新地址、11 语测试引导、目录结构全部合规")
     return 0
 
 

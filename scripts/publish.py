@@ -14,6 +14,8 @@
     stable     X.Y.Z.0 → 推 main + preview 两份脚本 + 分别发 Release
                main tag = vX.Y.Z.0（latest）；preview tag = preview-vX.Y.Z.0
     sync-main  把本地仓库文件批量提交到 main（不打 tag / 不发 Release）
+    preview 分支树白名单：Ibili.user.js + docs/release-spec.md，
+               规范镜像与 main 逐字相同，每次重建 preview 树都必须带上。
     extension  扩展版 zip → edge-vX.Y.Z.N，make_latest false
 
 两条通道的脚本各自声明 @updateURL / @downloadURL 指向本分支的 raw 地址，
@@ -21,6 +23,7 @@
 
 凭据：GH_TOKEN 或 GITHUB_TOKEN（contents: write）。
 仓库开启不可变发布：一律 draft → 上传全部附件 → 再 publish；tag_name 永不复用。
+Release 标题 / tag / 标志位 / 正文描述模板见 docs/release-spec.md（开发者总纲）。
 """
 from __future__ import annotations
 import argparse
@@ -40,6 +43,19 @@ STABLE = "https://raw.githubusercontent.com/%s/main/Ibili.user.js" % REPO
 PREVIEW = "https://raw.githubusercontent.com/%s/preview/Ibili.user.js" % REPO
 VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?$")
 MSG = "Sync release policy / 11-language READMEs / channel update URLs"
+SPEC_PATH = "docs/release-spec.md"
+PREVIEW_TREE = ["Ibili.user.js", SPEC_PATH]
+
+
+def next_stable(base: str) -> str:
+    """beta 奔向的下一个正式版；X / Y 位按 docs/versioning.md 递推进位。"""
+    x, y, z = (int(v) for v in base.split("."))
+    z += 1
+    if z > 9:
+        z, y = 0, y + 1
+    if y > 9:
+        y, x = 0, x + 1
+    return "%d.%d.%d.0" % (x, y, z)
 
 
 def token() -> str:
@@ -173,14 +189,16 @@ def commit_files(branch: str, files: dict[str, bytes], message: str) -> str:
 
 
 def push_preview_file(content: bytes, version: str, message: str) -> str:
-    """preview 分支保持单文件：tree 里只放 Ibili.user.js。"""
+    """preview 分支白名单树：主脚本 + 开发者总纲镜像（与 main 逐字相同）。"""
     parent = sha_of("main")
-    b = blob(content)
-    st, tree = req("POST", "%s/repos/%s/git/trees" % (API, REPO),
-                   {"tree": [{"path": "Ibili.user.js", "mode": "100644",
-                              "type": "blob", "sha": b}]})
-    if st not in (200, 201) or len(tree.get("tree", [])) != 1:
-        die(st, tree, "建 preview tree（必须只含一个文件）")
+    spec = load_bytes(SPEC_PATH)
+    entries = [{"path": "Ibili.user.js", "mode": "100644",
+                "type": "blob", "sha": blob(content)},
+               {"path": SPEC_PATH, "mode": "100644",
+                "type": "blob", "sha": blob(spec)}]
+    st, tree = req("POST", "%s/repos/%s/git/trees" % (API, REPO), {"tree": entries})
+    if st not in (200, 201) or len(tree.get("tree", [])) != len(PREVIEW_TREE):
+        die(st, tree, "建 preview tree（白名单恰好 2 条）")
     st, commit = req("POST", "%s/repos/%s/git/commits" % (API, REPO),
                      {"message": message, "tree": tree["sha"], "parents": [parent]})
     if st not in (200, 201):
@@ -195,7 +213,8 @@ def push_preview_file(content: bytes, version: str, message: str) -> str:
                     {"ref": "refs/" + ref, "sha": commit["sha"]})
     if st not in (200, 201):
         die(st, d, "更新 preview")
-    print("preview: 单文件 %d B，@version %s" % (len(content), version))
+    print("preview: 白名单树 %d 条，主脚本 %d B，@version %s"
+          % (len(PREVIEW_TREE), len(content), version))
     return commit["sha"]
 
 
@@ -239,14 +258,16 @@ def release(tag: str, title: str, body: str, target: str, asset_name: str,
 
 def common_body(version: str, beta: int, extra: str = "") -> str:
     kind = "正式版" if beta == 0 else "奔向下一个正式版的第 %d 个测试版（先行版）" % beta
-    return ("版本号 %s · %s\n\n"
+    # 描述正文不与具体版本号挂钩：版本真值只在 @version / tag / Release name
+    del version
+    return ("Ibili · %s\n\n"
             "版本规则见 docs/versioning.md：末位 0 为 X.Y.Z 正式版，"
             "末位 N>0 为下一个正式版 X.Y.(Z+1).0 的第 N 个测试版。\n\n"
             "稳定版订阅（自动更新）：%s\n"
             "先行版订阅（自动更新）：%s\n\n"
             "两个地址各自声明 @updateURL / @downloadURL，订阅哪条就只从哪条更新，互不串版。\n"
             "反馈：QQ 群 1134860332（附截图与自检输出）。\n%s" %
-            (version, kind, STABLE, PREVIEW, ("\n" + extra if extra else "")))
+            (kind, STABLE, PREVIEW, ("\n" + extra if extra else "")))
 
 
 def publish_preview(version: str, path: str, title: str, notes: str) -> None:
@@ -255,8 +276,13 @@ def publish_preview(version: str, path: str, title: str, notes: str) -> None:
     check_channel_meta(content, version, "preview")
     push_preview_file(content, version, "preview %s" % version)
     tag = "preview-v%s" % version
-    label = "[先行版·正式] " if beta == 0 else "[先行版] "
-    release(tag, "%sv%s · %s" % (label, version, title),
+    # 标题按 docs/release-spec.md §3.5 模板；--title 保留参数兼容 workflow，不进标题
+    del title
+    if beta == 0:
+        name = "[先行版·正式] Ibili %s" % version
+    else:
+        name = "[先行版·测试] Ibili %s（%s beta%d）" % (version, next_stable(base), beta)
+    release(tag, name,
             notes or common_body(version, beta, "本次仅发布先行版，main 稳定版未改动。"),
             "preview", "Ibili.user.js", content, beta > 0, False)
     print("preview 订阅地址 %s" % PREVIEW)
@@ -273,9 +299,10 @@ def publish_stable(version: str, path: str, title: str, notes: str) -> None:
     commit_files("main", {"Ibili.user.js": main_js}, "stable %s" % version)
     push_preview_file(preview_js, version, "preview %s (stable sync)" % version)
     body = notes or common_body(version, 0)
-    release("v%s" % version, "v%s · %s" % (version, title), body,
+    del title
+    release("v%s" % version, "Ibili %s · 正式版" % version, body,
             "main", "Ibili.user.js", main_js, False, True)
-    release("preview-v%s" % version, "[先行版·正式] v%s · %s" % (version, title), body,
+    release("preview-v%s" % version, "[先行版·正式] Ibili %s" % version, body,
             "preview", "Ibili.user.js", preview_js, False, False)
 
 
@@ -304,7 +331,8 @@ def publish_extension(version: str, path: str, title: str, notes: str) -> None:
     payload = load_bytes(path)
     tag = "edge-v%s" % version
     body = notes or common_body(version, beta, "扩展版附件，脚本版不受影响。")
-    release(tag, "[扩展版] %s · %s" % (version, title), body,
+    del title
+    release(tag, "[扩展版] Ibili %s" % version, body,
             "main", os.path.basename(path), payload, beta > 0, False)
 
 

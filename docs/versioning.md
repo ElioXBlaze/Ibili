@@ -2,6 +2,8 @@
 
 本文件是 Ibili 版本号的**唯一权威说明**。其他文件（README、发布器、校验器、Release 正文）
 只引用本文件，不再各写一遍规则，避免多次复制后互相漂移。
+发布流程 / 描述 / 分支树 / CI / 凭据的总纲见 [release-spec.md](release-spec.md)，
+但版本号格式与通道含义仍以本文件为准。
 
 ## 格式
 
@@ -48,6 +50,7 @@ X / Y 位需要进位时同样递推（例：`4.3.9.1` 奔向 `4.4.0.0`）。
 | `scripts/publish.py` | 解析版本号、按末位决定通道 / prerelease / tag |
 | `scripts/validate-repo.py` | 校验 `main` 末位必须为 0、双通道更新地址 |
 | `.github/workflows/release.yml` | 手动发布入口 |
+| `docs/release-spec.md` | 开发者总纲（Releases / 描述 / 分支树 / CI / 凭据） |
 | `assets/version.json` | 运行时版本指针（可变，不参与规则定义） |
 
 完整发布记录见 [Releases](https://github.com/ElioXBlaze/Ibili/releases)；

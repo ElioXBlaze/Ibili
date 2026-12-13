@@ -64,6 +64,11 @@
 用户设置里存的是解析后的完整 CDN URL，读取时必须先过 `ibResolveAsset(cur)` 再与预设比对，
 禁止直接 `p.value === cur` 字符串相等。历史旧 tag 是不可变快照，旧 URL 在 tag 生命周期内仍可用。
 
+## 开发者总纲
+`docs/release-spec.md` 是发布 / 描述 / 分支树 / CI / 凭据规则的权威总纲，
+**main 与 preview 各一份且逐字相同**（由 `scripts/validate-repo.py --check-preview` 强制）。
+本文件 N6 白名单 19 条不变；总纲文件本身符合 N1–N8，不属于白名单例外。
+
 ## 新增文件检查清单
 - [ ] 全小写 kebab-case，无中文、无下划线、无驼峰
 - [ ] 文件名未重复目录类别，未带 `ib-` 前缀
