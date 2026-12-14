@@ -10,7 +10,7 @@
 
 **最新正式版見 `@version` 與 Releases** · 程式碼 GPL-3.0 · 虛擬形象 © ElioXBlaze，未經書面授權禁止轉載同二創 · 單一檔案使用者腳本
 
-> Stable builds ship to both `main` and `preview`; test builds ship to `preview` first. The two channels update independently. See [Versioning](docs/versioning.md).
+> Formal versions ship on both `main` and `preview`; test builds ship on `preview` only. Each channel updates independently; see [Versioning](docs/versioning.md).
 
 </div>
 
@@ -189,7 +189,7 @@ QQ 搜尋 **1134860332** 即可加入，唔提供跳轉連結。報 bug 時貼�
 
 ---
 
-## 4.1.10 · 而家強喺邊
+## 版本同更新記錄
 
 **效能，真係輕咗** — 伽馬計劃五個週期跑完，764 個程式碼單元二分收斂成 **A 5 · D 759**，B/C 清零。切斷「DOM 變動 → 全量樣式注入 → 再觸發監聽」嘅自激鏈，純穩態 30 秒視窗改善 **+0.4836**（方差通過），`--ib-vh` 寫入 **−77%**；版面巡檢 1100→2500ms 降頻；60 / 120 / 240 張卡片嘅真捲動 longtask **三檔全 PASS**；刪樣式節點嘅自癒由約 0.52 秒返到 **147 / 152ms**，轉頁唔再閃一下無樣式。功能零回歸：15 組歷史回歸 15/15、**996 PASS**。
 
@@ -203,7 +203,7 @@ QQ 搜尋 **1134860332** 即可加入，唔提供跳轉連結。報 bug 時貼�
 
 **雙通道訂閱** — 版本號 `X.Y.Z.N`：末位 0 係 `X.Y.Z` 嘅正式版，末位非 0 係**下一個正式版** `X.Y.(Z+1).0` 嘅第 N 個測試版，數字跟發佈順序嚴格升序（詳見 [版本規則](docs/versioning.md)）。正式版同時發到 main 同 preview、各自獨立訂閱；測試版只發到 preview。兩個地址各自聲明 `@updateURL` / `@downloadURL`，訂閱邊條就只由邊條更新，互不串版。測試人員行 preview 連結，加 QQ 群 **1134860332** 回報。
 
-仲有呢啲一直都在：**35 段倍速**（0.0312×–32×，原生選單 / 快捷鍵 / 長按 / 打包區同一真值源）、背景子母畫面、零導航搜尋、一鍵三連、無水印 MP4 直鏈同 `j` 擷圖、全站美化同深色模式、App 級觸控手勢、30 個快捷鍵、11 語介面、**0 數據回報**，設定只存本機。
+仲有呢啲一直都在：**35 段倍速**（1/180×–32×，原生選單 / 快捷鍵 / 長按 / 打包區同一真值源）、背景子母畫面、零導航搜尋、一鍵三連、無水印 MP4 直鏈同 `j` 擷圖、全站美化同深色模式、App 級觸控手勢、30 個快捷鍵、11 語介面、**0 數據回報**，設定只存本機。
 
 > 完整發佈記錄見 [Releases](https://github.com/ElioXBlaze/Ibili/releases)；版本規則見 [docs/versioning.md](docs/versioning.md)。
 

@@ -10,7 +10,7 @@
 
 **최신 정식版: `@version` / Releases 참조** · 코드 GPL-3.0 · 마스코트 © ElioXBlaze, 서면 허가 없이 전재·2차 창작 금지 · 단일 파일 사용자 스크립트
 
-> Stable builds ship to both `main` and `preview`; test builds ship to `preview` first. The two channels update independently. See [Versioning](docs/versioning.md).
+> Formal versions ship on both `main` and `preview`; test builds ship on `preview` only. Each channel updates independently; see [Versioning](docs/versioning.md).
 
 </div>
 
@@ -189,7 +189,7 @@ QQ에서 **1134860332** 를 검색해 참여하세요(점프 링크는 제공하
 
 ---
 
-## 4.1.10 · 지금 무엇이 강한가
+## 버전 및 업데이트 기록
 
 **성능, 정말 가벼워졌습니다** — 감마 프로젝트 다섯 주기로 764개 코드 단위를 **A 5 · D 759**로 이분 수렴, B/C는 0. 「DOM 변화 → 전체 스타일 주입 → 다시 Observer 발화」 자기증폭 고리를 끊어 순수 정상 상태 30초 창에서 **+0.4836** 개선(분산 검정 통과), `--ib-vh` 기록 **−77%**; 레이아웃 순회를 1100→2500ms로 낮췄고, 60 / 120 / 240장 실제 스크롤 longtask가 **세 규모 모두 PASS**; 스타일 노드 삭제 자가 복구가 약 0.52초에서 **147 / 152ms**로 돌아와 페이지 전환 시 스타일 없는 순간이 사라졌습니다. 기능 회귀 0: 15개 역사 회귀 15/15, **996 PASS**.
 
@@ -203,7 +203,7 @@ QQ에서 **1134860332** 를 검색해 참여하세요(점프 링크는 제공하
 
 **두 채널** — 버전은 `X.Y.Z.N`: 네 번째 자리 0은 `X.Y.Z`의 정식版, 0이 아니면 **다음** 정식版 `X.Y.(Z+1).0`의 N번째 beta이며, 번호가 공개 순서대로 오름차순입니다([Versioning](docs/versioning.md) 참조). 정식版은 `main`과 `preview` 모두, 시험版은 `preview`에만 배포합니다. 두 주소가 각자 `@updateURL` / `@downloadURL`을 선언해 구독한 주소에서만 갱신되고 섞이지 않습니다. 테스터는 preview 링크를 쓰고 QQ 그룹 **1134860332** 로 제보하세요.
 
-처음부터 있던 것도 전부: **35단계 배속**(0.0312×–32×, 네이티브 메뉴·단축키·길게 누르기·패키지 영역이 같은 진값源), 백그라운드 PiP, 이동 없는 검색, 원탭 삼连, 워터마크 없는 MP4 직링크와 `j` 캡처, 사이트 전체 미화와 다크 모드, 앱급 터치 제스처, 단축키 30개, 11개 언어 UI, **데이터 전송 0**, 설정은 기기에만 저장.
+처음부터 있던 것도 전부: **35단계 배속**(1/180×–32×, 네이티브 메뉴·단축키·길게 누르기·패키지 영역이 같은 진값源), 백그라운드 PiP, 이동 없는 검색, 원탭 삼连, 워터마크 없는 MP4 직링크와 `j` 캡처, 사이트 전체 미화와 다크 모드, 앱급 터치 제스처, 단축키 30개, 11개 언어 UI, **데이터 전송 0**, 설정은 기기에만 저장.
 
 > 전체 릴리스 기록은 [Releases](https://github.com/ElioXBlaze/Ibili/releases), 버전 규칙은 [docs/versioning.md](docs/versioning.md) 참조.
 

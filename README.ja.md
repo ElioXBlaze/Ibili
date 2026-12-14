@@ -10,7 +10,7 @@
 
 **最新の正式版は `@version` / Releases を参照** · コードは GPL-3.0 · マスコット © ElioXBlaze、書面許諾なしに転載・二次創作禁止 · 単一ファイルのユーザースクリプト
 
-> Stable builds ship to both `main` and `preview`; test builds ship to `preview` first. The two channels update independently. See [Versioning](docs/versioning.md).
+> Formal versions ship on both `main` and `preview`; test builds ship on `preview` only. Each channel updates independently; see [Versioning](docs/versioning.md).
 
 </div>
 
@@ -189,7 +189,7 @@ QQ で **1134860332** を検索して参加してください（ジャンプリ�
 
 ---
 
-## 4.1.10 · いま何が強いか
+## バージョンと更新記録
 
 **性能、本当に軽くなりました** — ガンマ計画五周期で 764 個のコード单元を **A 5 · D 759** に二分収束、B/C はゼロ。「DOM 変動 → 全量スタイル注入 → さらに Observer が発火」の自激鎖を切断し、純定常 30 秒窓で **+0.4836** 改善（分散検定通過）、`--ib-vh` 書き込み **−77%**；レイアウト巡検を 1100→2500ms に減頻；60 / 120 / 240 枚の実スクロール longtask が **三規模すべて PASS**；スタイル節點削除の自愈が約 0.52 秒から **147 / 152ms** に戻り、ページ切替で無様式が一瞬出ることもありません。機能回帰ゼロ：15 組の歴史回帰 15/15、**996 PASS**。
 
@@ -203,7 +203,7 @@ QQ で **1134860332** を検索して参加してください（ジャンプリ�
 
 **二つのチャネル** — 版番号は `X.Y.Z.N`：第四桁 0 が `X.Y.Z` の正式版、0 以外は**次の**正式版 `X.Y.(Z+1).0` の第 N 個テスト版で、番号は公開順に単調増加します（[版本規則](docs/versioning.md) 参照）。正式版は `main` と `preview` の両方、テスト版は `preview` のみに公開。二つの URL がそれぞれ `@updateURL` / `@downloadURL` を宣言し、購読した方からのみ更新され、混ざりません。テスト担当は preview リンクから導入し、QQ グループ **1134860332** へ報告してください。
 
-ずっとあるものも全部：**35 段階倍速**（0.0312×–32×、原生メニュー／ shortcut／長押し／梱包エリアで同一の真値源）、バックグラウンド PiP、遷移ゼロ検索、ワンタップ三連、透かしなし MP4 直リンクと `j` キャプチャ、サイト全体の美化と深色モード、アプリ級タッチジェスチャ、30 ショートカット、11 言語 UI、**データ送信 0**、設定は端末内のみ。
+ずっとあるものも全部：**35 段階倍速**（1/180×–32×、原生メニュー／ shortcut／長押し／梱包エリアで同一の真値源）、バックグラウンド PiP、遷移ゼロ検索、ワンタップ三連、透かしなし MP4 直リンクと `j` キャプチャ、サイト全体の美化と深色モード、アプリ級タッチジェスチャ、30 ショートカット、11 言語 UI、**データ送信 0**、設定は端末内のみ。
 
 > 完全なリリース履歴は [Releases](https://github.com/ElioXBlaze/Ibili/releases)、版規則は [docs/versioning.md](docs/versioning.md) にあります。
 

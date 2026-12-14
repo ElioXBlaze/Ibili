@@ -30,10 +30,22 @@ READMES = ["README%s.md" % s for s in LANGUAGES]
 VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?$")
 SPEC_PATH = "docs/release-spec.md"
 PREVIEW_TREE = ["Ibili.user.js", SPEC_PATH]
+DIST_TREE = ["Ibili-4.3.3.0-Extension-Store.zip", "Ibili-4.3.3.0.crx",
+             "crx-info.json", "README.md", "publish.py", ".gitignore", SPEC_PATH]
+# 11 语 README 统一门面（总纲 §5.4）
+FACADE_NOTE = ("> Formal versions ship on both `main` and `preview`; "
+               "test builds ship on `preview` only. Each channel updates "
+               "independently; see [Versioning](docs/versioning.md).")
+FACADE_AUTHOR = "**Xi/ElioXBlaze**　·　QQ **1134860332**"
+# 已退役架构口径：说明性文档不得再描述
+RETIRED_ARCH = ["cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@main",
+                "api.github.com 作为备用根", "版本检查读取本项目的公开 Release 元数据",
+                "Ibili 不再分发浏览器扩展包", "卸载用户脚本后，浏览器会清除用户脚本存储"]
 # 开发者总纲必备锚点（docs/release-spec.md 权威内容防回退）
 SPEC_MARKS = ["# Ibili 发布与仓库规范", "## 1 单一真值源", "## 2 版本号规则",
               "## 3 命名规则", "## 4 Releases 规则", "## 5 描述规则",
-              "[先行版·测试]", "make_latest", "恰好 2 条", "不与版本号挂钩"]
+              "[先行版·测试]", "make_latest", "恰好 2 条", "不与版本号挂钩",
+              "四分支", "分发产物", "6.1 四条通道与发布顺序", "11 语 README 门面同构"]
 TEST_MARK = "<!-- IB_TEST_CHANNEL -->"
 OLD_TERMS = ["学习模式", "學習模式", "与学习无关", "與學習無關",
              "Study mode", "学習モード", "학습 모드", "学習と無関係"]
@@ -190,6 +202,98 @@ def check_docs(root: str) -> None:
             fail("docs/versioning.md 残留旧规则表述")
 
 
+def check_readme_facade(root: str) -> None:
+    """总纲 §5.4：11 语 README 门面同构、语言行不夹作者、末章标题不挂版本号。"""
+    for f in READMES:
+        p = os.path.join(root, f)
+        if not os.path.exists(p):
+            continue
+        lines = read(p).split("\n")
+        try:
+            end = lines.index("</div>")
+        except ValueError:
+            fail("%s 缺少门面块 </div>" % f)
+            continue
+        head = lines[:end]
+        if head[0].strip() != '<div align="center">' or "# Ibili" not in head:
+            fail("%s 门面块起始不符（div / H1）" % f)
+        if FACADE_NOTE not in head:
+            fail("%s 门面缺少统一的通道提示行" % f)
+        if FACADE_AUTHOR not in head:
+            fail("%s 门面缺少独立作者行" % f)
+        nav = [l for l in head if "README." in l]
+        if len(nav) != 1:
+            fail("%s 门面语言互链行应为 1 条，实际 %d" % (f, len(nav)))
+        elif "Xi/ElioXBlaze" in nav[0] or "1134860332" in nav[0]:
+            fail("%s 语言行夹带作者 / 群号（应独立成段）" % f)
+        titles = [l for l in lines if l.startswith("## ")]
+        if titles:
+            last = titles[-1]
+            if re.search(r"\d+\.\d+", last):
+                fail("%s 末章标题挂了版本号: %s" % (f, last))
+        # 说明性文字不得描述已退役架构
+        body = "\n".join(lines)
+        for w in RETIRED_ARCH:
+            if w in body:
+                fail("%s 仍描述已退役架构: %s" % (f, w[:40]))
+
+
+def check_policy_consistency(root: str) -> None:
+    """总纲内部死结防回退 + 隐私说明当期口径。"""
+    p = os.path.join(root, SPEC_PATH)
+    if os.path.exists(p):
+        s = read(p)
+        for bad, why in [("两分支的 `docs/release-spec.md`", "D4 两分支口径"),
+                         ("方括号前缀**只有**", "D2 三种前缀"),
+                         ("# <与 name 一致的标题>", "D1 正文标题冲突"),
+                         ("`Ibili-<V>-extension.zip`", "附件名未对齐实际")]:
+            if bad in s:
+                fail("%s 残留旧规则: %s" % (SPEC_PATH, why))
+    pv = os.path.join(root, "docs/privacy.md")
+    if os.path.exists(pv):
+        v = read(pv)
+        for w in RETIRED_ARCH:
+            if w in v:
+                fail("docs/privacy.md 仍描述已退役架构: %s" % w[:40])
+        for need in ["raw.githubusercontent.com", "IndexedDB", "ETag", "docs/asset-layer.md"]:
+            if need not in v:
+                fail("docs/privacy.md 缺少当期资源层口径: %s" % need)
+
+
+def check_branches(repo: str) -> None:
+    """四分支白名单 + 四分支总纲镜像逐字相同（总纲 §3.3 / §9）。"""
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if not token:
+        notes.append("未设置 GH_TOKEN，跳过四分支远端校验")
+        return
+    hdr = {"Authorization": "Bearer " + token,
+           "Accept": "application/vnd.github+json", "User-Agent": "Ibili-validate"}
+    trees = {}
+    for b in ["main", "preview", "extension", "dist"]:
+        u = "https://api.github.com/repos/%s/git/trees/%s?recursive=1" % (repo, b)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers=hdr), timeout=30) as r:
+                trees[b] = json.loads(r.read().decode()).get("tree", [])
+        except urllib.error.HTTPError as e:
+            fail("%s 分支树读取失败: HTTP %s" % (b, e.code))
+            return
+    spec_shas = {}
+    for b, tr in trees.items():
+        paths = [x["path"] for x in tr if x["type"] == "blob"]
+        shas = [x["sha"] for x in tr if x["type"] == "blob" and x["path"] == SPEC_PATH]
+        if len(shas) != 1:
+            fail("%s 缺少 %s 镜像" % (b, SPEC_PATH))
+        spec_shas[b] = shas[0]
+        if b == "preview" and sorted(paths) != sorted(PREVIEW_TREE):
+            fail("preview 树应为白名单 %s，实际 %s" % (PREVIEW_TREE, paths))
+        if b == "dist" and sorted(paths) != sorted(DIST_TREE):
+            fail("dist 树应为白名单 %s，实际 %s" % (DIST_TREE, paths))
+        if "docs/release-naming-addendum.md" in paths:
+            fail("%s 仍保留已并入总纲的补充篇副本" % b)
+    if len(set(spec_shas.values())) != 1:
+        fail("四分支 %s 必须逐字相同（blob sha: %s）" % (SPEC_PATH, spec_shas))
+
+
 def check_release_spec(root: str) -> None:
     """开发者总纲：必须存在、章节齐备、且不与当前版本号挂钩。"""
     p = os.path.join(root, SPEC_PATH)
@@ -233,7 +337,7 @@ def check_preview_branch(repo: str) -> None:
         prev_spec = [x["sha"] for x in tree.get("tree", [])
                     if x["path"] == SPEC_PATH and x["type"] == "blob"]
         if len(main_spec) != 1 or len(prev_spec) != 1 or main_spec[0] != prev_spec[0]:
-            fail("两分支 %s 必须逐字相同（blob sha: main=%s preview=%s）"
+            fail("main 与 preview 的 %s 必须逐字相同（blob sha: main=%s preview=%s）"
                  % (SPEC_PATH, main_spec, prev_spec))
     except urllib.error.HTTPError as e:
         fail("规范镜像比对失败: HTTP %s" % e.code)
@@ -260,14 +364,19 @@ def main() -> int:
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--check-preview", action="store_true")
+    ap.add_argument("--check-branches", action="store_true")
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     check_root(root)
     check_script(root)
     check_docs(root)
     check_release_spec(root)
+    check_readme_facade(root)
+    check_policy_consistency(root)
     if a.check_preview:
         check_preview_branch(a.repo)
+    if a.check_branches:
+        check_branches(a.repo)
     for n in notes:
         print("[skip] " + n)
     if errors:
@@ -275,7 +384,7 @@ def main() -> int:
             print("[FAIL] " + e)
         print("\n校验失败：%d 项" % len(errors))
         return 1
-    print("校验通过：版本规则、开发者总纲、双通道更新地址、11 语测试引导、目录结构全部合规")
+    print("校验通过：版本规则、开发者总纲、11 语门面、当期口径、双通道地址、目录结构全部合规")
     return 0
 
 

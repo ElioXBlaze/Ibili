@@ -1,5 +1,8 @@
 # Ibili 资源层（直连仓库 / 容器级缓存 / ETag 校验）
 
+> 本文件是**资源层当期口径**（`docs/release-spec.md` §1 指定的唯一权威）。
+> 发布 / tag / 标题 / 描述 / 分支树规则以 [release-spec.md](release-spec.md) 为准。
+
 ## 一句话
 脚本里 **`cdn.jsdelivr.net` 0 处**。资源全部直连 GitHub 仓库 `main` 分支，拉一次缓存到
 **页面 origin 容器**（localStorage + IndexedDB），之后每次启动静默校验一次 ETag。

@@ -10,7 +10,7 @@
 
 **Последняя стабильная: см. `@version` / Releases** · код GPL-3.0 · маскот © ElioXBlaze, без письменного разрешения запрещены перепечатка и производные произведения · userscript одним файлом
 
-> Stable builds ship to both `main` and `preview`; test builds ship to `preview` first. The two channels update independently. See [Versioning](docs/versioning.md).
+> Formal versions ship on both `main` and `preview`; test builds ship on `preview` only. Each channel updates independently; see [Versioning](docs/versioning.md).
 
 </div>
 
@@ -189,7 +189,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 
 ---
 
-## Что сильного в 4.1.10
+## Версия и история обновлений
 
 **Производительность, по-настоящему легче** — Пять циклов «Гаммы»: 764 единицы кода сведены к **A 5 · D 759**, B/C обнулены. Разорвана самовозбуждающаяся цепочка «изменение DOM → полная подстановка стилей → снова срабатывает наблюдатель»: устойчивое 30-секундное окно улучшилось на **+0.4836** (дисперсия пройдена), запись `--ib-vh` **−77%**; обход раскладки с 1100 до 2500 мс; long task при реальной прокрутке с 60 / 120 / 240 карточками **проходит на всех трёх размерах**; самовосстановление при удалении узла стилей вернулось с ~0,52 с к **147 / 152 мс**, при переключении страниц больше не мелькает нестилизованный кадр. Ноль регрессий: 15 исторических наборов 15/15, **996 PASS**.
 

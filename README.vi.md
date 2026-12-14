@@ -10,7 +10,7 @@
 
 **Bản ổn định mới nhất: xem `@version` / Releases** · mã nguồn GPL-3.0 · linh vật © ElioXBlaze, cấm đăng lại hay sáng tác phái sinh khi chưa có cho phép bằng văn bản · userscript một file
 
-> Stable builds ship to both `main` and `preview`; test builds ship to `preview` first. The two channels update independently. See [Versioning](docs/versioning.md).
+> Formal versions ship on both `main` and `preview`; test builds ship on `preview` only. Each channel updates independently; see [Versioning](docs/versioning.md).
 
 </div>
 
@@ -189,7 +189,7 @@ Script tối ưu trải nghiệm duyệt web dùng cá nhân, không liên quan 
 
 ---
 
-## 4.1.10 mạnh ở đâu
+## Phiên bản và nhật ký cập nhật
 
 **Hiệu năng, nhẹ đi thật sự** — Năm chu kỳ Gamma: 764 đơn vị mã gom còn **A 5 · D 759**, B/C về 0. Cắt vòng tự khuếch đại «DOM đổi → inject toàn bộ style → Observer lại chạy»: cửa sổ ổn định 30 giây cải thiện **+0.4836** (qua kiểm định phương sai), ghi `--ib-vh` giảm **−77%**; quét layout từ 1100 xuống 2500ms; longtask khi cuộn thật với 60 / 120 / 240 thẻ **đạt cả ba mức**; tự hồi phục khi xóa node style từ ~0,52 giây về **147 / 152ms**, chuyển trang không còn chớp thiếu style. Không hồi quy: 15 bộ lịch sử 15/15, **996 PASS**.
 

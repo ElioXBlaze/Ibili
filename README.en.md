@@ -4,11 +4,13 @@
 
 **Bilibili on every device, redesigned from scratch.**
 
-[简体中文](README.md)　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　**English**　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)　·　by **Xi/ElioXBlaze**　·　QQ group **1134860332**
+[简体中文](README.md)　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　**English**　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)
+
+**Xi/ElioXBlaze**　·　QQ **1134860332**
 
 **Latest stable: see `@version` / Releases** · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · single-file userscript
 
-> Stable builds ship to both `main` and `preview`; test builds ship to `preview` first. The two channels update independently. See [Versioning](docs/versioning.md).
+> Formal versions ship on both `main` and `preview`; test builds ship on `preview` only. Each channel updates independently; see [Versioning](docs/versioning.md).
 
 </div>
 
@@ -310,7 +312,7 @@ Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x cove
 - **3.0.20** — five legacy panel render functions deleted; settings fully merged into the native window.
 - **3.0.13** — factory baseline lands: one state for first load / factory reset / restore defaults.
 
-## What 4.1.10 brings
+## Version & release notes
 
 **Performance, genuinely lighter** — Five Gamma cycles, 764 code units reduced to **A 5 · D 759** with B/C cleared. The self-feeding loop "DOM change → full style injection → observer fires again" is cut: steady-state 30s window improves **+0.4836** (variance passed), `--ib-vh` writes **−77%**; the layout sweep dropped from 1100ms to 2500ms; real-scroll long tasks at 60 / 120 / 240 cards **pass at all three sizes**; style-node self-heal came back from ~0.52s to **147 / 152ms**, so switching pages no longer flashes unstyled. No feature regressions: 15 historical suites 15/15, **996 PASS**.
 
@@ -324,6 +326,6 @@ Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x cove
 
 **Two channels** — Versions are `X.Y.Z.N`: a final digit of 0 is the stable release of `X.Y.Z`; a non-zero final digit is beta N of the **next** stable release `X.Y.(Z+1).0`, so version numbers ascend in release order (see [Versioning](docs/versioning.md)). Stable builds ship to both `main` and `preview`; test builds ship to `preview` only. Each URL declares its own `@updateURL` / `@downloadURL`, so whichever you subscribe to is the only one you update from. Testers use the preview link and report in QQ group **1134860332**.
 
-Still there, all of it: **35 speed steps** (0.0312×–32×, one source of truth across the native menu, shortcuts, long-press and packaged controls), background PiP, zero-navigation search, one-tap triple, watermark-free MP4 links and `j` frame capture, full-site redesign with dark mode, app-grade touch gestures, 30 shortcuts, 11 UI languages, **0 telemetry**, settings stored on-device only.
+Still there, all of it: **35 speed steps** (1/180×–32×, one source of truth across the native menu, shortcuts, long-press and packaged controls), background PiP, zero-navigation search, one-tap triple, watermark-free MP4 links and `j` frame capture, full-site redesign with dark mode, app-grade touch gestures, 30 shortcuts, 11 UI languages, **0 telemetry**, settings stored on-device only.
 
 > Historical release highlights (4.1.10). Current stable build: see the script `@version` and Releases. Full record: Releases. Version rules: docs/versioning.md.

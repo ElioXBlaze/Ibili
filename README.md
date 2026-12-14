@@ -4,11 +4,13 @@
 
 **把手机、平板、桌面上的哔哩哔哩，重新做一遍。**
 
-**简体中文**　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　[English](README.en.md)　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)　·　作者 **Xi/ElioXBlaze**　·　QQ 群 **1134860332**
+**简体中文**　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　[English](README.en.md)　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)
+
+**Xi/ElioXBlaze**　·　QQ **1134860332**
 
 **最新正式版见脚本 `@version` 与 Releases** · 代码 GPL-3.0 · 虚拟形象 © ElioXBlaze，未经书面授权禁止转载与二创 · 单文件用户脚本
 
-> Stable builds ship to both `main` and `preview`; test builds ship to `preview` first. The two channels update independently. See [Versioning](docs/versioning.md).
+> Formal versions ship on both `main` and `preview`; test builds ship on `preview` only. Each channel updates independently; see [Versioning](docs/versioning.md).
 
 </div>
 
@@ -312,6 +314,6 @@ QQ 搜索 **1134860332** 即可加入（插件反馈），不提供跳转链接�
 
 - **资源层重构** — 脚本内第三方 CDN 字符串归零，资源直连 `main`；语包 / manifest / version 走 localStorage，壁纸 / 角色图走 IndexedDB；每次启动静默校验一次 ETag，语包更新后老用户无需手动清缓存；补 `@connect github.com` 授权说明与 [docs/asset-layer.md](docs/asset-layer.md)。
 - **内嵌图收敛** — 删掉 7 个内嵌图单元（番剧时间表精灵图、空状态插画、icon-512、加载 GIF、品牌遮罩、微信 / 支付宝打赏码）及其全部引用链；剩下 34 个出现点统一成一套品牌渐变 + 24×24 白色线性 SVG 图标，PNG / JPG / GIF 内嵌归零，脚本减重约 0.5 MB，功能零改动。
-- **运行期修复与整理** — 布局巡检去轮询、Dock 显隐只读一次路径、页面级 pageerror 归零；11 语语言包 / 字典键与命名统一；双通道预览脚本只保留主脚本一个文件。
+- **运行期修复与整理** — 布局巡检去轮询、Dock 显隐只读一次路径、页面级 pageerror 归零；11 语语言包 / 字典键与命名统一；`preview` 分支收敛为主脚本与开发者总纲镜像的白名单树。
 - **设置与兼容** — 设置三级 IA 重做、界面语言独立、搜索按 Enter 才检索；兼容性加入原版首页前进后退、搜索去个性化、广告拦截、链接净化；收藏夹整理、评论增强、环境光、响度平衡等分组逐项开关。
 - **更早版本** — 4.2.x 完成命名统一、资源归位到 `main`、翻译表纯血化（常驻简中 + 英文，其余 9 语按需拉取）与设置现场保护；4.1.10 完成伽马计划性能收敛（764 单元二分 A 5 · D 759、B/C 清零、15 组回归 996 PASS）、专注模式与 IP 属地；4.0 起统一为单文件架构，3.x 完成设置并入、多语言、触控与真机结构修复。
