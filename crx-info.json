@@ -1,0 +1,14 @@
+{
+ "version": "4.3.3.0",
+ "crxId": "dcf8696a011319e6b80dfa85fa921d39",
+ "publicKeySha256": "dcf8696a011319e6b80dfa85fa921d39afaff7e889d91ac47587298de836314f",
+ "publicKeyDerBytes": 294,
+ "signature": "RSASSA-PKCS1-v1_5 + SHA256",
+ "headerBytes": 581,
+ "zipBytes": 19268653,
+ "crxBytes": 19269246,
+ "crxSha256": "e9286e27472891927daaa9f19747b3e3409b1ffd52219a59f09085cc342403ef",
+ "zipSha256": "af7dab02b6bcfd9700f96d0a11440e578a7c01604a44742c918471cab852ca86",
+ "zipEntries": 57,
+ "keyPolicy": "私钥仅维护者本地保管，不进任何分支、产物或 Release 附件；重建同 ID 的 CRX 必须复用同一把私钥"
+}
