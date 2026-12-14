@@ -2,7 +2,7 @@
  "manifest_version": 3,
  "name": "__MSG_extensionName__",
  "short_name": "Ibili",
- "version": "4.2.2.0",
+ "version": "4.3.3.0",
  "description": "__MSG_extensionDescription__",
  "author": "Xi/ElioXBlaze",
  "homepage_url": "https://github.com/ElioXBlaze/Ibili",
@@ -47,8 +47,7 @@
     "*://member.bilibili.com/*",
     "*://account.bilibili.com/*",
     "*://passport.bilibili.com/*",
-    "*://music.bilibili.com/*",
-    "*://www.hdslb.com/*"
+    "*://music.bilibili.com/*"
    ],
    "exclude_matches": [
     "*://www.bilibili.com/match/game*",
@@ -73,8 +72,7 @@
     "*://member.bilibili.com/*",
     "*://account.bilibili.com/*",
     "*://passport.bilibili.com/*",
-    "*://music.bilibili.com/*",
-    "*://www.hdslb.com/*"
+    "*://music.bilibili.com/*"
    ],
    "exclude_matches": [
     "*://www.bilibili.com/match/game*",
@@ -87,10 +85,28 @@
    "js": [
     "src/00-gm-shim.js",
     "src/01-config.js",
-    "src/02-prelude.js",
-    "src/core/ibili.core.js"
+    "src/10-packs.js",
+    "src/20-foundation/10-assets.js",
+    "src/20-foundation/20-observability.js",
+    "src/30-i18n/10-boot.js",
+    "src/30-i18n/20-manifest.js",
+    "src/30-i18n/30-config.js",
+    "src/30-i18n/40-rates.js",
+    "src/30-i18n/50-media.js",
+    "src/40-core/ibili.core.js"
    ]
   }
  ],
- "default_locale": "zh_CN"
+ "default_locale": "zh_CN",
+ "web_accessible_resources": [
+  {
+   "resources": [
+    "workers/i18n-worker.js"
+   ],
+   "matches": [
+    "*://*.bilibili.com/*"
+   ],
+   "use_dynamic_url": true
+  }
+ ]
 }

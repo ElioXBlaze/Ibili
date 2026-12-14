@@ -1,4 +1,4 @@
-/* Ibili 4.2.2.0 · src/bridge.js
+/* Ibili 4.3.3.0 · src/bridge.js
  * ISOLATED world：window.postMessage <-> chrome.* 的唯一转发点。
  * MAIN world 没有任何 chrome API，所有扩展能力都必须经过这里。
  */
@@ -34,12 +34,35 @@
       .catch(function (err) { post({ __ib: 'res', id: d.id, ok: false, value: String(err) }); });
   }, false);
 
+
+  /* ── 多线程：把 11 语包（约 3.6 MB）的解析与索引放到 Worker，主线程不解析 ── */
+  var I18N_STATS = null, I18N_WORKER = null;
+  try {
+    I18N_WORKER = new Worker(chrome.runtime.getURL('workers/i18n-worker.js'));
+    I18N_WORKER.onmessage = function (e) {
+      var d = e.data || {};
+      if (d.op === 'ready') I18N_STATS = d.stats || null;
+    };
+    I18N_WORKER.onerror = function () { I18N_WORKER = null; };
+    Promise.all(['zh-CN','zh-HK','zh-TW','en','ja','ko','es','th','vi','id','ru'].map(function (id) {
+      return fetch(chrome.runtime.getURL('assets/locales/' + id + '.json'))
+        .then(function (r) { return r.text(); })
+        .then(function (t) { return { id: id, text: t }; })
+        .catch(function () { return null; });
+    })).then(function (list) {
+      var packs = {};
+      list.forEach(function (x) { if (x) packs[x.id] = x.text; });
+      if (I18N_WORKER) I18N_WORKER.postMessage({ op: 'preload', packs: packs });
+    });
+  } catch (e) { I18N_WORKER = null; }
+
   function handle(op, a) {
     switch (op) {
       case 'download': return send({ __ib: 'ext', op: 'download', args: a });
       case 'menu.register': return send({ __ib: 'ext', op: 'menu.register', args: a });
       case 'menu.unregister': return send({ __ib: 'ext', op: 'menu.unregister', args: a });
       case 'xhr': return send({ __ib: 'ext', op: 'xhr', args: a });
+      case 'i18nStats': return Promise.resolve(I18N_STATS);
       case 'getURL': return Promise.resolve(chrome.runtime.getURL(a.path || ''));
       case 'log': console.log.apply(console, ['[Ibili]'].concat(a.args || [])); return Promise.resolve(true);
       case 'openOptions': return send({ __ib: 'ext', op: 'openOptions', args: {} });

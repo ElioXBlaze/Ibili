@@ -1,18 +1,4 @@
-/* ─────────────────────────────────────────────────────────────────────────
- * Ibili 4.2.2.0 · 代码导览
- *
- *  引导与资源 元数据、素材地址、菜单命令
- *  页面渲染           Vue3 应用：首页改版、Dock、动态、设置窗口
- *  配置中心           统一读写用户设置，向各功能模块提供取值与变更通知
- *  播放增强           探测 → 样式 → 命令总线 → 播放器 / 手势 / 搜索 / 屏蔽 / 截帧 / 直链
- *  设置界面           设置窗口、工程菜单、多语言与首次启动引导
- *  页面细节           卡片操作、懒加载同步、点击反馈、布局微调
- *
- *  设置窗口优先复用页面容器，缺席时自行创建。
- *  用户设置按命名空间分组存放。
- *  壁纸与角色图按相对路径索引，从项目素材目录加载。
- *  内嵌的第三方依赖各自随附许可声明，见文内对应头部；主许可为 GPL-3.0-or-later。
- * ───────────────────────────────────────────────────────────────────────── */
+/* Ibili 4.3.3.0 · 配置升级（4.3.3.0 L894-1026） */
 /* ── 静态素材 ──────────────────────────────────────────────────────────────
  * 壁纸与角色图共 20 张，按相对路径索引。
  * 配置中的旧素材路径按文件名解析。
@@ -144,50 +130,5 @@
         return _set.apply(this, arguments);
       };
     } catch (e) {}
-  } catch (e) {}
-})();
-  window.IB_IRIS_NAMES = {"zh-CN":"艾尔丽丝","zh-HK":"艾爾麗絲","zh-TW":"艾爾麗絲","en":"Iris","ja":"アイルリース","ko":"아이얼리스","es":"Aierlisi","th":"ไอเออร์ลิส","vi":"Aierlisi","id":"Aierlisi","ru":"Айэрлис"};
-/* 原生顶栏小电视与首页入口图标：document-start 即刻遮住，避免刷新瞬间闪现。
-   主文档 CSS 不进入 #ib 的 shadowRoot，因此不会误伤脚本自己的字标。 */
-(function () {
-  var SEL = '.top-bar-mode-switch, [component-key="topBarSwitcher"], ' +
-    '[data-component-key="topBarSwitcher"], [class*="top-bar-mode-switch"], ' +
-    '.bili-logo, .bili-header__logo, .mini-header__logo, ' +
-    '[class*="bili-logo"], [class*="header-logo"], [class*="logo-icon"], ' +
-    '.left-entry .bili-logo, .left-entry__home, [class*="home-entry"], ' +
-    '.top-bar-logo, [class*="top-bar-logo"], .ib-bili-logo-entry';
-  var CSS = SEL + '{display:none!important;visibility:hidden!important;' +
-    'opacity:0!important;pointer-events:none!important}';
-  function inject(doc) {
-    try {
-      if (!doc || doc.getElementById('ib-early-logo-css')) return;
-      var st = doc.createElement('style');
-      st.id = 'ib-early-logo-css'; st.textContent = CSS;
-      (doc.head || doc.documentElement).appendChild(st);
-    } catch (e) {}
-  }
-  try { inject(document); } catch (e) {}
-  try {
-    if (typeof MutationObserver === 'function') {
-      var mo = new MutationObserver(function (recs) {
-        for (var i = 0; i < recs.length; i++) {
-          var add = recs[i].addedNodes;
-          for (var j = 0; j < add.length; j++) {
-            var n = add[j];
-            if (!n || n.nodeType !== 1) continue;
-            try {
-              inject(n.ownerDocument || document);
-              if (n.matches && n.matches(SEL)) { try { n.remove(); } catch (e) {} }
-              if (n.querySelectorAll) {
-                var kids = n.querySelectorAll(SEL);
-                for (var k = 0; k < kids.length; k++) { try { kids[k].remove(); } catch (e) {} }
-              }
-            } catch (e) {}
-          }
-        }
-      });
-      mo.observe(document.documentElement || document, { childList: true, subtree: true });
-      window.__IB_EARLY_LOGO_MO__ = mo;
-    }
   } catch (e) {}
 })();

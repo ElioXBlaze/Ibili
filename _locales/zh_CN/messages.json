@@ -4,7 +4,7 @@
     "description": "Brand name, identical in every language."
   },
   "extensionDescription": {
-    "message": "Ibili · 全设备 B 站增强：11 语、41 档倍速、手势、画中画、页内搜索、三连、屏蔽、截帧、IP 属地。4.2.2.0：月夜壁纸高像素版，24 张素材随包内嵌。设置只存本机。",
+    "message": "Ibili · 全设备 B 站增强：11 语、35 档倍速、手势、画中画、页内搜索、三连、屏蔽、截帧、IP 属地。素材随包内嵌，零网络请求；设置只存本机。",
     "description": "Store short description."
   }
 }

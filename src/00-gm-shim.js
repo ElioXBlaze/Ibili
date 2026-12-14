@@ -1,6 +1,6 @@
-/* Ibili 4.2.2.0 · 00-gm-shim.js
+/* Ibili 4.3.3.0 · 00-gm-shim.js
  * MAIN world 宿主适配层：把油猴 GM_* / unsafeWindow 翻译成扩展消息 + 本地存储。
- * 必须在 01-config / 02-prelude / core 之前执行。
+ * 必须在 01-config / 10-packs / 前置层 / core 之前执行。
  */
 (function () {
   'use strict';
@@ -22,7 +22,7 @@
   };
 
   /* 想完全离线：把 assetRoot 改成 __IB_GET_EXT_URL__(\'assets\')，并把仓库 assets/ 的图片放进包内 assets/ */
-  W.__IB_CONFIG__ = W.__IB_CONFIG__ || { version: '4.2.2.0', assetRoot: '', useLocalAssets: false };
+  W.__IB_CONFIG__ = W.__IB_CONFIG__ || { version: '4.3.3.0', assetRoot: '', useLocalAssets: false };
   W.__IB_CONFIG__.extBase = EXT_BASE;
 
   function request(op, args, timeout) {
@@ -82,12 +82,26 @@
       (document.head || document.documentElement || document).appendChild(st); return st; } catch (e) { return null; }
   });
   define('GM_log', function () { try { console.log.apply(console, ['[Ibili]'].concat([].slice.call(arguments))); } catch (e) {} });
-  define('GM_info', { scriptHandler: 'Ibili Extension', version: '4.2.2.0',
-    script: { name: 'Ibili', version: '4.2.2.0', namespace: 'https://github.com/ElioXBlaze/Ibili' } });
+  define('GM_info', { scriptHandler: 'Ibili Extension', version: '4.3.3.0',
+    script: { name: 'Ibili', version: '4.3.3.0', namespace: 'https://github.com/ElioXBlaze/Ibili' } });
 
   /* ---- 网络：页面 fetch 优先（保 B 站登录 Cookie），CORS 失败才转后台 ---- */
   define('GM_xmlhttpRequest', function (d) {
     d = d || {};
+    /* ── 包内资源：语包/manifest/version 直接回随包文本；图片类回 304 静默跳过。
+       绝不把 /assets/ 请求发到 fetch（页面 CSP 会拦，且违反「全本地化」）。 ── */
+    try {
+      var _u = String(d && d.url || '');
+      if (/\/assets\//.test(_u) && /raw\.githubusercontent\.com|api\.github\.com|github\.com\/[^/]+\/raw\//.test(_u)) {
+        var _m = _u.match(/\/main\/(assets\/[^\s?#]+)/);
+        var _t = (_m && W.__IB_PACKS__) ? W.__IB_PACKS__[_m[1]] : null;
+        var _res = _t == null
+          ? { status: 304, statusText: 'Not Modified', readyState: 4, responseText: '', response: '', responseHeaders: '', finalUrl: _u }
+          : { status: 200, statusText: 'OK', readyState: 4, responseText: _t, response: _t, responseHeaders: '', finalUrl: _u };
+        setTimeout(function () { finish(_res); }, 0);
+        return { abort: function () { done = true; } };
+      }
+    } catch (e) {}
     var opt = { method: String(d.method || 'GET').toUpperCase(), headers: d.headers || {}, credentials: 'include' };
     if (d.data && opt.method !== 'GET' && opt.method !== 'HEAD') {
       opt.body = (typeof d.data === 'string') ? d.data : JSON.stringify(d.data);
@@ -125,7 +139,7 @@
   var GMObj = W.GM || {};
   GMObj.registerMenuCommand = reg;
   GMObj.unregisterMenuCommand = unreg;
-  GMObj.info = { scriptHandler: 'Ibili Extension', version: '4.2.2.0' };
+  GMObj.info = { scriptHandler: 'Ibili Extension', version: '4.3.3.0' };
   GMObj.getValue = W.GM_getValue; GMObj.setValue = W.GM_setValue;
   GMObj.deleteValue = W.GM_deleteValue; GMObj.listValues = W.GM_listValues;
   GMObj.xmlHttpRequest = W.GM_xmlhttpRequest; GMObj.addStyle = W.GM_addStyle;
