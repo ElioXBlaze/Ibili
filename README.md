@@ -9,9 +9,10 @@
 | `extension` | 扩展版可维护源码 | `extension-vX.Y.Z.0` |
 | **`dist`** | **打包好的 zip + crx** | **`dist-vX.Y.Z.0`** |
 
-> 命名规则见 `docs/release-naming-addendum.md`（总纲补充篇，与 `extension` 分支逐字相同）；
+> 分发产物通道的命名规则已并入 `docs/release-spec.md` §3.4 / §3.5 / §3.6 / §6.1–6.3，
+> 原补充篇 `docs/release-naming-addendum.md` 已删除，不再有第二份规则文件。
 > 总纲 `docs/release-spec.md` 在 main / preview / extension / dist **四分支逐字相同**。
-> **除 `extension` 与 `dist` 外，仓库其余一切只读。**
+> **`main` 是唯一权威写入点**；`dist` 为成品分支，只读。
 
 ## 1. 这里有什么
 
@@ -22,7 +23,6 @@ crx-info.json                    产物核对记录（crxId / 公钥哈希 / 签
 README.md                        本说明
 publish.py                       dist 专用发布器（2 附件）
 docs/release-spec.md             开发者总纲镜像
-docs/release-naming-addendum.md  命名规则补充篇（规则文件）
 .gitignore
 ```
 
@@ -76,12 +76,13 @@ CI 路线不用：workflows 只在默认分支 `main` 生效，产物发布走�
 ## 5. 规则文件一致性（硬约束）
 
 - `docs/release-spec.md` 与 main / preview / extension 逐字相同（sha256 相等），本分支那份是镜像，不得单独编辑。
-- `docs/release-naming-addendum.md` 与 `extension` 分支逐字相同；main / preview 为只读边界，待权威总纲更新时并入。
-- 改规则流程：先在 main 改权威版 → 同步护栏 → 双分支 / 四分支镜像 → 重跑检查 → commit message 以 `release(policy):` 开头。
+- 补充篇已并入总纲并从 `extension` / `dist` 两分支删除；规则只有一个落点。
+- 改规则流程：先在 main 改权威版 → 同步护栏 → 四分支镜像 → 重跑检查 → commit message 以 `release(policy):` 开头。
 
 ## 6. 当前状态
 
 - 分支 `dist`；已发布 `dist-v4.3.3.0`（指向本分支 HEAD，`make_latest: false`）
 - 产物来自 `extension` 分支 4.3.3.0 源码基线；与 `extension-v4.3.3.0` 同源
 - 商店 zip 57 文件、CRX3 自签名；`crx-info.json` 记录 `crxId` 与各段 sha256
+- 本分支 7 个文件（2 成品 + `crx-info.json` + `README.md` + `publish.py` + `.gitignore` + 总纲镜像）
 - `main` / `preview` / 既有 Release 与 tag 一律只读

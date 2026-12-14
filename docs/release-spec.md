@@ -9,7 +9,7 @@
 
 ## 0 为什么有这份规范
 
-生效前共有 68 条 Release，检索到的风格统计：
+生效前快照：当时共 68 条 Release（现为 70 条）。以下是**生效前**的风格统计，不是现行模板：
 
 | 维度 | 实测形态 |
 |---|---|
@@ -33,12 +33,14 @@
 | 版本号格式 / 通道含义 | [docs/versioning.md](versioning.md) | 引用 + 落地检查项 |
 | 文件 / 目录 / 语言代码命名 | [docs/naming.md](naming.md) | 引用 + 白名单补充 |
 | 资源层 / 缓存 / ETag | [docs/asset-layer.md](asset-layer.md) | 引用 + 发布时资源清单约束 |
-| Releases、tag、标题、正文、描述、分支树、CI、凭据 | **本文件** | 权威 |
+| Releases、tag、标题、正文、描述、分支树、CI、凭据、分发产物通道 | **本文件**（含 §6.1–6.3） | 权威 |
 | 版本真值（不是规则） | 脚本 `@version`、`assets/version.json`、git tag、Release `tag_name` | 不写进说明性文字（§5） |
 
 **冲突裁决**：真值 > 专项权威文件 > 本总纲 > 脚本注释 > 历史习惯。
 **改规则流程**：先改权威文件 → 同步 `scripts/validate-repo.py` / `scripts/publish.py` 护栏 →
-**双分支同步本文件** → 重跑 §9 全部检查 → commit message 以 `release(policy):` 开头。
+**四分支同步本文件** → 重跑 §9 全部检查 → commit message 以 `release(policy):` 开头。
+**写入边界**：`main` 是唯一权威写入点；`preview` / `extension` / `dist` 上的本文件都是镜像，
+其余分支自有文件与产物只读。任何"除某分支外全部只读"的旧说法一律作废。
 
 ---
 
@@ -67,18 +69,27 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 本总纲文件 `docs/release-spec.md` 本身符合 N1–N8，**不进 N6 白名单**。
 
 ### 3.2 分支
-只允许 `main`（稳定通道 / 全部仓库文件）与 `preview`（先行通道 / 白名单树）。
-不得新建长期发布分支；临时分支不得出现在订阅地址或 tag 里。
+| 分支 | 定位 |
+|---|---|
+| `main` | 稳定通道 + 全部仓库文件、资源、文档、CI，唯一权威写入点 |
+| `preview` | 先行通道，白名单树 |
+| `extension` | MV3 扩展版可维护源码 |
+| `dist` | 已打包二进制成品（zip + CRX3） |
+
+四条分支各有 tag 前缀，互不占用；不得新建长期发布分支；临时分支不得出现在订阅地址或 tag 里。
 
 ### 3.3 分支树白名单（护栏强制）
 | 分支 | 允许的路径 |
 |---|---|
 | `main` | 全量仓库文件（`Ibili.user.js` + `assets/` + `docs/` + `scripts/` + README ×11 + 平台约定文件） |
 | `preview` | **恰好 2 条**：`Ibili.user.js`、`docs/release-spec.md` |
+| `extension` | MV3 源码树：`manifest.json`、`src/`、`assets/`、`_locales/`、`icons/`、`workers/`、`docs/` 镜像、分支自有文件（白名单见 `extension/README.md`） |
+| `dist` | **恰好 7 条**：`Ibili-<V>-Extension-Store.zip`、`Ibili-<V>.crx`、`crx-info.json`、`README.md`、`publish.py`、`.gitignore`、`docs/release-spec.md` |
 
-- 两分支的 `docs/release-spec.md` 必须**逐字相同**（sha256 相等），由
-  `scripts/validate-repo.py --check-preview` 走远端 API 强制比对。
-  校验一律读 **recursive tree**（`?recursive=1`）并只筛 `type=blob`：非 recursive 时
+- 四分支的 `docs/release-spec.md` 必须**逐字相同**（sha256 相等）：
+  `main` / `preview` 由 `scripts/validate-repo.py --check-preview` 强制，
+  `extension` / `dist` 由同脚本 `--check-branches` 的 recursive tree 比对强制。
+  四条分支的校验一律读 **recursive tree**（`?recursive=1`）并只筛 `type=blob`：非 recursive 时
   `docs/` 只显示为一条 `tree` 条目，会误判成"缺文件"或"多文件"。
 - preview 不放置 `assets/`、`README`、脚本产物副本、任何运行时可拉取资源；
   规范文件是**开发者文档**，不是运行时资源，`@connect` / 资源层不得引用它。
@@ -91,10 +102,12 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 | 稳定通道正式版 | `vX.Y.Z.0` | `v4.3.3.0` |
 | 先行通道正式版（稳定版同步） | `preview-vX.Y.Z.0` | `preview-v4.3.3.0` |
 | 先行通道测试版 | `preview-vX.Y.Z.N`（N>0） | `preview-v4.3.2.2` |
-| 扩展版 | `edge-vX.Y.Z.N` | `edge-v4.1.7` |
+| 扩展版源码 | `extension-vX.Y.Z.0` | `extension-v4.3.3.0` |
+| 分发产物 | `dist-vX.Y.Z.0` | `dist-v4.3.3.0` |
 
 **禁止**：`-stable` / `-release` / `-r2` / `-补档` / `ib-v` / 纯数字 / 无 `v` / 日期戳 /
 任何非版本号后缀。修订一律靠**递增 `N` 或推进三段版本**，不得给同一 tag 加后缀。
+历史 `edge-v4.1.7` 是生效前的不可变归档，只读兼容，不再新发；生效后扩展版一律用 `extension-v`。
 
 ### 3.5 Release 标题（`name`）
 统一模板，**不含变更摘要副文**：
@@ -104,17 +117,20 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 | 稳定通道正式版 | `Ibili <V> · 正式版` |
 | 先行通道正式版 | `[先行版·正式] Ibili <V>` |
 | 先行通道测试版 | `[先行版·测试] Ibili <V>（<下一位正式版> betaN）` |
-| 扩展版 | `[扩展版] Ibili <V>` |
+| 扩展版源码 | `[扩展版] Ibili <V>` |
+| 分发产物 | `[分发版] Ibili <V>` |
 
 - `<V>` 恒为四段版本号；分隔符只用 ` · ` 与全角括号 `（…）`。
-- 方括号前缀**只有** `[先行版·正式]` / `[先行版·测试]` / `[扩展版]` 三种。
+- 方括号前缀**共四种**：`[先行版·正式]` / `[先行版·测试]` / `[扩展版]` / `[分发版]`。
 - 标题不写通道名散文（"（稳定通道）"/"（preview 通道）"）、不写"补档"、
   不写"本版重点"、不写日期、不写功能清单。功能一律进正文。
 
 ### 3.6 附件
 - 主脚本 Release：**恰好 1 个**附件，文件名恒 `Ibili.user.js`，
   内容与该 Release 对应分支的 `Ibili.user.js` blob **逐字一致**。
-- 扩展版 Release：1 个 `.zip`，名为 `Ibili-<V>-extension.zip`。
+- 扩展版源码 Release：**恰好 1 个** `.zip`，名为 `Ibili-<V>-Extension-Store.zip`。
+- 分发产物 Release：**恰好 2 个**：`Ibili-<V>-Extension-Store.zip` 与 `Ibili-<V>.crx`；
+  CRX 内嵌 zip 与商店 zip **逐字节一致**，`crx-info.json` 只留分支、不进附件。
 - 附件不得含令牌、不得含第三方 CDN 地址、不得是可变指针文件。
 
 ### 3.7 术语表
@@ -137,6 +153,8 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 | 测试版 `X.Y.Z.N`，N>0 | 不动 | 推脚本 + 规范镜像 | 1 条 | `preview-vX.Y.Z.N` |
 | 正式版 `X.Y.Z.0` | 推主脚本 | 推同版本脚本（仅两条 URL 不同） | 2 条 | `vX.Y.Z.0` + `preview-vX.Y.Z.0` |
 | 同步仓库文件（不发版） | 增量提交 | 不动 | 0 条 | 无 |
+| 扩展版源码正式版 | 不动 | 不动 | 1 条 | `extension-v<V>` |
+| 分发产物正式版 | 不动 | 不动 | 1 条 | `dist-v<V>` |
 
 ### 4.2 标志位矩阵（不可出错）
 | Release | `draft` | `prerelease` | `make_latest` |
@@ -144,7 +162,8 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 | `v<V>` | false | false | **true** |
 | `preview-v<V>`（N=0） | false | false | false |
 | `preview-v<V>`（N>0） | false | **true** | false |
-| `edge-v<V>` | false | false | false |
+| `extension-v<V>` | false | false | false |
+| `dist-v<V>` | false | false | false |
 
 ### 4.3 不可变发布
 仓库开启 immutable releases，流程**固定为**：
@@ -154,11 +173,13 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 已发布的 Release **不改 tag、不换附件、不删**；需要修内容走 §10。
 
 ### 4.4 双通道同版本
-正式版两条 Release 的正文**逐字相同**（同一份 body），标题按 §3.5 各自模板；
+正式版两条 Release 的正文**逐字相同**（同一份 body）：正文首行是
+`# Ibili <V> · 正式版` 这一**共同标题**，通道差异只体现在 Release `name` 与 tag（§3.5 / §3.4），
+不要求正文首行与各自 `name` 一致（§5.3 按本条解释）。
 两份脚本除 `@updateURL` / `@downloadURL` 两条地址外**逐字相同**（归一化后相等）。
 
 ### 4.5 历史风格不改写
-生效前的 68 条 Release / tag **一律不改**：既有规则已声明"按当时规则解读、不追溯改写"，
+生效前快照（当时 68 条）的 Release / tag **一律不改**：既有规则已声明"按当时规则解读、不追溯改写"，
 且不可变发布下改 tag 不可能。统一标准只对**生效后第一条新 Release** 起强制。
 历史条目的应有标题可在核验报告里做只读对照，不做远端修改。
 
@@ -174,6 +195,8 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 - 文档标题 / 文件名挂版本号（如 `说明-4.2.10.0.md`）、`@description` 写 beta 尾注或版本号。
 - 简介写绝对日期、日期戳、"上线第 N 天"、发布时间（GitHub 自带）。
 - 正文里写 CDN 地址、令牌、临时订阅地址、调试域名、AI / 工具名。
+- 描述**已退役架构**的网络口径（旧资源根、旧版本检查方式、旧缓存语义）；
+  说明性文档必须与 `docs/asset-layer.md` 当期口径一致。
 - 营销词、emoji、主观评价、"最 / 第一 / 唯一"类表述。
 
 ### 5.2 允许（边界，防止误伤）
@@ -184,7 +207,7 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 
 ### 5.3 Release 正文固定结构
 ```
-# <与 name 一致的标题>
+# <项目名 + 版本号的共同标题（见 §4.4）>
 
 <一句话定位：收敛关系 / 通道关系，不写"当前版本">
 
@@ -211,6 +234,12 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 - `docs/` 下各文件标题中性化，不挂版本号；状态描述写"已生效 / 已落地"，不写"建议稿 · 待入库"。
 - `assets/manifest.json` 的 `note`、`assets/version.json` 的 `note` 只写机制与规则指向。
 - 12 语 `@description` 固定 1 条默认 + 11 语，只描述能力，不写版本号、不写 beta。
+- **11 语 README 门面同构**：`<div align="center">` 块内固定八段——`# Ibili`、
+  各语标语、11 项语言互链行、作者行 `**Xi/ElioXBlaze**　·　QQ **1134860332**`、
+  各语版本信息行、一条统一的英文通道提示行（内容不挂钩版本号）、`</div>`；
+  语言行不夹带作者或群号，作者行独立成段。末章统一为各语的「版本与更新记录」译名，
+  **标题不含版本号**；历史版本要点只留在正文引用行与 Changelog 里。
+  门面结构由 `scripts/validate-repo.py` 的 README 检查项强制。
 
 ---
 
@@ -226,6 +255,28 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 - 容器级缓存 + 每次启动静默 ETag 校验的语义见 `docs/asset-layer.md`，不得在 Release 正文里
   承诺"永久缓存不更新"。
 
+### 6.1 四条通道与发布顺序
+同一 `X.Y.Z.0` 的四条正式版条目按以下顺序发布，前一步成功才走下一步：
+```
+v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
+```
+创建 Release 时若 tag 已存在，GitHub 忽略 `target_commitish` 直接挂已有 tag，
+故发布前必须预检 tag 名空闲；两条扩展相关 Release 同源同版本但 tag 名不同，互不占用。
+
+### 6.2 分发产物（`dist`）
+- `extension` 是可维护源码 + 拆分规则；`dist` 是从它产出的二进制成品，同源同版本、互不覆盖。
+- `dist` 只收 `N=0` 正式版；测试版只走 `preview`，不产 CRX、不打 dist tag。
+- 商店 zip 的 `manifest.json` 在压缩包根、无目录条目；CRX 内嵌 zip 与商店 zip 逐字节一致。
+- `crx-info.json` 是核对记录（`crxId` / 公钥哈希 / 签名算法 / 各段 sha256），不进附件。
+- 旧版本产物不保留：发新版时替换同名文件，历史成品由各自 Release 附件归档。
+
+### 6.3 CRX 签名与密钥
+- CRX3：`Cr24` + `version=3` + header 长度 + `CrxFileHeader` protobuf + zip 全文。
+- 签名 `RSASSA-PKCS1-v1_5 + SHA256`；`crx_id = SHA256(SubjectPublicKeyInfo DER)[:16]`。
+- 私钥只由维护者本地保管，不进任何分支、Release 附件、文档或产物；
+  重建同 ID 的 CRX 必须复用同一把私钥，换钥等于换扩展身份。
+- 自签名 CRX 的 ID 与商店分配 ID 不同，仅用于侧载 / 自托管；商店仍上传 zip。
+
 ---
 
 ## 7 构建与产物契约
@@ -237,6 +288,8 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 - 发布后回读：分支 blob 逐字比对、tag / Release 标志位矩阵、附件数量与大小、
   `latest` 指向、`version.json` 双通道值、订阅地址头信息。
 - 数字口径必须写明统计范围（全文 / 某段 / 某类），禁止跨口径比较。
+- 发布后对分支做的文档整理，不回溯修改已锁定的 zip / CRX 附件；
+  由此产生的"分支与附件差异"须在核验报告登记，等下一个 `X.Y.Z.0` 一并对齐。
 
 ---
 
@@ -260,13 +313,13 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 - [ ] 标志位矩阵符合 §4.2；正式版 `make_latest=true` 只给 `v<V>`
 - [ ] 附件恰好 1 个且名 `Ibili.user.js`，与分支 blob 逐字一致
 - [ ] `node --check` 双通道、静态断言、vm 真跑、i18n CI 全绿
-- [ ] `scripts/validate-repo.py --check-preview` 通过（含两分支规范逐字相同）
+- [ ] `scripts/validate-repo.py --check-preview` 与 `--check-branches` 通过（四分支规范逐字相同、四条树白名单）
 - [ ] 令牌残留扫描 0
 
 ### 9.2 发布后
 - [ ] 远端回读：分支 blob / tag / Release / 附件 / `latest` / `version.json`
 - [ ] 两通道脚本归一化逐字相同（仅差两条 URL）
-- [ ] preview 树白名单恰好 2 条；main 文件总数符合预期
+- [ ] preview 树白名单恰好 2 条；`dist` 恰好 7 条；main / extension 文件总数符合预期
 - [ ] 订阅地址 HEAD 可达，`@version` 与预期一致
 - [ ] 核验结果落档（PASS/FAIL 项数写清口径）
 
@@ -274,7 +327,8 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 - [ ] 符合 `docs/naming.md` N1–N8，未占 N6 白名单
 - [ ] `scripts/validate-repo.py` 必需清单、`scripts/publish.py sync-main` 清单已同步
 - [ ] 若是运行时资源：manifest / `@connect` / 11 语包 / 校验器 / 缓存层一并更新
-- [ ] 若改了本规范：两分支同步、护栏同步、重跑 §9.1
+- [ ] 若改了本规范：四分支同步、护栏同步、重跑 §9.1
+- [ ] 11 语 README 门面同构、末章标题不含版本号、说明性文档无退役架构口径
 
 ---
 
@@ -287,14 +341,16 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 - **补档**（历史上漏建 Release 的 tag）：用符合 §3.4 的**新 tag**，标题按 §3.5，
   正文注明"补档"仅在正文，不进标题；禁止给旧 tag 加 `-补档` 后缀。
 - **preview 树被写脏**：用 `push_preview_file()` 重建白名单树（force 更新 ref 是既有设计），
-  再跑 `--check-preview`。
+  再跑 `--check-preview` 与 `--check-branches`。
 
 ---
 
 ## 11 生效与变更记录
 
-- 本规范生效后，§3.4 / §3.5 / §4.2 / §5 由 `scripts/validate-repo.py`、`scripts/publish.py`
+- 本规范生效后，§3.4 / §3.5 / §3.6 / §4.2 / §5 / §6.1–6.3 由 `scripts/validate-repo.py`、`scripts/publish.py`
   与 `.github/workflows/release.yml` 的发布前置校验共同强制。
-- 历史 68 条 Release 与全部历史 tag 保持原样，作为"当时规则"的档案。
-- 本文件在 **main 与 preview 各一份且逐字相同**；只改一份会被远端校验判 FAIL。
+- 生效前快照（当时 68 条）的 Release 与全部历史 tag 保持原样，作为"当时规则"的档案。
+- 原 `docs/release-naming-addendum.md`（分发产物通道补充篇）已并入本文件 §3.4 / §3.5 / §3.6 /
+  §4.2 / §6.1–6.3 / §9，两分支副本删除；规则仍以本文件为唯一落点。
+- 本文件在 **main / preview / extension / dist 四分支各一份且逐字相同**；只改一份会被远端校验判 FAIL。
 - 规范本身变更须在 commit message 标注 `release(policy):`，并在核验报告里记录前后 sha256。

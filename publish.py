@@ -162,7 +162,7 @@ def publish(version: str, title: str, notes: str, use_existing_tag: bool) -> Non
 
     assets = validate_assets(version)
     body = notes or ("Chromium MV3 分发产物 %s：商店上传 zip 与自签名 CRX3 侧载包各 1 份，\n"
-                     "CRX 内嵌 zip 与商店 zip 逐字节一致。与 extension-v%s 同源。" % (version, version))
+                     "CRX 内嵌 zip 与商店 zip 逐字节一致。与 extension-v%s 同源同版本。" % (version, version))
     st, rel = req("POST", "%s/repos/%s/releases" % (API, REPO), {
         "tag_name": tag,
         "target_commitish": sha,          # ← dist 分支，不是 main / extension
