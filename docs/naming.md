@@ -1,7 +1,8 @@
 # Ibili 命名规范
 
 > 目标：全项目统一成一套命名逻辑。**路径即命名空间 —— 目录承担分类，文件名只承担标识。**
-> 本文件已生效，新增文件必须遵守；历史文件按 `命名映射全表.json` 迁移。版本号规则另见 [versioning.md](versioning.md)。
+> 本文件已生效，新增文件必须遵守；历史文件按 `命名映射全表.json` 迁移。
+> 版本号规则另见 [versioning.md](versioning.md)；发布 / 描述 / 分支树 / CI 规则见 [release-spec.md](release-spec.md)。
 
 ## N1 字符集
 路径只允许 ASCII `[a-z0-9.-]` 与 `/`。中文文件名清零（历史 3 条见映射表）。
@@ -55,18 +56,25 @@
 2. N5 的 3 个 `zh-*` 大小写（BCP47）
 3. `full/` / `thumbs/` 两个非复数变体目录
 4. `__IB_ASSETS__` 的 5 个内嵌键（`data:` 字面量，不是仓库路径，不参与本规范）
+5. **MV3 平台约定例外**（仅 `extension` 分支 / 商店包内，不得回推到 main）：
+   - `_locales/<locale>/messages.json`：`zh_CN` / `zh_HK` / `zh_TW` 下划线形态与 `messages.json` 固定名，由 Chromium 规定
+   - `manifest.json` / `options.html` / `options.js` / `options.css` / `service-worker.js`：扩展平台固定名与多段点号
+   - `版权声明.md` / `艾尔丽丝.md`：随包权属文件的既有中文名，与 main 的 `docs/copyright.md` / `docs/iris.md`
+     **逐字相同、互为镜像**；属不同分支的必要双落点，不算冗余文档，不改名、不删除
+   - `EXTENSION_SUBMISSION.md` / `README-EXTENSION.md` / `PRIVACY.md`：商店应答与包内说明的约定名
 
 ## 兼容策略
 脚本已有 `ibAssetAlias()` / `ibResolveAsset()` 旧名解析层。**每次改名只做两件事**：
 1. 更新 `IB_MEDIA` 的键；
 2. 在 `ibAssetAlias()` 补「旧名 → 新名」映射。
 
-用户设置里存的是解析后的完整 CDN URL，读取时必须先过 `ibResolveAsset(cur)` 再与预设比对，
+用户设置里存的是解析后的完整资源 URL，读取时必须先过 `ibResolveAsset(cur)` 再与预设比对，
 禁止直接 `p.value === cur` 字符串相等。历史旧 tag 是不可变快照，旧 URL 在 tag 生命周期内仍可用。
 
 ## 开发者总纲
 `docs/release-spec.md` 是发布 / 描述 / 分支树 / CI / 凭据规则的权威总纲，
-**main 与 preview 各一份且逐字相同**（由 `scripts/validate-repo.py --check-preview` 强制）。
+本文件 **main 为唯一权威、`extension` 为镜像**，两份逐字相同；`preview` / `dist` 因树白名单不放本文件。
+开发者总纲 `docs/release-spec.md` 则在 **四分支逐字相同**（`--check-preview` 与 `--check-branches` 强制）。
 本文件 N6 白名单 19 条不变；总纲文件本身符合 N1–N8，不属于白名单例外。
 
 ## 新增文件检查清单

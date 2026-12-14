@@ -5,7 +5,7 @@
 命名体系（本分支今后一律 extension，不用 edge）：
   version        X.Y.Z.0   第 4 位 0=正式版；扩展分支只收正式版
   tag_name       extension-vX.Y.Z.0
-  Release 标题   [扩展版] X.Y.Z.0 · <摘要>
+  Release 标题   [扩展版] Ibili X.Y.Z.0（总纲 §3.5）
   zip 附件       Ibili-X.Y.Z.0-Extension-Store.zip
   make_latest    false
 
@@ -25,7 +25,7 @@ refs/heads/extension 的 HEAD。
   # 发扩展版 Release（自动建 tag 指向本分支 HEAD）
   python3 publish.py --version 4.1.8.0 \
       --file /path/to/Ibili-4.1.8.0-Extension-Store.zip \
-      --title "MV3 扩展版" --notes "……"
+      --notes "……"
 
   # 用已有 tag 补发 Release
   python3 publish.py --version 4.1.8.0 \

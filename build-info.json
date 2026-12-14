@@ -59,12 +59,12 @@
   "version": "X.Y.Z.N（第 4 位 N：0=正式版，N>=1 为第 N 个测试版；扩展分支只收 N=0）",
   "manifestVersion": "X.Y.Z.0",
   "tag": "extension-vX.Y.Z.0",
-  "releaseTitle": "[扩展版] X.Y.Z.0 · <摘要>",
+  "releaseTitle": "[扩展版] Ibili X.Y.Z.0（总纲 §3.5，无摘要副文）",
   "asset": "Ibili-X.Y.Z.0-Extension-Store.zip",
   "make_latest": false
  },
  "ruleFiles": {
-  "docs/release-spec.md": "开发者总纲；main / preview / extension 三分支逐字相同（sha256 相等）",
+  "docs/release-spec.md": "开发者总纲；main / preview / extension / dist 四分支逐字相同（sha256 相等）",
   "docs/naming.md": "命名规范，与 main 逐字节一致",
   "docs/versioning.md": "版本号规则，与 main 逐字节一致",
   "docs/attribution.md": "Iris 完整书面许可说明，与 main 逐字节一致",
@@ -72,6 +72,8 @@
   "LICENSE": "GPL-3.0 与角色资产权利保留，与 main 逐字节一致",
   "removed": [
    "assets-iris-版权.txt（旧『书面自用许可』口径，与完整书面许可矛盾，已删）"
-  ]
- }
+  ],
+  "_policy": "发行 / tag / 标题 / 描述 / 分支树 / 分发产物规则以 docs/release-spec.md 为唯一落点；原 release-naming-addendum.md 已并入并删除"
+ },
+ "_note": "本文件是 4.3.3.0 构建快照：patches / runtimeGuards / modules 为当次产物记录；namingPolicy 与 ruleFiles 为现行规则指向，按最新为准。"
 }

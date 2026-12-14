@@ -1,31 +1,30 @@
 # Ibili · 浏览器扩展版源码分支（MV3）
 
-这是**扩展版的可维护源码**，与另外两条分支并列、互不干扰：
+这是**扩展版的可维护源码**，与另外三条分支并列、互不干扰：
 
 | 分支 | 内容 | 发布 |
 |---|---|---|
 | `main` | 脚本版稳定版 + 11 语文档 + CI | 脚本版正式版 |
-| `preview` | 脚本版先行版 | 不打 Release |
+| `preview` | 脚本版先行通道（白名单树） | 正式版与测试版 Release |
 | **`extension`** | **扩展版源码（本分支）** | **`extension-vX.Y.Z.0`** |
+| `dist` | 已打包成品（zip + CRX3） | `dist-vX.Y.Z.0` |
 
 > 本分支原名 `edge`，已更名 `extension`。**本分支产生的一切命名一律用 `extension`。**
-> 开发者总纲 `docs/release-spec.md` 在 **main / preview / extension 三分支各一份且逐字相同**（见 §2.1）；
-> 其扩展版条目是历史口径，本分支以维护者最新口述 + 本文件 + `publish.py` 为准。
-> **除 `extension` 分支外，仓库其余一切只读。**
+> 开发者总纲 `docs/release-spec.md` 在 **四分支各一份且逐字相同**（见 §2.1），
+> 扩展版与分发产物条目已并入总纲 §3.4 / §3.5 / §3.6 / §6.1–6.3。
+> **`main` 是唯一权威写入点**；本分支与其他分支为镜像 / 产物，只读。
 
 ## 1. 版本号规则（本分支只收正式版）
 
-```
-X . Y . Z . N     第 4 位 N：0 = 正式版；N>0 = 奔向 X.Y.(Z+1).0 的第 N 个测试版
-```
-
-扩展版要提交插件商店、有审核、更新周期慢，维护者**只会发 `X.Y.Z.0` 正式版**主脚本过来；测试版留 main / preview。
+版本号格式与通道含义的**唯一权威是 `docs/versioning.md`**；发布 / tag / 标题 / 描述 / 分支树
+规则见 `docs/release-spec.md`。本分支只补一条约束：扩展版要提交插件商店、有审核、更新周期慢，
+维护者**只会发 `X.Y.Z.0` 正式版**主脚本过来；测试版只走 `preview`。
 
 | 位置 | 值 |
 |---|---|
 | `manifest.json` 的 `version` | `X.Y.Z.0`（Chromium MV3 允许 1–4 段整数） |
 | tag / Release `tag_name` | `extension-vX.Y.Z.0` |
-| Release 标题 | `[扩展版] X.Y.Z.0 · <摘要>` |
+| Release 标题 | `[扩展版] Ibili <V>`（总纲 §3.5，无摘要副文） |
 | 附件 zip | `Ibili-X.Y.Z.0-Extension-Store.zip` |
 | `make_latest` | `false`（不抢脚本版正式版的 Latest 徽章） |
 
@@ -47,12 +46,11 @@ X . Y . Z . N     第 4 位 N：0 = 正式版；N>0 = 奔向 X.Y.(Z+1).0 的第 
 
 `docs/release-spec.md` 是开发者侧唯一入口（总纲），在 **main / preview / extension / dist 四分支逐字相同**（sha256 相等）。
 本分支这份是镜像，不得单独编辑；要改规则先在 main 改权威版、预览分支同步、再镜像到本分支。
-`docs/release-naming-addendum.md` 是总纲补充篇（分发产物通道命名），与 `dist` 分支逐字相同；
 其余规范镜像 `docs/naming.md` / `docs/versioning.md` / `docs/attribution.md`、
 `assets/version.json` 与 `LICENSE` 同样与 main 逐字节一致，随包留档。
-总纲 §3.4 / §3.6 的扩展版条目（`edge-v` 前缀、`Ibili-<V>-extension.zip`）是生效前历史风格统计，
-按 §4.5「历史风格不改写」保留；本分支新产物一律按 §1 的 `extension-vX.Y.Z.0` 口径执行，
-产物发布走 `dist` 分支的 `dist-vX.Y.Z.0`（见补充篇）。
+总纲 §3.4 / §3.6 已列入 `extension-vX.Y.Z.0` 与 `dist-vX.Y.Z.0` 的现行模板；
+历史 `edge-v4.1.7` 按 §4.5 只读兼容。原「分发产物通道命名补充篇」已并入总纲并删除，
+不再有第二份规则文件。
 
 ## 3. 这里有什么（57 个进包文件）
 
@@ -107,7 +105,7 @@ tag 是全局 git ref；「属于 extension 分支」只是指它指向本分支
 
 ```bash
 python3 publish.py --version X.Y.Z.0 --tag-only
-python3 publish.py --version X.Y.Z.0 --file /path/to/Ibili-X.Y.Z.0-Extension-Store.zip --title "MV3 扩展版" --notes "……"
+python3 publish.py --version X.Y.Z.0 --file /path/to/Ibili-X.Y.Z.0-Extension-Store.zip --notes "……"
 python3 publish.py --version X.Y.Z.0 --file <zip> --use-existing-tag
 ```
 
@@ -118,10 +116,12 @@ tag 已存在但不指向本分支 HEAD 直接拒绝；严格 `draft → 传 zip
 
 CI 路线不用：workflows 只在默认分支 `main` 生效，扩展版发布走本地脚本 / 维护者直跑。
 
-## 6. 两份 PRIVACY.md 的关系
+## 6. 两份隐私说明的关系
 
-`main` 根目录的 `PRIVACY.md` 是权威版（商店填它的公开 URL）；本分支的 `PRIVACY.md` 是打包模板，
-按 `extension` 命名与包内实际网络行为书写。`EXTENSION_SUBMISSION.md` 内部引用 `blob/main/PRIVACY.md`。
+- 脚本版权威说明是 `main` 分支的 **`docs/privacy.md`**（商店隐私政策 URL 填它的公开地址）。
+- 本分支的 `PRIVACY.md` 是**扩展版包内说明**：按随包内嵌、零仓库读取、无 ETag 的真实行为书写，进商店包。
+- `EXTENSION_SUBMISSION.md` 的「隐私政策 URL」指向 `blob/main/docs/privacy.md`；
+  两份说明口径不同，互不覆盖，不得把脚本版的网络描述套到扩展版上。
 
 ## 7. 与脚本版同步时
 

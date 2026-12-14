@@ -1,6 +1,6 @@
 # Ibili 扩展版 · 构建与加载说明
 
-从 **4.3.3.0 正式版**单文件脚本拆出的 Chromium MV3 扩展框架：严格模块化、资源全本地化、计算分层。
+从单文件用户脚本拆出的 Chromium MV3 扩展框架：严格模块化、资源全本地化、计算分层。
 
 ## 模块化结构
 ```
@@ -49,5 +49,6 @@ assets/locales/*.json             11 语包原件（Worker 读取）
 - `web_accessible_resources` 只为 Worker 开，用 `use_dynamic_url: true`；Worker 创建失败时主路径不受影响
 
 ## 规则文件
-`docs/release-spec.md`（开发者总纲）与 `docs/naming.md` / `versioning.md` / `attribution.md` 均为镜像，
-与 `main` / `preview` 对应文件逐字相同，随包留档仅供核对，不参与运行时逻辑。
+`docs/release-spec.md`（开发者总纲，四分支逐字相同）与 `docs/naming.md` / `versioning.md` /
+`attribution.md` 均为镜像，与 `main` 对应文件逐字相同，随包留档仅供核对，不参与运行时逻辑。
+发布 / 命名 / 版本号规则的权威落点分别是 `docs/release-spec.md` / `docs/naming.md` / `docs/versioning.md`。
