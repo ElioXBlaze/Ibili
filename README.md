@@ -9,8 +9,9 @@
 | **`extension`** | **扩展版源码（本分支）** | **`extension-vX.Y.Z.0`** |
 
 > 本分支原名 `edge`，已更名 `extension`。**本分支产生的一切命名一律用 `extension`。**
-> 开发者总纲见 `main` 分支 `docs/release-spec.md`（main / preview 双分支镜像）；其扩展版条目是历史口径，
-> 本分支以维护者最新口述 + 本文件 + `publish.py` 为准。**除 `extension` 分支外，仓库其余一切只读。**
+> 开发者总纲 `docs/release-spec.md` 在 **main / preview / extension 三分支各一份且逐字相同**（见 §2.1）；
+> 其扩展版条目是历史口径，本分支以维护者最新口述 + 本文件 + `publish.py` 为准。
+> **除 `extension` 分支外，仓库其余一切只读。**
 
 ## 1. 版本号规则（本分支只收正式版）
 
@@ -42,6 +43,15 @@ X . Y . Z . N     第 4 位 N：0 = 正式版；N>0 = 奔向 X.Y.(Z+1).0 的第 
 保留的两类 `edge` 字样不是命名：`Microsoft Edge 加载项商店` / `edge://extensions` 是平台名与真实地址，
 `edgeOffset` 等是代码标识符；已发布的 `edge-v4.1.7` 是 immutable 历史归档，指向 main，不能改名删除。
 
+### 2.1 规则文件一致性（硬约束）
+
+`docs/release-spec.md` 是开发者侧唯一入口（总纲），在 **main / preview / extension 三分支逐字相同**（sha256 相等）。
+本分支这份是镜像，不得单独编辑；要改规则先在 main 改权威版、预览分支同步、再镜像到本分支。
+其余规范镜像 `docs/naming.md` / `docs/versioning.md` / `docs/attribution.md`、
+`assets/version.json` 与 `LICENSE` 同样与 main 逐字节一致，随包留档。
+总纲 §3.4 / §3.6 的扩展版条目（`edge-v` 前缀、`Ibili-<V>-extension.zip`）是生效前历史风格统计，
+按 §4.5「历史风格不改写」保留；本分支新产物一律按 §1 的 `extension-vX.Y.Z.0` 口径执行。
+
 ## 3. 这里有什么（57 个进包文件）
 
 ```
@@ -65,7 +75,8 @@ service-worker.js                   菜单 / 下载 / 导出导入
 options.html · js · css             工程与数据入口
 icons/16|32|48|128.png
 _locales/<11 语>/messages.json      扩展版口径短描述（逐语 ≤132）
-LICENSE · 版权声明.md · 艾尔丽丝.md · assets-iris-版权.txt · docs/*.md
+LICENSE · 版权声明.md · 艾尔丽丝.md
+docs/release-spec.md · naming.md · versioning.md · attribution.md（规范镜像）
 build-info.json · PRIVACY.md · README-EXTENSION.md · EXTENSION_SUBMISSION.md
 ```
 
@@ -125,8 +136,9 @@ CI 路线不用：workflows 只在默认分支 `main` 生效，扩展版发布�
 
 ## 8. 当前状态
 
-- 分支 `extension`；**本分支从未创建过任何 tag 或 Release**
-- 已同步到 **4.3.3.0** 正式版；57 个进包文件，24 张素材 + 11 语包全随包内嵌
+- 分支 `extension`；已发布 [`extension-v4.3.3.0`](https://github.com/ElioXBlaze/Ibili/releases/tag/extension-v4.3.3.0)（指向 `d44a5e2`，`make_latest: false`）
+- 已同步到 **4.3.3.0** 正式版；60 个分支文件 / 57 个进包文件，24 张素材 + 11 语包全随包内嵌
 - 模块化 11 个 MAIN 模块 + ISOLATED bridge + Worker 计算线程；core 与权威脚本逐字节等价
+- 已清理旧口径权利文本 `assets-iris-版权.txt`，权利条款统一由 `版权声明.md` / `docs/attribution.md` / `艾尔丽丝.md` 承担
 - `edge-v4.1.7` 是 main 上 immutable 历史归档，不能移动或删除
 - `main` / `preview` / 所有既有 Release 与 tag 一律只读

@@ -33,6 +33,7 @@
 - 截帧与无水印直链只读当前页面有权播放的原始流，`GM_download` / `downloads` 承接保存。
 - 若审核问到大体积压缩文件：说明 24 张素材与 11 语包为**全本地化**而内嵌（合计约 15 MB 图片 + 3.6 MB 语包），
   可由仓库 `extension` 分支源码与 `build-info.json` 核对；源码与包内每个文件逐字节一致。
+  包内 `docs/` 为规范镜像（与 main / preview 逐字相同），属开发者文档，不是运行时资源。
 
 ## Store listings
 `manifest` 用 `__MSG_extensionName__` / `__MSG_extensionDescription__` + `default_locale: zh_CN` + 11 份 `_locales`。

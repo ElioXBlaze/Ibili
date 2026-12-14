@@ -47,3 +47,7 @@ assets/locales/*.json             11 语包原件（Worker 读取）
 - 真机 B 站点按与桌面触控 HUD / `100dvh` 壁纸贴底仍需实机回归；本包验证为 Chromium 等价模拟
 - 旧版本存的 41 档倍速记忆值由 `__IB_RATE_BOUNDS__` 夹到 35 档表内，首次启动请确认不跳档
 - `web_accessible_resources` 只为 Worker 开，用 `use_dynamic_url: true`；Worker 创建失败时主路径不受影响
+
+## 规则文件
+`docs/release-spec.md`（开发者总纲）与 `docs/naming.md` / `versioning.md` / `attribution.md` 均为镜像，
+与 `main` / `preview` 对应文件逐字相同，随包留档仅供核对，不参与运行时逻辑。

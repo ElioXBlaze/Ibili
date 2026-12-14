@@ -31,7 +31,7 @@
   "11 语包 + manifest/version 随包文本（10-packs.js）与 JSON 原件（assets/locales/）双份；image_url_hint 示例 URL 中性化 cdn.jsdelivr.net → example.invalid（仅显示文案）",
   "11 语 _locales 改扩展版口径短描述（35 档、素材随包、零网络请求），逐语 <=132",
   "manifest 10 match / 4 exclude 与脚本头一致；权限三件套与 host 三域不变",
-  "随包附 LICENSE / 版权声明.md / 艾尔丽丝.md / assets-iris-版权.txt / docs/ 三份规范",
+  "随包附 LICENSE / 版权声明.md / 艾尔丽丝.md 与 docs/ 四份规范（release-spec.md 三分支逐字相同）",
   "FLV 由 __IB_FLV_SOURCE__ 造 blob URL 的既有兜底原样保留，无需 web_accessible_resources"
  ],
  "runtimeGuards": [
@@ -62,5 +62,16 @@
   "releaseTitle": "[扩展版] X.Y.Z.0 · <摘要>",
   "asset": "Ibili-X.Y.Z.0-Extension-Store.zip",
   "make_latest": false
+ },
+ "ruleFiles": {
+  "docs/release-spec.md": "开发者总纲；main / preview / extension 三分支逐字相同（sha256 相等）",
+  "docs/naming.md": "命名规范，与 main 逐字节一致",
+  "docs/versioning.md": "版本号规则，与 main 逐字节一致",
+  "docs/attribution.md": "Iris 完整书面许可说明，与 main 逐字节一致",
+  "assets/version.json": "版本真值，与 main 逐字节一致",
+  "LICENSE": "GPL-3.0 与角色资产权利保留，与 main 逐字节一致",
+  "removed": [
+   "assets-iris-版权.txt（旧『书面自用许可』口径，与完整书面许可矛盾，已删）"
+  ]
  }
 }
