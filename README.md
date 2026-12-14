@@ -45,12 +45,14 @@ X . Y . Z . N     第 4 位 N：0 = 正式版；N>0 = 奔向 X.Y.(Z+1).0 的第 
 
 ### 2.1 规则文件一致性（硬约束）
 
-`docs/release-spec.md` 是开发者侧唯一入口（总纲），在 **main / preview / extension 三分支逐字相同**（sha256 相等）。
+`docs/release-spec.md` 是开发者侧唯一入口（总纲），在 **main / preview / extension / dist 四分支逐字相同**（sha256 相等）。
 本分支这份是镜像，不得单独编辑；要改规则先在 main 改权威版、预览分支同步、再镜像到本分支。
+`docs/release-naming-addendum.md` 是总纲补充篇（分发产物通道命名），与 `dist` 分支逐字相同；
 其余规范镜像 `docs/naming.md` / `docs/versioning.md` / `docs/attribution.md`、
 `assets/version.json` 与 `LICENSE` 同样与 main 逐字节一致，随包留档。
 总纲 §3.4 / §3.6 的扩展版条目（`edge-v` 前缀、`Ibili-<V>-extension.zip`）是生效前历史风格统计，
-按 §4.5「历史风格不改写」保留；本分支新产物一律按 §1 的 `extension-vX.Y.Z.0` 口径执行。
+按 §4.5「历史风格不改写」保留；本分支新产物一律按 §1 的 `extension-vX.Y.Z.0` 口径执行，
+产物发布走 `dist` 分支的 `dist-vX.Y.Z.0`（见补充篇）。
 
 ## 3. 这里有什么（57 个进包文件）
 
@@ -141,4 +143,5 @@ CI 路线不用：workflows 只在默认分支 `main` 生效，扩展版发布�
 - 模块化 11 个 MAIN 模块 + ISOLATED bridge + Worker 计算线程；core 与权威脚本逐字节等价
 - 已清理旧口径权利文本 `assets-iris-版权.txt`，权利条款统一由 `版权声明.md` / `docs/attribution.md` / `艾尔丽丝.md` 承担
 - `edge-v4.1.7` 是 main 上 immutable 历史归档，不能移动或删除
+- 产物分发独立走 `dist` 分支（`dist-vX.Y.Z.0`，附件 zip + crx）
 - `main` / `preview` / 所有既有 Release 与 tag 一律只读
