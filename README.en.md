@@ -84,9 +84,27 @@ On any playback page, Ibili lists the **watermark-free MP4 direct links** of the
 
 ## Install
 
+<!-- IB_INSTALL_CHOOSER -->
+
+The four buttons below are direct links: they open the file itself. Check the format and the environment first, then read the tutorial for that environment.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/install-userscript-stable.svg" alt="install-userscript-stable.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/install-userscript-preview.svg" alt="install-userscript-preview.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/tree/dist"><img src="assets/badges/install-crx.svg" alt="install-crx.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases"><img src="assets/badges/install-store-zip.svg" alt="install-store-zip.svg" height="52"></a>
+</p>
+
 Ibili has two install paths: the **userscript** (`.user.js`) covers phones, tablets and desktops; the **extension** (CRX, Chromium MV3) is for desktop Edge / Chrome only. Pick one — they do not depend on each other. Always open **`www.bilibili.com`** (the desktop site); `m.bilibili.com` only gets partial functionality.
 
-### Userscript: phone / tablet / desktop (`.user.js`)
+| Button / format | Environment | Tutorial |
+|---|---|---|
+| [`.user.js` stable](https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js) | Phone / tablet / desktop browser + a userscript manager (Stay / Tampermonkey / Violentmonkey) | Userscript tutorials: iOS / iPadOS, Android, desktop |
+| [`.user.js` preview](https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js) | Same devices; for trying new builds early and helping with testing | Same userscript tutorials; see the test-channel block at the end |
+| [`.crx` sideload](https://github.com/ElioXBlaze/Ibili/tree/dist) | Desktop Windows / macOS Edge / Chrome with Developer mode on | Extension tutorial: desktop Edge / Chrome |
+| [`.zip` store package](https://github.com/ElioXBlaze/Ibili/releases) | Store submission and review only, not for manual installs | Extension tutorial: desktop (asset notes) |
+
+### Tutorials: userscript (by environment)
 
 #### iOS / iPadOS: Stay + Safari
 
@@ -115,9 +133,11 @@ Ibili has two install paths: the **userscript** (`.user.js`) covers phones, tabl
 
 #### Desktop browsers
 
-The same single file also runs on desktop Chromium / Firefox with a userscript manager (Tampermonkey / Violentmonkey and friends). Touch-gesture features simply do not fire with a mouse. Touch gestures do not fire with a mouse. For a packaged desktop build, see the next section.
+The same single file also runs on desktop Chromium / Firefox with a userscript manager (Tampermonkey / Violentmonkey and friends).  Touch gestures do not fire with a mouse. For a packaged desktop build, see the next section.
 
-### Extension: desktop Edge / Chrome (CRX)
+### Tutorials: extension (by environment)
+
+#### Desktop Edge / Chrome: CRX
 
 <!-- IB_CRX_INSTALL -->
 The extension is a separate MV3 package. Download `Ibili-<V>.crx` from the `dist-v<V>` release on the `dist` branch; `Ibili-<V>-Extension-Store.zip` is the store submission package, not for manual installs. `<V>` is the four-part version number shown on the release page.
@@ -127,10 +147,11 @@ The extension is a separate MV3 package. Download `Ibili-<V>.crx` from the `dist
 3. Confirm the prompt and reload Bilibili. A self-signed CRX has a different ID from a store-assigned one: it is for sideloading / self-hosting only, does not auto-update, and a new version means downloading and reloading it;
 4. Chrome may show "Disable developer mode extensions" on each start — clicking Disable switches the extension off, so choose to keep it. Edge is more tolerant of locally signed CRX files and usually keeps them enabled after a restart.
 
+#### Mobile Edge / Chrome: not supported
+
 > **Do not use CRX on mobile Edge.** Stable Edge for Android has supported extensions since v134 (March 2025), but only a small Microsoft-curated set; Ibili is not in it. Only Edge Canary / Beta expose the hidden developer options (Settings → About Microsoft Edge → tap the build number repeatedly → Developer options → "Extension install by crx") that allow sideloading. This path is experimental: the card may appear while nothing changes on the page — a "fake install". Known causes include no support for changing the browser UI, custom toolbars or shortcuts, background service workers being killed by Android's memory management, and restricted permissions or site access. This package is about 19 MB (24 images plus 11 language packs bundled in), larger than typical mobile extensions, but size is only a guess and has not been confirmed item by item. Chrome for Android does not support extensions. **On phones and tablets, install the userscript (Stay / Via); CRX is not a mobile install path.**
 
 ### Import URL
-
 
 ```
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
@@ -155,7 +176,6 @@ Metadata: `@run-at document-start` plus the `@match` / `@connect` / `GM_*` decla
 
 
 ---
-
 ## Shortcut reference
 
 **30** factory defaults, all editable in Settings → Shortcut remapping, plus a "Shortcut exclusivity" switch (window capture + `stopImmediatePropagation`, so other scripts on the page cannot fire on the same key); the 22 official player actions are folded into the same key system — remapping, conflict overview and one-tap avoidance share a single source of truth.

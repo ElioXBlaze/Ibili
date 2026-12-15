@@ -69,9 +69,27 @@ En la página de reproducción se listan los enlaces MP4 directos sin marca de a
 
 ## Instalación
 
+<!-- IB_INSTALL_CHOOSER -->
+
+Los cuatro botones de abajo son enlaces directos: abren el archivo correspondiente. Mira el formato y el entorno, y luego sigue el tutorial de ese entorno.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/install-userscript-stable.svg" alt="install-userscript-stable.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/install-userscript-preview.svg" alt="install-userscript-preview.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/tree/dist"><img src="assets/badges/install-crx.svg" alt="install-crx.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases"><img src="assets/badges/install-store-zip.svg" alt="install-store-zip.svg" height="52"></a>
+</p>
+
 Ibili tiene dos vías de instalación: el **userscript** (`.user.js`) cubre móvil, tableta y escritorio; la **extensión** (CRX, Chromium MV3) es solo para Edge / Chrome de escritorio. No dependen entre sí, elige una. Abre siempre **`www.bilibili.com`** (la versión de escritorio); `m.bilibili.com` solo ofrece parte de las funciones.
 
-### Userscript: móvil / tableta / escritorio (`.user.js`)
+| Botón / formato | Entorno | Tutorial |
+|---|---|---|
+| [`.user.js` estable](https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js) | Móvil / tableta / navegador de escritorio + gestor de userscripts (Stay / Tampermonkey / Violentmonkey) | Tutoriales del userscript: iOS / iPadOS, Android, escritorio |
+| [`.user.js` preview](https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js) | Los mismos dispositivos; para probar antes las novedades y ayudar con las pruebas | Los mismos tutoriales; bloque de canal de pruebas al final |
+| [`.crx` sideload](https://github.com/ElioXBlaze/Ibili/tree/dist) | Edge / Chrome de escritorio en Windows / macOS, con Modo de desarrollador | Tutorial de la extensión: Edge / Chrome de escritorio |
+| [`.zip` para la tienda](https://github.com/ElioXBlaze/Ibili/releases) | Solo para envío y revisión en la tienda, no para instalar a mano | Tutorial de la extensión: escritorio (notas del adjunto) |
+
+### Tutoriales: userscript (por entorno)
 
 #### iOS / iPadOS: Stay + Safari
 1. Instala **Stay** desde App Store, actívalo en «Ajustes → Safari → Extensiones» y permítelo en `www.bilibili.com`;
@@ -87,9 +105,11 @@ Ibili tiene dos vías de instalación: el **userscript** (`.user.js`) cubre móv
 > Via expone menos APIs `GM_*` que Stay. El script detecta capacidades: si falta una API, omite solo esa función, sin pantalla en blanco. La gestión de descargas o las peticiones entre sitios pueden no estar disponibles en Via; el resto funciona igual.
 
 #### Navegador de escritorio
-El archivo único también funciona en Chromium / Firefox de escritorio con un gestor de userscripts (Tampermonkey / Violentmonkey, etc.); con teclado y ratón los gestos táctiles simplemente no se disparan. Con teclado y ratón no se activan los gestos táctiles. Para la versión empaquetada, véase la siguiente sección.
+El archivo único también funciona en Chromium / Firefox de escritorio con un gestor de userscripts (Tampermonkey / Violentmonkey, etc.);  Con teclado y ratón no se activan los gestos táctiles. Para la versión empaquetada, véase la siguiente sección.
 
-### Extensión: Edge / Chrome de escritorio (CRX)
+### Tutoriales: extensión (por entorno)
+
+#### Edge / Chrome de escritorio: CRX
 
 <!-- IB_CRX_INSTALL -->
 La extensión es un paquete MV3 independiente. Descarga `Ibili-<V>.crx` de la release `dist-v<V>` en la rama `dist`; `Ibili-<V>-Extension-Store.zip` es el paquete para la tienda, no para instalar a mano. `<V>` es el número de versión de cuatro partes que aparece en la página de la release.
@@ -98,6 +118,8 @@ La extensión es un paquete MV3 independiente. Descarga `Ibili-<V>.crx` de la re
 2. La vía fiable: renombra `.crx` a `.zip`, extráelo en una carpeta fija y usa **Cargar extensión descomprimida** seleccionando la carpeta con `manifest.json`. Chrome reciente (116+) y las versiones equivalentes de Edge en Windows / macOS bloquean arrastrar un `.crx` local a la página de extensiones; arrastrar solo funciona en versiones antiguas o algunas plataformas, y Edge además requiere "Permitir extensiones de otras tiendas";
 3. Acepta el aviso y recarga Bilibili. Un CRX autofirmado tiene un ID distinto del que asigna la tienda: sirve solo para sideload / alojamiento propio, no se actualiza solo y cada versión nueva hay que descargarla y volver a cargarla;
 4. Chrome puede mostrar "Desactivar extensiones del modo desarrollador" en cada inicio; si pulsas desactivar la extensión se apaga, así que elige conservarla. Edge tolera mejor los CRX firmados localmente y suele mantenerlos activos tras reiniciar.
+
+#### Edge / Chrome móvil: no compatible
 
 > **No uses CRX en Edge móvil.** Edge estable para Android admite extensiones desde v134 (marzo de 2025), pero solo un conjunto pequeño seleccionado por Microsoft; Ibili no está en él. Solo Edge Canary / Beta exponen las opciones de desarrollador ocultas (Configuración → Acerca de Microsoft Edge → tocar varias veces el número de compilación → Opciones de desarrollador → "Extension install by crx") que permiten sideloading. Es una vía experimental: la tarjeta puede aparecer y la página no cambiar, la llamada "instalación falsa". Entre las causas conocidas están la falta de soporte para modificar la interfaz del navegador, barras personalizadas o atajos, los service workers en segundo plano que Android cierra por memoria, y los permisos o el acceso a sitios limitados. Este paquete ronda los 19 MB (24 imágenes y 11 paquetes de idioma incluidos), bastante más que una extensión móvil habitual, pero achacarlo al tamaño es solo una hipótesis no confirmada punto por punto. Chrome para Android no admite extensiones. **En móvil y tableta, instala el userscript (Stay / Via); el CRX no es una vía de instalación móvil.**
 
@@ -124,7 +146,6 @@ Metadatos: `@run-at document-start` y las declaraciones `@match` / `@connect` / 
 > Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
 
 ---
-
 ## Atajos de teclado
 
 De fábrica hay **30 atajos**, todos editables en «Ajustes → Cambiar atajos», con un interruptor de «atajo exclusivo». Las 22 acciones oficiales del reproductor también se integran en el mismo sistema de teclas.

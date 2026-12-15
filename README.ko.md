@@ -69,9 +69,27 @@
 
 ## 설치
 
+<!-- IB_INSTALL_CHOOSER -->
+
+아래 4개 버튼은 모두 직접 링크입니다. 누르면 해당 파일이 열립니다. 형식과 대상 환경을 먼저 확인한 뒤 환경별 안내를 보세요.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/install-userscript-stable.svg" alt="install-userscript-stable.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/install-userscript-preview.svg" alt="install-userscript-preview.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/tree/dist"><img src="assets/badges/install-crx.svg" alt="install-crx.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases"><img src="assets/badges/install-store-zip.svg" alt="install-store-zip.svg" height="52"></a>
+</p>
+
 Ibili 설치 경로는 두 가지입니다. **사용자 스크립트**(`.user.js`)는 휴대폰·태블릿·데스크톱을 모두 지원하고, **확장 프로그램판**(CRX, Chromium MV3)은 데스크톱 Edge / Chrome 전용입니다. 서로 의존하지 않으므로 하나만 고르면 됩니다. 항상 **`www.bilibili.com`** 을 여세요(`m.bilibili.com` 은 일부 기능만 동작합니다).
 
-### 사용자 스크립트: 휴대폰 / 태블릿 / 데스크톱 (`.user.js`)
+| 버튼 / 형식 | 적용 환경 | 안내 |
+|---|---|---|
+| [`.user.js` 안정판](https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js) | 휴대폰 / 태블릿 / 데스크톱 브라우저 + 사용자 스크립트 관리자(Stay / Tampermonkey / Violentmonkey 등) | 사용자 스크립트 안내: iOS / iPadOS, Android, 데스크톱 |
+| [`.user.js` 선행판](https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js) | 동일 기기. 새 기능을 먼저 쓰거나 테스트에 참여할 때 | 동일한 안내; 테스트 안내는 문서 끝 블록 |
+| [`.crx` 사이드로드](https://github.com/ElioXBlaze/Ibili/tree/dist) | Windows / macOS 데스크톱 Edge / Chrome(개발자 모드 필요) | 확장 프로그램 안내: 데스크톱 Edge / Chrome |
+| [`.zip` 스토어 제출용](https://github.com/ElioXBlaze/Ibili/releases) | 스토어 제출·심사용이며 수동 설치에는 사용하지 않음 | 확장 프로그램 안내: 데스크톱(첨부 파일 설명) |
+
+### 안내: 사용자 스크립트(환경별)
 
 #### iOS / iPadOS: Stay + Safari
 1. App Store에서 **Stay** 설치 후 '설정 → Safari → 확장'에서 켜고 `www.bilibili.com`에서 실행 허용;
@@ -87,9 +105,11 @@ Ibili 설치 경로는 두 가지입니다. **사용자 스크립트**(`.user.js
 > Via가 제공하는 `GM_*` API는 Stay보다 적습니다. 스크립트는 기능 감지를 해 없는 API에 해당하는 기능만 건너뛰므로 화이트 스크린이 되지 않습니다. 다운로드 관리, 교차 사이트 요청 등 일부 기능은 Via에서 동작하지 않을 수 있고 나머지는 정상입니다.
 
 #### 데스크톱 브라우저
-현재 단일 파일 스크립트는 데스크톱 Chromium / Firefox + 사용자 스크립트 관리자(Tampermonkey / Violentmonkey 등)에서도 동작합니다. 키보드·마우스 환경에서는 터치 제스처 계열이 당연히 발화하지 않습니다. 키보드·마우스에서는 터치 제스처가 동작하지 않습니다. 패키지판은 다음 절을 참고하세요.
+현재 단일 파일 스크립트는 데스크톱 Chromium / Firefox + 사용자 스크립트 관리자(Tampermonkey / Violentmonkey 등)에서도 동작합니다.  키보드·마우스에서는 터치 제스처가 동작하지 않습니다. 패키지판은 다음 절을 참고하세요.
 
-### 확장 프로그램판: 데스크톱 Edge / Chrome (CRX)
+### 안내: 확장 프로그램판(환경별)
+
+#### 데스크톱 Edge / Chrome: CRX
 
 <!-- IB_CRX_INSTALL -->
 확장 프로그램판은 별도의 MV3 패키지입니다. `dist` 브랜치의 `dist-v<V>` 릴리스에서 `Ibili-<V>.crx` 를 받으세요. `Ibili-<V>-Extension-Store.zip` 은 스토어 제출용이라 수동 설치에 쓰지 않습니다. `<V>` 는 릴리스 페이지에 표시되는 네 자리 버전 번호입니다.
@@ -98,6 +118,8 @@ Ibili 설치 경로는 두 가지입니다. **사용자 스크립트**(`.user.js
 2. 확실한 방법: `.crx` 를 `.zip` 으로 바꿔 고정 폴더에 압축을 풀고, **압축 해제된 확장 프로그램을 로드**에서 `manifest.json` 이 있는 폴더를 선택. Windows / macOS 의 최신 Chrome(116 이후)과 대응 Edge 는 로컬 `.crx` 를 확장 프로그램 페이지에 끌어다 놓는 설치를 막습니다. 드래그는 구버전이나 일부 환경에서만 통하고, Edge 는 "다른 스토어의 확장 프로그램 허용"도 켜야 합니다;
 3. 확인 창을 승인하고 B 站을 새로고침. 자체 서명 CRX 의 ID 는 스토어가 부여한 ID 와 다르며, 사이드로드 / 자체 호스팅 전용이고 자동 업데이트되지 않습니다. 새 버전은 다시 받아 다시 로드해야 합니다;
 4. Chrome 은 실행할 때마다 "개발자 모드 확장 프로그램 사용 중지"를 띄울 수 있습니다. 누르면 확장이 꺼지므로 유지를 선택하세요. 로컬 서명 CRX 에 대해 Edge 는 관대한 편이라 재시작 후에도 켜져 있는 경우가 많습니다.
+
+#### 모바일 Edge / Chrome: 미지원
 
 > **모바일 Edge 에 CRX 를 쓰지 마세요.** Android 안정판 Edge 는 v134(2025년 3월)부터 확장 프로그램을 지원하지만 Microsoft 가 고른 소수 확장만 열려 있고 Ibili 는 목록에 없습니다. CRX 사이드로드용 숨은 개발자 옵션(설정 → Microsoft Edge 정보 → 빌드 번호 여러 번 탭 → 개발자 옵션 → "Extension install by crx")은 Edge Canary / Beta 에만 있습니다. 이 경로는 실험적이라 카드가 떠도 화면이 달라지지 않는, 이른바 "가짜 설치"가 일어납니다. 알려진 원인으로는 브라우저 UI 변경·사용자 지정 도구 모음·단축키 미지원, 백그라운드 service worker 가 Android 메모리 관리로 자주 종료되는 점, 권한과 사이트 접근 제한 등이 있습니다. 이 패키지는 약 19MB(이미지 24장 + 11개 언어팩 내장)로 모바일 확장 치고 큰 편이지만, "용량 때문"은 추측일 뿐 항목별로 확인되지 않았습니다. Android 용 Chrome 은 확장 프로그램을 지원하지 않습니다. **휴대폰·태블릿에서는 사용자 스크립트(Stay / Via)를 쓰세요. CRX 는 모바일 설치 경로가 아닙니다.**
 
@@ -124,7 +146,6 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > 문제는 QQ 그룹 **1134860332** 에 스크린샷과 자체 진단 결과를 첨부해 제보해 주세요.
 
 ---
-
 ## 단축키 요약
 
 공장 기본값은 **30항목**이며 모두 '설정 → 단축키 변경'에서 수정할 수 있고 '단축키 독점' 스위치도 있습니다. 플레이어 내부 공식 액션 22개도 같은 키 체계에 편입되었습니다.

@@ -69,9 +69,27 @@ Trang phát liệt kê link MP4 thẳng không watermark của video hiện tạ
 
 ## Cài đặt
 
+<!-- IB_INSTALL_CHOOSER -->
+
+Bốn nút dưới đều là liên kết trực tiếp: bấm là mở đúng tệp. Xem định dạng và môi trường trước, rồi đọc hướng dẫn theo môi trường đó.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/install-userscript-stable.svg" alt="install-userscript-stable.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/install-userscript-preview.svg" alt="install-userscript-preview.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/tree/dist"><img src="assets/badges/install-crx.svg" alt="install-crx.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases"><img src="assets/badges/install-store-zip.svg" alt="install-store-zip.svg" height="52"></a>
+</p>
+
 Ibili có hai cách cài: **userscript** (`.user.js`) dùng được trên điện thoại, máy tính bảng và máy tính; **tiện ích mở rộng** (CRX, Chromium MV3) chỉ dành cho Edge / Chrome trên máy tính. Chọn một trong hai, chúng không phụ thuộc nhau. Luôn mở **`www.bilibili.com`** (`m.bilibili.com` chỉ dùng được một phần tính năng).
 
-### Userscript: điện thoại / máy tính bảng / máy tính (`.user.js`)
+| Nút / định dạng | Môi trường | Hướng dẫn |
+|---|---|---|
+| [`.user.js` ổn định](https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js) | Điện thoại / máy tính bảng / trình duyệt máy tính + trình quản lý userscript (Stay / Tampermonkey / Violentmonkey) | Hướng dẫn userscript: iOS / iPadOS, Android, máy tính |
+| [`.user.js` thử nghiệm](https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js) | Cùng thiết bị; để thử tính năng sớm và giúp kiểm thử | Cùng hướng dẫn; xem khối kênh thử nghiệm ở cuối |
+| [`.crx` cài ngoài](https://github.com/ElioXBlaze/Ibili/tree/dist) | Edge / Chrome trên máy tính Windows / macOS, cần bật chế độ nhà phát triển | Hướng dẫn tiện ích: Edge / Chrome trên máy tính |
+| [`.zip` nộp cửa hàng](https://github.com/ElioXBlaze/Ibili/releases) | Chỉ để nộp và duyệt trên cửa hàng, không dùng cài tay | Hướng dẫn tiện ích: máy tính (ghi chú tệp đính kèm) |
+
+### Hướng dẫn: userscript (theo môi trường)
 
 #### iOS / iPadOS: Stay + Safari
 1. Cài **Stay** từ App Store, bật trong «Cài đặt → Safari → Tiện ích mở rộng» và cho phép trên `www.bilibili.com`;
@@ -87,9 +105,11 @@ Ibili có hai cách cài: **userscript** (`.user.js`) dùng được trên đi�
 > Via cung cấp ít API `GM_*` hơn Stay. Script dò năng lực: thiếu API nào thì bỏ qua đúng năng lực đó, không màn hình trắng. Quản lý tải xuống, yêu cầu liên trang và vài năng lực khác có thể không dùng được trên Via; phần còn lại chạy bình thường.
 
 #### Trình duyệt máy tính
-File đơn này cũng chạy trên Chromium / Firefox máy tính cùng trình quản lý userscript (Tampermonkey / Violentmonkey, v.v.); với chuột và bàn phím, cử chỉ chạm đương nhiên không kích hoạt. Với bàn phím và chuột, cử chỉ cảm ứng không kích hoạt. Bản đóng gói xem mục tiếp theo.
+File đơn này cũng chạy trên Chromium / Firefox máy tính cùng trình quản lý userscript (Tampermonkey / Violentmonkey, v.v.);  Với bàn phím và chuột, cử chỉ cảm ứng không kích hoạt. Bản đóng gói xem mục tiếp theo.
 
-### Tiện ích: Edge / Chrome trên máy tính (CRX)
+### Hướng dẫn: tiện ích (theo môi trường)
+
+#### Edge / Chrome trên máy tính: CRX
 
 <!-- IB_CRX_INSTALL -->
 Tiện ích là gói MV3 riêng. Tải `Ibili-<V>.crx` từ bản phát hành `dist-v<V>` trên nhánh `dist`; `Ibili-<V>-Extension-Store.zip` là gói nộp lên cửa hàng, không dùng để cài tay. `<V>` là số phiên bản bốn phần hiển thị trên trang Release.
@@ -98,6 +118,8 @@ Tiện ích là gói MV3 riêng. Tải `Ibili-<V>.crx` từ bản phát hành `d
 2. Cách chắc chắn: đổi `.crx` thành `.zip`, giải nén vào một thư mục cố định, chọn **Tải tiện ích đã giải nén** và trỏ tới thư mục có `manifest.json`. Chrome mới (116 trở lên) và Edge tương ứng trên Windows / macOS chặn kéo thả `.crx` cục bộ vào trang tiện ích; kéo thả chỉ còn dùng được ở bản cũ hoặc một số nền tảng, và Edge cần bật thêm "Cho phép tiện ích từ cửa hàng khác";
 3. Xác nhận rồi tải lại B 站. CRX tự ký có ID khác với ID do cửa hàng cấp: chỉ dùng để sideload / tự lưu trữ, không tự cập nhật, mỗi bản mới phải tải lại và nạp lại;
 4. Chrome có thể hiện "Tắt tiện ích chế độ nhà phát triển" mỗi lần mở; bấm tắt sẽ làm tiện ích ngừng chạy, hãy chọn giữ lại. Edge dễ tính hơn với CRX ký cục bộ và thường giữ nguyên sau khi khởi động lại.
+
+#### Edge / Chrome di động: không hỗ trợ
 
 > **Đừng dùng CRX trên Edge di động.** Edge ổn định trên Android hỗ trợ tiện ích từ v134 (tháng 3/2025) nhưng chỉ với một tập nhỏ do Microsoft chọn, không có Ibili. Chỉ Edge Canary / Beta có tùy chọn nhà phát triển ẩn (Cài đặt → Giới thiệu về Microsoft Edge → chạm nhiều lần vào số bản dựng → Tùy chọn nhà phát triển → "Extension install by crx") để sideload CRX. Đây là đường thử nghiệm: thẻ có thể hiện ra mà trang vẫn không đổi, tức "cài giả". Nguyên nhân đã biết gồm không hỗ trợ sửa giao diện trình duyệt, thanh công cụ tùy chỉnh hay phím tắt, service worker nền bị Android dọn vì bộ nhớ, và quyền hoặc quyền truy cập trang bị giới hạn. Gói này khoảng 19 MB (24 ảnh và 11 gói ngôn ngữ nhúng sẵn), lớn hơn tiện ích di động thường gặp, nhưng "do quá lớn" mới chỉ là phỏng đoán, chưa kiểm chứng từng hạng mục. Chrome trên Android không hỗ trợ tiện ích. **Điện thoại và máy tính bảng hãy cài userscript (Stay / Via); CRX không phải cách cài trên di động.**
 
@@ -124,7 +146,6 @@ Siêu dữ liệu: `@run-at document-start` cùng các khai báo `@match` / `@co
 > Báo lỗi trong nhóm QQ **1134860332** kèm ảnh chụp và kết quả tự kiểm tra.
 
 ---
-
 ## Bảng phím tắt
 
 Mặc định từ nhà máy có **30 phím tắt**, sửa được hết trong «Cài đặt → Đổi phím tắt», kèm công tắc «phím tắt độc quyền». 22 hành động gốc trong trình phát cũng gộp chung một hệ phím.

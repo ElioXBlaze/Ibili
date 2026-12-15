@@ -91,9 +91,27 @@ Ibili 的设置**全部并入站点原生设置窗口**，三级信息架构：�
 
 ## 安装
 
+<!-- IB_INSTALL_CHOOSER -->
+
+下面 4 个按钮都是直接链接：点开就到对应文件。先看格式和适用环境，再按环境看下面的教程。
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/install-userscript-stable.svg" alt="install-userscript-stable.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/install-userscript-preview.svg" alt="install-userscript-preview.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/tree/dist"><img src="assets/badges/install-crx.svg" alt="install-crx.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases"><img src="assets/badges/install-store-zip.svg" alt="install-store-zip.svg" height="52"></a>
+</p>
+
 Ibili 有两条安装路线：**脚本版**（`.user.js`）覆盖手机、平板、桌面；**扩展版**（CRX，Chromium MV3）只给桌面 Edge / Chrome。两条路线互不依赖，选一条即可。请始终访问 **`www.bilibili.com`**（主站桌面版），`m.bilibili.com` 只能用到部分功能。
 
-### 脚本版：手机 / 平板 / 桌面（`.user.js`）
+| 按钮 / 格式 | 适用环境 | 看哪节教程 |
+|---|---|---|
+| [`.user.js` 稳定版](https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js) | 手机 / 平板 / 桌面浏览器 + 脚本管理器（Stay / Tampermonkey / Violentmonkey 等） | 脚本版教程：iOS / iPadOS、Android、桌面 |
+| [`.user.js` 先行版](https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js) | 同上；想提前试新功能、帮忙测试 | 脚本版教程同上；测试说明见文末测试通道块 |
+| [`.crx` 侧载包](https://github.com/ElioXBlaze/Ibili/tree/dist) | 桌面 Windows / macOS 的 Edge / Chrome，需开启开发人员模式 | 扩展版教程：桌面 Edge / Chrome |
+| [`.zip` 商店提交包](https://github.com/ElioXBlaze/Ibili/releases) | 扩展商店提交与审核用，不用于手动安装 | 扩展版教程：桌面（附件说明） |
+
+### 教程：脚本版（按环境）
 
 #### iOS / iPadOS：Stay + Safari
 
@@ -122,9 +140,11 @@ Ibili 有两条安装路线：**脚本版**（`.user.js`）覆盖手机、平板
 
 #### 桌面浏览器
 
-当前单文件脚本在桌面 Chromium / Firefox 配合用户脚本管理器（Tampermonkey / Violentmonkey 等）也能运行，键鼠下触控手势类功能自然不触发。键鼠下触控手势类功能不会触发。桌面要用扩展版，看下一节。
+当前单文件脚本在桌面 Chromium / Firefox 配合用户脚本管理器（Tampermonkey / Violentmonkey 等）也能运行，键鼠下触控手势类功能不会触发。桌面要用扩展版，看下一节。
 
-### 扩展版：桌面 Edge / Chrome（CRX）
+### 教程：扩展版（按环境）
+
+#### 桌面 Edge / Chrome：CRX
 
 <!-- IB_CRX_INSTALL -->
 扩展版是独立的 MV3 包，从 `dist` 分支的 `dist-v<V>` Release 取 `Ibili-<V>.crx`；`Ibili-<V>-Extension-Store.zip` 是商店提交包，不用于手动安装。`<V>` 为四段版本号，以 Release 页为准。
@@ -134,10 +154,11 @@ Ibili 有两条安装路线：**脚本版**（`.user.js`）覆盖手机、平板
 3. 确认后扩展卡片出现，刷新 B 站。自签名 CRX 的 ID 与商店分配的 ID 不同，仅用于侧载 / 自托管，不会自动更新；升级要重新下载并重新加载；
 4. Chrome 每次启动可能弹「停用开发者模式扩展」，点「停用」会关掉扩展，选「保留」。Edge 对本地签名的 CRX 更宽容，重启后通常保持启用。
 
+#### 移动端 Edge / Chrome：不支持
+
 > **移动端 Edge 不要用 CRX。** 安卓稳定版 Edge 自 v134（2025 年 3 月）起支持扩展，但只开放微软精选的少量扩展，本扩展不在其中；只有 Edge Canary / Beta 有隐藏开发者选项（设置 → 关于 Microsoft Edge → 连点版本号 → 开发者选项 →「Extension install by crx」）能侧载 CRX。这条是实验路径：卡片可能出现、界面却没有变化，也就是「假安装」。已知原因包括移动端不支持修改浏览器 UI、自定义工具栏与快捷键，后台 service worker 易被系统回收，扩展权限与站点访问受限；本包约 19 MB（24 张素材 + 11 语包随包内嵌），比移动扩展常见体量大，但「包太大」只是推测，未逐项确认。Chrome 手机版不支持扩展。**手机、平板请装脚本版（Stay / Via），不要把 CRX 当移动安装方案。**
 
 ### 导入地址
-
 
 ```
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
@@ -161,7 +182,6 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > 发现问题请加 QQ 群 **1134860332** 反馈，附上截图与自检输出；正式版同时发布到 main 与 preview 两条订阅地址。
 
 ---
-
 ## 键位速查
 
 出厂默认 **30 项**，全部可在「设置 → 快捷键改键」里改，并有「快捷键独占」开关（window 捕获层 + `stopImmediatePropagation`，避免和页面里其它脚本抢同一个键）；播放器内的 22 项官方动作也收编进同一套键位系统，改键 / 冲突总览 / 一键避让共用一个真值源。

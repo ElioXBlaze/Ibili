@@ -69,9 +69,27 @@
 
 ## インストール
 
+<!-- IB_INSTALL_CHOOSER -->
+
+下の 4 つのボタンは直接リンクです。押すと該当ファイルが開きます。まず形式と対象環境を確認し、環境ごとの手順へ進んでください。
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/install-userscript-stable.svg" alt="install-userscript-stable.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/install-userscript-preview.svg" alt="install-userscript-preview.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/tree/dist"><img src="assets/badges/install-crx.svg" alt="install-crx.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases"><img src="assets/badges/install-store-zip.svg" alt="install-store-zip.svg" height="52"></a>
+</p>
+
 Ibili の導入手順は 2 系統です。**ユーザースクリプト**（`.user.js`）はスマートフォン・タブレット・デスクトップ対応、**拡張機能版**（CRX、Chromium MV3）はデスクトップの Edge / Chrome 専用です。互いに依存しないので、どちらか一方を選んでください。常に **`www.bilibili.com`** を開いてください（`m.bilibili.com` は一部機能のみ）。
 
-### ユーザースクリプト：スマートフォン / タブレット / デスクトップ（`.user.js`）
+| ボタン / 形式 | 対象環境 | 手順 |
+|---|---|---|
+| [`.user.js` 安定版](https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js) | スマートフォン / タブレット / デスクトップブラウザ + ユーザースクリプトマネージャ（Stay / Tampermonkey / Violentmonkey 等） | ユーザースクリプトの手順：iOS / iPadOS、Android、デスクトップ |
+| [`.user.js` 先行版](https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js) | 同上。新機能を先に試す・テストに協力する場合 | 同上の手順；テスト案内は末尾のブロック |
+| [`.crx` サイドロード](https://github.com/ElioXBlaze/Ibili/tree/dist) | Windows / macOS のデスクトップ Edge / Chrome（開発者モードが必要） | 拡張機能の手順：デスクトップ Edge / Chrome |
+| [`.zip` ストア提出用](https://github.com/ElioXBlaze/Ibili/releases) | ストア提出・審査用。手動インストールには使いません | 拡張機能の手順：デスクトップ（添付ファイルの説明） |
+
+### 手順：ユーザースクリプト（環境別）
 
 #### iOS / iPadOS：Stay + Safari
 1. App Store で **Stay** を導入し、「設定 → Safari → 拡張」で有効化、`www.bilibili.com` での実行を許可；
@@ -87,9 +105,11 @@ Ibili の導入手順は 2 系統です。**ユーザースクリプト**（`.us
 > Via が提供する `GM_*` API は Stay より少なめです。スクリプトは能力検出を行い、無い API に対応する機能だけスキップします（白画面にはなりません）。ダウンロード管理やクロスサイトリクエストなど一部機能は Via では使えない場合がありますが、他は通常どおり動きます。
 
 #### デスクトップブラウザ
-現行の単一ファイルスクリプトは、デスクトップ Chromium / Firefox とユーザースクリプトマネージャ（Tampermonkey / Violentmonkey 等）でも動作します。キーボード・マウス環境ではタッチジェスチャ系は当然発火しません。キーボード・マウス環境ではタッチジェスチャ系は発火しません。パッケージ版は次の節へ。
+現行の単一ファイルスクリプトは、デスクトップ Chromium / Firefox とユーザースクリプトマネージャ（Tampermonkey / Violentmonkey 等）でも動作します。キーボード・マウス環境ではタッチジェスチャ系は発火しません。パッケージ版は次の節へ。
 
-### 拡張機能版：デスクトップ Edge / Chrome（CRX）
+### 手順：拡張機能版（環境別）
+
+#### デスクトップ Edge / Chrome：CRX
 
 <!-- IB_CRX_INSTALL -->
 拡張機能版は別の MV3 パッケージです。`dist` ブランチの `dist-v<V>` リリースから `Ibili-<V>.crx` を取得します。`Ibili-<V>-Extension-Store.zip` はストア提出用で、手動インストールには使いません。`<V>` はリリースページに表示される 4 桁のバージョン番号です。
@@ -98,6 +118,8 @@ Ibili の導入手順は 2 系統です。**ユーザースクリプト**（`.us
 2. 確実な方法：`.crx` を `.zip` に改名して固定フォルダに展開し、「パッケージ化されていない拡張機能を読み込む」で `manifest.json` のある階層を選ぶ。Windows / macOS の新しい Chrome（116 以降）と対応する Edge は、ローカルの `.crx` を拡張機能ページにドラッグする安裝を禁止しています。ドラッグが効くのは旧版や一部環境のみで、Edge では「他のストアの拡張機能を許可」も必要；
 3. 確認ダイアログを承諾し、B 站を再読み込み。自己署名 CRX の ID はストア割り当ての ID と異なり、サイドロード / 自ホスティング専用で自動更新されません。更新時は再ダウンロードして読み込み直す；
 4. Chrome は起動のたびに「開発者モードの拡張機能を無効にする」と表示することがあります。「無効にする」を押すと拡張が止まるので、保持を選んでください。ローカル署名 CRX に対する Edge は比較的寛容で、再起動後も有効なままであることが多いです。
+
+#### モバイル Edge / Chrome：非対応
 
 > **モバイル版 Edge に CRX は使わないでください。** Android の安定版 Edge は v134（2025 年 3 月）から拡張機能に対応しましたが、Microsoft が選んだ少数の拡張のみで、Ibili は含まれません。CRX をサイドロードできる隠し開発者オプション（設定 → Microsoft Edge について → ビルド番号を連打 → 開発者オプション →「Extension install by crx」）があるのは Edge Canary / Beta だけです。これは実験的な経路で、カードは出ても画面が変わらない、いわゆる「見せかけのインストール」が起こります。既知の要因として、ブラウザ UI の変更・カスタムツールバー・ショートカットが非対応、バックグラウンドの service worker が Android のメモリ管理で落ちやすい、権限とサイトアクセスが制限される、などがあります。本パッケージは約 19 MB（24 枚の素材と 11 言語パックを内包）でモバイル向け拡張としては大きめですが、「サイズが原因」は推測の域を出ず、項目ごとの確認は取れていません。Android 版 Chrome は拡張機能非対応です。**スマートフォン・タブレットではユーザースクリプト（Stay / Via）を使ってください。CRX はモバイル用の導入手順ではありません。**
 
@@ -124,7 +146,6 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 > 不具合は QQ グループ **1134860332** へ、スクリーンショットと自己診断結果を添えて報告してください。
 
 ---
-
 ## キー早見表
 
 工場出荷時は **30 項目**、すべて「設定 → ショートカット変更」で編集でき、「ショートカット排他」スイッチもあります。プレイヤー内の 22 項目の公式アクションも同じキー体系に統合されています。

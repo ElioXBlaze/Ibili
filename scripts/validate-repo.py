@@ -54,9 +54,31 @@ AI_TONE = {
  "README.zh-HK.md": ["規劃中", "最上頭"],
  "README.zh-TW.md": ["正在規劃中", "最上頭"],
 }
-INSTALL_MARKS = ["<!-- IB_CRX_INSTALL -->", "<!-- IB_TEST_CHANNEL -->",
+# 格式选择按钮块（总纲 §5.5）：4 张仓库内 SVG + 4 条直接链接
+BADGE_FILES = ["install-userscript-stable.svg", "install-userscript-preview.svg",
+               "install-crx.svg", "install-store-zip.svg"]
+CHOOSER_LINKS = [STABLE, PREVIEW,
+                 "https://github.com/%s/tree/dist" % REPO,
+                 "https://github.com/%s/releases" % REPO]
+INSTALL_MARKS = ["<!-- IB_INSTALL_CHOOSER -->", "<!-- IB_CRX_INSTALL -->",
+                 "<!-- IB_TEST_CHANNEL -->", "assets/badges/",
                  "edge://extensions", "chrome://extensions", "dist-v",
-                 "Canary", ".crx", "<V>", "www.bilibili.com"]
+                 "Canary", ".crx", "<V>", "www.bilibili.com",
+                 "Extension install by crx", "v134"] + BADGE_FILES + CHOOSER_LINKS
+# 上一轮桌面教程小节里遗留的重复句，禁止再出现（总纲 §5.5 去 AI 感）
+DUP_PHRASES = {
+ "README.md": "键鼠下触控手势类功能自然不触发。",
+ "README.en.md": "Touch-gesture features simply do not fire with a mouse.",
+ "README.ja.md": "キーボード・マウス環境ではタッチジェスチャ系は当然発火しません。",
+ "README.ko.md": "키보드·마우스 환경에서는 터치 제스처 계열이 당연히 발화하지 않습니다.",
+ "README.es.md": "con teclado y ratón los gestos táctiles simplemente no se disparan.",
+ "README.th.md": "เมื่อใช้คีย์บอร์ด–เมาส์ ท่าทางสัมผัสย่อมไม่ทำงาน",
+ "README.vi.md": "với chuột và bàn phím, cử chỉ chạm đương nhiên không kích hoạt.",
+ "README.id.md": "dengan keyboard dan mouse, gestur sentuh tentu tidak terpicu.",
+ "README.ru.md": "при клавиатуре и мыши сенсорные жесты, естественно, не срабатывают.",
+ "README.zh-HK.md": "鍵鼠下觸控手勢類功能自然唔觸發。",
+ "README.zh-TW.md": "鍵鼠下觸控手勢類功能自然不觸發。",
+}
 
 # 已退役架构口径：说明性文档不得再描述
 RETIRED_ARCH = ["cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@main",
@@ -67,7 +89,8 @@ SPEC_MARKS = ["# Ibili 发布与仓库规范", "## 1 单一真值源", "## 2 版
               "## 3 命名规则", "## 4 Releases 规则", "## 5 描述规则",
               "[先行版·测试]", "make_latest", "恰好 2 条", "不与版本号挂钩",
               "四分支", "分发产物", "6.1 四条通道与发布顺序", "11 语 README 门面同构",
-              "5.5 自述文件", "IB_CRX_INSTALL", "docs(readme):"]
+              "5.5 自述文件", "IB_CRX_INSTALL", "IB_INSTALL_CHOOSER",
+              "assets/badges/", "docs(readme):"]
 TEST_MARK = "<!-- IB_TEST_CHANNEL -->"
 OLD_TERMS = ["学习模式", "學習模式", "与学习无关", "與學習無關",
              "Study mode", "学習モード", "학습 모드", "学習と無関係"]
@@ -279,8 +302,20 @@ def check_readme_install(root: str) -> None:
                 fail("%s 安装章缺少要素: %s" % (f, m))
         h3 = [l for l in lines[st:en] if l.startswith("### ")]
         h4 = [l for l in lines[st:en] if l.startswith("#### ")]
-        if len(h3) != 3 or len(h4) != 3:
-            fail("%s 安装章层级应为 3 个 ### + 3 个 ####（实际 %d / %d）" % (f, len(h3), len(h4)))
+        if len(h3) != 3 or len(h4) != 5:
+            fail("%s 安装章层级应为 3 个 ### + 5 个 ####（实际 %d / %d）" % (f, len(h3), len(h4)))
+        btns = [l for l in lines[st:en] if l.strip().startswith("<a href=")]
+        rows = [l for l in lines[st:en] if l.startswith("| [")]
+        if len(btns) != 4:
+            fail("%s 格式选择按钮应为 4 个 <a href>（实际 %d）" % (f, len(btns)))
+        if len(rows) != 4:
+            fail("%s 格式对照表应为 4 行（实际 %d）" % (f, len(rows)))
+        for u in CHOOSER_LINKS:
+            if u not in sec:
+                fail("%s 安装章缺少直接链接: %s" % (f, u))
+        for l in btns:
+            if "assets/badges/" not in l:
+                fail("%s 按钮徽章未引用仓库内 assets/badges/: %s" % (f, l[:90]))
         # 移动端边界必须同时写清：稳定版精选名单、隐藏开发者选项、假安装、手机改用脚本版
         for key in ["v134", "Canary", "Extension install by crx"]:
             if key not in sec:
@@ -288,11 +323,30 @@ def check_readme_install(root: str) -> None:
         for w in AI_TONE.get(f, []):
             if w in sec:
                 fail("%s 安装章含 AI 腔 / 未来承诺禁词: %s" % (f, w))
+        if DUP_PHRASES.get(f, "") in sec:
+            fail("%s 安装章仍含上一轮重复句: %s" % (f, DUP_PHRASES[f]))
         # 全文语气（门面标语允许品牌语气，故只查安装章之外的正文章节）
         body = "\n".join(lines[15:st])
         for w in AI_TONE.get(f, []):
             if w in body:
                 fail("%s 正文含 AI 腔禁词: %s" % (f, w))
+
+
+def check_badge_assets(root: str) -> None:
+    """总纲 §5.5：4 张按钮 SVG 必须在仓库内、可解析、不引外部资源。"""
+    import xml.etree.ElementTree as ET
+    for fn in BADGE_FILES:
+        p = os.path.join(root, "assets", "badges", fn)
+        if not os.path.exists(p):
+            fail("缺少格式选择按钮 SVG: assets/badges/%s" % fn)
+            continue
+        txt = read(p)
+        try:
+            ET.fromstring(txt)
+        except ET.ParseError as e:
+            fail("按钮 SVG 无法解析 %s: %s" % (fn, e))
+        if "<svg" not in txt or "http" in txt.replace("http://www.w3.org/2000/svg", ""):
+            fail("按钮 SVG 内容异常或引外部资源: %s" % fn)
 
 
 def check_policy_consistency(root: str) -> None:
@@ -445,6 +499,7 @@ def main() -> int:
     check_release_spec(root)
     check_readme_facade(root)
     check_readme_install(root)
+    check_badge_assets(root)
     check_policy_consistency(root)
     if a.check_preview:
         check_preview_branch(a.repo)

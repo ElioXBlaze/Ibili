@@ -69,9 +69,27 @@ Halaman pemutaran menampilkan tautan MP4 langsung tanpa watermark dari video saa
 
 ## Pemasangan
 
+<!-- IB_INSTALL_CHOOSER -->
+
+Empat tombol di bawah adalah tautan langsung: membuka berkas yang bersangkutan. Cek format dan lingkungannya dulu, lalu baca panduan menurut lingkungan.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/install-userscript-stable.svg" alt="install-userscript-stable.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/install-userscript-preview.svg" alt="install-userscript-preview.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/tree/dist"><img src="assets/badges/install-crx.svg" alt="install-crx.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases"><img src="assets/badges/install-store-zip.svg" alt="install-store-zip.svg" height="52"></a>
+</p>
+
 Ibili punya dua jalur pemasangan: **userscript** (`.user.js`) untuk ponsel, tablet, dan desktop; **ekstensi** (CRX, Chromium MV3) hanya untuk Edge / Chrome desktop. Keduanya tidak saling bergantung, pilih satu. Selalu buka **`www.bilibili.com`** (`m.bilibili.com` hanya sebagian fitur).
 
-### Userscript: ponsel / tablet / desktop (`.user.js`)
+| Tombol / format | Lingkungan | Panduan |
+|---|---|---|
+| [`.user.js` stabil](https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js) | Ponsel / tablet / browser desktop + pengelola userscript (Stay / Tampermonkey / Violentmonkey) | Panduan userscript: iOS / iPadOS, Android, desktop |
+| [`.user.js` pratinjau](https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js) | Perangkat sama; untuk mencoba fitur lebih dulu dan ikut uji coba | Panduan yang sama; lihat blok kanal uji di akhir |
+| [`.crx` sideload](https://github.com/ElioXBlaze/Ibili/tree/dist) | Edge / Chrome desktop di Windows / macOS, perlu Mode pengembang | Panduan ekstensi: Edge / Chrome desktop |
+| [`.zip` untuk toko](https://github.com/ElioXBlaze/Ibili/releases) | Hanya untuk kirim dan tinjau di toko, bukan pasang manual | Panduan ekstensi: desktop (catatan berkas) |
+
+### Panduan: userscript (menurut lingkungan)
 
 #### iOS / iPadOS: Stay + Safari
 1. Pasang **Stay** dari App Store, aktifkan di «Pengaturan → Safari → Ekstensi» dan izinkan di `www.bilibili.com`;
@@ -87,9 +105,11 @@ Ibili punya dua jalur pemasangan: **userscript** (`.user.js`) untuk ponsel, tabl
 > Via menyediakan lebih sedikit API `GM_*` dibanding Stay. Skrip mendeteksi kemampuan: bila suatu API tidak ada, hanya kemampuan itu yang dilewati — tidak layar putih. Pengelola unduhan, permintaan lintas situs, dan beberapa kemampuan lain mungkin tidak tersedia di Via; sisanya berjalan normal.
 
 #### Browser desktop
-Berkas tunggal ini juga jalan di Chromium / Firefox desktop bersama pengelola userscript (Tampermonkey / Violentmonkey, dll.); dengan keyboard dan mouse, gestur sentuh tentu tidak terpicu. Dengan keyboard dan mouse, gestur sentuh tidak aktif. Untuk versi terpaket, lihat bagian berikutnya.
+Berkas tunggal ini juga jalan di Chromium / Firefox desktop bersama pengelola userscript (Tampermonkey / Violentmonkey, dll.);  Dengan keyboard dan mouse, gestur sentuh tidak aktif. Untuk versi terpaket, lihat bagian berikutnya.
 
-### Ekstensi: Edge / Chrome desktop (CRX)
+### Panduan: ekstensi (menurut lingkungan)
+
+#### Edge / Chrome desktop: CRX
 
 <!-- IB_CRX_INSTALL -->
 Ekstensi adalah paket MV3 terpisah. Unduh `Ibili-<V>.crx` dari rilis `dist-v<V>` di cabang `dist`; `Ibili-<V>-Extension-Store.zip` adalah paket untuk toko, bukan untuk pasang manual. `<V>` adalah nomor versi empat bagian di halaman Release.
@@ -98,6 +118,8 @@ Ekstensi adalah paket MV3 terpisah. Unduh `Ibili-<V>.crx` dari rilis `dist-v<V>`
 2. Cara paling andal: ubah `.crx` menjadi `.zip`, ekstrak ke folder tetap, pilih **Muat ekstensi yang dibongkar** dan arahkan ke folder berisi `manifest.json`. Chrome baru (116+) dan Edge yang sepadan di Windows / macOS memblokir menyeret `.crx` lokal ke halaman ekstensi; seret hanya berfungsi di versi lama atau sebagian platform, dan Edge juga perlu "Izinkan ekstensi dari toko lain";
 3. Konfirmasi lalu muat ulang B 站. CRX bertanda tangan sendiri punya ID berbeda dari ID yang diberi toko: khusus sideload / hosting sendiri, tidak diperbarui otomatis, dan tiap versi baru harus diunduh serta dimuat ulang;
 4. Chrome bisa menampilkan "Nonaktifkan ekstensi mode pengembang" setiap kali dibuka; menekan nonaktifkan akan mematikan ekstensi, jadi pilih tetap simpan. Edge lebih toleran terhadap CRX bertanda tangan lokal dan biasanya tetap aktif setelah restart.
+
+#### Edge / Chrome seluler: tidak didukung
 
 > **Jangan pakai CRX di Edge seluler.** Edge stabil Android mendukung ekstensi sejak v134 (Maret 2025), tetapi hanya sekumpulan kecil pilihan Microsoft; Ibili tidak termasuk. Hanya Edge Canary / Beta yang punya opsi pengembang tersembunyi (Setelan → Tentang Microsoft Edge → ketuk nomor build berulang kali → Opsi pengembang → "Extension install by crx") untuk sideload CRX. Jalur ini masih eksperimen: kartu bisa muncul sementara halaman tak berubah, sering disebut "pemasangan palsu". Penyebab yang diketahui antara lain tidak didukungnya perubahan UI browser, bilah alat khusus, atau pintasan; service worker latar yang sering dimatikan Android karena manajemen memori; serta izin dan akses situs yang dibatasi. Paket ini sekitar 19 MB (24 gambar dan 11 paket bahasa tertanam), lebih besar dari ekstensi seluler pada umumnya, tetapi "karena terlalu besar" baru dugaan dan belum diverifikasi per butir. Chrome untuk Android tidak mendukung ekstensi. **Di ponsel dan tablet, pasang userscript (Stay / Via); CRX bukan jalur pemasangan seluler.**
 
@@ -124,7 +146,6 @@ Metadata: `@run-at document-start` serta deklarasi `@match` / `@connect` / `GM_*
 > Laporkan masalah ke grup QQ **1134860332** dengan tangkapan layar dan hasil self-check.
 
 ---
-
 ## Ringkasan pintasan
 
 Bawaan pabrik ada **30 pintasan**, semuanya bisa diubah di «Pengaturan → Ubah pintasan», plus sakelar «pintasan eksklusif». 22 aksi resmi di dalam pemutar juga masuk ke sistem tombol yang sama.
