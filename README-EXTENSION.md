@@ -14,7 +14,7 @@ src/30-i18n/20-manifest.js        资源清单读取
 src/30-i18n/30-config.js          配置升级
 src/30-i18n/40-rates.js           35 档倍速唯一权威源
 src/30-i18n/50-media.js           IB_MEDIA 真值表 + 顶栏遮罩 + 旧名解析
-src/40-core/ibili.core.js         主逻辑（4.3.3.0 L1269 起，逐字节等价）
+src/40-core/ibili.core.js         主逻辑（4.3.4.0 L1269 起，逐字节等价）
 src/bridge.js                     ISOLATED 消息桥 + Worker 启动
 workers/i18n-worker.js            语包预解析与索引（计算线程）
 assets/locales/*.json             11 语包原件（Worker 读取）

@@ -1,4 +1,4 @@
-/* Ibili 4.3.3.0 · 运行时可观测基线（4.3.3.0 L439-583） */
+/* Ibili 4.3.4.0 · 运行时可观测基线（4.3.4.0 L439-583） */
 /* 4.3.1.0 · 奥密克戎 P0-02/03：全局错误计数 + CSS 侧选择器哨兵。
    只读、不写 DOM、不常驻定时器；结果供 __IB_ENGINEER__ / 控制台消费。
    幂等：__IB_OMICRON_OBS__ 置位后直接返回。刻意不包裹任何业务 try/catch。 */
@@ -135,7 +135,7 @@
     bump: function (k) { try { live[k] = (live[k] || 0) + 1; } catch (e) { /* 诊断计数失败不影响业务 */ } },
     snapshot: function () {
       return {
-        schema: 1, version: '4.3.3.0', baseline: B,
+        schema: 1, version: '4.3.4.0', baseline: B,
         live: { attachBound: live.attachBound, attachSkipped: live.attachSkipped },
         guardedPolls: 14, unguardedPolls: 0,
         hidden: (typeof document !== 'undefined' && !!document.hidden),

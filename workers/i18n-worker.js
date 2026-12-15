@@ -1,4 +1,4 @@
-/* Ibili 4.3.3.0 · 语包预解析与索引（ISOLATED world 的 Worker 线程）
+/* Ibili 4.3.4.0 · 语包预解析与索引（ISOLATED world 的 Worker 线程）
  * 只做 JSON.parse + 索引统计；不发起任何网络请求、不加载远程代码。
  */
 'use strict';

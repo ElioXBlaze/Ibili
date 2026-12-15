@@ -1,8 +1,8 @@
 {
- "version": "4.3.3.0",
+ "version": "4.3.4.0",
  "sourceBytes": 6237424,
  "sourceSha256": "ef4c8e10d61b19d7246c03ba8f9eee4f1af2922cb32925d5b3f4434b660fb972",
- "sourceRef": "main / v4.3.3.0 tag（逐字节一致）",
+ "sourceRef": "main / v4.3.4.0 tag（逐字节一致）",
  "assetCount": 24,
  "assetBytes": 15889893,
  "localeCount": 11,
@@ -22,11 +22,11 @@
  ],
  "worker": "workers/i18n-worker.js（ISOLATED world 起，预解析 11 语包；失败静默降级）",
  "patches": [
-  "core = 4.3.3.0 脚本 L1269 起，逐字节等价；前置层按 IIFE 边界拆为 8 个模块",
+  "core = 4.3.4.0 脚本 L1269 起，逐字节等价；前置层按 IIFE 边界拆为 8 个模块",
   "移植 __IB_REG__ 注册表引导层，loadPack/rawGet 的 fetch 回源禁用，语包走 __IB_PACKS__",
   "资源层 __IB_ASSETS__ 九个方法保留为包内语义：无 ETag 校验、无 IndexedDB 预取、无网络",
   "00-gm-shim.js 增加包内 GM_xmlhttpRequest 分支：/assets/ 请求命中随包文本或返回 304",
-  "IB_MEDIA 24 键改 4.3.3.0 新体系路径，值改为随包 data URI（24/24 与 main/assets 逐字节一致）",
+  "IB_MEDIA 24 键改 4.3.4.0 新体系路径，值改为随包 data URI（24/24 与 main/assets 逐字节一致）",
   "01-config.js 把 24 个 --ib-asset-* CSS 变量钉在 data URI，切断 core 样式远程 fallback",
   "11 语包 + manifest/version 随包文本（10-packs.js）与 JSON 原件（assets/locales/）双份；image_url_hint 示例 URL 中性化 cdn.jsdelivr.net → example.invalid（仅显示文案）",
   "11 语 _locales 改扩展版口径短描述（35 档、素材随包、零网络请求），逐语 <=132",
@@ -75,5 +75,7 @@
   ],
   "_policy": "发行 / tag / 标题 / 描述 / 分支树 / 分发产物规则以 docs/release-spec.md 为唯一落点；原 release-naming-addendum.md 已并入并删除"
  },
- "_note": "本文件是 4.3.3.0 构建快照：patches / runtimeGuards / modules 为当次产物记录；namingPolicy 与 ruleFiles 为现行规则指向，按最新为准。"
+ "_note": "本文件是 4.3.4.0 构建快照：patches / runtimeGuards / modules 为当次产物记录；namingPolicy 与 ruleFiles 为现行规则指向，按最新为准。",
+ "scriptSourceVersion": "4.3.3.0（本包为商店验证事故重建，脚本源仍为 v4.3.3.0，功能代码未变）",
+ "incidentRebuild": "原 extension-v4.3.3.0 / dist-v4.3.3.0 因包内双 manifest.json 被商店拒绝；同名 tag 被 immutable release 永久占用，按规则递增版本号重建"
 }

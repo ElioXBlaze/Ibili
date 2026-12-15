@@ -1,4 +1,4 @@
-/* Ibili 4.3.3.0 · 资源清单读取（4.3.3.0 L859-878） */
+/* Ibili 4.3.4.0 · 资源清单读取（4.3.4.0 L859-878） */
 (function (W) {
   'use strict';
   var U = 'https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/assets/manifest.json',

@@ -143,8 +143,8 @@ CI 路线不用：workflows 只在默认分支 `main` 生效，扩展版发布�
 
 ## 8. 当前状态
 
-- 分支 `extension`；已发布 [`extension-v4.3.3.0`](https://github.com/ElioXBlaze/Ibili/releases/tag/extension-v4.3.3.0)（指向 `d44a5e2`，`make_latest: false`）
-- 已同步到 **4.3.3.0** 正式版；60 个分支文件 / 57 个进包文件，24 张素材 + 11 语包全随包内嵌
+- 分支 `extension`；已发布 [`extension-v4.3.4.0`](https://github.com/ElioXBlaze/Ibili/releases/tag/extension-v4.3.4.0)（指向 `d44a5e2`，`make_latest: false`）
+- 已同步到 **4.3.4.0** 正式版；60 个分支文件 / 57 个进包文件，24 张素材 + 11 语包全随包内嵌
 - 模块化 11 个 MAIN 模块 + ISOLATED bridge + Worker 计算线程；core 与权威脚本逐字节等价
 - 已清理旧口径权利文本 `assets-iris-版权.txt`，权利条款统一由 `版权声明.md` / `docs/attribution.md` / `艾尔丽丝.md` 承担
 - `edge-v4.1.7` 是 main 上 immutable 历史归档，不能移动或删除

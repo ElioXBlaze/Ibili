@@ -1,4 +1,4 @@
-/* Ibili 4.3.3.0 · __IB_REG__ 注册表与 i18n 引导器（4.3.3.0 L601-854） */
+/* Ibili 4.3.4.0 · __IB_REG__ 注册表与 i18n 引导器（4.3.4.0 L601-854） */
 (function (W) {
   'use strict';
   var LANGS = ['zh-CN','zh-HK','zh-TW','en','ja','ko','es','th','vi','id','ru'];

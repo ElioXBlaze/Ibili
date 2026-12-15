@@ -1,4 +1,4 @@
-/* Ibili 4.3.3.0 · 资源层（4.3.3.0 L86-436，包内语义补丁） */
+/* Ibili 4.3.4.0 · 资源层（4.3.4.0 L86-436，包内语义补丁） */
 (function (W) {
   'use strict';
   if (W.__IB_ASSETS__) return;
