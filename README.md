@@ -70,7 +70,7 @@ src/40-core/ibili.core.js           主逻辑（与权威脚本逐字节等价�
 src/bridge.js                       ISOLATED 消息桥 + Worker 启动
 workers/i18n-worker.js              语包预解析与索引（计算线程）
 assets/locales/*.json               11 语包原件（Worker 读取）
-assets/manifest.json · version.json 资源清单
+assets/resources.json · version.json 资源清单
 service-worker.js                   菜单 / 下载 / 导出导入
 options.html · js · css             工程与数据入口
 icons/16|32|48|128.png
@@ -79,6 +79,11 @@ LICENSE · 版权声明.md · 艾尔丽丝.md
 docs/release-spec.md · naming.md · versioning.md · attribution.md（规范镜像）
 build-info.json · PRIVACY.md · README-EXTENSION.md · EXTENSION_SUBMISSION.md
 ```
+
+> **打包护栏**：包内只能有一个名为 `manifest.json` 的文件且必须在根目录（商店验证器按文件名扫描，
+> 出现第二个会判 `More than one manifest.json file is present in the package`）。脚本版资源层清单入包
+> 改名为 `assets/resources.json` 留档，运行时清单仍由 `src/10-packs.js` 的 `__IB_PACKS__` 以虚拟路径
+> `assets/manifest.json` 提供，磁盘副本不参与运行。同步新版本时不得改回原名。
 
 **3 个分支自有、不进包**：`README.md`、`publish.py`、`.gitignore`。
 

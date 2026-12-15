@@ -12,7 +12,7 @@
 `localStorage` / `sessionStorage` 与 `chrome.storage.local`。可导出为 JSON、导入或一键清空；导出文件不包含 Cookie 或登录凭据。
 
 ## 静态资源与网络
-**11 语界面包、24 张壁纸与角色图、`assets/manifest.json`、`assets/version.json` 全部随扩展包内嵌。**
+**11 语界面包、24 张壁纸与角色图、`assets/resources.json`、`assets/version.json` 全部随扩展包内嵌。**
 运行时不请求 GitHub 或任何第三方 CDN；不读取仓库、不做版本检查、不发送 ETag 校验请求。
 业务请求只发往 B 站自有域名，写操作均由用户单次显式点击触发，并使用页面自身的会话。
 包内 `workers/i18n-worker.js` 是随包分发的计算线程，只做语包解析与索引，不发起网络请求。
