@@ -14,6 +14,7 @@
 """
 from __future__ import annotations
 import argparse
+import base64
 import io
 import json
 import os
@@ -406,12 +407,19 @@ def check_preview_branch(repo: str) -> None:
     except urllib.error.HTTPError as e:
         fail("规范镜像比对失败: HTTP %s" % e.code)
         return
-    raw = "https://raw.githubusercontent.com/%s/preview/Ibili.user.js" % repo
+    # 走 git blob API 读分支真实内容，不依赖 raw CDN 可达性
+    prev_blob = [x["sha"] for x in tree.get("tree", [])
+                 if x["path"] == "Ibili.user.js" and x["type"] == "blob"]
+    if len(prev_blob) != 1:
+        fail("preview 树缺少 Ibili.user.js blob")
+        return
     try:
-        with urllib.request.urlopen(urllib.request.Request(raw, headers=hdr), timeout=60) as resp:
-            head = resp.read(500000).decode("utf-8", "ignore")
+        u3 = "https://api.github.com/repos/%s/git/blobs/%s" % (repo, prev_blob[0])
+        with urllib.request.urlopen(urllib.request.Request(u3, headers=hdr), timeout=60) as r3:
+            blob = json.loads(r3.read().decode())
+        head = base64.b64decode(blob["content"]).decode("utf-8", "ignore")
     except urllib.error.HTTPError as e:
-        fail("preview 脚本读取失败: HTTP %s" % e.code)
+        fail("preview 脚本 blob 读取失败: HTTP %s" % e.code)
         return
     mv = re.search(r"// @version\s+(\S+)", head)
     beta = version_parts(mv.group(1) if mv else None)
