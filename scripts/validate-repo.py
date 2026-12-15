@@ -30,8 +30,9 @@ READMES = ["README%s.md" % s for s in LANGUAGES]
 VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?$")
 SPEC_PATH = "docs/release-spec.md"
 PREVIEW_TREE = ["Ibili.user.js", SPEC_PATH]
-DIST_TREE = ["Ibili-4.3.3.0-Extension-Store.zip", "Ibili-4.3.3.0.crx",
-             "crx-info.json", "README.md", "publish.py", ".gitignore", SPEC_PATH]
+# dist 白名单：5 条固定文件 + 2 条成品（版本无关模板，避免每次发版改护栏）
+DIST_FIXED = ["crx-info.json", "README.md", "publish.py", ".gitignore", SPEC_PATH]
+DIST_ASSET_RE = re.compile(r"^Ibili-(\d+\.\d+\.\d+\.\d+)(-Extension-Store\.zip|\.crx)$")
 # 11 语 README 统一门面（总纲 §5.4）
 FACADE_NOTE = ("> Formal versions ship on both `main` and `preview`; "
                "test builds ship on `preview` only. Each channel updates "
@@ -341,8 +342,16 @@ def check_branches(repo: str) -> None:
         spec_shas[b] = shas[0]
         if b == "preview" and sorted(paths) != sorted(PREVIEW_TREE):
             fail("preview 树应为白名单 %s，实际 %s" % (PREVIEW_TREE, paths))
-        if b == "dist" and sorted(paths) != sorted(DIST_TREE):
-            fail("dist 树应为白名单 %s，实际 %s" % (DIST_TREE, paths))
+        if b == "dist":
+            others = [p for p in paths if p not in DIST_FIXED]
+            if len(paths) != 7 or set(DIST_FIXED) - set(paths) or len(others) != 2:
+                fail("dist 树应为 5 条固定文件 + 2 条成品（共 7），实际: %s" % paths)
+            else:
+                ms = [DIST_ASSET_RE.match(p) for p in others]
+                if any(m is None for m in ms):
+                    fail("dist 成品名不符合 Ibili-<V>-Extension-Store.zip / Ibili-<V>.crx 模板: %s" % others)
+                elif len(set(m.group(1) for m in ms)) != 1:
+                    fail("dist 两条成品版本号不一致: %s" % others)
         if "docs/release-naming-addendum.md" in paths:
             fail("%s 仍保留已并入总纲的补充篇副本" % b)
     if len(set(spec_shas.values())) != 1:
