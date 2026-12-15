@@ -29,7 +29,7 @@ Su madre es dragón, su padre elfo. La mitad dragón vive en las puntas oro-carm
 
 > © ElioXBlaze (晞 / Xi). El texto del personaje, las hojas de modelo y todas las ilustraciones pertenecen al autor; prohibido reproducir, adaptar o crear obras derivadas sin permiso por escrito. [docs/copyright.md](docs/copyright.md)
 > Fuente única y oficial de su ficha, hojas de modelo y licencia: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (licencia propietaria · todos los derechos reservados). Ibili cuenta con el **permiso escrito completo** del autor: uso, adaptación, obra derivada, redistribución, sublicencia y uso comercial, sin límite de piezas, categorías o canales.
-## Decide en 30 segundos
+## De un vistazo
 
 | | | |
 |---|---|---|
@@ -41,7 +41,7 @@ Los ajustes no abren una ventana flotante aparte: **viven dentro de la propia ve
 
 ---
 
-## Lo mejor, primero
+## Funciones principales
 
 ### ① Reproducción: teclado y velocidades, sin perder danmaku
 El autoplay intenta primero con sonido; si el navegador lo bloquea, silencia y devuelve el volumen al primer toque. **35 niveles de velocidad**, 2× temporal con pulsación larga, bloqueo, cambios por paso y memoria. `F` solo reenvía el botón de «pantalla completa web» del propio sitio: la pantalla completa del sistema se intercepta siempre, porque ahí se pierden danmaku, controles y gestos. La reproducción en segundo plano y PiP se activan por detección de capacidades.
@@ -69,25 +69,40 @@ En la página de reproducción se listan los enlaces MP4 directos sin marca de a
 
 ## Instalación
 
-Ibili es un **userscript de un solo archivo** que se instala en móvil, tableta y navegador de escritorio; lo único que cambia es «qué navegador + qué gestor de scripts». Usa siempre **`www.bilibili.com`** (`m.bilibili.com` solo ofrece parte de las funciones).
+Ibili tiene dos vías de instalación: el **userscript** (`.user.js`) cubre móvil, tableta y escritorio; la **extensión** (CRX, Chromium MV3) es solo para Edge / Chrome de escritorio. No dependen entre sí, elige una. Abre siempre **`www.bilibili.com`** (la versión de escritorio); `m.bilibili.com` solo ofrece parte de las funciones.
 
-### iOS / iPadOS: Stay + Safari
+### Userscript: móvil / tableta / escritorio (`.user.js`)
+
+#### iOS / iPadOS: Stay + Safari
 1. Instala **Stay** desde App Store, actívalo en «Ajustes → Safari → Extensiones» y permítelo en `www.bilibili.com`;
 2. Stay → Userscripts → `+` arriba a la derecha → «Importar desde enlace», pega la URL de abajo; **comprueba que el script esté activado**;
 3. En Safari, «Tamaño / aA» a la izquierda de la barra → «Solicitar sitio web de escritorio», manteniendo `www.bilibili.com`;
 4. Recarga Bilibili; la primera vez te pedirá elegir idioma.
 
-### Android: Edge + Stay (recomendado) / Via (ligero)
+#### Android: Edge + Stay (recomendado) / Via (ligero)
 **Opción A · Microsoft Edge + Stay**: instala **Microsoft Edge** para Android → `⋯` → «Extensiones» → entra a la tienda de extensiones, busca e instala **Stay** y actívalo. Abre Stay → Userscripts → `+` → «Importar desde enlace», pega la URL; **comprueba el interruptor del script** y activa «Sitio de escritorio / modo escritorio» en el menú de Edge; recarga.
 
 **Opción B · Navegador Via**: instala **Via** → Ajustes → «Scripts» (en algunas versiones «Userscripts / Extensiones») → Añadir → «Importar desde enlace», pega la URL; activa el script y el «Modo escritorio / solicitar sitio de escritorio»; recarga.
 
 > Via expone menos APIs `GM_*` que Stay. El script detecta capacidades: si falta una API, omite solo esa función, sin pantalla en blanco. La gestión de descargas o las peticiones entre sitios pueden no estar disponibles en Via; el resto funciona igual.
 
-### Navegador de escritorio
-El archivo único también funciona en Chromium / Firefox de escritorio con un gestor de userscripts (Tampermonkey / Violentmonkey, etc.); con teclado y ratón los gestos táctiles simplemente no se disparan. **Hay una edición independiente de escritorio en preparación**, orientada a teclado, ratón y pantallas anchas; se separará y publicará aparte.
+#### Navegador de escritorio
+El archivo único también funciona en Chromium / Firefox de escritorio con un gestor de userscripts (Tampermonkey / Violentmonkey, etc.); con teclado y ratón los gestos táctiles simplemente no se disparan. Con teclado y ratón no se activan los gestos táctiles. Para la versión empaquetada, véase la siguiente sección.
+
+### Extensión: Edge / Chrome de escritorio (CRX)
+
+<!-- IB_CRX_INSTALL -->
+La extensión es un paquete MV3 independiente. Descarga `Ibili-<V>.crx` de la release `dist-v<V>` en la rama `dist`; `Ibili-<V>-Extension-Store.zip` es el paquete para la tienda, no para instalar a mano. `<V>` es el número de versión de cuatro partes que aparece en la página de la release.
+
+1. Abre `edge://extensions` (Edge) o `chrome://extensions` (Chrome) y activa **Modo de desarrollador**;
+2. La vía fiable: renombra `.crx` a `.zip`, extráelo en una carpeta fija y usa **Cargar extensión descomprimida** seleccionando la carpeta con `manifest.json`. Chrome reciente (116+) y las versiones equivalentes de Edge en Windows / macOS bloquean arrastrar un `.crx` local a la página de extensiones; arrastrar solo funciona en versiones antiguas o algunas plataformas, y Edge además requiere "Permitir extensiones de otras tiendas";
+3. Acepta el aviso y recarga Bilibili. Un CRX autofirmado tiene un ID distinto del que asigna la tienda: sirve solo para sideload / alojamiento propio, no se actualiza solo y cada versión nueva hay que descargarla y volver a cargarla;
+4. Chrome puede mostrar "Desactivar extensiones del modo desarrollador" en cada inicio; si pulsas desactivar la extensión se apaga, así que elige conservarla. Edge tolera mejor los CRX firmados localmente y suele mantenerlos activos tras reiniciar.
+
+> **No uses CRX en Edge móvil.** Edge estable para Android admite extensiones desde v134 (marzo de 2025), pero solo un conjunto pequeño seleccionado por Microsoft; Ibili no está en él. Solo Edge Canary / Beta exponen las opciones de desarrollador ocultas (Configuración → Acerca de Microsoft Edge → tocar varias veces el número de compilación → Opciones de desarrollador → "Extension install by crx") que permiten sideloading. Es una vía experimental: la tarjeta puede aparecer y la página no cambiar, la llamada "instalación falsa". Entre las causas conocidas están la falta de soporte para modificar la interfaz del navegador, barras personalizadas o atajos, los service workers en segundo plano que Android cierra por memoria, y los permisos o el acceso a sitios limitados. Este paquete ronda los 19 MB (24 imágenes y 11 paquetes de idioma incluidos), bastante más que una extensión móvil habitual, pero achacarlo al tamaño es solo una hipótesis no confirmada punto por punto. Chrome para Android no admite extensiones. **En móvil y tableta, instala el userscript (Stay / Via); el CRX no es una vía de instalación móvil.**
 
 ### URL de importación
+
 ```
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 ```

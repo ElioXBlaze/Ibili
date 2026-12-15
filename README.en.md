@@ -29,7 +29,7 @@ Her mother is a dragon, her father an elf. The dragon half lives in the gold-to-
 
 > © ElioXBlaze (晞 / Xi). The character's written setting, model sheets and all artwork belong to the author; no reposting, adaptation or derivative works without written permission. See [docs/copyright.md](docs/copyright.md).
 > The single authoritative source for her setting, model sheets and licensing: [Iris](https://github.com/ElioXBlaze/Iris-Aierlisi) (proprietary · all rights reserved). Ibili holds the author's **full written permission** covering use, adaptation, derivative works, redistribution, sublicensing and commercial use, with no limit on asset count, category or channel.
-## Decide in 30 seconds
+## At a glance
 
 | | | |
 |---|---|---|
@@ -41,7 +41,7 @@ Settings are not a floating panel — they **live inside the site's own settings
 
 ---
 
-## The good stuff, first
+## Main features
 
 ### ① Playback: full keyboard, full speed range, danmaku intact
 
@@ -84,16 +84,18 @@ On any playback page, Ibili lists the **watermark-free MP4 direct links** of the
 
 ## Install
 
-Ibili ships as **one userscript file**. Phones, tablets and desktop browsers can all run it — the only difference is which browser and which userscript manager you use. Always open **`www.bilibili.com`** (the desktop site); `m.bilibili.com` only gets partial functionality.
+Ibili has two install paths: the **userscript** (`.user.js`) covers phones, tablets and desktops; the **extension** (CRX, Chromium MV3) is for desktop Edge / Chrome only. Pick one — they do not depend on each other. Always open **`www.bilibili.com`** (the desktop site); `m.bilibili.com` only gets partial functionality.
 
-### iOS / iPadOS: Stay + Safari
+### Userscript: phone / tablet / desktop (`.user.js`)
+
+#### iOS / iPadOS: Stay + Safari
 
 1. Install **Stay** from the App Store, enable it under Settings → Safari → Extensions, and allow it on `www.bilibili.com`;
 2. Stay → Userscripts → `+` → **Import from URL**, paste the address below (or save the file to the Files app and use *Import from file*, or paste the source directly). **Make sure the script switch is on**;
 3. Safari address bar → "Size / aA" → **Request Desktop Website**, keep `www.bilibili.com`;
 4. Reload Bilibili. The first run asks you to pick a language.
 
-### Android: Edge + Stay (recommended) / Via (lightweight)
+#### Android: Edge + Stay (recommended) / Via (lightweight)
 
 **Option A · Microsoft Edge + Stay**
 
@@ -111,11 +113,24 @@ Ibili ships as **one userscript file**. Phones, tablets and desktop browsers can
 
 > Via exposes fewer `GM_*` APIs than Stay. The script probes capabilities and skips whatever is missing instead of white-screening; a few features such as download management and cross-origin requests may be unavailable on Via, while everything else keeps working.
 
-### Desktop browsers
+#### Desktop browsers
 
-The same single file also runs on desktop Chromium / Firefox with a userscript manager (Tampermonkey / Violentmonkey and friends). Touch-gesture features simply do not fire with a mouse. **A dedicated desktop edition for keyboard, mouse and wide layouts is planned** — it will be split out and published separately rather than folded into this file.
+The same single file also runs on desktop Chromium / Firefox with a userscript manager (Tampermonkey / Violentmonkey and friends). Touch-gesture features simply do not fire with a mouse. Touch gestures do not fire with a mouse. For a packaged desktop build, see the next section.
+
+### Extension: desktop Edge / Chrome (CRX)
+
+<!-- IB_CRX_INSTALL -->
+The extension is a separate MV3 package. Download `Ibili-<V>.crx` from the `dist-v<V>` release on the `dist` branch; `Ibili-<V>-Extension-Store.zip` is the store submission package, not for manual installs. `<V>` is the four-part version number shown on the release page.
+
+1. Open `edge://extensions` (Edge) or `chrome://extensions` (Chrome) and switch on **Developer mode**;
+2. The reliable route: rename the `.crx` to `.zip`, extract it to a fixed folder, then choose **Load unpacked** and select the folder containing `manifest.json`. Recent Chrome (116+) and matching Edge versions on Windows / macOS block dragging a local `.crx` into the extensions page; dragging only works on older builds or some platforms, and Edge also needs "Allow extensions from other stores";
+3. Confirm the prompt and reload Bilibili. A self-signed CRX has a different ID from a store-assigned one: it is for sideloading / self-hosting only, does not auto-update, and a new version means downloading and reloading it;
+4. Chrome may show "Disable developer mode extensions" on each start — clicking Disable switches the extension off, so choose to keep it. Edge is more tolerant of locally signed CRX files and usually keeps them enabled after a restart.
+
+> **Do not use CRX on mobile Edge.** Stable Edge for Android has supported extensions since v134 (March 2025), but only a small Microsoft-curated set; Ibili is not in it. Only Edge Canary / Beta expose the hidden developer options (Settings → About Microsoft Edge → tap the build number repeatedly → Developer options → "Extension install by crx") that allow sideloading. This path is experimental: the card may appear while nothing changes on the page — a "fake install". Known causes include no support for changing the browser UI, custom toolbars or shortcuts, background service workers being killed by Android's memory management, and restricted permissions or site access. This package is about 19 MB (24 images plus 11 language packs bundled in), larger than typical mobile extensions, but size is only a guess and has not been confirmed item by item. Chrome for Android does not support extensions. **On phones and tablets, install the userscript (Stay / Via); CRX is not a mobile install path.**
 
 ### Import URL
+
 
 ```
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js

@@ -29,7 +29,7 @@
 
 > © ElioXBlaze（晞 / Xi）· 角色設定、三視圖與全部插畫歸作者所有，未經書面授權不得轉載、改編或二次創作。詳見 [docs/copyright.md](docs/copyright.md)。
 > 唯一權威設定、三視圖與授權條款：[Iris 艾爾麗絲](https://github.com/ElioXBlaze/Iris-Aierlisi)（專有授權 · 保留所有權利）。Ibili 內的形象使用，依著作權人出具的**完整書面許可**：含二次創作、再分發、向第三方再授權及商業性使用，不設品類與渠道限制。
-## 30 秒決定要不要留
+## 一覽
 
 | | | |
 |---|---|---|
@@ -41,7 +41,7 @@
 
 ---
 
-## 先看這幾個，最上頭
+## 主要功能
 
 ### ① 播放：全鍵盤、全倍速，但不丟彈幕
 自動起播先試著有聲，被瀏覽器擋下才靜音，第一次碰螢幕再把聲音還回來。**35 段擴展倍速**、長按臨時 2×、鎖定、逐檔與記憶都在。`F` 只轉發 B 站自己的「網頁全螢幕」按鈕，系統全螢幕一律攔下改道，否則彈幕與長按手勢會全丟。背景播放與畫中畫按能力探測開啟。
@@ -69,25 +69,40 @@
 
 ## 安裝
 
-Ibili 是**單一檔案使用者腳本**，手機、平板、桌面瀏覽器都能裝；差別只在「用哪個瀏覽器 + 哪個腳本管理器」。請始終造訪 **`www.bilibili.com`**，`m.bilibili.com` 只能用部分功能。
+Ibili 有兩條安裝路線：**使用者腳本**（`.user.js`）涵蓋手機、平板、桌面；**擴充套件版**（CRX，Chromium MV3）只給桌面 Edge / Chrome。兩條路線互不依賴，選一條即可。請一律開啟 **`www.bilibili.com`**（主站桌面版），`m.bilibili.com` 只用到部分功能。
 
-### iOS / iPadOS：Stay + Safari
+### 使用者腳本：手機 / 平板 / 桌面（`.user.js`）
+
+#### iOS / iPadOS：Stay + Safari
 1. App Store 安裝 **Stay**，在「設定 → Safari → 延伸功能」啟用，允許在 `www.bilibili.com` 上執行；
 2. Stay → 使用者腳本 → 右上角 `+` →「連結匯入」，貼上下方位址；**確認腳本開關已開啟**；
 3. Safari 網址列左側「大小 / aA」→「請求桌面網站」，網域保持 `www.bilibili.com`；
 4. 重新整理 B 站，第一次打開會先讓你選語言。
 
-### Android：Edge + Stay（推薦）／ Via（輕量）
+#### Android：Edge + Stay（推薦）／ Via（輕量）
 **方案 A · Microsoft Edge + Stay**：安裝 Android 版 **Microsoft Edge** → `⋯` →「擴充功能」→ 進擴充功能商店搜尋並安裝 **Stay** 並啟用；打開 Stay → 使用者腳本 → `+` →「連結匯入」貼上網址；**確認腳本開關已開啟**，並在 Edge 選單開啟「桌面網站 / 桌面模式」；重新整理 B 站。
 
 **方案 B · Via 瀏覽器**：安裝 **Via** → 設定 →「腳本」（部分版本叫「使用者腳本 / 擴充功能」）→ 新增 →「從連結匯入」貼上網址；啟用腳本並開啟「桌面模式 / 請求桌面網站」；重新整理 B 站。
 
 > Via 提供的 `GM_*` 介面比 Stay 少。腳本會做能力探測：缺哪個介面就跳過對應能力，不會白屏；下載管理、跨站請求等少數能力在 Via 上可能不可用，其餘功能照常。
 
-### 桌面瀏覽器
-目前單一檔案腳本在桌面 Chromium / Firefox 搭配使用者腳本管理器（Tampermonkey / Violentmonkey 等）也能執行，鍵鼠下觸控手勢類功能自然不觸發。**面向鍵鼠與寬螢幕的桌面獨立版本正在規劃中**，會單獨拆分、單獨發布。
+#### 桌面瀏覽器
+目前單一檔案腳本在桌面 Chromium / Firefox 搭配使用者腳本管理器（Tampermonkey / Violentmonkey 等）也能執行，鍵鼠下觸控手勢類功能自然不觸發。使用鍵盤滑鼠時觸控手勢不會觸發。桌面要用擴充套件版，見下一節。
+
+### 擴充套件版：桌面 Edge / Chrome（CRX）
+
+<!-- IB_CRX_INSTALL -->
+擴充套件版是獨立的 MV3 包，從 `dist` 分支的 `dist-v<V>` Release 取得 `Ibili-<V>.crx`；`Ibili-<V>-Extension-Store.zip` 是商店提交包，不用於手動安裝。`<V>` 為 Release 頁顯示的四段版本號。
+
+1. 開啟 `edge://extensions`（Edge）或 `chrome://extensions`（Chrome），打開右上「開發人員模式 / Developer mode」；
+2. 穩妥做法：把 `.crx` 改名 `.zip` 解壓到固定資料夾，點「載入未封裝項目」，選到含 `manifest.json` 的那一層。新版 Chrome（116 起）與對應版本 Edge 在 Windows / macOS 已禁止直接拖曳本機 `.crx`；拖曳法只在舊版或個別平台仍可用，Edge 還需先開「允許來自其他商店的擴充功能」；
+3. 確認後擴充套件卡片出現，重新整理 B 站。自簽 CRX 的 ID 與商店分配的 ID 不同，僅用於側載 / 自託管，不會自動更新；升級要重新下載並重新載入；
+4. Chrome 每次啟動可能彈出「停用開發人員模式擴充功能」，點停用會關掉擴充套件，請選保留。Edge 對本機簽名 CRX 較寬容，重新啟動後通常保持啟用。
+
+> **行動版 Edge 不要用 CRX。** 安卓穩定版 Edge 自 v134（2025 年 3 月）起支援擴充功能，但只開放微軟精選的少量擴充功能，本擴充功能不在其中；只有 Edge Canary / Beta 有隱藏開發者選項（設定 → 關於 Microsoft Edge → 連點版本號 → 開發者選項 →「Extension install by crx」）能側載 CRX。這條是實驗路徑：卡片可能出現、介面卻沒有變化，也就是「假安裝」。已知原因包括行動端不支援修改瀏覽器 UI、自訂工具列與快捷鍵，背景 service worker 易被系統回收，擴充功能權限與網站存取受限；本包約 19 MB（24 張素材 + 11 語包隨包內嵌），比行動擴充功能常見體量大，但「包太大」只是推測，未逐項確認。Android 版 Chrome 不支援擴充功能。**手機、平板請裝使用者腳本（Stay / Via），不要把 CRX 當行動安裝方案。**
 
 ### 匯入位址
+
 ```
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 ```

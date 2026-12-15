@@ -29,7 +29,7 @@ Mẹ là rồng, cha là elf. Nửa rồng nằm ở đuôi tóc vàng-đỏ, s�
 
 > © ElioXBlaze（晞 / Xi）· Toàn bộ thiết lập, bản vẽ ba góc và minh họa thuộc về tác giả; cấm đăng lại, cải biên, sáng tác phái sinh khi chưa có cho phép bằng văn bản. [docs/copyright.md](docs/copyright.md)
 > Nguồn chính thức duy nhất cho hồ sơ, bản vẽ ba góc và điều khoản cấp phép: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (giấy phép độc quyền · bảo lưu mọi quyền). Ibili có **giấy phép bằng văn bản đầy đủ** từ chủ sở hữu: sử dụng, cải biên, sáng tác phái sinh, phân phối lại, cấp phép lại và sử dụng thương mại, không giới hạn số lượng, hạng mục hay kênh.
-## Quyết định trong 30 giây
+## Tổng quan nhanh
 
 | | | |
 |---|---|---|
@@ -41,7 +41,7 @@ Cài đặt không mở cửa sổ nổi riêng mà **nằm ngay trong cửa s�
 
 ---
 
-## Xem cái này trước
+## Tính năng chính
 
 ### ① Phát: đủ bàn phím, đủ tốc độ, không mất danmaku
 Tự động phát thử bật tiếng trước; nếu trình duyệt chặn thì tắt tiếng và trả lại tiếng ở lần chạm đầu. **35 mức tốc độ mở rộng**, nhấn giữ 2× tạm thời, khóa, chỉnh từng nấc và ghi nhớ. `F` chỉ chuyển tiếp nút «toàn màn hình web» của chính Bilibili; fullscreen hệ thống luôn bị chặn vì vào đó là mất danmaku, thanh điều khiển và cử chỉ nhấn giữ. Phát nền và PiP bật theo dò năng lực.
@@ -69,25 +69,40 @@ Trang phát liệt kê link MP4 thẳng không watermark của video hiện tạ
 
 ## Cài đặt
 
-Ibili là **userscript một file duy nhất**, cài được trên điện thoại, máy tính bảng và trình duyệt máy tính; khác nhau chỉ ở «trình duyệt nào + trình quản lý script nào». Hãy luôn vào **`www.bilibili.com`** (`m.bilibili.com` chỉ dùng được một phần).
+Ibili có hai cách cài: **userscript** (`.user.js`) dùng được trên điện thoại, máy tính bảng và máy tính; **tiện ích mở rộng** (CRX, Chromium MV3) chỉ dành cho Edge / Chrome trên máy tính. Chọn một trong hai, chúng không phụ thuộc nhau. Luôn mở **`www.bilibili.com`** (`m.bilibili.com` chỉ dùng được một phần tính năng).
 
-### iOS / iPadOS: Stay + Safari
+### Userscript: điện thoại / máy tính bảng / máy tính (`.user.js`)
+
+#### iOS / iPadOS: Stay + Safari
 1. Cài **Stay** từ App Store, bật trong «Cài đặt → Safari → Tiện ích mở rộng» và cho phép trên `www.bilibili.com`;
 2. Stay → User scripts → `+` góc phải trên → «Nhập từ liên kết», dán URL bên dưới; **kiểm tra công tắc script đã bật**;
 3. Trong Safari, «Kích cỡ / aA» bên trái thanh địa chỉ → «Yêu cầu trang web dành cho máy tính», giữ nguyên `www.bilibili.com`;
 4. Tải lại Bilibili; lần đầu sẽ hỏi chọn ngôn ngữ.
 
-### Android: Edge + Stay (khuyến nghị) / Via (nhẹ)
+#### Android: Edge + Stay (khuyến nghị) / Via (nhẹ)
 **Cách A · Microsoft Edge + Stay**: cài **Microsoft Edge** bản Android → `⋯` → «Tiện ích mở rộng» → vào cửa hàng tiện ích, tìm và cài **Stay** rồi bật. Mở Stay → User scripts → `+` → «Nhập từ liên kết», dán URL; **kiểm tra công tắc script** và bật «Trang web dành cho máy tính / chế độ desktop» trong menu Edge; tải lại.
 
 **Cách B · Trình duyệt Via**: cài **Via** → Cài đặt → «Script» (một số bản gọi «User script / Tiện ích») → Thêm → «Nhập từ liên kết», dán URL; bật script và «Chế độ desktop / yêu cầu trang web dành cho máy tính»; tải lại.
 
 > Via cung cấp ít API `GM_*` hơn Stay. Script dò năng lực: thiếu API nào thì bỏ qua đúng năng lực đó, không màn hình trắng. Quản lý tải xuống, yêu cầu liên trang và vài năng lực khác có thể không dùng được trên Via; phần còn lại chạy bình thường.
 
-### Trình duyệt máy tính
-File đơn này cũng chạy trên Chromium / Firefox máy tính cùng trình quản lý userscript (Tampermonkey / Violentmonkey, v.v.); với chuột và bàn phím, cử chỉ chạm đương nhiên không kích hoạt. **Đang lên kế hoạch bản desktop độc lập** cho chuột, bàn phím và màn hình rộng, sẽ tách ra và phát hành riêng.
+#### Trình duyệt máy tính
+File đơn này cũng chạy trên Chromium / Firefox máy tính cùng trình quản lý userscript (Tampermonkey / Violentmonkey, v.v.); với chuột và bàn phím, cử chỉ chạm đương nhiên không kích hoạt. Với bàn phím và chuột, cử chỉ cảm ứng không kích hoạt. Bản đóng gói xem mục tiếp theo.
+
+### Tiện ích: Edge / Chrome trên máy tính (CRX)
+
+<!-- IB_CRX_INSTALL -->
+Tiện ích là gói MV3 riêng. Tải `Ibili-<V>.crx` từ bản phát hành `dist-v<V>` trên nhánh `dist`; `Ibili-<V>-Extension-Store.zip` là gói nộp lên cửa hàng, không dùng để cài tay. `<V>` là số phiên bản bốn phần hiển thị trên trang Release.
+
+1. Mở `edge://extensions` (Edge) hoặc `chrome://extensions` (Chrome) rồi bật **Chế độ nhà phát triển**;
+2. Cách chắc chắn: đổi `.crx` thành `.zip`, giải nén vào một thư mục cố định, chọn **Tải tiện ích đã giải nén** và trỏ tới thư mục có `manifest.json`. Chrome mới (116 trở lên) và Edge tương ứng trên Windows / macOS chặn kéo thả `.crx` cục bộ vào trang tiện ích; kéo thả chỉ còn dùng được ở bản cũ hoặc một số nền tảng, và Edge cần bật thêm "Cho phép tiện ích từ cửa hàng khác";
+3. Xác nhận rồi tải lại B 站. CRX tự ký có ID khác với ID do cửa hàng cấp: chỉ dùng để sideload / tự lưu trữ, không tự cập nhật, mỗi bản mới phải tải lại và nạp lại;
+4. Chrome có thể hiện "Tắt tiện ích chế độ nhà phát triển" mỗi lần mở; bấm tắt sẽ làm tiện ích ngừng chạy, hãy chọn giữ lại. Edge dễ tính hơn với CRX ký cục bộ và thường giữ nguyên sau khi khởi động lại.
+
+> **Đừng dùng CRX trên Edge di động.** Edge ổn định trên Android hỗ trợ tiện ích từ v134 (tháng 3/2025) nhưng chỉ với một tập nhỏ do Microsoft chọn, không có Ibili. Chỉ Edge Canary / Beta có tùy chọn nhà phát triển ẩn (Cài đặt → Giới thiệu về Microsoft Edge → chạm nhiều lần vào số bản dựng → Tùy chọn nhà phát triển → "Extension install by crx") để sideload CRX. Đây là đường thử nghiệm: thẻ có thể hiện ra mà trang vẫn không đổi, tức "cài giả". Nguyên nhân đã biết gồm không hỗ trợ sửa giao diện trình duyệt, thanh công cụ tùy chỉnh hay phím tắt, service worker nền bị Android dọn vì bộ nhớ, và quyền hoặc quyền truy cập trang bị giới hạn. Gói này khoảng 19 MB (24 ảnh và 11 gói ngôn ngữ nhúng sẵn), lớn hơn tiện ích di động thường gặp, nhưng "do quá lớn" mới chỉ là phỏng đoán, chưa kiểm chứng từng hạng mục. Chrome trên Android không hỗ trợ tiện ích. **Điện thoại và máy tính bảng hãy cài userscript (Stay / Via); CRX không phải cách cài trên di động.**
 
 ### URL nhập
+
 ```
 https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 ```

@@ -37,6 +37,25 @@ FACADE_NOTE = ("> Formal versions ship on both `main` and `preview`; "
                "test builds ship on `preview` only. Each channel updates "
                "independently; see [Versioning](docs/versioning.md).")
 FACADE_AUTHOR = "**Xi/ElioXBlaze**　·　QQ **1134860332**"
+# 自述文件语气禁词（总纲 §5.5）：各语各自的自然表达清单，只对对应 README 生效
+AI_TONE = {
+ "README.md": ["最上头", "顺手就领", "悄悄把", "永远顺手", "你说了算", "属预期",
+               "不谎报成功", "如实告诉你", "正在规划中", "规划中"],
+ "README.en.md": ["The good stuff", "is planned", "planned edition", "whisper"],
+ "README.ja.md": ["計画中", "最上頭"],
+ "README.ko.md": ["계획 중", "계획중"],
+ "README.es.md": ["en preparación", "Se planea"],
+ "README.th.md": ["กำลังวางแผน"],
+ "README.vi.md": ["Đang lên kế hoạch"],
+ "README.id.md": ["sedang direncanakan"],
+ "README.ru.md": ["Планируется отдельная"],
+ "README.zh-HK.md": ["規劃中", "最上頭"],
+ "README.zh-TW.md": ["正在規劃中", "最上頭"],
+}
+INSTALL_MARKS = ["<!-- IB_CRX_INSTALL -->", "<!-- IB_TEST_CHANNEL -->",
+                 "edge://extensions", "chrome://extensions", "dist-v",
+                 "Canary", ".crx", "<V>", "www.bilibili.com"]
+
 # 已退役架构口径：说明性文档不得再描述
 RETIRED_ARCH = ["cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@main",
                 "api.github.com 作为备用根", "版本检查读取本项目的公开 Release 元数据",
@@ -45,7 +64,8 @@ RETIRED_ARCH = ["cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@main",
 SPEC_MARKS = ["# Ibili 发布与仓库规范", "## 1 单一真值源", "## 2 版本号规则",
               "## 3 命名规则", "## 4 Releases 规则", "## 5 描述规则",
               "[先行版·测试]", "make_latest", "恰好 2 条", "不与版本号挂钩",
-              "四分支", "分发产物", "6.1 四条通道与发布顺序", "11 语 README 门面同构"]
+              "四分支", "分发产物", "6.1 四条通道与发布顺序", "11 语 README 门面同构",
+              "5.5 自述文件", "IB_CRX_INSTALL", "docs(readme):"]
 TEST_MARK = "<!-- IB_TEST_CHANNEL -->"
 OLD_TERMS = ["学习模式", "學習模式", "与学习无关", "與學習無關",
              "Study mode", "学習モード", "학습 모드", "学習と無関係"]
@@ -238,6 +258,41 @@ def check_readme_facade(root: str) -> None:
                 fail("%s 仍描述已退役架构: %s" % (f, w[:40]))
 
 
+def check_readme_install(root: str) -> None:
+    """总纲 §5.5：11 语安装章同构、CRX 路线齐备、移动端边界、无 AI 腔禁词。"""
+    for f in READMES:
+        p = os.path.join(root, f)
+        if not os.path.exists(p):
+            continue
+        lines = read(p).split("\n")
+        if "<!-- IB_CRX_INSTALL -->" not in lines:
+            fail("%s 安装章缺少 <!-- IB_CRX_INSTALL --> 锚点" % f)
+            continue
+        ci = lines.index("<!-- IB_CRX_INSTALL -->")
+        st = max(i for i in range(ci) if lines[i].startswith("## "))
+        en = next((i for i in range(ci + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+        sec = "\n".join(lines[st:en])
+        for m in INSTALL_MARKS:
+            if m not in sec:
+                fail("%s 安装章缺少要素: %s" % (f, m))
+        h3 = [l for l in lines[st:en] if l.startswith("### ")]
+        h4 = [l for l in lines[st:en] if l.startswith("#### ")]
+        if len(h3) != 3 or len(h4) != 3:
+            fail("%s 安装章层级应为 3 个 ### + 3 个 ####（实际 %d / %d）" % (f, len(h3), len(h4)))
+        # 移动端边界必须同时写清：稳定版精选名单、隐藏开发者选项、假安装、手机改用脚本版
+        for key in ["v134", "Canary", "Extension install by crx"]:
+            if key not in sec:
+                fail("%s 安装章缺少移动端边界要素: %s" % (f, key))
+        for w in AI_TONE.get(f, []):
+            if w in sec:
+                fail("%s 安装章含 AI 腔 / 未来承诺禁词: %s" % (f, w))
+        # 全文语气（门面标语允许品牌语气，故只查安装章之外的正文章节）
+        body = "\n".join(lines[15:st])
+        for w in AI_TONE.get(f, []):
+            if w in body:
+                fail("%s 正文含 AI 腔禁词: %s" % (f, w))
+
+
 def check_policy_consistency(root: str) -> None:
     """总纲内部死结防回退 + 隐私说明当期口径。"""
     p = os.path.join(root, SPEC_PATH)
@@ -372,6 +427,7 @@ def main() -> int:
     check_docs(root)
     check_release_spec(root)
     check_readme_facade(root)
+    check_readme_install(root)
     check_policy_consistency(root)
     if a.check_preview:
         check_preview_branch(a.repo)
@@ -384,7 +440,7 @@ def main() -> int:
             print("[FAIL] " + e)
         print("\n校验失败：%d 项" % len(errors))
         return 1
-    print("校验通过：版本规则、开发者总纲、11 语门面、当期口径、双通道地址、目录结构全部合规")
+    print("校验通过：版本规则、开发者总纲、11 语门面与安装章、当期口径、双通道地址、目录结构全部合规")
     return 0
 
 
