@@ -81,8 +81,12 @@ CI 路线不用：workflows 只在默认分支 `main` 生效，产物发布走�
 
 ## 6. 当前状态
 
-- 分支 `dist`；已发布 `dist-v4.3.3.0`（指向本分支 HEAD，`make_latest: false`）
-- 产物来自 `extension` 分支 4.3.3.0 源码基线；与 `extension-v4.3.3.0` 同源
+- 分支 `dist`；已发布 `dist-v4.3.4.0`（指向本分支 HEAD，`make_latest: false`）
+- 产物来自 `extension` 分支 4.3.4.0 扩展包（脚本源 v4.3.3.0）；与 `extension-v4.3.4.0` 同源
 - 商店 zip 57 文件、CRX3 自签名；`crx-info.json` 记录 `crxId` 与各段 sha256
 - 本分支 7 个文件（2 成品 + `crx-info.json` + `README.md` + `publish.py` + `.gitignore` + 总纲镜像）
 - `main` / `preview` / 既有 Release 与 tag 一律只读
+
+## 事故重建说明
+`dist-v4.3.3.0` / `extension-v4.3.3.0` 因包内双 `manifest.json` 被商店验证拒绝，原 Release 与 tag 已删除；
+同名 tag 被 immutable release 永久占用，按规则递增版本号至 **4.3.4.0** 重建，功能代码与脚本源 v4.3.3.0 未变。
