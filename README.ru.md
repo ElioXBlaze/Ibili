@@ -71,23 +71,35 @@
 
 <!-- IB_INSTALL_CHOOSER -->
 
-Четыре кнопки ниже — прямые ссылки: они открывают сам файл. Сначала посмотрите формат и среду, затем читайте инструкцию для своей среды.
+Восемь кнопок ниже разделены на исходный код / скачивание / копирование ссылки / пакет расширения: кнопки исходного кода открывают текст скрипта, кнопки скачивания получают файл, кнопки расширения скачивают `.crx` или `.zip`.
+
+GitHub не разрешает копирование в один клик здесь; кнопки «копировать ссылку» открывают URL подписки, который можно скопировать из адресной строки или долгим нажатием / правым кликом.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/install-userscript-stable.svg" alt="install-userscript-stable.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/install-userscript-preview.svg" alt="install-userscript-preview.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/tree/dist"><img src="assets/badges/install-crx.svg" alt="install-crx.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases"><img src="assets/badges/install-store-zip.svg" alt="install-store-zip.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="Откройте URL подписки и скопируйте его из адресной строки или правым кликом"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="Откройте URL подписки и скопируйте его из адресной строки или правым кликом"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
 У Ibili два пути установки: **userscript** (`.user.js`) работает на телефоне, планшете и компьютере; **расширение** (CRX, Chromium MV3) — только для настольных Edge / Chrome. Они не зависят друг от друга, выберите один. Всегда открывайте **`www.bilibili.com`** (`m.bilibili.com` даёт лишь часть функций).
 
 | Кнопка / формат | Среда | Инструкция |
 |---|---|---|
-| [`.user.js` стабильная](https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js) | Телефон / планшет / настольный браузер + менеджер userscript (Stay / Tampermonkey / Violentmonkey) | Инструкции userscript: iOS / iPadOS, Android, компьютер |
-| [`.user.js` предварительная](https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js) | Те же устройства; чтобы раньше пробовать новое и помогать с тестами | Те же инструкции; блок тестового канала в конце |
-| [`.crx` для sideload](https://github.com/ElioXBlaze/Ibili/tree/dist) | Настольные Edge / Chrome на Windows / macOS с режимом разработчика | Инструкция расширения: настольные Edge / Chrome |
-| [`.zip` для магазина](https://github.com/ElioXBlaze/Ibili/releases) | Только для отправки и проверки в магазине, не для ручной установки | Инструкция расширения: компьютер (примечания к вложению) |
+| `.user.js` стабильная | Телефон / планшет / настольный браузер + менеджер userscript (Stay / Tampermonkey / Violentmonkey) | Инструкции userscript: iOS / iPadOS, Android, компьютер |
+| `.user.js` предварительная | Те же устройства; чтобы раньше пробовать новое и помогать с тестами | Те же инструкции; блок тестового канала в конце |
+| `.crx` для sideload | Настольные Edge / Chrome на Windows / macOS с режимом разработчика | Инструкция расширения: настольные Edge / Chrome |
+| `.zip` для магазина | Только для отправки и проверки в магазине, не для ручной установки | Инструкция расширения: компьютер (примечания к вложению) |
 
 ### Инструкции: userscript (по среде)
 
@@ -123,25 +135,15 @@
 
 > **Не используйте CRX в мобильном Edge.** Стабильный Edge для Android поддерживает расширения с v134 (март 2025), но только небольшой набор, отобранный Microsoft; Ibili в него не входит. Скрытые параметры разработчика (Настройки → О Microsoft Edge → несколько раз нажать на номер сборки → Параметры разработчика → «Extension install by crx») для sideload CRX есть только в Edge Canary / Beta. Это экспериментальный путь: карточка может появиться, а страница не изменится — так называемая «ложная установка». Известные причины: отсутствие поддержки изменения интерфейса браузера, собственных панелей и горячих клавиш; фоновые service worker, которые Android выгружает при нехватке памяти; ограниченные разрешения и доступ к сайтам. Этот пакет около 19 МБ (24 изображения и 11 языковых пакетов внутри), заметно больше обычных мобильных расширений, но «из-за размера» лишь предположение, не проверенное по пунктам. Chrome для Android не поддерживает расширения. **На телефоне и планшете ставьте userscript (Stay / Via); CRX не является мобильным способом установки.**
 
-### URL для импорта
+### Ссылки и подписки
 
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
-```
-
-**Стабильная (рекомендуется)**: URL выше содержит только официальные сборки, повышается после проверки в preview.
-**Предварительная**: официальные + тестовые сборки, попробовать раньше ↓
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
-```
-Можно также скачать `Ibili.user.js` нужной версии из [Releases](https://github.com/ElioXBlaze/Ibili/releases) и импортировать как файл.
+Все ссылки находятся в кнопках выше и не повторяются ниже. У каждого канала свои `@updateURL` / `@downloadURL`; менеджер проверяет только тот URL, на который вы подписались.
 
 Метаданные: `@run-at document-start` и объявления `@match` / `@connect` / `GM_*` в заголовке скрипта (актуальный список — в заголовке). При отсутствии API менеджер автоматически понижает возможности без белого экрана.
 
 <!-- IB_TEST_CHANNEL -->
 > **Автообновление раздельно**: у каждого канала свои `@updateURL` / `@downloadURL`; менеджер проверяет только тот URL, на который вы подписались, каналы не смешиваются.
-> **Хотите помочь с тестом?** Тестировщики ставят сборку по ссылке preview ниже (стабильный URL получает только релизы):
-> `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
+> **Хотите помочь с тестом?** Тестировщики ставят сборку через три кнопки preview выше (стабильный URL получает только релизы).
 > Правило версий — [docs/versioning.md](docs/versioning.md); текущая версия определяется `@version`, а не фиксированным номером в тексте.
 > Сообщайте об ошибках в QQ-группу **1134860332** со скриншотом и выводом самопроверки.
 

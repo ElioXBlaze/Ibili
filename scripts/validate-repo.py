@@ -54,17 +54,24 @@ AI_TONE = {
  "README.zh-HK.md": ["規劃中", "最上頭"],
  "README.zh-TW.md": ["正在規劃中", "最上頭"],
 }
-# 格式选择按钮块（总纲 §5.5）：4 张仓库内 SVG + 4 条直接链接
-BADGE_FILES = ["install-userscript-stable.svg", "install-userscript-preview.svg",
-               "install-crx.svg", "install-store-zip.svg"]
-CHOOSER_LINKS = [STABLE, PREVIEW,
-                 "https://github.com/%s/tree/dist" % REPO,
-                 "https://github.com/%s/releases" % REPO]
+# 格式选择按钮块（总纲 §5.5）：8 张仓库内 SVG + 8 条直接链接（顺序固定）
+BADGE_FILES = ["btn-preview-source.svg", "btn-preview-download.svg",
+               "btn-preview-copy.svg", "btn-stable-source.svg",
+               "btn-stable-download.svg", "btn-stable-copy.svg",
+               "btn-crx-download.svg", "btn-zip-download.svg"]
+def chooser_links(v):
+    """按当期 <V> 构造 8 个按钮的 href；<V> 只从 assets/version.json 取，护栏不写死版本号。"""
+    gh = "https://github.com/%s" % REPO
+    return [PREVIEW, gh + "/releases/download/preview-v%s/Ibili.user.js" % v, PREVIEW,
+            STABLE, gh + "/releases/latest/download/Ibili.user.js", STABLE,
+            gh + "/releases/download/dist-v%s/Ibili-%s.crx" % (v, v),
+            gh + "/releases/download/dist-v%s/Ibili-%s-Extension-Store.zip" % (v, v)]
 INSTALL_MARKS = ["<!-- IB_INSTALL_CHOOSER -->", "<!-- IB_CRX_INSTALL -->",
                  "<!-- IB_TEST_CHANNEL -->", "assets/badges/",
                  "edge://extensions", "chrome://extensions", "dist-v",
                  "Canary", ".crx", "<V>", "www.bilibili.com",
-                 "Extension install by crx", "v134"] + BADGE_FILES + CHOOSER_LINKS
+                 "Extension install by crx", "v134", "data-copy-url",
+                 "releases/latest/download/", "releases/download/"] + BADGE_FILES
 # 上一轮桌面教程小节里遗留的重复句，禁止再出现（总纲 §5.5 去 AI 感）
 DUP_PHRASES = {
  "README.md": "键鼠下触控手势类功能自然不触发。",
@@ -90,7 +97,7 @@ SPEC_MARKS = ["# Ibili 发布与仓库规范", "## 1 单一真值源", "## 2 版
               "[先行版·测试]", "make_latest", "恰好 2 条", "不与版本号挂钩",
               "四分支", "分发产物", "6.1 四条通道与发布顺序", "11 语 README 门面同构",
               "5.5 自述文件", "IB_CRX_INSTALL", "IB_INSTALL_CHOOSER",
-              "assets/badges/", "docs(readme):"]
+              "assets/badges/", "data-copy-url", "8 个按钮", "docs(readme):"]
 TEST_MARK = "<!-- IB_TEST_CHANNEL -->"
 OLD_TERMS = ["学习模式", "學習模式", "与学习无关", "與學習無關",
              "Study mode", "学習モード", "학습 모드", "学習と無関係"]
@@ -305,17 +312,40 @@ def check_readme_install(root: str) -> None:
         if len(h3) != 3 or len(h4) != 5:
             fail("%s 安装章层级应为 3 个 ### + 5 个 ####（实际 %d / %d）" % (f, len(h3), len(h4)))
         btns = [l for l in lines[st:en] if l.strip().startswith("<a href=")]
-        rows = [l for l in lines[st:en] if l.startswith("| [")]
-        if len(btns) != 4:
-            fail("%s 格式选择按钮应为 4 个 <a href>（实际 %d）" % (f, len(btns)))
+        rows = [l for l in lines[st:en] if l.startswith("| ") and
+                any(k in l for k in [".user.js", ".crx", ".zip"])]
+        if len(btns) != 8:
+            fail("%s 格式选择按钮应为 8 个 <a href>（实际 %d）" % (f, len(btns)))
         if len(rows) != 4:
-            fail("%s 格式对照表应为 4 行（实际 %d）" % (f, len(rows)))
-        for u in CHOOSER_LINKS:
-            if u not in sec:
-                fail("%s 安装章缺少直接链接: %s" % (f, u))
+            fail("%s 格式对照表应为 4 行纯文字（实际 %d）" % (f, len(rows)))
+        # <V> 真值源：assets/version.json 的 versions.main
+        try:
+            v = json.loads(read(os.path.join(root, "assets", "version.json")))["versions"]["main"]
+        except Exception:
+            v = None
+        if not v or not VERSION_RE.match(v):
+            fail("%s 无法从 assets/version.json 读取当期 <V>" % f)
+        else:
+            expect = chooser_links(v)
+            got = [re.search(r'<a href="([^"]+)"', l.strip()).group(1) for l in btns
+                   if re.search(r'<a href="([^"]+)"', l.strip())]
+            if got != expect:
+                fail("%s 按钮 href 顺序 / <V> 与 version.json(%s) 不符" % (f, v))
+        copies = [l for l in btns if "data-copy-url=" in l]
+        if len(copies) != 2:
+            fail("%s 应有 2 个带 data-copy-url 的复制按钮（实际 %d）" % (f, len(copies)))
+        downloads = [l for l in btns if "/releases/download/" in l or
+                     "/releases/latest/download/" in l]
+        if len(downloads) != 4:
+            fail("%s 应有 4 个 Release 附件直链下载按钮（实际 %d）" % (f, len(downloads)))
         for l in btns:
             if "assets/badges/" not in l:
                 fail("%s 按钮徽章未引用仓库内 assets/badges/: %s" % (f, l[:90]))
+        # 链接只在按钮里：下方不得再展示裸链接（总纲 §5.5）
+        bare = [l for l in lines[st:en] if re.match(r"^>\s+`https://", l) or
+                re.match(r"^https://raw\.githubusercontent\.com/", l)]
+        if bare:
+            fail("%s 安装章仍展示重复裸链接 %d 行" % (f, len(bare)))
         # 移动端边界必须同时写清：稳定版精选名单、隐藏开发者选项、假安装、手机改用脚本版
         for key in ["v134", "Canary", "Extension install by crx"]:
             if key not in sec:
@@ -333,7 +363,7 @@ def check_readme_install(root: str) -> None:
 
 
 def check_badge_assets(root: str) -> None:
-    """总纲 §5.5：4 张按钮 SVG 必须在仓库内、可解析、不引外部资源。"""
+    """总纲 §5.5：8 张按钮 SVG 必须在仓库内、可解析、不引外部资源。"""
     import xml.etree.ElementTree as ET
     for fn in BADGE_FILES:
         p = os.path.join(root, "assets", "badges", fn)

@@ -71,23 +71,35 @@ En la página de reproducción se listan los enlaces MP4 directos sin marca de a
 
 <!-- IB_INSTALL_CHOOSER -->
 
-Los cuatro botones de abajo son enlaces directos: abren el archivo correspondiente. Mira el formato y el entorno, y luego sigue el tutorial de ese entorno.
+Los ocho botones de abajo se agrupan en código fuente / descarga / copiar enlace / paquete de extensión: los de código abren el texto del script, los de descarga obtienen el archivo y los de extensión descargan el `.crx` o el `.zip`.
+
+GitHub no permite copiar con un clic aquí; los botones «copiar enlace» abren la URL de suscripción, que puedes copiar desde la barra de direcciones o con pulsación larga / clic derecho.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/install-userscript-stable.svg" alt="install-userscript-stable.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/install-userscript-preview.svg" alt="install-userscript-preview.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/tree/dist"><img src="assets/badges/install-crx.svg" alt="install-crx.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases"><img src="assets/badges/install-store-zip.svg" alt="install-store-zip.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="Abre la URL de suscripción y cópiala desde la barra o con clic derecho"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="Abre la URL de suscripción y cópiala desde la barra o con clic derecho"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
 Ibili tiene dos vías de instalación: el **userscript** (`.user.js`) cubre móvil, tableta y escritorio; la **extensión** (CRX, Chromium MV3) es solo para Edge / Chrome de escritorio. No dependen entre sí, elige una. Abre siempre **`www.bilibili.com`** (la versión de escritorio); `m.bilibili.com` solo ofrece parte de las funciones.
 
 | Botón / formato | Entorno | Tutorial |
 |---|---|---|
-| [`.user.js` estable](https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js) | Móvil / tableta / navegador de escritorio + gestor de userscripts (Stay / Tampermonkey / Violentmonkey) | Tutoriales del userscript: iOS / iPadOS, Android, escritorio |
-| [`.user.js` preview](https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js) | Los mismos dispositivos; para probar antes las novedades y ayudar con las pruebas | Los mismos tutoriales; bloque de canal de pruebas al final |
-| [`.crx` sideload](https://github.com/ElioXBlaze/Ibili/tree/dist) | Edge / Chrome de escritorio en Windows / macOS, con Modo de desarrollador | Tutorial de la extensión: Edge / Chrome de escritorio |
-| [`.zip` para la tienda](https://github.com/ElioXBlaze/Ibili/releases) | Solo para envío y revisión en la tienda, no para instalar a mano | Tutorial de la extensión: escritorio (notas del adjunto) |
+| `.user.js` estable | Móvil / tableta / navegador de escritorio + gestor de userscripts (Stay / Tampermonkey / Violentmonkey) | Tutoriales del userscript: iOS / iPadOS, Android, escritorio |
+| `.user.js` preview | Los mismos dispositivos; para probar antes las novedades y ayudar con las pruebas | Los mismos tutoriales; bloque de canal de pruebas al final |
+| `.crx` sideload | Edge / Chrome de escritorio en Windows / macOS, con Modo de desarrollador | Tutorial de la extensión: Edge / Chrome de escritorio |
+| `.zip` para la tienda | Solo para envío y revisión en la tienda, no para instalar a mano | Tutorial de la extensión: escritorio (notas del adjunto) |
 
 ### Tutoriales: userscript (por entorno)
 
@@ -123,25 +135,15 @@ La extensión es un paquete MV3 independiente. Descarga `Ibili-<V>.crx` de la re
 
 > **No uses CRX en Edge móvil.** Edge estable para Android admite extensiones desde v134 (marzo de 2025), pero solo un conjunto pequeño seleccionado por Microsoft; Ibili no está en él. Solo Edge Canary / Beta exponen las opciones de desarrollador ocultas (Configuración → Acerca de Microsoft Edge → tocar varias veces el número de compilación → Opciones de desarrollador → "Extension install by crx") que permiten sideloading. Es una vía experimental: la tarjeta puede aparecer y la página no cambiar, la llamada "instalación falsa". Entre las causas conocidas están la falta de soporte para modificar la interfaz del navegador, barras personalizadas o atajos, los service workers en segundo plano que Android cierra por memoria, y los permisos o el acceso a sitios limitados. Este paquete ronda los 19 MB (24 imágenes y 11 paquetes de idioma incluidos), bastante más que una extensión móvil habitual, pero achacarlo al tamaño es solo una hipótesis no confirmada punto por punto. Chrome para Android no admite extensiones. **En móvil y tableta, instala el userscript (Stay / Via); el CRX no es una vía de instalación móvil.**
 
-### URL de importación
+### Enlaces y suscripciones
 
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
-```
-
-**Estable (recomendado)**: la URL anterior solo incluye versiones oficiales, promovidas tras validarse en preview.
-**Avance**: versiones oficiales + de prueba, para probar antes ↓
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
-```
-También puedes descargar el `Ibili.user.js` de la versión correspondiente desde [Releases](https://github.com/ElioXBlaze/Ibili/releases) e importarlo como archivo.
+Todos los enlaces están en los botones de arriba, no se repiten abajo. Cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste.
 
 Metadatos: `@run-at document-start` y las declaraciones `@match` / `@connect` / `GM_*` de la cabecera del script (consulta la cabecera para la lista vigente). Si al gestor le falta una API, degrada automáticamente sin pantalla en blanco.
 
 <!-- IB_TEST_CHANNEL -->
 > **Actualización automática independiente**: cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste, sin mezclar canales.
-> **¿Quieres probar las novedades?** Los testers instalan desde el enlace preview (el estable solo recibe versiones finales):
-> `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
+> **¿Quieres probar las novedades?** Los testers instalan con los tres botones preview de arriba (el estable solo recibe versiones finales).
 > La regla de versiones está en [docs/versioning.md](docs/versioning.md); la versión actual es la que declara `@version`, no un número fijo en este texto.
 > Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
 

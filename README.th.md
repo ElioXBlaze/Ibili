@@ -71,23 +71,35 @@
 
 <!-- IB_INSTALL_CHOOSER -->
 
-ปุ่ม 4 ปุ่มด้านล่างเป็นลิงก์โดยตรง กดแล้วเปิดไฟล์นั้นได้เลย ดูรูปแบบและสภาพแวดล้อมก่อน แล้วไปอ่านวิธีติดตั้งตามสภาพแวดล้อมนั้น
+ปุ่ม 8 ปุ่มด้านล่างแบ่งเป็น 「ซอร์ส / ดาวน์โหลด / คัดลอกลิงก์ / แพ็กเกจส่วนขยาย」 ปุ่มซอร์สเปิดข้อความสคริปต์ ปุ่มดาวน์โหลดได้ไฟล์เลย และปุ่มส่วนขยายโหลด `.crx` / `.zip`
+
+GitHub ไม่รองรับการคัดลอกด้วยคลิกเดียว ปุ่ม 「คัดลอกลิงก์」 จะเปิด URL ติดตาม ให้คัดลอกจากแถบที่อยู่หรือกดค้าง / คลิกขวา
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/install-userscript-stable.svg" alt="install-userscript-stable.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/install-userscript-preview.svg" alt="install-userscript-preview.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/tree/dist"><img src="assets/badges/install-crx.svg" alt="install-crx.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases"><img src="assets/badges/install-store-zip.svg" alt="install-store-zip.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="เปิด URL ติดตามแล้วคัดลอกจากแถบที่อยู่หรือคลิกขวา"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="เปิด URL ติดตามแล้วคัดลอกจากแถบที่อยู่หรือคลิกขวา"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
 Ibili มีวิธีติดตั้ง 2 ทาง: **userscript** (`.user.js`) ใช้ได้ทั้งมือถือ แท็บเล็ต และเดสก์ท็อป ส่วน **ส่วนขยาย** (CRX, Chromium MV3) สำหรับ Edge / Chrome บนเดสก์ท็อปเท่านั้น เลือกทางใดทางหนึ่งก็ได้ ไม่ต้องพึ่งกัน ให้เปิด **`www.bilibili.com`** เสมอ (`m.bilibili.com` ใช้ได้เพียงบางฟีเจอร์)
 
 | ปุ่ม / รูปแบบ | สภาพแวดล้อม | วิธีติดตั้ง |
 |---|---|---|
-| [`.user.js` รุ่นเสถียร](https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js) | มือถือ / แท็บเล็ต / เบราว์เซอร์เดสก์ท็อป + ตัวจัดการสคริปต์ (Stay / Tampermonkey / Violentmonkey ฯลฯ) | วิธี userscript: iOS / iPadOS, Android, เดสก์ท็อป |
-| [`.user.js` รุ่นทดลอง](https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js) | อุปกรณ์เดียวกัน สำหรับลองฟีเจอร์ใหม่ก่อนและช่วยทดสอบ | วิธีเดียวกัน; ดูบล็อกช่องทดสอบท้ายหน้า |
-| [`.crx` ติดตั้งเอง](https://github.com/ElioXBlaze/Ibili/tree/dist) | Edge / Chrome เดสก์ท็อปบน Windows / macOS ต้องเปิดโหมดนักพัฒนา | วิธีส่วนขยาย: Edge / Chrome เดสก์ท็อป |
-| [`.zip` ส่งขึ้นสโตร์](https://github.com/ElioXBlaze/Ibili/releases) | ใช้ส่งและรอตรวจในสโตร์ ไม่ใช่สำหรับติดตั้งเอง | วิธีส่วนขยาย: เดสก์ท็อป (หมายเหตุไฟล์แนบ) |
+| `.user.js` รุ่นเสถียร | มือถือ / แท็บเล็ต / เบราว์เซอร์เดสก์ท็อป + ตัวจัดการสคริปต์ (Stay / Tampermonkey / Violentmonkey ฯลฯ) | วิธี userscript: iOS / iPadOS, Android, เดสก์ท็อป |
+| `.user.js` รุ่นทดลอง | อุปกรณ์เดียวกัน สำหรับลองฟีเจอร์ใหม่ก่อนและช่วยทดสอบ | วิธีเดียวกัน; ดูบล็อกช่องทดสอบท้ายหน้า |
+| `.crx` ติดตั้งเอง | Edge / Chrome เดสก์ท็อปบน Windows / macOS ต้องเปิดโหมดนักพัฒนา | วิธีส่วนขยาย: Edge / Chrome เดสก์ท็อป |
+| `.zip` ส่งขึ้นสโตร์ | ใช้ส่งและรอตรวจในสโตร์ ไม่ใช่สำหรับติดตั้งเอง | วิธีส่วนขยาย: เดสก์ท็อป (หมายเหตุไฟล์แนบ) |
 
 ### วิธีติดตั้ง: userscript (แยกตามสภาพแวดล้อม)
 
@@ -123,25 +135,15 @@ Ibili มีวิธีติดตั้ง 2 ทาง: **userscript** (`.use
 
 > **อย่าใช้ CRX บน Edge มือถือ** Edge รุ่นเสถียรบน Android รองรับส่วนขยายตั้งแต่ v134 (มีนาคม 2025) แต่เฉพาะชุดเล็ก ๆ ที่ Microsoft คัดเลือก ซึ่งไม่มี Ibili มีเพียง Edge Canary / Beta ที่มีตัวเลือกนักพัฒนาซ่อนอยู่ (การตั้งค่า → เกี่ยวกับ Microsoft Edge → แตะเลขบิลด์ซ้ำ ๆ → ตัวเลือกนักพัฒนา → "Extension install by crx") สำหรับ sideload CRX เส้นทางนี้ยังเป็นการทดลอง การ์ดอาจขึ้นแต่หน้าเว็บไม่เปลี่ยน เรียกว่า "ติดตั้งปลอม" สาเหตุที่รู้จักได้แก่ ไม่รองรับการแก้ไข UI ของเบราว์เซอร์ แถบเครื่องมือกำหนดเอง หรือปุ่มลัด, service worker เบื้องหลังถูก Android ปิดเพื่อจัดการหน่วยความจำ, และสิทธิ์หรือการเข้าถึงเว็บไซต์ถูกจำกัด แพ็กเกจนี้ราว 19 MB (รูป 24 ภาพกับชุดภาษา 11 ภาษารวมในแพ็ก) ใหญ่กว่าส่วนขยายมือถือทั่วไป แต่ "เพราะไฟล์ใหญ่" เป็นเพียงข้อสันนิษฐาน ยังไม่ได้ตรวจทีละข้อ Chrome บน Android ไม่รองรับส่วนขยาย **มือถือและแท็บเล็ตให้ติดตั้ง userscript (Stay / Via) CRX ไม่ใช่วิธีติดตั้งบนมือถือ**
 
-### URL นำเข้า
+### ลิงก์และการติดตาม
 
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
-```
-
-**เสถียร (แนะนำ)**: URL ด้านบนมีเฉพาะรุ่นทางการ หลังทดสอบในพรีวิวแล้วเท่านั้น
-**รุ่นทดลอง**: ทางการ + ทดสอบ สำหรับอยากลองก่อน ↓
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
-```
-หรือดาวน์โหลด `Ibili.user.js` ของเวอร์ชันที่ต้องการจาก [Releases](https://github.com/ElioXBlaze/Ibili/releases) แล้วนำเข้าแบบไฟล์ก็ได้
+ลิงก์ทั้งหมดอยู่ในปุ่มด้านบน ไม่เขียนซ้ำด้านล่าง แต่ละช่องประกาศ `@updateURL` / `@downloadURL` ของตัวเอง ตัวจัดการจะเช็กเฉพาะ URL ที่สมัคร
 
 เมตาดาตา: `@run-at document-start` และประกาศ `@match` / `@connect` / `GM_*` ในหัวสคริปต์ (ดูรายการปัจจุบันที่หัวสคริปต์) ถ้าตัวจัดการขาด API จะลดระดับอัตโนมัติ ไม่ขึ้นจอขาว
 
 <!-- IB_TEST_CHANNEL -->
 > **อัปเดตอัตโนมัติแยกช่องทาง**: แต่ละช่องประกาศ `@updateURL` / `@downloadURL` ของตัวเอง ตัวจัดการจะเช็กเฉพาะ URL ที่คุณสมัคร ไม่ปนกัน
-> **อยากช่วยทดสอบ?** ผู้ทดสอบติดตั้งจากลิงก์ preview ด้านล่าง (URL เสถียรรับเฉพาะรุ่นทางการ):
-> `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
+> **อยากช่วยทดสอบ?** ผู้ทดสอบติดตั้งจากปุ่ม 「รุ่นทดลอง」 3 ปุ่มด้านบน (URL เสถียรรับเฉพาะรุ่นทางการ)
 > กฎเลขเวอร์ชันดูที่ [docs/versioning.md](docs/versioning.md) เวอร์ชันปัจจุบันถือตาม `@version` ไม่เขียนเลขตายตัวในข้อความ
 > รายงานปัญหาที่กลุ่ม QQ **1134860332** พร้อมภาพหน้าจอและผลตรวจสอบตัวเอง
 

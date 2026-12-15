@@ -86,23 +86,35 @@ On any playback page, Ibili lists the **watermark-free MP4 direct links** of the
 
 <!-- IB_INSTALL_CHOOSER -->
 
-The four buttons below are direct links: they open the file itself. Check the format and the environment first, then read the tutorial for that environment.
+The eight buttons below are split into source / download / copy-link / extension-package groups: source buttons open the script text, download buttons fetch the file, and the extension buttons download the `.crx` or `.zip`.
+
+GitHub does not allow one-click copying here; the "copy link" buttons open the subscription URL, which you can copy from the address bar or by long-press / right-click.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/install-userscript-stable.svg" alt="install-userscript-stable.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/install-userscript-preview.svg" alt="install-userscript-preview.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/tree/dist"><img src="assets/badges/install-crx.svg" alt="install-crx.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases"><img src="assets/badges/install-store-zip.svg" alt="install-store-zip.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="Open the subscription URL, then copy it from the address bar or right-click"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="Open the subscription URL, then copy it from the address bar or right-click"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
 Ibili has two install paths: the **userscript** (`.user.js`) covers phones, tablets and desktops; the **extension** (CRX, Chromium MV3) is for desktop Edge / Chrome only. Pick one — they do not depend on each other. Always open **`www.bilibili.com`** (the desktop site); `m.bilibili.com` only gets partial functionality.
 
 | Button / format | Environment | Tutorial |
 |---|---|---|
-| [`.user.js` stable](https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js) | Phone / tablet / desktop browser + a userscript manager (Stay / Tampermonkey / Violentmonkey) | Userscript tutorials: iOS / iPadOS, Android, desktop |
-| [`.user.js` preview](https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js) | Same devices; for trying new builds early and helping with testing | Same userscript tutorials; see the test-channel block at the end |
-| [`.crx` sideload](https://github.com/ElioXBlaze/Ibili/tree/dist) | Desktop Windows / macOS Edge / Chrome with Developer mode on | Extension tutorial: desktop Edge / Chrome |
-| [`.zip` store package](https://github.com/ElioXBlaze/Ibili/releases) | Store submission and review only, not for manual installs | Extension tutorial: desktop (asset notes) |
+| `.user.js` stable | Phone / tablet / desktop browser + a userscript manager (Stay / Tampermonkey / Violentmonkey) | Userscript tutorials: iOS / iPadOS, Android, desktop |
+| `.user.js` preview | Same devices; for trying new builds early and helping with testing | Same userscript tutorials; see the test-channel block at the end |
+| `.crx` sideload | Desktop Windows / macOS Edge / Chrome with Developer mode on | Extension tutorial: desktop Edge / Chrome |
+| `.zip` store package | Store submission and review only, not for manual installs | Extension tutorial: desktop (asset notes) |
 
 ### Tutorials: userscript (by environment)
 
@@ -151,26 +163,15 @@ The extension is a separate MV3 package. Download `Ibili-<V>.crx` from the `dist
 
 > **Do not use CRX on mobile Edge.** Stable Edge for Android has supported extensions since v134 (March 2025), but only a small Microsoft-curated set; Ibili is not in it. Only Edge Canary / Beta expose the hidden developer options (Settings → About Microsoft Edge → tap the build number repeatedly → Developer options → "Extension install by crx") that allow sideloading. This path is experimental: the card may appear while nothing changes on the page — a "fake install". Known causes include no support for changing the browser UI, custom toolbars or shortcuts, background service workers being killed by Android's memory management, and restricted permissions or site access. This package is about 19 MB (24 images plus 11 language packs bundled in), larger than typical mobile extensions, but size is only a guess and has not been confirmed item by item. Chrome for Android does not support extensions. **On phones and tablets, install the userscript (Stay / Via); CRX is not a mobile install path.**
 
-### Import URL
+### Links and subscriptions
 
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
-```
-
-**Stable (recommended)**: the URL above carries released builds only, promoted after preview is verified.
-**Preview**: released + test builds, for early adopters ↓
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
-```
-
-You can also download the `Ibili.user.js` asset from the matching version on [Releases](https://github.com/ElioXBlaze/Ibili/releases) and install it via the *Import from file* path above.
+All links are in the buttons above, not repeated below. Stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to.
 
 Metadata: `@run-at document-start` plus the `@match` / `@connect` / `GM_*` declarations in the script header (see the header for the current list). Missing manager APIs degrade gracefully instead of white-screening.
 
 <!-- IB_TEST_CHANNEL -->
 > **Auto-update is on**: stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to — the two channels never cross-update.
-> **Want to help test?** Testers install from the preview link below (the stable URL receives released builds only):
-> `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
+> **Want to help test?** Testers install via the three preview buttons above (the stable URL receives released builds only).
 > See [Versioning](docs/versioning.md) for the version rule; the current build is whatever `@version` declares, not a number hard-coded here.
 > Report issues in QQ group **1134860332** with a screenshot + self-check output. Stable builds ship only on the main URL.
 

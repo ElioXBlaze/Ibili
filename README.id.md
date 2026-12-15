@@ -71,23 +71,35 @@ Halaman pemutaran menampilkan tautan MP4 langsung tanpa watermark dari video saa
 
 <!-- IB_INSTALL_CHOOSER -->
 
-Empat tombol di bawah adalah tautan langsung: membuka berkas yang bersangkutan. Cek format dan lingkungannya dulu, lalu baca panduan menurut lingkungan.
+Delapan tombol di bawah terbagi menjadi sumber / unduh / salin tautan / paket ekstensi: tombol sumber membuka teks skrip, tombol unduh mengambil berkas, tombol ekstensi mengunduh `.crx` atau `.zip`.
+
+GitHub tidak mendukung salin sekali klik di sini; tombol «salin tautan» membuka URL langganan, lalu salin dari bilah alamat atau tekan lama / klik kanan.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/install-userscript-stable.svg" alt="install-userscript-stable.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/install-userscript-preview.svg" alt="install-userscript-preview.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/tree/dist"><img src="assets/badges/install-crx.svg" alt="install-crx.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases"><img src="assets/badges/install-store-zip.svg" alt="install-store-zip.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="Buka URL langganan lalu salin dari bilah alamat atau klik kanan"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="Buka URL langganan lalu salin dari bilah alamat atau klik kanan"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
 Ibili punya dua jalur pemasangan: **userscript** (`.user.js`) untuk ponsel, tablet, dan desktop; **ekstensi** (CRX, Chromium MV3) hanya untuk Edge / Chrome desktop. Keduanya tidak saling bergantung, pilih satu. Selalu buka **`www.bilibili.com`** (`m.bilibili.com` hanya sebagian fitur).
 
 | Tombol / format | Lingkungan | Panduan |
 |---|---|---|
-| [`.user.js` stabil](https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js) | Ponsel / tablet / browser desktop + pengelola userscript (Stay / Tampermonkey / Violentmonkey) | Panduan userscript: iOS / iPadOS, Android, desktop |
-| [`.user.js` pratinjau](https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js) | Perangkat sama; untuk mencoba fitur lebih dulu dan ikut uji coba | Panduan yang sama; lihat blok kanal uji di akhir |
-| [`.crx` sideload](https://github.com/ElioXBlaze/Ibili/tree/dist) | Edge / Chrome desktop di Windows / macOS, perlu Mode pengembang | Panduan ekstensi: Edge / Chrome desktop |
-| [`.zip` untuk toko](https://github.com/ElioXBlaze/Ibili/releases) | Hanya untuk kirim dan tinjau di toko, bukan pasang manual | Panduan ekstensi: desktop (catatan berkas) |
+| `.user.js` stabil | Ponsel / tablet / browser desktop + pengelola userscript (Stay / Tampermonkey / Violentmonkey) | Panduan userscript: iOS / iPadOS, Android, desktop |
+| `.user.js` pratinjau | Perangkat sama; untuk mencoba fitur lebih dulu dan ikut uji coba | Panduan yang sama; lihat blok kanal uji di akhir |
+| `.crx` sideload | Edge / Chrome desktop di Windows / macOS, perlu Mode pengembang | Panduan ekstensi: Edge / Chrome desktop |
+| `.zip` untuk toko | Hanya untuk kirim dan tinjau di toko, bukan pasang manual | Panduan ekstensi: desktop (catatan berkas) |
 
 ### Panduan: userscript (menurut lingkungan)
 
@@ -123,25 +135,15 @@ Ekstensi adalah paket MV3 terpisah. Unduh `Ibili-<V>.crx` dari rilis `dist-v<V>`
 
 > **Jangan pakai CRX di Edge seluler.** Edge stabil Android mendukung ekstensi sejak v134 (Maret 2025), tetapi hanya sekumpulan kecil pilihan Microsoft; Ibili tidak termasuk. Hanya Edge Canary / Beta yang punya opsi pengembang tersembunyi (Setelan → Tentang Microsoft Edge → ketuk nomor build berulang kali → Opsi pengembang → "Extension install by crx") untuk sideload CRX. Jalur ini masih eksperimen: kartu bisa muncul sementara halaman tak berubah, sering disebut "pemasangan palsu". Penyebab yang diketahui antara lain tidak didukungnya perubahan UI browser, bilah alat khusus, atau pintasan; service worker latar yang sering dimatikan Android karena manajemen memori; serta izin dan akses situs yang dibatasi. Paket ini sekitar 19 MB (24 gambar dan 11 paket bahasa tertanam), lebih besar dari ekstensi seluler pada umumnya, tetapi "karena terlalu besar" baru dugaan dan belum diverifikasi per butir. Chrome untuk Android tidak mendukung ekstensi. **Di ponsel dan tablet, pasang userscript (Stay / Via); CRX bukan jalur pemasangan seluler.**
 
-### URL impor
+### Tautan dan langganan
 
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
-```
-
-**Stabil (disarankan)**: URL di atas hanya berisi rilis resmi, dinaikkan setelah lulus uji preview.
-**Pra-rilis**: resmi + uji coba, untuk mencoba lebih dulu ↓
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
-```
-Bisa juga mengunduh `Ibili.user.js` versi bersangkutan dari [Releases](https://github.com/ElioXBlaze/Ibili/releases) lalu impor sebagai berkas.
+Semua tautan ada di tombol atas, tidak diulang di bawah. Tiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan.
 
 Metadata: `@run-at document-start` serta deklarasi `@match` / `@connect` / `GM_*` di header skrip (lihat header untuk daftar terkini). Bila pengelola kekurangan API, otomatis turun kemampuan tanpa layar putih.
 
 <!-- IB_TEST_CHANNEL -->
 > **Pembaruan otomatis terpisah**: setiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan, tidak tercampur.
-> **Ingin ikut uji coba?** Penguji pasang dari tautan preview di bawah (URL stabil hanya menerima versi final):
-> `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
+> **Ingin ikut uji coba?** Penguji pasang lewat tiga tombol pratinjau di atas (URL stabil hanya menerima versi final).
 > Aturan versi ada di [docs/versioning.md](docs/versioning.md); versi saat ini mengikuti `@version`, bukan angka yang ditulis tetap di sini.
 > Laporkan masalah ke grup QQ **1134860332** dengan tangkapan layar dan hasil self-check.
 

@@ -71,23 +71,35 @@
 
 <!-- IB_INSTALL_CHOOSER -->
 
-下の 4 つのボタンは直接リンクです。押すと該当ファイルが開きます。まず形式と対象環境を確認し、環境ごとの手順へ進んでください。
+下の 8 ボタンは「ソース / ダウンロード / リンク複製 / 拡張パッケージ」に分かれています。ソースはスクリプト本文を開き、ダウンロードはファイルを取得し、拡張ボタンは `.crx` / `.zip` をダウンロードします。
+
+GitHub ではワンクリック複製が使えません。「リンクをコピー」ボタンで購読 URL が開くので、アドレスバーか長押し / 右クリックでコピーしてください。
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/install-userscript-stable.svg" alt="install-userscript-stable.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/install-userscript-preview.svg" alt="install-userscript-preview.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/tree/dist"><img src="assets/badges/install-crx.svg" alt="install-crx.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases"><img src="assets/badges/install-store-zip.svg" alt="install-store-zip.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="購読 URL を開き、アドレスバーか右クリックでコピー"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="購読 URL を開き、アドレスバーか右クリックでコピー"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
 Ibili の導入手順は 2 系統です。**ユーザースクリプト**（`.user.js`）はスマートフォン・タブレット・デスクトップ対応、**拡張機能版**（CRX、Chromium MV3）はデスクトップの Edge / Chrome 専用です。互いに依存しないので、どちらか一方を選んでください。常に **`www.bilibili.com`** を開いてください（`m.bilibili.com` は一部機能のみ）。
 
 | ボタン / 形式 | 対象環境 | 手順 |
 |---|---|---|
-| [`.user.js` 安定版](https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js) | スマートフォン / タブレット / デスクトップブラウザ + ユーザースクリプトマネージャ（Stay / Tampermonkey / Violentmonkey 等） | ユーザースクリプトの手順：iOS / iPadOS、Android、デスクトップ |
-| [`.user.js` 先行版](https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js) | 同上。新機能を先に試す・テストに協力する場合 | 同上の手順；テスト案内は末尾のブロック |
-| [`.crx` サイドロード](https://github.com/ElioXBlaze/Ibili/tree/dist) | Windows / macOS のデスクトップ Edge / Chrome（開発者モードが必要） | 拡張機能の手順：デスクトップ Edge / Chrome |
-| [`.zip` ストア提出用](https://github.com/ElioXBlaze/Ibili/releases) | ストア提出・審査用。手動インストールには使いません | 拡張機能の手順：デスクトップ（添付ファイルの説明） |
+| `.user.js` 安定版 | スマートフォン / タブレット / デスクトップブラウザ + ユーザースクリプトマネージャ（Stay / Tampermonkey / Violentmonkey 等） | ユーザースクリプトの手順：iOS / iPadOS、Android、デスクトップ |
+| `.user.js` 先行版 | 同上。新機能を先に試す・テストに協力する場合 | 同上の手順；テスト案内は末尾のブロック |
+| `.crx` サイドロード | Windows / macOS のデスクトップ Edge / Chrome（開発者モードが必要） | 拡張機能の手順：デスクトップ Edge / Chrome |
+| `.zip` ストア提出用 | ストア提出・審査用。手動インストールには使いません | 拡張機能の手順：デスクトップ（添付ファイルの説明） |
 
 ### 手順：ユーザースクリプト（環境別）
 
@@ -123,25 +135,15 @@ Ibili の導入手順は 2 系統です。**ユーザースクリプト**（`.us
 
 > **モバイル版 Edge に CRX は使わないでください。** Android の安定版 Edge は v134（2025 年 3 月）から拡張機能に対応しましたが、Microsoft が選んだ少数の拡張のみで、Ibili は含まれません。CRX をサイドロードできる隠し開発者オプション（設定 → Microsoft Edge について → ビルド番号を連打 → 開発者オプション →「Extension install by crx」）があるのは Edge Canary / Beta だけです。これは実験的な経路で、カードは出ても画面が変わらない、いわゆる「見せかけのインストール」が起こります。既知の要因として、ブラウザ UI の変更・カスタムツールバー・ショートカットが非対応、バックグラウンドの service worker が Android のメモリ管理で落ちやすい、権限とサイトアクセスが制限される、などがあります。本パッケージは約 19 MB（24 枚の素材と 11 言語パックを内包）でモバイル向け拡張としては大きめですが、「サイズが原因」は推測の域を出ず、項目ごとの確認は取れていません。Android 版 Chrome は拡張機能非対応です。**スマートフォン・タブレットではユーザースクリプト（Stay / Via）を使ってください。CRX はモバイル用の導入手順ではありません。**
 
-### インポート URL
+### リンクと購読
 
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
-```
-
-**安定版（推奨）**：上記 URL は正式版のみ、先行版で検証済みのものを反映します。
-**先行版**：正式版＋テスト版、新機能を先に試す方はこちら ↓
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
-```
-本リポジトリの [Releases](https://github.com/ElioXBlaze/Ibili/releases) から該当バージョンの `Ibili.user.js` をダウンロードし、「ファイルからインポート」しても構いません。
+リンクはすべて上のボタンにあり、下には重複して書きません。安定版・先行版それぞれが独自の `@updateURL` / `@downloadURL` を宣言し、購読した URL だけを確認します。
 
 メタデータ：`@run-at document-start` とスクリプト先頭の `@match` / `@connect` / `GM_*` 宣言（最新の一覧は先頭を参照）。マネージャに無い API は自動的に縮退し、白画面になりません。
 
 <!-- IB_TEST_CHANNEL -->
 > **自動更新は有効です**：安定版・先行版それぞれが独自の `@updateURL` / `@downloadURL` を宣言し、購読した URL だけを確認します。両チャネルが混ざることはありません。
-> **テストに参加しますか？** テスト担当者は下の先行版リンクからインストールしてください（安定版 URL は正式版のみ）：
-> `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
+> **テストに参加しますか？** テスト担当者は上の「先行版」3 ボタンからインストールしてください（安定版 URL は正式版のみ）。
 > 版規則は [docs/versioning.md](docs/versioning.md) を参照。現在の版は `@version` が示す値であり、説明文に固定の番号は書きません。
 > 不具合は QQ グループ **1134860332** へ、スクリーンショットと自己診断結果を添えて報告してください。
 

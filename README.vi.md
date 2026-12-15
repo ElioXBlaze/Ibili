@@ -71,23 +71,35 @@ Trang phát liệt kê link MP4 thẳng không watermark của video hiện tạ
 
 <!-- IB_INSTALL_CHOOSER -->
 
-Bốn nút dưới đều là liên kết trực tiếp: bấm là mở đúng tệp. Xem định dạng và môi trường trước, rồi đọc hướng dẫn theo môi trường đó.
+Tám nút dưới chia thành mã nguồn / tải xuống / sao chép liên kết / gói tiện ích: nút mã nguồn mở văn bản script, nút tải xuống lấy tệp, nút tiện ích tải `.crx` hoặc `.zip`.
+
+GitHub không cho sao chép một chạm ở đây; nút «sao chép liên kết» mở URL đăng ký, bạn copy từ thanh địa chỉ hoặc nhấn giữ / chuột phải.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/install-userscript-stable.svg" alt="install-userscript-stable.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/install-userscript-preview.svg" alt="install-userscript-preview.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/tree/dist"><img src="assets/badges/install-crx.svg" alt="install-crx.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases"><img src="assets/badges/install-store-zip.svg" alt="install-store-zip.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="Mở URL đăng ký rồi copy từ thanh địa chỉ hoặc chuột phải"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="Mở URL đăng ký rồi copy từ thanh địa chỉ hoặc chuột phải"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
 Ibili có hai cách cài: **userscript** (`.user.js`) dùng được trên điện thoại, máy tính bảng và máy tính; **tiện ích mở rộng** (CRX, Chromium MV3) chỉ dành cho Edge / Chrome trên máy tính. Chọn một trong hai, chúng không phụ thuộc nhau. Luôn mở **`www.bilibili.com`** (`m.bilibili.com` chỉ dùng được một phần tính năng).
 
 | Nút / định dạng | Môi trường | Hướng dẫn |
 |---|---|---|
-| [`.user.js` ổn định](https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js) | Điện thoại / máy tính bảng / trình duyệt máy tính + trình quản lý userscript (Stay / Tampermonkey / Violentmonkey) | Hướng dẫn userscript: iOS / iPadOS, Android, máy tính |
-| [`.user.js` thử nghiệm](https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js) | Cùng thiết bị; để thử tính năng sớm và giúp kiểm thử | Cùng hướng dẫn; xem khối kênh thử nghiệm ở cuối |
-| [`.crx` cài ngoài](https://github.com/ElioXBlaze/Ibili/tree/dist) | Edge / Chrome trên máy tính Windows / macOS, cần bật chế độ nhà phát triển | Hướng dẫn tiện ích: Edge / Chrome trên máy tính |
-| [`.zip` nộp cửa hàng](https://github.com/ElioXBlaze/Ibili/releases) | Chỉ để nộp và duyệt trên cửa hàng, không dùng cài tay | Hướng dẫn tiện ích: máy tính (ghi chú tệp đính kèm) |
+| `.user.js` ổn định | Điện thoại / máy tính bảng / trình duyệt máy tính + trình quản lý userscript (Stay / Tampermonkey / Violentmonkey) | Hướng dẫn userscript: iOS / iPadOS, Android, máy tính |
+| `.user.js` thử nghiệm | Cùng thiết bị; để thử tính năng sớm và giúp kiểm thử | Cùng hướng dẫn; xem khối kênh thử nghiệm ở cuối |
+| `.crx` cài ngoài | Edge / Chrome trên máy tính Windows / macOS, cần bật chế độ nhà phát triển | Hướng dẫn tiện ích: Edge / Chrome trên máy tính |
+| `.zip` nộp cửa hàng | Chỉ để nộp và duyệt trên cửa hàng, không dùng cài tay | Hướng dẫn tiện ích: máy tính (ghi chú tệp đính kèm) |
 
 ### Hướng dẫn: userscript (theo môi trường)
 
@@ -123,25 +135,15 @@ Tiện ích là gói MV3 riêng. Tải `Ibili-<V>.crx` từ bản phát hành `d
 
 > **Đừng dùng CRX trên Edge di động.** Edge ổn định trên Android hỗ trợ tiện ích từ v134 (tháng 3/2025) nhưng chỉ với một tập nhỏ do Microsoft chọn, không có Ibili. Chỉ Edge Canary / Beta có tùy chọn nhà phát triển ẩn (Cài đặt → Giới thiệu về Microsoft Edge → chạm nhiều lần vào số bản dựng → Tùy chọn nhà phát triển → "Extension install by crx") để sideload CRX. Đây là đường thử nghiệm: thẻ có thể hiện ra mà trang vẫn không đổi, tức "cài giả". Nguyên nhân đã biết gồm không hỗ trợ sửa giao diện trình duyệt, thanh công cụ tùy chỉnh hay phím tắt, service worker nền bị Android dọn vì bộ nhớ, và quyền hoặc quyền truy cập trang bị giới hạn. Gói này khoảng 19 MB (24 ảnh và 11 gói ngôn ngữ nhúng sẵn), lớn hơn tiện ích di động thường gặp, nhưng "do quá lớn" mới chỉ là phỏng đoán, chưa kiểm chứng từng hạng mục. Chrome trên Android không hỗ trợ tiện ích. **Điện thoại và máy tính bảng hãy cài userscript (Stay / Via); CRX không phải cách cài trên di động.**
 
-### URL nhập
+### Liên kết và đăng ký
 
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
-```
-
-**Bản ổn định (khuyến nghị)**: URL trên chỉ chứa bản chính thức, sau khi bản thử nghiệm được kiểm chứng.
-**Bản tiên phong**: chính thức + thử nghiệm, muốn thử sớm ↓
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
-```
-Cũng có thể tải `Ibili.user.js` của bản tương ứng từ [Releases](https://github.com/ElioXBlaze/Ibili/releases) rồi nhập dạng file.
+Mọi liên kết đều nằm ở các nút phía trên, không lặp lại bên dưới. Mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký.
 
 Siêu dữ liệu: `@run-at document-start` cùng các khai báo `@match` / `@connect` / `GM_*` ở đầu script (xem đầu script để có danh sách hiện hành). Trình quản lý thiếu API nào sẽ tự hạ cấp, không màn hình trắng.
 
 <!-- IB_TEST_CHANNEL -->
 > **Tự cập nhật riêng biệt**: mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký, hai kênh không lẫn nhau.
-> **Muốn thử nghiệm?** Người thử nghiệm cài từ liên kết preview bên dưới (URL ổn định chỉ nhận bản chính thức):
-> `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
+> **Muốn thử nghiệm?** Người thử nghiệm cài bằng ba nút thử nghiệm ở trên (URL ổn định chỉ nhận bản chính thức).
 > Quy tắc phiên bản xem [docs/versioning.md](docs/versioning.md); phiên bản hiện tại theo `@version`, không ghi số cố định trong văn bản.
 > Báo lỗi trong nhóm QQ **1134860332** kèm ảnh chụp và kết quả tự kiểm tra.
 

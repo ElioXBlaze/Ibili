@@ -71,23 +71,35 @@
 
 <!-- IB_INSTALL_CHOOSER -->
 
-下面 4 個按鈕都是直接連結：點開就到對應檔案。先看格式與適用環境，再按環境看下面的教學。
+下面 8 個按鈕分為「原始碼 / 下載 / 複製連結 / 擴充套件包」幾類：原始碼按鈕開啟腳本原文，下載按鈕直接下載檔案，擴充包按鈕下載 `.crx` 或 `.zip`。
+
+GitHub 不支援一鍵複製；點「複製連結」按鈕會開啟訂閱位址，可從網址列或長按 / 右鍵複製。
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/install-userscript-stable.svg" alt="install-userscript-stable.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/install-userscript-preview.svg" alt="install-userscript-preview.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/tree/dist"><img src="assets/badges/install-crx.svg" alt="install-crx.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases"><img src="assets/badges/install-store-zip.svg" alt="install-store-zip.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="開啟訂閱連結後從網址列或右鍵複製"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="開啟訂閱連結後從網址列或右鍵複製"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
 Ibili 有兩條安裝路線：**使用者腳本**（`.user.js`）涵蓋手機、平板、桌面；**擴充套件版**（CRX，Chromium MV3）只給桌面 Edge / Chrome。兩條路線互不依賴，選一條即可。請一律開啟 **`www.bilibili.com`**（主站桌面版），`m.bilibili.com` 只用到部分功能。
 
 | 按鈕 / 格式 | 適用環境 | 看哪節教學 |
 |---|---|---|
-| [`.user.js` 穩定版](https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js) | 手機 / 平板 / 桌面瀏覽器 + 使用者腳本管理器（Stay / Tampermonkey / Violentmonkey 等） | 使用者腳本教學：iOS / iPadOS、Android、桌面 |
-| [`.user.js` 先行版](https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js) | 同上；想先試新功能、幫忙測試 | 同上教學；測試說明見文末測試通道塊 |
-| [`.crx` 側載包](https://github.com/ElioXBlaze/Ibili/tree/dist) | 桌面 Windows / macOS 的 Edge / Chrome，需開啟開發人員模式 | 擴充套件教學：桌面 Edge / Chrome |
-| [`.zip` 商店提交包](https://github.com/ElioXBlaze/Ibili/releases) | 擴充功能商店提交與審核用，不用於手動安裝 | 擴充套件教學：桌面（附件說明） |
+| `.user.js` 穩定版 | 手機 / 平板 / 桌面瀏覽器 + 使用者腳本管理器（Stay / Tampermonkey / Violentmonkey 等） | 使用者腳本教學：iOS / iPadOS、Android、桌面 |
+| `.user.js` 先行版 | 同上；想先試新功能、幫忙測試 | 同上教學；測試說明見文末測試通道塊 |
+| `.crx` 側載包 | 桌面 Windows / macOS 的 Edge / Chrome，需開啟開發人員模式 | 擴充套件教學：桌面 Edge / Chrome |
+| `.zip` 商店提交包 | 擴充功能商店提交與審核用，不用於手動安裝 | 擴充套件教學：桌面（附件說明） |
 
 ### 教學：使用者腳本（按環境）
 
@@ -123,25 +135,15 @@ Ibili 有兩條安裝路線：**使用者腳本**（`.user.js`）涵蓋手機、
 
 > **行動版 Edge 不要用 CRX。** 安卓穩定版 Edge 自 v134（2025 年 3 月）起支援擴充功能，但只開放微軟精選的少量擴充功能，本擴充功能不在其中；只有 Edge Canary / Beta 有隱藏開發者選項（設定 → 關於 Microsoft Edge → 連點版本號 → 開發者選項 →「Extension install by crx」）能側載 CRX。這條是實驗路徑：卡片可能出現、介面卻沒有變化，也就是「假安裝」。已知原因包括行動端不支援修改瀏覽器 UI、自訂工具列與快捷鍵，背景 service worker 易被系統回收，擴充功能權限與網站存取受限；本包約 19 MB（24 張素材 + 11 語包隨包內嵌），比行動擴充功能常見體量大，但「包太大」只是推測，未逐項確認。Android 版 Chrome 不支援擴充功能。**手機、平板請裝使用者腳本（Stay / Via），不要把 CRX 當行動安裝方案。**
 
-### 匯入位址
+### 連結與訂閱
 
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
-```
-
-**穩定版（推薦）**：上面位址只放正式版，先行版驗好才提升。
-**先行版**：正式版 + 測試版，想嘗鮮用這個 ↓
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
-```
-也可以直接在本倉庫 [Releases](https://github.com/ElioXBlaze/Ibili/releases) 下載對應版本的 `Ibili.user.js` 附件，再走「檔案匯入」。
+連結都在上方按鈕裡，下方不再重複列出。穩定版與先行版各自宣告 `@updateURL` / `@downloadURL`，訂閱哪條就只從哪條更新，不會串版。
 
 元資料：`@run-at document-start` 與腳本頭的 `@match` / `@connect` / `GM_*` 聲明，實際條目以腳本頭為準；管理器缺哪個 API 會自動降級，不會白屏。
 
 <!-- IB_TEST_CHANNEL -->
 > **自動更新已開啟**：穩定版與先行版各自宣告 `@updateURL` / `@downloadURL`，訂閱哪條就只從哪條檢查更新，不會串版。
-> **想幫忙測試？** 測試人員請用下面的先行版連結安裝（穩定版位址只收正式版）：
-> `https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js`
+> **想幫忙測試？** 測試人員請用上方「先行版」三個按鈕安裝（穩定版位址只收正式版）。
 > 版本規則見 [docs/versioning.md](docs/versioning.md)；目前正式版以腳本 `@version` 與 Releases 為準，不在說明文字寫死版本號。
 > 發現問題請加 QQ 群 **1134860332** 回報，附截圖與自檢輸出；正式版仍然只從 main 穩定版位址發佈。
 
