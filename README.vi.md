@@ -71,20 +71,18 @@ Trang phát liệt kê link MP4 thẳng không watermark của video hiện tạ
 
 <!-- IB_INSTALL_CHOOSER -->
 
-Tám nút dưới chia thành mã nguồn / tải xuống / sao chép liên kết / gói tiện ích: nút mã nguồn mở văn bản script, nút tải xuống lấy tệp, nút tiện ích tải `.crx` hoặc `.zip`.
+Sáu nút dưới chia thành mã nguồn / tải xuống / gói tiện ích: nút mã nguồn mở văn bản script (một số tiện ích trình duyệt có thể cài script từ mã nguồn), nút tải xuống lấy tệp, nút tiện ích tải `.crx` hoặc `.zip`.
 
-GitHub không cho sao chép một chạm ở đây; nút «sao chép liên kết» mở URL đăng ký, bạn copy từ thanh địa chỉ hoặc nhấn giữ / chuột phải.
+URL đăng ký hiển thị dạng ô văn bản ở mục 「Liên kết và đăng ký」 bên dưới; bấm nút sao chép ở góc trên bên phải ô rồi dán vào 「Nhập từ liên kết」 của trình quản lý.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="Mở URL đăng ký rồi copy từ thanh địa chỉ hoặc chuột phải"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="Mở URL đăng ký rồi copy từ thanh địa chỉ hoặc chuột phải"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -137,13 +135,25 @@ Tiện ích là gói MV3 riêng. Tải `Ibili-<V>.crx` từ bản phát hành `d
 
 ### Liên kết và đăng ký
 
-Mọi liên kết đều nằm ở các nút phía trên, không lặp lại bên dưới. Mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký.
+Mọi liên kết nằm ở các nút phía trên và ô văn bản trong mục này, không lặp lại ở nơi khác. Mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký.
+
+URL đăng ký bản ổn định (khuyến nghị)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+```
+
+URL đăng ký bản tiên phong (chính thức + thử nghiệm)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 
 Siêu dữ liệu: `@run-at document-start` cùng các khai báo `@match` / `@connect` / `GM_*` ở đầu script (xem đầu script để có danh sách hiện hành). Trình quản lý thiếu API nào sẽ tự hạ cấp, không màn hình trắng.
 
 <!-- IB_TEST_CHANNEL -->
 > **Tự cập nhật riêng biệt**: mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký, hai kênh không lẫn nhau.
-> **Muốn thử nghiệm?** Người thử nghiệm cài bằng ba nút thử nghiệm ở trên (URL ổn định chỉ nhận bản chính thức).
+> **Muốn thử nghiệm?** Người thử nghiệm cài bằng hai nút thử nghiệm ở trên hoặc ô văn bản thử nghiệm ở dưới (URL ổn định chỉ nhận bản chính thức).
 > Quy tắc phiên bản xem [docs/versioning.md](docs/versioning.md); phiên bản hiện tại theo `@version`, không ghi số cố định trong văn bản.
 > Báo lỗi trong nhóm QQ **1134860332** kèm ảnh chụp và kết quả tự kiểm tra.
 

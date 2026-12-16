@@ -86,20 +86,18 @@ On any playback page, Ibili lists the **watermark-free MP4 direct links** of the
 
 <!-- IB_INSTALL_CHOOSER -->
 
-The eight buttons below are split into source / download / copy-link / extension-package groups: source buttons open the script text, download buttons fetch the file, and the extension buttons download the `.crx` or `.zip`.
+The six buttons below are split into source / download / extension-package groups: source buttons open the script text (some browser extensions can install a script from source), download buttons fetch the file, and the extension buttons download the `.crx` or `.zip`.
 
-GitHub does not allow one-click copying here; the "copy link" buttons open the subscription URL, which you can copy from the address bar or by long-press / right-click.
+Subscription URLs are shown as text boxes under "Links and subscriptions" below; click the copy button in the top-right corner of a box, then paste into your manager's "Import from URL".
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="Open the subscription URL, then copy it from the address bar or right-click"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="Open the subscription URL, then copy it from the address bar or right-click"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -165,13 +163,25 @@ The extension is a separate MV3 package. Download `Ibili-<V>.crx` from the `dist
 
 ### Links and subscriptions
 
-All links are in the buttons above, not repeated below. Stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to.
+All links are in the buttons above and the text boxes in this section, not repeated elsewhere. Stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to.
+
+Stable subscription URL (recommended)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+```
+
+Preview subscription URL (released + test builds)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 
 Metadata: `@run-at document-start` plus the `@match` / `@connect` / `GM_*` declarations in the script header (see the header for the current list). Missing manager APIs degrade gracefully instead of white-screening.
 
 <!-- IB_TEST_CHANNEL -->
 > **Auto-update is on**: stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to — the two channels never cross-update.
-> **Want to help test?** Testers install via the three preview buttons above (the stable URL receives released builds only).
+> **Want to help test?** Testers install via the two preview buttons above or the preview text box below (the stable URL receives released builds only).
 > See [Versioning](docs/versioning.md) for the version rule; the current build is whatever `@version` declares, not a number hard-coded here.
 > Report issues in QQ group **1134860332** with a screenshot + self-check output. Stable builds ship only on the main URL.
 

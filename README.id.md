@@ -71,20 +71,18 @@ Halaman pemutaran menampilkan tautan MP4 langsung tanpa watermark dari video saa
 
 <!-- IB_INSTALL_CHOOSER -->
 
-Delapan tombol di bawah terbagi menjadi sumber / unduh / salin tautan / paket ekstensi: tombol sumber membuka teks skrip, tombol unduh mengambil berkas, tombol ekstensi mengunduh `.crx` atau `.zip`.
+Enam tombol di bawah terbagi menjadi sumber / unduh / paket ekstensi: tombol sumber membuka teks skrip (beberapa ekstensi browser bisa memasang skrip dari sumber), tombol unduh mengambil berkas, tombol ekstensi mengunduh `.crx` atau `.zip`.
 
-GitHub tidak mendukung salin sekali klik di sini; tombol «salin tautan» membuka URL langganan, lalu salin dari bilah alamat atau tekan lama / klik kanan.
+URL langganan ditampilkan sebagai kotak teks di 「Tautan dan langganan」 di bawah; klik tombol salin di pojok kanan atas kotak, lalu tempel ke 「Impor dari tautan」 pengelola.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="Buka URL langganan lalu salin dari bilah alamat atau klik kanan"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="Buka URL langganan lalu salin dari bilah alamat atau klik kanan"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -137,13 +135,25 @@ Ekstensi adalah paket MV3 terpisah. Unduh `Ibili-<V>.crx` dari rilis `dist-v<V>`
 
 ### Tautan dan langganan
 
-Semua tautan ada di tombol atas, tidak diulang di bawah. Tiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan.
+Semua tautan ada di tombol atas dan kotak teks di bagian ini, tidak diulang di tempat lain. Tiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan.
+
+URL langganan stabil (disarankan)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+```
+
+URL langganan pratinjau (resmi + uji coba)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 
 Metadata: `@run-at document-start` serta deklarasi `@match` / `@connect` / `GM_*` di header skrip (lihat header untuk daftar terkini). Bila pengelola kekurangan API, otomatis turun kemampuan tanpa layar putih.
 
 <!-- IB_TEST_CHANNEL -->
 > **Pembaruan otomatis terpisah**: setiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan, tidak tercampur.
-> **Ingin ikut uji coba?** Penguji pasang lewat tiga tombol pratinjau di atas (URL stabil hanya menerima versi final).
+> **Ingin ikut uji coba?** Penguji pasang lewat dua tombol pratinjau di atas atau kotak teks pratinjau di bawah (URL stabil hanya menerima versi final).
 > Aturan versi ada di [docs/versioning.md](docs/versioning.md); versi saat ini mengikuti `@version`, bukan angka yang ditulis tetap di sini.
 > Laporkan masalah ke grup QQ **1134860332** dengan tangkapan layar dan hasil self-check.
 

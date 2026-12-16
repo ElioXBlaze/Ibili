@@ -71,20 +71,18 @@
 
 <!-- IB_INSTALL_CHOOSER -->
 
-下の 8 ボタンは「ソース / ダウンロード / リンク複製 / 拡張パッケージ」に分かれています。ソースはスクリプト本文を開き、ダウンロードはファイルを取得し、拡張ボタンは `.crx` / `.zip` をダウンロードします。
+下の 6 ボタンは「ソース / ダウンロード / 拡張パッケージ」に分かれています。ソースはスクリプト本文を開き（一部のブラウザ拡張はソースからスクリプトを導入できます）、ダウンロードはファイルを取得し、拡張ボタンは `.crx` / `.zip` をダウンロードします。
 
-GitHub ではワンクリック複製が使えません。「リンクをコピー」ボタンで購読 URL が開くので、アドレスバーか長押し / 右クリックでコピーしてください。
+購読 URL は下の「リンクと購読」のテキストボックスに表示します。枠右上のコピーボタンを押し、マネージャの「リンクからインポート」に貼り付けてください。
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="購読 URL を開き、アドレスバーか右クリックでコピー"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="購読 URL を開き、アドレスバーか右クリックでコピー"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -137,13 +135,25 @@ Ibili の導入手順は 2 系統です。**ユーザースクリプト**（`.us
 
 ### リンクと購読
 
-リンクはすべて上のボタンにあり、下には重複して書きません。安定版・先行版それぞれが独自の `@updateURL` / `@downloadURL` を宣言し、購読した URL だけを確認します。
+リンクは上のボタンと本節のテキストボックスにあり、他では重複して書きません。安定版・先行版それぞれが独自の `@updateURL` / `@downloadURL` を宣言し、購読した URL だけを確認します。
+
+安定版の購読 URL（推奨）
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+```
+
+先行版の購読 URL（正式版＋テスト版）
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 
 メタデータ：`@run-at document-start` とスクリプト先頭の `@match` / `@connect` / `GM_*` 宣言（最新の一覧は先頭を参照）。マネージャに無い API は自動的に縮退し、白画面になりません。
 
 <!-- IB_TEST_CHANNEL -->
 > **自動更新は有効です**：安定版・先行版それぞれが独自の `@updateURL` / `@downloadURL` を宣言し、購読した URL だけを確認します。両チャネルが混ざることはありません。
-> **テストに参加しますか？** テスト担当者は上の「先行版」3 ボタンからインストールしてください（安定版 URL は正式版のみ）。
+> **テストに参加しますか？** テスト担当者は上の「先行版」2 ボタンか下の先行版テキストボックスからインストールしてください（安定版 URL は正式版のみ）。
 > 版規則は [docs/versioning.md](docs/versioning.md) を参照。現在の版は `@version` が示す値であり、説明文に固定の番号は書きません。
 > 不具合は QQ グループ **1134860332** へ、スクリーンショットと自己診断結果を添えて報告してください。
 

@@ -71,20 +71,18 @@
 
 <!-- IB_INSTALL_CHOOSER -->
 
-아래 8개 버튼은 「소스 / 다운로드 / 링크 복사 / 확장 패키지」로 나뉩니다. 소스 버튼은 스크립트 원문을 열고, 다운로드 버튼은 파일을 받으며, 확장 버튼은 `.crx` / `.zip` 을 받습니다.
+아래 6개 버튼은 「소스 / 다운로드 / 확장 패키지」로 나뉩니다. 소스 버튼은 스크립트 원문을 열고(일부 브라우저 확장은 소스에서 스크립트를 설치할 수 있습니다), 다운로드 버튼은 파일을 받으며, 확장 버튼은 `.crx` / `.zip` 을 받습니다.
 
-GitHub는 원클릭 복사를 지원하지 않습니다. 「링크 복사」 버튼으로 구독 URL이 열리면 주소창이나 길게 누르기 / 오른쪽 클릭으로 복사하세요.
+구독 URL은 아래 「링크와 구독」의 텍스트 상자에 있습니다. 상자 오른쪽 위 복사 버튼을 누른 뒤 관리자의 「링크에서 가져오기」에 붙여넣으세요.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="구독 URL을 연 뒤 주소창이나 오른쪽 클릭으로 복사"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="구독 URL을 연 뒤 주소창이나 오른쪽 클릭으로 복사"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -137,13 +135,25 @@ Ibili 설치 경로는 두 가지입니다. **사용자 스크립트**(`.user.js
 
 ### 링크와 구독
 
-링크는 모두 위 버튼에 있고 아래에 중복해 적지 않습니다. 안정판과 선행판이 각각 `@updateURL` / `@downloadURL` 을 선언하므로 구독한 주소만 확인합니다.
+링크는 위 버튼과 이 절의 텍스트 상자에만 있고 다른 곳에 중복해 적지 않습니다. 안정판과 선행판이 각각 `@updateURL` / `@downloadURL` 을 선언하므로 구독한 주소만 확인합니다.
+
+안정판 구독 URL(권장)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+```
+
+선행판 구독 URL(정식 + 테스트 버전)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 
 메타데이터: `@run-at document-start` 및 스크립트 헤더의 `@match` / `@connect` / `GM_*` 선언(현재 목록은 헤더 참조). 관리자에 없는 API는 자동으로 축소되며 화이트 스크린이 되지 않습니다.
 
 <!-- IB_TEST_CHANNEL -->
 > **자동 업데이트 적용**: 안정판과 프리뷰가 각각 `@updateURL` / `@downloadURL`을 선언하므로, 구독한 주소만 확인합니다. 두 채널은 섞이지 않습니다.
-> **테스트에 참여하시겠어요?** 테스터는 위 「선행판」 3개 버튼으로 설치하세요 (안정판 주소는 정식 버전만 받습니다).
+> **테스트에 참여하시겠어요?** 테스터는 위 「선행판」 2개 버튼이나 아래 선행판 텍스트 상자로 설치하세요 (안정판 주소는 정식 버전만 받습니다).
 > 버전 규칙은 [docs/versioning.md](docs/versioning.md) 참조. 현재 버전은 `@version`이 선언한 값이며, 이 문서에 고정 번호를 적지 않습니다.
 > 문제는 QQ 그룹 **1134860332** 에 스크린샷과 자체 진단 결과를 첨부해 제보해 주세요.
 

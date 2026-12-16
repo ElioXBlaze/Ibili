@@ -71,20 +71,18 @@
 
 <!-- IB_INSTALL_CHOOSER -->
 
-下面 8 個按鈕分做「源碼 / 下載 / 複製連結 / 擴充套件包」幾類：源碼按鈕開腳本原文，下載按鈕直接下載檔案，擴充包按鈕下載 `.crx` 或 `.zip`。
+下面 6 個按鈕分做「源碼 / 下載 / 擴充套件包」三類：源碼按鈕開腳本原文（部分瀏覽器擴充功能可以由源碼裝腳本），下載按鈕直接下載檔案，擴充包按鈕下載 `.crx` 或 `.zip`。
 
-GitHub 唔支援一鍵複製；撳「複製連結」按鈕會開訂閱地址，可以喺地址列或者長撳 / 右鍵複製。
+訂閱地址喺下面「連結同訂閱」嘅文字框度展示，撳文字框右上角嘅複製按鈕就可以複製，貼入管理器嘅「連結匯入」。
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="開訂閱連結後喺地址列或右鍵複製"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="開訂閱連結後喺地址列或右鍵複製"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -137,13 +135,25 @@ Ibili 有兩條安裝路線：**使用者腳本**（`.user.js`）涵蓋手機、
 
 ### 連結同訂閱
 
-連結全部喺上面按鈕度，下面唔再重複列出。穩定版同先行版各自宣告 `@updateURL` / `@downloadURL`，訂閱邊條就只由邊條更新，唔會串版。
+連結全部喺上面按鈕同本節文字框度，唔喺其他地方重複列出。穩定版同先行版各自宣告 `@updateURL` / `@downloadURL`，訂閱邊條就只由邊條更新，唔會串版。
+
+穩定版訂閱地址（推薦）
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+```
+
+先行版訂閱地址（正式版 + 測試版）
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 
 元資料：`@run-at document-start` 同腳本頭嘅 `@match` / `@connect` / `GM_*` 聲明，實際條目以腳本頭為準；管理器缺邊個 API 會自動降級，唔會白屏。
 
 <!-- IB_TEST_CHANNEL -->
 > **自動更新已開啟**：穩定版同先行版各自宣告 `@updateURL` / `@downloadURL`，訂閱邊條就只由邊條檢查更新，唔會串版。
-> **想幫手測試？** 測試人員請用上面「先行版」三個按鈕安裝（穩定版地址只收正式版）。
+> **想幫手測試？** 測試人員請用上面「先行版」兩個按鈕或下面先行版文字框安裝（穩定版地址只收正式版）。
 > 版本規則見 [docs/versioning.md](docs/versioning.md)；目前正式版以腳本 `@version` 同 Releases 為準，唔喺說明文字寫死版本號。
 > 發現問題請加 QQ 群 **1134860332** 回報，附截圖同自檢輸出；正式版仍然只由 main 穩定版地址發佈。
 

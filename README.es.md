@@ -71,20 +71,18 @@ En la página de reproducción se listan los enlaces MP4 directos sin marca de a
 
 <!-- IB_INSTALL_CHOOSER -->
 
-Los ocho botones de abajo se agrupan en código fuente / descarga / copiar enlace / paquete de extensión: los de código abren el texto del script, los de descarga obtienen el archivo y los de extensión descargan el `.crx` o el `.zip`.
+Los seis botones de abajo se agrupan en código fuente / descarga / paquete de extensión: los de código abren el texto del script (algunas extensiones del navegador pueden instalar un script desde el código), los de descarga obtienen el archivo y los de extensión descargan el `.crx` o el `.zip`.
 
-GitHub no permite copiar con un clic aquí; los botones «copiar enlace» abren la URL de suscripción, que puedes copiar desde la barra de direcciones o con pulsación larga / clic derecho.
+Las URL de suscripción se muestran como cuadros de texto en «Enlaces y suscripciones» más abajo; pulsa el botón de copiar de la esquina superior derecha y pégala en «Importar desde enlace» de tu gestor.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="Abre la URL de suscripción y cópiala desde la barra o con clic derecho"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="Abre la URL de suscripción y cópiala desde la barra o con clic derecho"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -137,13 +135,25 @@ La extensión es un paquete MV3 independiente. Descarga `Ibili-<V>.crx` de la re
 
 ### Enlaces y suscripciones
 
-Todos los enlaces están en los botones de arriba, no se repiten abajo. Cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste.
+Todos los enlaces están en los botones de arriba y en los cuadros de texto de esta sección, no se repiten en otro sitio. Cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste.
+
+URL de suscripción estable (recomendada)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+```
+
+URL de suscripción preview (versiones oficiales + de prueba)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 
 Metadatos: `@run-at document-start` y las declaraciones `@match` / `@connect` / `GM_*` de la cabecera del script (consulta la cabecera para la lista vigente). Si al gestor le falta una API, degrada automáticamente sin pantalla en blanco.
 
 <!-- IB_TEST_CHANNEL -->
 > **Actualización automática independiente**: cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste, sin mezclar canales.
-> **¿Quieres probar las novedades?** Los testers instalan con los tres botones preview de arriba (el estable solo recibe versiones finales).
+> **¿Quieres probar las novedades?** Los testers instalan con los dos botones preview de arriba o el cuadro de texto preview de abajo (el estable solo recibe versiones finales).
 > La regla de versiones está en [docs/versioning.md](docs/versioning.md); la versión actual es la que declara `@version`, no un número fijo en este texto.
 > Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
 

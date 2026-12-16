@@ -71,20 +71,18 @@
 
 <!-- IB_INSTALL_CHOOSER -->
 
-ปุ่ม 8 ปุ่มด้านล่างแบ่งเป็น 「ซอร์ส / ดาวน์โหลด / คัดลอกลิงก์ / แพ็กเกจส่วนขยาย」 ปุ่มซอร์สเปิดข้อความสคริปต์ ปุ่มดาวน์โหลดได้ไฟล์เลย และปุ่มส่วนขยายโหลด `.crx` / `.zip`
+ปุ่ม 6 ปุ่มด้านล่างแบ่งเป็น 「ซอร์ส / ดาวน์โหลด / แพ็กเกจส่วนขยาย」 ปุ่มซอร์สเปิดข้อความสคริปต์ (ส่วนขยายเบราว์เซอร์บางตัวติดตั้งสคริปต์จากซอร์สได้) ปุ่มดาวน์โหลดได้ไฟล์เลย และปุ่มส่วนขยายโหลด `.crx` / `.zip`
 
-GitHub ไม่รองรับการคัดลอกด้วยคลิกเดียว ปุ่ม 「คัดลอกลิงก์」 จะเปิด URL ติดตาม ให้คัดลอกจากแถบที่อยู่หรือกดค้าง / คลิกขวา
+URL ติดตามแสดงในกล่องข้อความใต้ 「ลิงก์และการติดตาม」 ด้านล่าง กดปุ่มคัดลอกมุมขวาบนของกล่อง แล้ววางใน 「นำเข้าจากลิงก์」 ของตัวจัดการ
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="เปิด URL ติดตามแล้วคัดลอกจากแถบที่อยู่หรือคลิกขวา"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="เปิด URL ติดตามแล้วคัดลอกจากแถบที่อยู่หรือคลิกขวา"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -137,13 +135,25 @@ Ibili มีวิธีติดตั้ง 2 ทาง: **userscript** (`.use
 
 ### ลิงก์และการติดตาม
 
-ลิงก์ทั้งหมดอยู่ในปุ่มด้านบน ไม่เขียนซ้ำด้านล่าง แต่ละช่องประกาศ `@updateURL` / `@downloadURL` ของตัวเอง ตัวจัดการจะเช็กเฉพาะ URL ที่สมัคร
+ลิงก์ทั้งหมดอยู่ในปุ่มด้านบนและกล่องข้อความในหัวข้อนี้ ไม่เขียนซ้ำที่อื่น แต่ละช่องประกาศ `@updateURL` / `@downloadURL` ของตัวเอง ตัวจัดการจะเช็กเฉพาะ URL ที่สมัคร
+
+URL ติดตามรุ่นเสถียร (แนะนำ)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+```
+
+URL ติดตามรุ่นทดลอง (ทางการ + ทดสอบ)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 
 เมตาดาตา: `@run-at document-start` และประกาศ `@match` / `@connect` / `GM_*` ในหัวสคริปต์ (ดูรายการปัจจุบันที่หัวสคริปต์) ถ้าตัวจัดการขาด API จะลดระดับอัตโนมัติ ไม่ขึ้นจอขาว
 
 <!-- IB_TEST_CHANNEL -->
 > **อัปเดตอัตโนมัติแยกช่องทาง**: แต่ละช่องประกาศ `@updateURL` / `@downloadURL` ของตัวเอง ตัวจัดการจะเช็กเฉพาะ URL ที่คุณสมัคร ไม่ปนกัน
-> **อยากช่วยทดสอบ?** ผู้ทดสอบติดตั้งจากปุ่ม 「รุ่นทดลอง」 3 ปุ่มด้านบน (URL เสถียรรับเฉพาะรุ่นทางการ)
+> **อยากช่วยทดสอบ?** ผู้ทดสอบติดตั้งจากปุ่ม 「รุ่นทดลอง」 2 ปุ่มด้านบนหรือกล่องข้อความรุ่นทดลองด้านล่าง (URL เสถียรรับเฉพาะรุ่นทางการ)
 > กฎเลขเวอร์ชันดูที่ [docs/versioning.md](docs/versioning.md) เวอร์ชันปัจจุบันถือตาม `@version` ไม่เขียนเลขตายตัวในข้อความ
 > รายงานปัญหาที่กลุ่ม QQ **1134860332** พร้อมภาพหน้าจอและผลตรวจสอบตัวเอง
 

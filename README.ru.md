@@ -71,20 +71,18 @@
 
 <!-- IB_INSTALL_CHOOSER -->
 
-Восемь кнопок ниже разделены на исходный код / скачивание / копирование ссылки / пакет расширения: кнопки исходного кода открывают текст скрипта, кнопки скачивания получают файл, кнопки расширения скачивают `.crx` или `.zip`.
+Шесть кнопок ниже разделены на исходный код / скачивание / пакет расширения: кнопки исходного кода открывают текст скрипта (некоторые расширения браузера умеют ставить скрипт из исходного кода), кнопки скачивания получают файл, кнопки расширения скачивают `.crx` или `.zip`.
 
-GitHub не разрешает копирование в один клик здесь; кнопки «копировать ссылку» открывают URL подписки, который можно скопировать из адресной строки или долгим нажатием / правым кликом.
+URL подписки показаны в текстовых полях раздела «Ссылки и подписки» ниже; нажмите кнопку копирования в правом верхнем углу поля и вставьте в «Импорт по ссылке» менеджера.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js" title="Откройте URL подписки и скопируйте его из адресной строки или правым кликом"><img src="assets/badges/btn-preview-copy.svg" alt="btn-preview-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" data-copy-url="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js" title="Откройте URL подписки и скопируйте его из адресной строки или правым кликом"><img src="assets/badges/btn-stable-copy.svg" alt="btn-stable-copy.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -137,13 +135,25 @@ GitHub не разрешает копирование в один клик зд�
 
 ### Ссылки и подписки
 
-Все ссылки находятся в кнопках выше и не повторяются ниже. У каждого канала свои `@updateURL` / `@downloadURL`; менеджер проверяет только тот URL, на который вы подписались.
+Все ссылки находятся в кнопках выше и в текстовых полях этого раздела, больше нигде не повторяются. У каждого канала свои `@updateURL` / `@downloadURL`; менеджер проверяет только тот URL, на который вы подписались.
+
+URL стабильной подписки (рекомендуется)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+```
+
+URL предварительной подписки (релизы + тестовые сборки)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
 
 Метаданные: `@run-at document-start` и объявления `@match` / `@connect` / `GM_*` в заголовке скрипта (актуальный список — в заголовке). При отсутствии API менеджер автоматически понижает возможности без белого экрана.
 
 <!-- IB_TEST_CHANNEL -->
 > **Автообновление раздельно**: у каждого канала свои `@updateURL` / `@downloadURL`; менеджер проверяет только тот URL, на который вы подписались, каналы не смешиваются.
-> **Хотите помочь с тестом?** Тестировщики ставят сборку через три кнопки preview выше (стабильный URL получает только релизы).
+> **Хотите помочь с тестом?** Тестировщики ставят сборку через две кнопки preview выше или текстовое поле preview ниже (стабильный URL получает только релизы).
 > Правило версий — [docs/versioning.md](docs/versioning.md); текущая версия определяется `@version`, а не фиксированным номером в тексте.
 > Сообщайте об ошибках в QQ-группу **1134860332** со скриншотом и выводом самопроверки.
 
