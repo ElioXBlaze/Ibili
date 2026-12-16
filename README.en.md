@@ -35,9 +35,9 @@ Her mother is a dragon, her father an elf. The dragon half lives in the gold-to-
 |---|---|---|
 | **35** speed steps, 1/180×–32× | **11** interface languages | **30** shortcuts |
 | **No system fullscreen**, danmaku intact | **In-page search**: suggestions / trends / categories | **0** data collection |
-| **IP region** and comment enhancements | **VIP benefits** auto-claim | **Two channels** update independently |
+| **Dark mode** and theming | **VIP benefits** auto-claim | **Two channels** update independently |
 
-Settings are not a floating panel — they **live inside the site's own settings window**, with a search box that finds every setting. Videos you dislike disappear in one tap. Videos you want are always within reach.
+Settings are not a floating panel — they **live inside the site's own settings window**, with a search box that finds every setting. Videos you dislike disappear in one tap. Videos you want are always within reach. IP region and comment enhancements are switchable per scene.
 
 ---
 
@@ -47,7 +47,7 @@ Settings are not a floating panel — they **live inside the site's own settings
 
 Autoplay tries with sound first, falls back to muted only when the browser refuses, and quietly restores audio on your first gesture. Volume is remembered. **35 extended speed steps** (full range on keyboard, touch hold capped at 6×), with hold, lock, step-through and memory.
 
-`F` forwards to **Bilibili's own web-fullscreen button only**. System fullscreen / AVKit paths are intercepted and redirected, because that layer drops danmaku, the control bar and every long-press gesture. `Shift+F` adjusts picture fill: crop black bars in landscape, keep the whole frame (and faces) in portrait.
+`f` forwards to **Bilibili's own web-fullscreen button only**. System fullscreen / AVKit paths are intercepted and redirected, because that layer drops danmaku, the control bar and every long-press gesture. `Shift+F` cycles the fill mode (complete frame by default; switchable in settings).
 
 Background playback and PiP follow capability detection: enabled when supported, exited automatically when you return, media metadata wired into the system Control Center. What cannot be done is reported honestly, never faked.
 
@@ -60,7 +60,7 @@ All gestures live in the web layer — the video is never handed to the native p
 Bottom-right **×** = one-tap "Not interested": it runs the built-in "Not interested" entry, reports the official dislike, and the card disappears on the spot.
 Bottom-left **＋** = your local blocklist, resolved by uploader name (never stores "unknown uploader"), and **only actually hides cards when Focus mode is on**. Two buttons, one visual language, two separate jobs.
 
-Plus `b` one-tap triple (auto-substitutes like/favorite when coins run out), `g` Focus mode, and `r` refresh that **verifies the cards actually changed** before reporting success. The factory baseline ships 15 checkable blocked zones.
+Plus `y` one-tap triple (auto-substitutes like/favorite when coins run out), `l` Focus mode, and `,` refresh that **verifies the cards actually changed** before reporting success. The factory baseline ships 15 checkable blocked zones.
 
 ### ④ A full redesign — settings you can search
 
@@ -68,17 +68,19 @@ Home, search, zones, dynamics, spaces, Watch Later and favorites are all re-laid
 
 Ibili's settings are **merged into the site's native settings window**, organized as a three-level information architecture: 7 top-level categories (General / Playback / Pages / Appearance / Interaction / Content / About), second levels mounted on the native sidebar, and a centered "Find settings" search box on top — **it searches every setting, results really navigate there, breadcrumbs stay in sync**. After a category switch or a Vue rebuild the index rescans automatically; no reload needed.
 
+Dark mode is more than a site-wide switch: scheduled light hours, video-page-only dark, dark base color and gradient theme background, plus separate wallpapers for light and dark. The theme color ring drives the whole control palette, 34 inline line icons take the theme tint, and frosted glass with blur strength, liquid segment indicator, Dock icon animation / auto-hide and typography options are all individual toggles.
+
 ### ⑤ Eleven languages, asked on first launch
 
 简体中文 · 繁體中文（香港）· 繁體中文（台灣）· English · 日本語 · 한국어 · Español · ไทย · Tiếng Việt · Bahasa Indonesia · Русский
 
 First run: hello carousel → language picker → a one-time support dialog → never prompted again. Change it any time in settings; the page reloads once and brings the settings window back. Settings text, first-run flow and the engineering menu all share one dictionary.
 
-> Interface language applies to Ibili's own text only. Bilibili's own UI language and video titles / uploader names / comments are content owned by Bilibili — the script does not translate or alter them. It only writes language preference cookies and `<html lang>`.
+> Interface language covers more than Ibili's own text: the script also localizes 151 Bilibili site-UI strings and 118 toast phrases across four DOM layers (main document, #ib shadow root, other open shadow roots, same-origin iframes). Only UGC — video titles / uploader names / comments — is excluded and never translated or altered. Language preference cookies and `<html lang>` are still written. The large site-UI dictionary for ko / th / vi / id remains an English copy for now; settings pages and menus are unaffected.
 
 ### ⑥ Clean direct links and frame capture
 
-On any playback page, Ibili lists the **watermark-free MP4 direct links** of the current video (read-only, only streams the page is allowed to play; the userscript manager's download capability takes over first), and `c` captures a frame (with a canvas-taint probe — if the canvas is untouchable, it says so instead of failing silently; max side 1920).
+On any playback page, Ibili lists the **watermark-free MP4 direct links** of the current video (read-only, only streams the page is allowed to play; the userscript manager's download capability takes over first), and `j` captures a frame (with a canvas-taint probe — if the canvas is untouchable, it says so instead of failing silently; max side 1920).
 
 ---
 
@@ -216,23 +218,23 @@ Metadata: `@run-at document-start` plus the `@match` / `@connect` / `GM_*` decla
 ---
 ## Shortcut reference
 
-**30** factory defaults, all editable in Settings → Shortcut remapping, plus a "Shortcut exclusivity" switch (window capture + `stopImmediatePropagation`, so other scripts on the page cannot fire on the same key); the 22 official player actions are folded into the same key system — remapping, conflict overview and one-tap avoidance share a single source of truth.
+**30** factory defaults, all rebindable in Settings → Key bindings, plus a "Shortcut exclusivity" switch (window capture + `stopImmediatePropagation`, so other scripts cannot claim the same key). The 22 official player actions are folded into the same key system — remapping, conflict overview and one-tap avoidance share a single source of truth.
 
 | Key | Action | Key | Action |
 |---|---|---|---|
 | `Space` | Play / pause | `←` / `→` | Seek back / forward |
 | `↑` / `↓` | Volume up / down | `m` | Mute |
-| `-` / `=` | Previous / next part | `,` | Refresh feed |
+| `-` / `=` | Speed down / up one step | `,` | Refresh feed |
 | `f` | Web fullscreen | `Shift+F` | Picture fill toggle |
 | `Shift+R` | Fill reset | `t` | Wide mode |
-| `[` / `]` | Speed down / up one step | `Shift+!` / `Shift+@` | Speed preset 1 / 2 |
-| `d` | Danmaku toggle | `i` | Danmaku input / preset |
+| `【` / `】` | Previous / next part | `Shift+!` / `Shift+@` | Speed preset 1 / 2 |
+| `d` | Danmaku toggle | `u` | Danmaku input / preset |
 | `s` | Native search | `Shift+S` | Zero-nav search overlay |
-| `b` | One-tap triple (confirm / fallback) | `r` | One-tap triple (official action) |
+| `y` | One-tap triple (confirm / fallback) | `r` | Triple long-press |
 | `q` | Like | `w` | Coin |
 | `e` | Favorite | `g` | Follow |
-| `c` | Frame capture | `p` | Mini / PiP window |
-| `;` | Focus mode | | |
+| `j` | Frame capture | `x` | Mini / PiP window |
+| `l` | Focus mode | | |
 
 The `Shift+S` overlay carries suggestions, hot searches and category navigation with zero navigation; `s` hands the cursor to Bilibili's own search box. Triple-tap fullscreen, keyboard volume bar and smooth brightness each have a one-tap switch under "Gestures / Playback & volume", and the smooth mode can revert to the legacy feel at any time.
 
@@ -240,7 +242,7 @@ The `Shift+S` overlay carries suggestions, hot searches and category navigation 
 
 ## Full feature list
 
-**Playback** — autoplay (sound first → muted on refusal → unmute on first gesture), remembered volume, 35 speed steps, remembered rate, temporary 2× on long-press and cancel, optional pitch preservation, background playback and PiP (capability-detected, auto-exit on return, MediaSession metadata, prewarm), watermark-free MP4 direct links (read-only, GM_download first), `c` frame capture (canvas taint probe, max side 1920).
+**Playback** — autoplay (sound first → muted on refusal → unmute on first gesture), remembered volume, 35 speed steps, remembered rate, temporary 2× on long-press and cancel, optional pitch preservation, background playback and PiP (capability-detected, auto-exit on return, MediaSession metadata, prewarm), watermark-free MP4 direct links (read-only, GM_download first), `j` frame capture (canvas taint probe, max side 1920).
 
 **Touch** — hold-to-lock / slide-up stepping / slide-down unlock, left brightness (0–100%) and right volume, glass HUD, horizontal swipe yielding to native seek, rate lock, 160ms coalescing, 340ms hold threshold, 280ms / 10s / 44px touch parameters, all adjustable; the bottom-right 140px is reserved for tablet window-resize corner gestures.
 
@@ -250,7 +252,7 @@ The `Shift+S` overlay carries suggestions, hot searches and category navigation 
 
 **IP location** — the `__BP_IP__` module bridges the host's official IP-location info and its display toggle (since 4.1.5), with a dedicated `ip` settings card under Feed control and 11-language texts.
 
-**Interface** — full redesign, wallpaper and mask (Rocky Mountains by default, 60% mask), light / dark modes, theme color `#22c55e`, right Dock, Search Page Mode (large logo + large search bar), adjustable glass and opacity, secondary navigation forced visible + unified "Level › Sub-level" breadcrumbs, eleven UI languages, first-run flow and support dialog (donation codes embedded in the script, no external image host).
+**Interface** — full redesign, wallpaper and mask (Rocky Mountains by default, 60% mask), light / dark modes, theme color `#22c55e`, right Dock, Search Page Mode (large logo + large search bar), adjustable glass and opacity, secondary navigation forced visible + unified "Level › Sub-level" breadcrumbs, eleven UI languages, first-run flow and support dialog (donation codes embedded in the script, no external image host).Dark mode adds scheduled light hours, video-page-only dark, a dark base color and separate light/dark wallpapers; the theme ring drives control colors, with glass blur, liquid segment indicator and Dock animation as separate toggles.
 
 **Engineering & data** — Script-menu commands registered synchronously at document-start (root-fixes the "no registered menu items" popup): one-tap self-checks generate a unified diagnostic log and **copy it to the clipboard** (all / touch / autoplay / refresh / volume / background PiP / login state / languages / danmaku / theme / search), Force-mount Dock, Factory reset, Export / Import all settings (export **auto-enumerates every storage key** via `GM_listValues` since 4.0.6 — one JSON, auto-copied and downloaded), re-pick language / replay the welcome flow.
 
@@ -273,7 +275,7 @@ __BP_I18N_AUDIT__()                // walks the whole page, lists uncovered visi
 - **Browsing**: comment enhancements, original moments-page modules and filtering, favorite-folder organizer with auto-sync after a triple action.
 - **Compatibility**: original homepage history navigation, depersonalized search, ad blocking, link cleanup.
 - **Assets**: zero third-party CDN, resources served directly from `main`, container-level cache (localStorage / IndexedDB), one silent ETag check at startup, 34 inline SVG icons unified.
-- **Speed & keys**: 35 steps from 1/180× to 32× from one source of truth; `c` captures a frame, `;` toggles Focus Mode, `,` refreshes recommendations. Shortcuts follow the settings page and the script default table.
+- **Speed & keys**: 35 steps from 1/180× to 32× from one source of truth; `j` captures a frame, `l` toggles Focus Mode, `,` refreshes recommendations. Shortcuts follow the settings page and the script default table.
 
 ## How it is built
 
@@ -298,9 +300,9 @@ The hard parts came from differences across browsers and userscript managers:
 
 - **System volume is off-limits to web pages** on Apple devices — hardware keys and Control Center own it. The right-half bar adjusts the page volume layer.
 - **True edge-to-edge is impossible** — browser address bar, tab bar and home indicator are system chrome. A portrait video cannot be both complete and edge-to-edge.
-- **Main site first** — `www.bilibili.com` gets full functionality, `m.bilibili.com` gets partial functionality; desktop browsers can run the script and a dedicated edition is planned.
+- **Main site first** — `www.bilibili.com` gets full functionality, `m.bilibili.com` gets partial functionality; on desktop use the userscript or the extension edition (see Install).
 - **Automatic PiP** — Apple requires `AVPlayerViewController` for gesture-less PiP; the web layer has no such switch. Unsupported cases are reported honestly, never faked.
-- **Language boundary** — Bilibili's own UI language and video titles / uploader names / comments are not decided by the script; it writes preferences only and never rewrites URL language segments.
+- **Language boundary** — site-UI strings and toast phrases are covered by the 11-language dictionaries; UGC such as video titles / uploader names / comments is not decided by the script, and URL language segments are never rewritten. The large site-UI dictionary for ko / th / vi / id remains an English copy.
 - **Do not run two redesign scripts** — similar scripts will fight over the same DOM. Keep one.
 - **The "Open in the Bilibili App" banner at the top of every shot** is a mobile browser Smart App Banner, drawn by the system from the page meta. The script cannot hide it.
 

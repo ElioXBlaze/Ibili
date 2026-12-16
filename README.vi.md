@@ -35,35 +35,37 @@ Mẹ là rồng, cha là elf. Nửa rồng nằm ở đuôi tóc vàng-đỏ, s�
 |---|---|---|
 | **35** mức tốc độ, 1/180×–32× | **11** ngôn ngữ | **30** phím tắt |
 | **Không vào toàn màn hình hệ thống**, danmaku đủ | **Tìm trong trang**: gợi ý / xu hướng / chuyên mục | **0** dữ liệu gửi đi |
-| **Vùng IP** và cải thiện bình luận | **Quyền lợi hội viên** tự nhận | **2 kênh** cập nhật riêng |
+| **Chế độ tối** và giao diện | **Quyền lợi hội viên** tự nhận | **2 kênh** cập nhật riêng |
 
-Cài đặt không mở cửa sổ nổi riêng mà **nằm ngay trong cửa sổ cài đặt của chính trang**, kèm ô tìm kiếm bao phủ mọi mục.
+Cài đặt không mở cửa sổ nổi riêng mà **nằm ngay trong cửa sổ cài đặt của chính trang**, kèm ô tìm kiếm bao phủ mọi mục. Vùng IP và cải thiện bình luận bật tắt theo ngữ cảnh.
 
 ---
 
 ## Tính năng chính
 
 ### ① Phát: đủ bàn phím, đủ tốc độ, không mất danmaku
-Tự động phát thử bật tiếng trước; nếu trình duyệt chặn thì tắt tiếng và trả lại tiếng ở lần chạm đầu. **35 mức tốc độ mở rộng**, nhấn giữ 2× tạm thời, khóa, chỉnh từng nấc và ghi nhớ. `F` chỉ chuyển tiếp nút «toàn màn hình web» của chính Bilibili; fullscreen hệ thống luôn bị chặn vì vào đó là mất danmaku, thanh điều khiển và cử chỉ nhấn giữ. Phát nền và PiP bật theo dò năng lực.
+Tự động phát thử bật tiếng trước; nếu trình duyệt chặn thì tắt tiếng và trả lại tiếng ở lần chạm đầu. **35 mức tốc độ mở rộng**, nhấn giữ 2× tạm thời, khóa, chỉnh từng nấc và ghi nhớ. `f` chỉ chuyển tiếp nút «toàn màn hình web» của chính Bilibili; fullscreen hệ thống luôn bị chặn vì vào đó là mất danmaku, thanh điều khiển và cử chỉ nhấn giữ. Phát nền và PiP bật theo dò năng lực.
 
 ### ② Cảm ứng: giống app, không giống web
 Mọi cử chỉ làm ở tầng web, không giao video cho trình phát hệ thống. Nhấn giữ 2× tạm, giữ để khóa, vuốt lên tăng nấc / vuốt xuống mở khóa, nửa trái chỉnh độ sáng, nửa phải chỉnh âm lượng trang; vuốt ngang nhường cho tua nhanh gốc. Thanh HUD dọc dạng viên thủy tinh 0–100% đi theo chủ đề và không che giữa màn hình.
 
 ### ③ Trang chủ do bạn quyết
-**×** góc phải dưới = «không quan tâm» một chạm + báo chính thức, thẻ biến mất ngay. **＋** góc trái dưới ghi vào danh sách chặn của bạn và **chỉ thực sự chặn khi bật chế độ học**. `b` ba tác vụ một chạm, `g` chế độ học, `r` làm mới gợi ý và chỉ báo thành công khi thẻ đổi thật.
+**×** góc phải dưới = «không quan tâm» một chạm + báo chính thức, thẻ biến mất ngay. **＋** góc trái dưới ghi vào danh sách chặn của bạn và **chỉ thực sự chặn khi bật chế độ học**. `y` ba tác vụ một chạm, `l` chế độ học, `,` làm mới gợi ý và chỉ báo thành công khi thẻ đổi thật.
 
 ### ④ Thay da toàn trang, cài đặt cũng tìm được
 Trang chủ, tìm kiếm, chuyên mục, động thái, không gian, xem sau, yêu thích được xếp lại cùng lúc: thanh trên và Dock, lưới thẻ, hình nền và kính mờ, chế độ trang tìm kiếm. Màu chủ đề mặc định `#22c55e`, sáng / tối chuyển được. Cài đặt **gộp hoàn toàn vào cửa sổ cài đặt gốc của trang**, kiến trúc 3 cấp, ô «Tìm cài đặt» phía trên nhảy thật tới kết quả.
+
+Chế độ tối không chỉ là một công tắc toàn trang: có giờ dùng chế độ sáng, tối chỉ ở trang phát, màu nền tối và nền gradient theo màu chủ đề, cùng hình nền riêng cho sáng / tối. Vòng màu chủ đề sinh toàn bộ bảng màu điều khiển, 34 icon nét tích hợp ăn theo màu chủ đề; kính mờ và độ mờ, chỉ báo segment lỏng, hiệu ứng / tự ẩn icon Dock và tùy chọn chữ đều có công tắc riêng.
 
 ### ⑤ 11 ngôn ngữ, hỏi ngay lần mở đầu
 简体中文 · 繁體中文（香港）· 繁體中文（台灣）· English · 日本語 · 한국어 · Español · ไทย · Tiếng Việt · Bahasa Indonesia · Русский
 
 Khởi động đầu: carousel chào → chọn ngôn ngữ → hộp ủng hộ một lần → đóng đi không tự hiện lại. Đổi bất kỳ lúc nào trong cài đặt; chọn xong tự tải lại một lần và đưa bạn về cửa sổ cài đặt.
 
-> Tầng này chỉ quản lý văn bản giao diện của Ibili. Ngôn ngữ trang Bilibili, tiêu đề video / tên UP / bình luận là nội dung và cài đặt riêng của Bilibili; script không dịch, không sửa.
+> Ngôn ngữ giao diện không chỉ áp dụng cho văn bản của Ibili: script còn dịch 151 chuỗi UI của trang và 118 cụm thông báo, quét 4 lớp DOM (tài liệu chính, #ib shadow root, các shadow root mở khác, iframe cùng nguồn). Chỉ loại trừ nội dung do người dùng tạo (tiêu đề video / tên UP / bình luận), không dịch không sửa. Cookie ưu tiên ngôn ngữ và `<html lang>` vẫn được ghi. Từ điển UI lớn của ko / th / vi / id hiện vẫn là bản tiếng Anh; không ảnh hưởng trang cài đặt và menu.
 
 ### ⑥ Link thẳng không watermark và chụp khung
-Trang phát liệt kê link MP4 thẳng không watermark của video hiện tại (chỉ đọc luồng gốc mà trang có quyền phát). `c` chụp khung một chạm (tự dò nhiễm canvas, cạnh dài tối đa 1920).
+Trang phát liệt kê link MP4 thẳng không watermark của video hiện tại (chỉ đọc luồng gốc mà trang có quyền phát). `j` chụp khung một chạm (tự dò nhiễm canvas, cạnh dài tối đa 1920).
 
 ---
 
@@ -190,27 +192,35 @@ Siêu dữ liệu: `@run-at document-start` cùng các khai báo `@match` / `@co
 ---
 ## Bảng phím tắt
 
-Mặc định từ nhà máy có **30 phím tắt**, sửa được hết trong «Cài đặt → Đổi phím tắt», kèm công tắc «phím tắt độc quyền». 22 hành động gốc trong trình phát cũng gộp chung một hệ phím.
+Mặc định có **30 phím tắt**, đổi được hết trong «Cài đặt → Gán phím», kèm công tắc «Phím tắt độc quyền» (window capture + `stopImmediatePropagation`) để không giành phím với script khác. 22 thao tác gốc của trình phát cũng gộp vào cùng hệ thống — đổi phím, tổng quan xung đột và tránh chạm một lần dùng chung một nguồn sự thật.
 
-| 键 | 作用 | 键 | 作用 |
+| Phím | Chức năng | Phím | Chức năng |
 |---|---|---|---|
-| `Space` | 播放 / 暂停 | `←` / `→` | 快退 / 快进 |
-| `↑` / `↓` | 音量升 / 降 | `m` | 静音 |
-| `f` | 网页全屏 | `Shift+F` | 切换填充方式 |
-| `[` / `]` | 倍速降 / 升一档 | `b` | 一键三连 |
-| `s` | 官方搜索 | `Shift+S` | 浮层搜索 |
-| `d` | 弹幕开关 | `c` | 截帧 |
-| `g` | Chế độ tập trung | `t` | 宽屏模式 |
+| `Space` | Phát / tạm dừng | `←` / `→` | Tua lùi / tới |
+| `↑` / `↓` | Tăng / giảm âm lượng | `m` | Tắt tiếng |
+| `-` / `=` | Giảm / tăng một nấc tốc độ | `,` | Làm mới đề xuất |
+| `f` | Toàn màn hình web | `Shift+F` | Đổi kiểu lấp đầy màn hình |
+| `Shift+R` | Đặt lại toàn màn hình | `t` | Chế độ rộng |
+| `【` / `】` | Phần trước / sau | `Shift+!` / `Shift+@` | Tốc độ định sẵn 1 / 2 |
+| `d` | Bật / tắt danmaku | `u` | Nhập danmaku / preset |
+| `s` | Tìm kiếm Bilibili | `Shift+S` | Tìm kiếm nổi |
+| `y` | Ba tác vụ cùng lúc (xác nhận / thay thế) | `r` | Ba tác vụ nhấn giữ |
+| `q` | Thích | `w` | Xu |
+| `e` | Yêu thích | `g` | Theo dõi |
+| `j` | Chụp khung hình | `x` | Mở cửa sổ nhỏ |
+| `l` | Chế độ tập trung | | |
+
+Panel `Shift+S` có gợi ý, tìm hot và chuyên mục, không điều hướng; `s` trả con trỏ về ô tìm kiếm của chính Bilibili. Chạm ba lần toàn màn hình, thanh âm lượng bằng phím và độ sáng mượt đều có công tắc riêng trong «Cử chỉ / Phát & âm lượng», và chế độ mượt có thể về cảm giác cũ bất kỳ lúc nào.
 
 ---
 
 ## Toàn bộ tính năng
 
-**Phát**: tự phát (ưu tiên có tiếng → bị chặn thì tắt tiếng → cử chỉ đầu khôi phục), nhớ âm lượng, 35 tốc độ, nhớ tốc độ, nhấn giữ 2× tạm, phát nền và PiP, link MP4 không watermark, chụp khung bằng `c`.
+**Phát**: tự phát (ưu tiên có tiếng → bị chặn thì tắt tiếng → cử chỉ đầu khôi phục), nhớ âm lượng, 35 tốc độ, nhớ tốc độ, nhấn giữ 2× tạm, phát nền và PiP, link MP4 không watermark, chụp khung bằng `j`.
 **Cảm ứng**: nhấn giữ khóa / vuốt lên tăng nấc / vuốt xuống mở khóa, trái sáng phải âm lượng, HUD dọc, vuốt ngang nhường tua nhanh gốc, ngưỡng và thời gian chỉnh được.
 **Tìm kiếm**: `s` ô tìm gốc, `Shift+S` lớp nổi (gợi ý, hot search, chuyên mục, không điều hướng).
 **Quản trị nội dung**: ba tác vụ một chạm, chế độ học, 15 chuyên mục chặn mặc định và danh sách UP, bảng chuyên mục, × phải dưới «không quan tâm» chính thức, ＋ trái dưới danh sách cục bộ.
-**Giao diện**: làm đẹp toàn trang, hình nền và lớp phủ, sáng / tối, màu chủ đề, Dock bên phải, chế độ trang tìm kiếm, chỉnh kính mờ và độ trong, 11 ngôn ngữ, hướng dẫn lần đầu.
+**Giao diện**: làm đẹp toàn trang, hình nền và lớp phủ, sáng / tối, màu chủ đề, Dock bên phải, chế độ trang tìm kiếm, chỉnh kính mờ và độ trong, 11 ngôn ngữ, hướng dẫn lần đầu.Chế độ tối thêm giờ sáng, tối chỉ ở trang phát, màu nền và hình nền riêng; vòng màu chủ đề sinh màu điều khiển, với độ mờ, chỉ báo lỏng và hiệu ứng Dock là công tắc riêng.
 **Kỹ thuật và dữ liệu**: tự kiểm tra tạo log chẩn đoán và tự sao chép, ép gắn Dock, xóa cache về mặc định, xuất / nhập toàn bộ cài đặt (tự liệt kê mọi khóa lưu), chọn lại ngôn ngữ / xem lại lời chào.
 
 ---
@@ -222,13 +232,14 @@ Mặc định từ nhà máy có **30 phím tắt**, sửa được hết trong 
 - **Duyệtweb**: tăng cường bình luận, module và bộ lọc trang động gốc, sắp xếp thư mục yêu thích và tự đồng bộ sau ba tác vụ.
 - **Tương thích**: lịch sử trang chủ gốc, tìm kiếm không cá nhân hoá, chặn quảng cáo, làm sạch liên kết.
 - **Tài nguyên**: không CDN bên thứ ba, tài nguyên trực tiếp từ `main`, bộ nhớ đệm cấp container (localStorage / IndexedDB), một lần kiểm tra ETag im lặng khi khởi động, 34 SVG nội tuyến thống nhất.
-- **Tốc độ và phím tắt**: 35 mức 1/180×–32× từ một nguồn sự thật; `c` chụp khung, `;` chế độ tập trung, `,` làm mới gợi ý. Phím tắt theo trang cài đặt và bảng mặc định.
+- **Tốc độ và phím tắt**: 35 mức 1/180×–32× từ một nguồn sự thật; `j` chụp khung, `l` chế độ tập trung, `,` làm mới gợi ý. Phím tắt theo trang cài đặt và bảng mặc định.
 
 ## Giới hạn đã biết
 
 - **Web không chạm được âm lượng hệ thống**: trên thiết bị Apple âm lượng do phím cứng và Trung tâm điều khiển quản lý; thanh bên phải chỉnh tầng âm lượng của trang.
 - **Không thể lấp đầy màn hình thật sự**: thanh địa chỉ, thanh tab, thanh cử chỉ dưới là vỏ hệ thống, web không giấu được.
-- **Ưu tiên trang chính**: `www.bilibili.com` đủ tính năng, `m.bilibili.com` chỉ một phần; chạy được trên máy tính, bản độc lập đang lên kế hoạch.
+- **Ưu tiên trang chính**: `www.bilibili.com` đủ tính năng, `m.bilibili.com` chỉ một phần; trên máy tính dùng bản userscript hoặc bản tiện ích (xem Cài đặt).
+- **Giới hạn ngôn ngữ**: chuỗi UI trang và cụm thông báo nằm trong từ điển 11 ngôn ngữ; nội dung người dùng (tiêu đề / tên UP / bình luận) không do script quyết định và segment ngôn ngữ trong URL không bị sửa. Từ điển UI lớn của ko / th / vi / id vẫn là bản tiếng Anh.
 - **PiP tự động**: không có cử chỉ người dùng mà tự chuyển PiP thì Apple yêu cầu video đi qua `AVPlayerViewController`, tầng web không có công tắc tương ứng — phần không làm được sẽ nói rõ.
 - **Đừng bật hai script làm đẹp cùng lúc**: cài thêm script trang chủ khác sẽ giành DOM, chỉ giữ một.
 

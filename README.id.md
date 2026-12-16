@@ -35,35 +35,37 @@ Ibunya naga, ayahnya elf. Separuh naga hidup di ujung rambut emas-merah, emas ha
 |---|---|---|
 | **35** tingkat kecepatan, 1/180×–32× | **11** bahasa | **30** pintasan |
 | **Tanpa layar penuh sistem**, danmaku utuh | **Cari dalam halaman**: saran / tren / kategori | **0** data dikirim |
-| **Wilayah IP** dan peningkatan komentar | **Hak anggota** otomatis | **2 kanal** diperbarui terpisah |
+| **Mode gelap** dan tampilan tema | **Hak anggota** otomatis | **2 kanal** diperbarui terpisah |
 
-Pengaturan bukan jendela mengambang terpisah: **hidup di dalam jendela pengaturan situs sendiri**, lengkap dengan kotak pencarian yang mencakup semua opsi.
+Pengaturan bukan jendela mengambang terpisah: **hidup di dalam jendela pengaturan situs sendiri**, lengkap dengan kotak pencarian yang mencakup semua opsi. Wilayah IP dan peningkatan komentar bisa dinyalakan per konteks.
 
 ---
 
 ## Fitur utama
 
 ### ① Pemutaran: keyboard lengkap, semua kecepatan, danmaku tetap ada
-Autoplay mencoba bersuara dulu; bila browser menolak, dibisukan lalu suara dikembalikan pada sentuhan pertama. **35 tingkat kecepatan**, tahan sebentar 2× sementara, kunci, naik-turun per tingkat, dan memori. `F` hanya meneruskan tombol «fullscreen web» milik Bilibili sendiri; fullscreen sistem selalu dicegah karena di sana danmaku, bilah kontrol, dan gestur tahan hilang semua. Putar latar belakang dan PiP aktif lewat deteksi kemampuan.
+Autoplay mencoba bersuara dulu; bila browser menolak, dibisukan lalu suara dikembalikan pada sentuhan pertama. **35 tingkat kecepatan**, tahan sebentar 2× sementara, kunci, naik-turun per tingkat, dan memori. `f` hanya meneruskan tombol «fullscreen web» milik Bilibili sendiri; fullscreen sistem selalu dicegah karena di sana danmaku, bilah kontrol, dan gestur tahan hilang semua. Putar latar belakang dan PiP aktif lewat deteksi kemampuan.
 
 ### ② Sentuh: terasa seperti aplikasi, bukan web
 Semua gestur dibuat di lapisan web; video tidak pernah diserahkan ke pemutar sistem. Tahan 2× sementara, tahan untuk mengunci, geser naik untuk naik tingkat / turun untuk buka kunci, paruh kiri mengatur kecerahan, paruh kanan mengatur volume halaman; geser mendatar diserahkan ke percepatan bawaan Bilibili. HUD vertikal kapsul kaca 0–100% mengikuti tema dan tidak menutup tengah layar.
 
 ### ③ Beranda Anda yang menentukan
-**×** kanan bawah = «tidak tertarik» satu ketuk + lapor resmi, kartu langsung hilang. **＋** kiri bawah masuk daftar blokir Anda dan **baru benar-benar memblokir saat mode belajar aktif**. `b` tiga aksi sekali ketuk, `g` mode belajar, `r` segarkan rekomendasi dan hanya lapor sukses bila kartu benar berubah.
+**×** kanan bawah = «tidak tertarik» satu ketuk + lapor resmi, kartu langsung hilang. **＋** kiri bawah masuk daftar blokir Anda dan **baru benar-benar memblokir saat mode belajar aktif**. `y` tiga aksi sekali ketuk, `l` mode belajar, `,` segarkan rekomendasi dan hanya lapor sukses bila kartu benar berubah.
 
 ### ④ Ganti seluruh situs, pengaturan pun bisa dicari
 Beranda, pencarian, kategori, dinamika, space, tonton nanti, dan favorit ditata ulang bersama: bilah atas dan Dock, kisi kartu, wallpaper dan kaca buram, mode halaman pencarian. Warna tema bawaan `#22c55e`, terang / gelap bisa ganti. Pengaturan **sepenuhnya menyatu ke jendela pengaturan asli situs**, arsitektur tiga tingkat, kotak «Cari pengaturan» di atas benar-benar melompat ke hasil.
+
+Mode gelap bukan sekadar sakelar seluruh situs: jam mode terang, gelap hanya di halaman video, warna dasar gelap dan latar gradien warna tema, serta wallpaper terpisah untuk terang / gelap. Cincin warna tema menurunkan seluruh palet kontrol, 34 ikon garis tersemat mengikuti warna tema; kaca buram dan kekuatan blur, indikator segmen cair, animasi / sembunyi otomatis ikon Dock, dan tipografi semuanya punya sakelar sendiri.
 
 ### ⑤ 11 bahasa, ditanya saat pertama dibuka
 简体中文 · 繁體中文（香港）· 繁體中文（台灣）· English · 日本語 · 한국어 · Español · ไทย · Tiếng Việt · Bahasa Indonesia · Русский
 
 Pertama kali: carousel sapa → pilih bahasa → dialog dukungan sekali → ditutup tak muncul lagi sendiri. Bisa diganti kapan saja di pengaturan; setelah memilih, halaman dimuat ulang sekali dan Anda kembali ke jendela pengaturan.
 
-> Lapisan ini hanya mengatur teks antarmuka Ibili. Bahasa situs Bilibili, judul video / nama UP / komentar adalah konten dan pengaturan Bilibili sendiri; skrip tidak menerjemahkan atau mengubahnya.
+> Bahasa antarmuka tidak hanya mengatur teks Ibili: skrip juga menerjemahkan 151 string UI situs dan 118 frasa notifikasi, menjelajah 4 lapis DOM (dokumen utama, #ib shadow root, shadow root terbuka lain, iframe asal sama). Hanya konten buatan pengguna (judul video / nama UP / komentar) yang dikecualikan, tidak diterjemahkan atau diubah. Cookie preferensi bahasa dan `<html lang>` tetap ditulis. Kamus UI besar untuk ko / th / vi / id masih salinan bahasa Inggris; tidak memengaruhi halaman pengaturan dan menu.
 
 ### ⑥ Tautan langsung tanpa watermark dan tangkapan frame
-Halaman pemutaran menampilkan tautan MP4 langsung tanpa watermark dari video saat ini (hanya aliran asli yang berhak diputar halaman itu). `c` menangkap frame sekali ketuk (mendeteksi kontaminasi canvas otomatis, sisi terpanjang 1920).
+Halaman pemutaran menampilkan tautan MP4 langsung tanpa watermark dari video saat ini (hanya aliran asli yang berhak diputar halaman itu). `j` menangkap frame sekali ketuk (mendeteksi kontaminasi canvas otomatis, sisi terpanjang 1920).
 
 ---
 
@@ -190,27 +192,35 @@ Metadata: `@run-at document-start` serta deklarasi `@match` / `@connect` / `GM_*
 ---
 ## Ringkasan pintasan
 
-Bawaan pabrik ada **30 pintasan**, semuanya bisa diubah di «Pengaturan → Ubah pintasan», plus sakelar «pintasan eksklusif». 22 aksi resmi di dalam pemutar juga masuk ke sistem tombol yang sama.
+Bawaan pabrik **30 pintasan**, semuanya bisa diubah di «Pengaturan → Ikatan tombol», plus sakelar «Pintasan eksklusif» (window capture + `stopImmediatePropagation`) agar tidak berebut tombol dengan skrip lain. 22 aksi bawaan pemutar juga masuk sistem yang sama — ubah pintasan, ringkasan konflik, dan hindari satu ketuk memakai satu sumber kebenaran.
 
-| 键 | 作用 | 键 | 作用 |
+| Tombol | Fungsi | Tombol | Fungsi |
 |---|---|---|---|
-| `Space` | 播放 / 暂停 | `←` / `→` | 快退 / 快进 |
-| `↑` / `↓` | 音量升 / 降 | `m` | 静音 |
-| `f` | 网页全屏 | `Shift+F` | 切换填充方式 |
-| `[` / `]` | 倍速降 / 升一档 | `b` | 一键三连 |
-| `s` | 官方搜索 | `Shift+S` | 浮层搜索 |
-| `d` | 弹幕开关 | `c` | 截帧 |
-| `g` | Mode fokus | `t` | 宽屏模式 |
+| `Space` | Putar / jeda | `←` / `→` | Mundur / maju |
+| `↑` / `↓` | Naik / turunkan volume | `m` | Bisukan |
+| `-` / `=` | Turunkan / naikkan satu tingkat | `,` | Segarkan rekomendasi |
+| `f` | Layar penuh web | `Shift+F` | Ganti mode isi layar |
+| `Shift+R` | Atur ulang layar penuh | `t` | Mode lebar |
+| `【` / `】` | Bagian sebelumnya / berikutnya | `Shift+!` / `Shift+@` | Preset kecepatan 1 / 2 |
+| `d` | Nyala / matikan danmaku | `u` | Input danmaku / preset |
+| `s` | Pencarian Bilibili | `Shift+S` | Pencarian mengambang |
+| `y` | Tiga aksi sekaligus (konfirmasi / cadangan) | `r` | Tiga aksi tahan lama |
+| `q` | Suka | `w` | Koin |
+| `e` | Favorit | `g` | Ikuti |
+| `j` | Tangkap frame | `x` | Buka jendela kecil |
+| `l` | Mode fokus | | |
+
+Panel `Shift+S` memuat saran, tren, dan kategori tanpa navigasi; `s` menyerahkan kursor ke kotak pencarian Bilibili. Ketuk tiga kali layar penuh, bilah volume keyboard, dan kecerahan mengikuti jari punya sakelar sendiri di «Gestur / Putar & volume»; mode mengikuti bisa kembali ke rasa lama kapan saja.
 
 ---
 
 ## Daftar fitur lengkap
 
-**Pemutaran**: autoplay (bersuara dulu → ditolak jadi bisu → gestur pertama memulihkan), memori volume, 35 kecepatan, memori kecepatan, tahan 2× sementara, putar latar dan PiP, tautan MP4 tanpa watermark, tangkap frame dengan `c`.
+**Pemutaran**: autoplay (bersuara dulu → ditolak jadi bisu → gestur pertama memulihkan), memori volume, 35 kecepatan, memori kecepatan, tahan 2× sementara, putar latar dan PiP, tautan MP4 tanpa watermark, tangkap frame dengan `j`.
 **Sentuh**: tahan kunci / geser naik naik tingkat / geser turun buka kunci, kiri terang kanan volume, HUD vertikal, geser mendatar diserahkan ke percepatan bawaan, ambang dan durasi bisa diatur.
 **Pencarian**: `s` kotak pencarian asli, `Shift+S` lapisan mengambang (saran, tren, kategori, tanpa navigasi).
 **Kelola konten**: tiga aksi sekali ketuk, mode belajar, 15 kategori blokir bawaan dan daftar UP, panel kategori, × kanan bawah «tidak tertarik» resmi, ＋ kiri bawah daftar lokal.
-**Antarmuka**: percantik seluruh situs, wallpaper dan lapisan, terang / gelap, warna tema, Dock kanan, mode halaman pencarian, kaca buram dan transparansi bisa diatur, 11 bahasa, panduan pertama.
+**Antarmuka**: percantik seluruh situs, wallpaper dan lapisan, terang / gelap, warna tema, Dock kanan, mode halaman pencarian, kaca buram dan transparansi bisa diatur, 11 bahasa, panduan pertama.Mode gelap menambah jam terang, gelap hanya di halaman video, warna dasar dan wallpaper terpisah; cincin tema menurunkan warna kontrol, dengan blur, indikator cair, dan animasi Dock sebagai sakelar terpisah.
 **Rekayasa dan data**: self-check menyusun log diagnostik dan menyalin otomatis, paksa pasang Dock, hapus cache kembali ke pabrik, ekspor / impor seluruh pengaturan (menghitung semua kunci), pilih ulang bahasa / ulang sapaan.
 
 ---
@@ -222,13 +232,14 @@ Bawaan pabrik ada **30 pintasan**, semuanya bisa diubah di «Pengaturan → Ubah
 - **Penjelajahan**: peningkatan komentar, modul dan filter halaman dinamika asli, pengatur folder favorit dengan sinkron otomatis setelah tiga aksi.
 - **Kompatibilitas**: riwayat beranda asli, pencarian tanpa personalisasi, blokir iklan, pembersihan tautan.
 - **Aset**: nol CDN pihak ketiga, aset langsung dari `main`, cache tingkat kontainer (localStorage / IndexedDB), satu pemeriksaan ETag senyap saat mulai, 34 SVG inline disatukan.
-- **Kecepatan dan pintasan**: 35 tingkat 1/180×–32× dari satu sumber kebenaran; `c` tangkap bingkai, `;` mode fokus, `,` segarkan rekomendasi. Pintasan mengikuti halaman pengaturan dan tabel bawaan.
+- **Kecepatan dan pintasan**: 35 tingkat 1/180×–32× dari satu sumber kebenaran; `j` tangkap bingkai, `l` mode fokus, `,` segarkan rekomendasi. Pintasan mengikuti halaman pengaturan dan tabel bawaan.
 
 ## Batas yang diketahui
 
 - **Web tak bisa mengatur volume sistem**: di perangkat Apple volume dikendalikan tombol fisik dan Control Center; bilah kanan mengatur lapisan volume halaman.
 - **Tidak bisa benar-benar memenuhi layar**: bilah alamat, bilah tab, dan bilah gestur bawah adalah cangkang sistem; web tidak bisa menyembunyikannya.
-- **Utamakan situs utama**: `www.bilibili.com` lengkap, `m.bilibili.com` sebagian; jalan di desktop, edisi terpisah direncanakan.
+- **Utamakan situs utama**: `www.bilibili.com` lengkap, `m.bilibili.com` sebagian; di desktop pakai userscript atau edisi ekstensi (lihat Pemasangan).
+- **Batas bahasa**: string UI situs dan frasa notifikasi ada di kamus 11 bahasa; konten pengguna (judul / nama UP / komentar) tidak ditentukan skrip dan segmen bahasa di URL tidak diubah. Kamus UI besar untuk ko / th / vi / id masih salinan bahasa Inggris.
 - **PiP otomatis**: tanpa gestur pengguna, Apple mewajibkan video lewat `AVPlayerViewController`, lapisan web tidak punya sakelar itu — yang tidak bisa dilakukan dikatakan apa adanya.
 - **Jangan jalankan dua skrip percantik bersamaan**: menambah skrip beranda lain akan berebut DOM, sisakan satu saja.
 

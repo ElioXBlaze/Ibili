@@ -35,35 +35,37 @@ Su madre es dragón, su padre elfo. La mitad dragón vive en las puntas oro-carm
 |---|---|---|
 | **35** velocidades, 1/180×–32× | **11** idiomas | **30** atajos |
 | **Sin pantalla completa del sistema**, danmaku intacto | **Búsqueda en página**: sugerencias / tendencias / categorías | **0** datos enviados |
-| **Región IP** y mejoras de comentarios | **Beneficios VIP** automáticos | **Dos canales** independientes |
+| **Modo oscuro** y apariencia | **Beneficios VIP** automáticos | **Dos canales** independientes |
 
-Los ajustes no abren una ventana flotante aparte: **viven dentro de la propia ventana de ajustes del sitio**, con un buscador que cubre todas las opciones.
+Los ajustes no abren una ventana flotante aparte: **viven dentro de la propia ventana de ajustes del sitio**, con un buscador que cubre todas las opciones. La región IP y las mejoras de comentarios se activan por apartado.
 
 ---
 
 ## Funciones principales
 
 ### ① Reproducción: teclado y velocidades, sin perder danmaku
-El autoplay intenta primero con sonido; si el navegador lo bloquea, silencia y devuelve el volumen al primer toque. **35 niveles de velocidad**, 2× temporal con pulsación larga, bloqueo, cambios por paso y memoria. `F` solo reenvía el botón de «pantalla completa web» del propio sitio: la pantalla completa del sistema se intercepta siempre, porque ahí se pierden danmaku, controles y gestos. La reproducción en segundo plano y PiP se activan por detección de capacidades.
+El autoplay intenta primero con sonido; si el navegador lo bloquea, silencia y devuelve el volumen al primer toque. **35 niveles de velocidad**, 2× temporal con pulsación larga, bloqueo, cambios por paso y memoria. `f` solo reenvía el botón de «pantalla completa web» del propio sitio: la pantalla completa del sistema se intercepta siempre, porque ahí se pierden danmaku, controles y gestos. La reproducción en segundo plano y PiP se activan por detección de capacidades.
 
 ### ② Táctil: se siente como una app, no como una web
 Todos los gestos se implementan en la capa web; el vídeo nunca se entrega al reproductor del sistema. Pulsación larga 2× temporal, mantener para bloquear, deslizar arriba para subir de nivel / abajo para desbloquear, mitad izquierda para brillo, mitad derecha para volumen de página; el deslizamiento horizontal se cede al avance nativo. El HUD vertical de cápsula de cristal 0–100% sigue al tema y no tapa el centro.
 
 ### ③ La portada la decides tú
-El **×** inferior derecho es «no me interesa» en un toque + aviso oficial, y la tarjeta desaparece al instante. El **＋** inferior izquierdo escribe en tu lista de bloqueo y **solo actúa con el modo aprendizaje activado**. `b` triple acción en un toque, `g` modo aprendizaje, `r` refresca recomendaciones y solo confirma si las tarjetas cambiaron de verdad.
+El **×** inferior derecho es «no me interesa» en un toque + aviso oficial, y la tarjeta desaparece al instante. El **＋** inferior izquierdo escribe en tu lista de bloqueo y **solo actúa con el modo aprendizaje activado**. `y` triple acción en un toque, `l` modo aprendizaje, `,` refresca recomendaciones y solo confirma si las tarjetas cambiaron de verdad.
 
 ### ④ Rediseño integral, ajustes buscables
 Portada, búsqueda, categorías, dinámica, espacio, ver más tarde y favoritos se reordenan juntos: barra superior y Dock, rejilla de tarjetas, fondos y desenfoque, modo de página de búsqueda. Color de tema por defecto `#22c55e`, claro / oscuro. Los ajustes **se integran por completo en la ventana nativa del sitio**, con arquitectura de tres niveles y un buscador «Buscar ajustes» que salta realmente al resultado.
+
+El modo oscuro no es solo un interruptor global: horario de modo claro, oscuro solo en la página de vídeo, color base oscuro y fondo con degradado del color de tema, además de fondos distintos para claro y oscuro. El anillo de color de tema deriva toda la paleta de controles, 34 iconos de línea integrados siguen ese tinte, y el cristal esmerilado con su intensidad, el indicador de segmento líquido, la animación / ocultado automático del Dock y la tipografía tienen conmutadores propios.
 
 ### ⑤ 11 idiomas, se pregunta al abrir por primera vez
 简体中文 · 繁體中文（香港）· 繁體中文（台灣）· English · 日本語 · 한국어 · Español · ไทย · Tiếng Việt · Bahasa Indonesia · Русский
 
 Primer inicio: carrusel de bienvenida → elegir idioma → diálogo de apoyo único → nunca vuelve a aparecer solo. Se cambia cuando quieras en ajustes; al elegir se recarga una vez y vuelves a la ventana de ajustes.
 
-> Esta capa solo gestiona los textos de la interfaz de Ibili. El idioma del sitio, los títulos de vídeo, nombres de UP y comentarios son contenido y ajustes propios de Bilibili: el script no los traduce ni los modifica.
+> El idioma de la interfaz no se limita a los textos de Ibili: el script también traduce 151 cadenas de la UI del sitio y 118 frases de avisos, recorriendo cuatro capas DOM (documento principal, shadow root #ib, otros shadow roots abiertos e iframes del mismo origen). Solo excluye el contenido de usuarios (títulos de vídeo / nombres de UP / comentarios), sin traducirlo ni modificarlo. Las cookies de preferencia de idioma y `<html lang>` se escriben igual. El diccionario grande de la UI del sitio para ko / th / vi / id sigue siendo copia en inglés; no afecta a los ajustes ni a los menús.
 
 ### ⑥ Enlace directo sin marca de agua y captura de fotograma
-En la página de reproducción se listan los enlaces MP4 directos sin marca de agua del vídeo actual (solo los flujos originales que la página puede reproducir). `c` captura un fotograma con un toque (detecta contaminación de canvas, lado máximo 1920).
+En la página de reproducción se listan los enlaces MP4 directos sin marca de agua del vídeo actual (solo los flujos originales que la página puede reproducir). `j` captura un fotograma con un toque (detecta contaminación de canvas, lado máximo 1920).
 
 ---
 
@@ -190,27 +192,35 @@ Metadatos: `@run-at document-start` y las declaraciones `@match` / `@connect` / 
 ---
 ## Atajos de teclado
 
-De fábrica hay **30 atajos**, todos editables en «Ajustes → Cambiar atajos», con un interruptor de «atajo exclusivo». Las 22 acciones oficiales del reproductor también se integran en el mismo sistema de teclas.
+De fábrica hay **30 atajos**, todos reasignables en «Ajustes → Asignación de teclas», con un interruptor de «atajo exclusivo» (captura en window + `stopImmediatePropagation`). Las 22 acciones oficiales del reproductor también se integran en el mismo sistema: reasignación, resumen de conflictos y evitar colisiones comparten una sola fuente de verdad.
 
-| 键 | 作用 | 键 | 作用 |
+| Tecla | Acción | Tecla | Acción |
 |---|---|---|---|
-| `Space` | 播放 / 暂停 | `←` / `→` | 快退 / 快进 |
-| `↑` / `↓` | 音量升 / 降 | `m` | 静音 |
-| `f` | 网页全屏 | `Shift+F` | 切换填充方式 |
-| `[` / `]` | 倍速降 / 升一档 | `b` | 一键三连 |
-| `s` | 官方搜索 | `Shift+S` | 浮层搜索 |
-| `d` | 弹幕开关 | `c` | 截帧 |
-| `g` | Modo enfoque | `t` | 宽屏模式 |
+| `Space` | Reproducir / pausar | `←` / `→` | Retroceder / avanzar |
+| `↑` / `↓` | Subir / bajar volumen | `m` | Silenciar |
+| `-` / `=` | Bajar / subir un nivel de velocidad | `,` | Actualizar recomendaciones |
+| `f` | Pantalla completa web | `Shift+F` | Cambiar modo de relleno |
+| `Shift+R` | Restablecer pantalla completa | `t` | Modo ancho |
+| `【` / `】` | Parte anterior / siguiente | `Shift+!` / `Shift+@` | Preajuste de velocidad 1 / 2 |
+| `d` | Activar / desactivar danmaku | `u` | Entrada / preajuste de danmaku |
+| `s` | Búsqueda nativa | `Shift+S` | Panel de búsqueda flotante |
+| `y` | Triple acción en un toque (confirmar / sustituir) | `r` | Triple acción con pulsación larga |
+| `q` | Me gusta | `w` | Monedas |
+| `e` | Favoritos | `g` | Seguir |
+| `j` | Captura de fotograma | `x` | Ventana pequeña / PiP |
+| `l` | Modo enfoque | | |
+
+El panel `Shift+S` incluye sugerencias, tendencias y categorías sin navegación; `s` cede el cursor al buscador nativo de Bilibili. Pantalla completa con triple toque, barra de volumen por teclado y brillo fluido tienen un interruptor propio en «Gestos / Reproducción y volumen», y el modo fluido puede volver al tacto anterior cuando quieras.
 
 ---
 
 ## Funciones completas
 
-**Reproducción**: autoplay (con sonido → mute si se bloquea → se restaura al primer gesto), memoria de volumen, 35 velocidades, memoria de velocidad, 2× temporal, reproducción en segundo plano y PiP, enlace MP4 sin marca de agua, captura con `c`.
+**Reproducción**: autoplay (con sonido → mute si se bloquea → se restaura al primer gesto), memoria de volumen, 35 velocidades, memoria de velocidad, 2× temporal, reproducción en segundo plano y PiP, enlace MP4 sin marca de agua, captura con `j`.
 **Táctil**: bloqueo por pulsación larga / subir de nivel / desbloquear, brillo a la izquierda y volumen a la derecha, HUD vertical, deslizamiento horizontal cedido al avance nativo, umbrales y tiempos ajustables.
 **Búsqueda**: `s` abre el buscador nativo, `Shift+S` abre la capa flotante (sugerencias, tendencias, categorías, sin navegación).
 **Gestión de contenido**: triple acción en un toque, modo aprendizaje, 15 categorías bloqueadas por defecto y lista de UP, panel de categorías, × oficial «no me interesa», ＋ lista local.
-**Interfaz**: rediseño integral, fondos y superposición, claro / oscuro, color de tema, Dock derecho, modo de búsqueda, desenfoque y opacidad ajustables, 11 idiomas, guía de primer inicio.
+**Interfaz**: rediseño integral, fondos y superposición, claro / oscuro, color de tema, Dock derecho, modo de búsqueda, desenfoque y opacidad ajustables, 11 idiomas, guía de primer inicio.El modo oscuro añade horario claro, oscuro solo en vídeo, color base y fondos separados; el anillo de tema deriva los colores de controles, con desenfoque, indicador líquido y animación del Dock como conmutadores aparte.
 **Ingeniería y datos**: autodiagnóstico que genera y copia un registro unificado, montaje forzado del Dock, restauración de fábrica, exportación / importación de ajustes (enumera todas las claves), reelegir idioma y repetir la bienvenida.
 
 ---
@@ -222,13 +232,14 @@ De fábrica hay **30 atajos**, todos editables en «Ajustes → Cambiar atajos»
 - **Navegación**: mejora de comentarios, módulos y filtros de la página de dynamic original, organizador de favoritos con sincronización tras la triple acción.
 - **Compatibilidad**: historial de inicio original, búsqueda despersonalizada, bloqueo de anuncios, limpieza de enlaces.
 - **Recursos**: cero CDN de terceros, recursos directos desde `main`, caché a nivel de contenedor (localStorage / IndexedDB), una comprobación ETag silenciosa al iniciar, 34 SVG en línea unificados.
-- **Velocidad y atajos**: 35 niveles de 1/180× a 32× con una sola fuente de verdad; `c` captura, `;` modo enfoque, `,` actualiza recomendaciones. Los atajos siguen la página de ajustes y la tabla por defecto del script.
+- **Velocidad y atajos**: 35 niveles de 1/180× a 32× con una sola fuente de verdad; `j` captura, `l` modo enfoque, `,` actualiza recomendaciones. Los atajos siguen la página de ajustes y la tabla por defecto del script.
 
 ## Límites conocidos
 
 - **El volumen del sistema no es accesible desde la web**: en dispositivos Apple lo controlan las teclas físicas y el centro de control; la barra derecha ajusta la capa de volumen de la página.
 - **No se puede llenar la pantalla de verdad**: barra de direcciones, pestañas y gestos inferiores son envoltorio del sistema; la web no puede ocultarlos.
-- **Prioridad del sitio principal**: `www.bilibili.com` ofrece todo, `m.bilibili.com` solo una parte; en escritorio funciona, la edición independiente está en preparación.
+- **Prioridad del sitio principal**: `www.bilibili.com` ofrece todo, `m.bilibili.com` solo una parte; en escritorio usa el userscript o la edición extensión (ver Instalación).
+- **Límite de idioma**: las cadenas de la UI del sitio y los avisos están cubiertos por los diccionarios de 11 idiomas; el UGC (títulos / nombres de UP / comentarios) no lo decide el script y nunca se reescriben los segmentos de idioma de la URL. El diccionario grande de UI para ko / th / vi / id sigue siendo copia en inglés.
 - **PiP automático**: sin gesto del usuario Apple exige `AVPlayerViewController`, y la capa web no tiene ese interruptor; lo que no se puede hacer se indica como tal.
 - **No ejecutes dos scripts de rediseño a la vez**: compartir DOM con otros scripts de portada provoca conflictos. Deja solo uno.
 
