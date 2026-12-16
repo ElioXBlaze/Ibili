@@ -34,8 +34,8 @@
 | | | |
 |---|---|---|
 | **35 档**倍速，1/180× 到 32× | **11 种**界面语言 | **30 个**快捷键 |
-| **不进系统全屏**，弹幕一个不少 | **1 个文件**，无构建、无依赖 | **0** 数据上报 |
-| **0** 第三方 CDN，资源直连仓库 | **34 个**内嵌图统一 SVG | **双通道**独立自动更新 |
+| **不进系统全屏**，弹幕一个不少 | **页内搜索**：联想 / 热搜 / 分类 | **0** 数据上报 |
+| **IP 属地**与评论增强 | **大会员权益**自动领取 | **双通道**独立自动更新 |
 
 设置并入站点原生设置窗口，顶部搜索框覆盖全部设置项；不喜欢的视频可一键屏蔽，常用入口保留在原生位置。首页、播放、大会员权益、收藏夹、评论区都能按自己的习惯逐项开关。
 
@@ -81,21 +81,31 @@ Ibili 的设置**全部并入站点原生设置窗口**，三级信息架构：�
 
 ### ⑦ 大会员权益
 
-**B 币券领取提醒**、**B 币券自动领取**、**大会员每日经验自动领取**、会员状态与通知，收在「大会员权益」一页：检测到有未领取的券就自动领，每日经验也不用每天手动点。只调 B 站自己的官方接口，按需开启，不需要的功能可以单独关掉。
+**B 币券领取提醒**、**B 币券自动领取**、**大会员每日经验自动领取**、会员状态与通知，收在「大会员权益」一页。只调 B 站自己的官方接口，按需开启，不需要的功能可以单独关掉。
 
-### ⑧ 播放、评论与页面的细调
+### ⑧ 搜索、页面细调与数据
 
-响度在本地平衡，画面旋转 / 镜像 / 音画同步可调；播放器四周可投射随画面变化的柔和环境光；评论区增强用户信息与内容显示；原版动态页的模块、评论行为与动态过滤可调；收藏夹能按规则整理，一键三连后自动同步到对应收藏夹；再叠加搜索去个性化、广告拦截、链接净化、原版首页前进后退等兼容选项。都在设置页里逐项开关，不捆绑、不默认全开。
-
----
-
+`s` 唤起原生搜索框、`Shift+S` 打开带联想词 / 热搜 / 分类的浮层；响度在本地平衡，画面旋转 / 镜像 / 音画同步可调，播放器四周可投射随画面变化的环境光；评论区增强、原版动态页过滤、收藏夹按规则整理与三连后同步；IP 属地只读页面已有信息；再叠加搜索去个性化、广告拦截、链接净化、原版首页前进后退等兼容选项，以及导出备份 / 导入设置 / 恢复默认。都在设置页逐项开关，不捆绑、不默认全开。
 ## 安装
 
 <!-- IB_INSTALL_CHOOSER -->
 
-下面 6 个按钮分成「源码 / 下载 / 扩展包下载」三类：源码按钮打开脚本原文（部分浏览器扩展可从源码装脚本），下载按钮直接下载文件，扩展包按钮下载 `.crx` 或 `.zip`。
+Ibili 分两条安装路线，是因为两种载体的安装方式完全不同：**脚本版是单个 `.user.js` 文件**，走用户脚本管理器（Tampermonkey / Stay / Via 等）的油猴脚本路径，手机、平板、桌面都能用；**扩展版是一个 MV3 扩展包**（`.crx` / `.zip`），按浏览器扩展的方式在桌面 Edge / Chrome 里加载。两者互不依赖，选一条即可，功能按平台能力裁剪。请始终访问 **`www.bilibili.com`**（主站桌面版），`m.bilibili.com` 只能用到部分功能。
 
-订阅地址在下面「链接与订阅」的文本框里展示，点文本框右上角的复制按钮即可复制，粘到脚本管理器的「链接导入」里。
+| 按钮 / 格式 | 适用环境 | 看哪节教程 |
+|---|---|---|
+| `.user.js` 稳定版 | 手机 / 平板 / 桌面浏览器 + 脚本管理器（Stay / Tampermonkey / Violentmonkey 等） | 脚本版教程：iOS / iPadOS、Android、桌面 |
+| `.user.js` 先行版 | 同上；想提前试新功能、帮忙测试 | 脚本版教程同上；测试说明见文末测试通道块 |
+| `.crx` 侧载包 | 桌面 Windows / macOS 的 Edge / Chrome，需开启开发人员模式 | 扩展版教程：桌面 Edge / Chrome |
+| `.zip` 商店提交包 | 扩展商店提交与审核用，不用于手动安装 | 扩展版教程：桌面（附件说明） |
+
+### 脚本版（单 `.user.js` 文件）
+
+#### 按钮与订阅地址
+
+> **开发者、想帮忙测试的小伙伴请选 PREVIEW（先行版）**：稳定版只收正式版，测试版只在 preview 发布，两条通道各自自动更新、互不串版。
+
+按钮分三类：`SOURCE` 打开脚本原文（部分浏览器扩展可以直接从源码安装脚本）；`DOWNLOAD` 直接下载 `.user.js` 文件，走管理器的「文件导入」；下面两个文本框是订阅地址，点文本框右上角的复制按钮，粘到管理器的「链接导入」，之后由管理器按 `@updateURL` 自动检查更新。每行左侧是先行版、右侧是稳定版：先行版 = 正式版 + 测试版，稳定版 = 只放正式版。
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
@@ -107,42 +117,50 @@ Ibili 的设置**全部并入站点原生设置窗口**，三级信息架构：�
   <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
-</p>
+稳定版订阅地址（推荐）
 
-Ibili 有两条安装路线：**脚本版**（`.user.js`）覆盖手机、平板、桌面；**扩展版**（CRX，Chromium MV3）只给桌面 Edge / Chrome。两条路线互不依赖，选一条即可。请始终访问 **`www.bilibili.com`**（主站桌面版），`m.bilibili.com` 只能用到部分功能。
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+```
 
-| 按钮 / 格式 | 适用环境 | 看哪节教程 |
-|---|---|---|
-| `.user.js` 稳定版 | 手机 / 平板 / 桌面浏览器 + 脚本管理器（Stay / Tampermonkey / Violentmonkey 等） | 脚本版教程：iOS / iPadOS、Android、桌面 |
-| `.user.js` 先行版 | 同上；想提前试新功能、帮忙测试 | 脚本版教程同上；测试说明见文末测试通道块 |
-| `.crx` 侧载包 | 桌面 Windows / macOS 的 Edge / Chrome，需开启开发人员模式 | 扩展版教程：桌面 Edge / Chrome |
-| `.zip` 商店提交包 | 扩展商店提交与审核用，不用于手动安装 | 扩展版教程：桌面（附件说明） |
+先行版订阅地址（正式版 + 测试版）
 
-### 教程：脚本版（按环境）
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
+
+**按目标选**（点哪个按钮、装什么版本）
+
+1. **用正式版、管理器支持链接导入** → 复制下面「稳定版订阅地址」文本框 → 管理器选「链接导入」粘贴；以后自动更新。
+2. **用正式版、想拿到文件** → 点 `STABLE · DOWNLOAD` → 下载 `Ibili.user.js` → 管理器选「文件导入」。
+3. **浏览器扩展能从源码装脚本** → 点 `STABLE · SOURCE`，把打开的源码交给扩展。
+4. **想尝鲜或帮忙测试** → 复制「先行版订阅地址」文本框，或点 `PREVIEW · DOWNLOAD`；测试版只在这条通道。
+5. **只想看源码** → 两个 `SOURCE` 按钮分别对应先行版与稳定版原文。
 
 #### iOS / iPadOS：Stay + Safari
 
+> 先按上面「按目标选」拿到稳定版或先行版的订阅地址 / 文件，再照下面步骤装。
+
 1. App Store 安装 **Stay**，在「设置 → Safari → 扩展」里启用，并允许在 `www.bilibili.com` 上运行；
-2. Stay → 用户脚本 → 右上角 `+` → 选「链接导入」，粘贴下方地址（也可以把文件存进「文件」App 后走「文件导入」，或直接新建粘贴）；**确认脚本开关已开启**；
+2. Stay → 用户脚本 → 右上角 `+` → 选「链接导入」，粘贴上面「按钮与订阅地址」里的订阅地址（也可以把文件存进「文件」App 后走「文件导入」，或直接新建粘贴）；**确认脚本开关已开启**；
 3. Safari 地址栏左侧「大小 / aA」→「请求桌面网站」，域名保持 `www.bilibili.com`；
 4. 刷新 B 站，第一次打开会先让你选语言。
 
 #### Android：Edge + Stay（推荐）／ Via（轻量）
 
+> 先按上面「按目标选」拿到订阅地址 / 文件，再照下面步骤装。
+
 **方案 A · Microsoft Edge + Stay**
 
 1. 安装 **Microsoft Edge**（安卓版），打开 `⋯` →「扩展」→ 进入扩展商店，搜索并安装 **Stay**，装完启用；
-2. 打开 Stay → 用户脚本 → `+` →「链接导入」，粘贴下方地址；
+2. 打开 Stay → 用户脚本 → `+` →「链接导入」，粘贴上面「按钮与订阅地址」里的订阅地址；
 3. **确认脚本开关已开启**，并在 Edge 菜单里打开「桌面网站 / 桌面模式」；
 4. 刷新 B 站，首次启动选语言。
 
 **方案 B · Via 浏览器**
 
 1. 安装 **Via 浏览器**；
-2. 设置 →「脚本」（部分版本叫「用户脚本 / 扩展」）→ 添加 →「从链接导入」，粘贴下方地址；
+2. 设置 →「脚本」（部分版本叫「用户脚本 / 扩展」）→ 添加 →「从链接导入」，粘贴上面「按钮与订阅地址」里的订阅地址；
 3. 启用该脚本，并在设置里打开「桌面模式 / 请求桌面网站」；
 4. 刷新 B 站。
 
@@ -150,9 +168,20 @@ Ibili 有两条安装路线：**脚本版**（`.user.js`）覆盖手机、平板
 
 #### 桌面浏览器
 
+> 先按上面「按目标选」拿到订阅地址 / 文件；桌面也可以改用下一节的扩展版。
+
 当前单文件脚本在桌面 Chromium / Firefox 配合用户脚本管理器（Tampermonkey / Violentmonkey 等）也能运行，键鼠下触控手势类功能不会触发。桌面要用扩展版，看下一节。
 
-### 教程：扩展版（按环境）
+### 扩展版（MV3 扩展包）
+
+#### 按钮
+
+<p align="center">
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
+</p>
+
+两个按钮都是 Release 附件直链，点了直接下载：`CRX · DOWNLOAD` 是侧载包，`ZIP · DOWNLOAD` 是商店提交包（**不用于手动安装**）。桌面手动安装只走 CRX：下载后开启「开发人员模式」，把 `.crx` 改名 `.zip` 解压到固定文件夹，用「加载解压缩的扩展程序」选到含 `manifest.json` 的那一层；自签名 CRX 不自动更新，升级要重新下载并重新加载。
 
 #### 桌面 Edge / Chrome：CRX
 
@@ -170,25 +199,13 @@ Ibili 有两条安装路线：**脚本版**（`.user.js`）覆盖手机、平板
 
 ### 链接与订阅
 
-链接都在上方按钮与本小节文本框里，不再在别处重复列出。稳定版与先行版脚本各自声明 `@updateURL` / `@downloadURL`，订阅哪条只从哪条更新，互不串版。
-
-稳定版订阅地址（推荐）
-
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
-```
-
-先行版订阅地址（正式版 + 测试版）
-
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
-```
+订阅地址已经和脚本版按钮放在同一节，这里只写订阅口径：稳定版与先行版脚本各自声明 `@updateURL` / `@downloadURL`，订阅哪条只从哪条更新，互不串版；链接不在别处重复列出。
 
 元数据：`@run-at document-start`、若干 `@match` / `@connect` / `GM_*` 声明，具体条目以脚本头为准；脚本管理器缺哪个 API 会自动降级，不会白屏。资源与语言包直连本仓库 `main` 分支。`@connect github.com` 会向脚本管理器申请一次新域名授权。
 
 <!-- IB_TEST_CHANNEL -->
 > **自动更新已开启**：稳定版与先行版脚本各自声明 `@updateURL` / `@downloadURL`，订阅哪条地址就只从哪条检查更新，互不串版。
-> **想帮忙测试？** 测试人员请用上方「先行版」两个按钮或下方先行版文本框安装（稳定版地址只收正式版）。
+> **想帮忙测试？** 测试人员请用脚本版「按钮与订阅地址」里的两个 PREVIEW 按钮或先行版订阅地址（稳定版地址只收正式版）。
 > 版本规则见 [docs/versioning.md](docs/versioning.md)；当前正式版以脚本 `@version` 与 Releases 为准，不在说明文字里写死版本号。
 > 发现问题请加 QQ 群 **1134860332** 反馈，附上截图与自检输出；正式版同时发布到 main 与 preview 两条订阅地址。
 

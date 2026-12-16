@@ -33,9 +33,9 @@ Mẹ là rồng, cha là elf. Nửa rồng nằm ở đuôi tóc vàng-đỏ, s�
 
 | | | |
 |---|---|---|
-| **35 mức** tốc độ, 1/180×–32× | **11 ngôn ngữ** giao diện | **30 phím tắt** |
-| **Không vào fullscreen hệ thống**, danmaku còn nguyên | **1 file**, không build, không phụ thuộc | **0** dữ liệu gửi đi |
-| **Dự án Gamma**: giảm mạnh tải khi rảnh | **A 5 · D 759**, hết B/C | **996** kiểm tra, không FAIL mới |
+| **35** mức tốc độ, 1/180×–32× | **11** ngôn ngữ | **30** phím tắt |
+| **Không vào toàn màn hình hệ thống**, danmaku đủ | **Tìm trong trang**: gợi ý / xu hướng / chuyên mục | **0** dữ liệu gửi đi |
+| **Vùng IP** và cải thiện bình luận | **Quyền lợi hội viên** tự nhận | **2 kênh** cập nhật riêng |
 
 Cài đặt không mở cửa sổ nổi riêng mà **nằm ngay trong cửa sổ cài đặt của chính trang**, kèm ô tìm kiếm bao phủ mọi mục.
 
@@ -67,13 +67,33 @@ Trang phát liệt kê link MP4 thẳng không watermark của video hiện tạ
 
 ---
 
+### ⑦ Quyền lợi hội viên
+
+**Nhắc phiếu B-coin**, **tự nhận phiếu B-coin**, **tự nhận kinh nghiệm hội viên hằng ngày**, trạng thái hội viên và thông báo, gom trong một trang «Quyền lợi hội viên». Chỉ dùng API chính thức của B 站; bật cái cần và tắt từng cái còn lại.
+
+### ⑧ Tìm kiếm, tinh chỉnh và dữ liệu
+
+`s` mở ô tìm kiếm gốc, `Shift+S` mở panel nổi với gợi ý / xu hướng / chuyên mục. Cân bằng âm lượng cục bộ, xoay / lật / đồng bộ hình–tiếng, ánh sáng nền quanh trình phát; cải thiện bình luận, lọc dynamic cũ, sắp yêu thích theo quy tắc và đồng bộ sau tam liên; vùng IP chỉ đọc thông tin trang đã có; thêm tìm kiếm không cá nhân hoá, chặn quảng cáo, làm sạch liên kết, tương thích điều hướng trang chủ cũ và xuất / nhập / đặt lại cài đặt. Mọi mục có công tắc riêng, không gói chung, không mặc định bật hết.
 ## Cài đặt
 
 <!-- IB_INSTALL_CHOOSER -->
 
-Sáu nút dưới chia thành mã nguồn / tải xuống / gói tiện ích: nút mã nguồn mở văn bản script (một số tiện ích trình duyệt có thể cài script từ mã nguồn), nút tải xuống lấy tệp, nút tiện ích tải `.crx` hoặc `.zip`.
+Ibili có hai cách cài vì hai gói cài khác nhau: **userscript là một file `.user.js` duy nhất**, nạp qua trình quản lý userscript (Tampermonkey / Stay / Via) đúng kiểu script油猴, dùng được trên điện thoại, máy tính bảng và máy tính; **tiện ích là gói MV3** (`.crx` / `.zip`) nạp như tiện ích trình duyệt trên Edge / Chrome máy tính. Hai đường không phụ thuộc nhau, chọn một; tính năng cắt theo khả năng nền tảng. Luôn mở **`www.bilibili.com`** (site máy tính); `m.bilibili.com` chỉ dùng được một phần.
 
-URL đăng ký hiển thị dạng ô văn bản ở mục 「Liên kết và đăng ký」 bên dưới; bấm nút sao chép ở góc trên bên phải ô rồi dán vào 「Nhập từ liên kết」 của trình quản lý.
+| Nút / định dạng | Môi trường | Hướng dẫn |
+|---|---|---|
+| `.user.js` ổn định | Điện thoại / máy tính bảng / trình duyệt máy tính + trình quản lý userscript (Stay / Tampermonkey / Violentmonkey) | Hướng dẫn userscript: iOS / iPadOS, Android, máy tính |
+| `.user.js` thử nghiệm | Cùng thiết bị; để thử tính năng sớm và giúp kiểm thử | Cùng hướng dẫn; xem khối kênh thử nghiệm ở cuối |
+| `.crx` cài ngoài | Edge / Chrome trên máy tính Windows / macOS, cần bật chế độ nhà phát triển | Hướng dẫn tiện ích: Edge / Chrome trên máy tính |
+| `.zip` nộp cửa hàng | Chỉ để nộp và duyệt trên cửa hàng, không dùng cài tay | Hướng dẫn tiện ích: máy tính (ghi chú tệp đính kèm) |
+
+### Userscript (một file `.user.js`)
+
+#### Nút và URL đăng ký
+
+> **Nhà phát triển và người muốn giúp thử nghiệm: chọn PREVIEW.** Kênh ổn định chỉ nhận bản chính thức; bản thử nghiệm chỉ có trên preview. Hai kênh cập nhật riêng, không lẫn nhau.
+
+Ba loại điều khiển: `SOURCE` mở văn bản script (một số tiện ích trình duyệt cài được script thẳng từ mã nguồn); `DOWNLOAD` tải `.user.js` để dùng «Nhập từ file» của trình quản lý; hai ô văn bản dưới là URL đăng ký — bấm nút sao chép góc trên bên phải, dán vào «Nhập từ liên kết», sau đó trình quản lý tự kiểm tra `@updateURL`. Mỗi hàng bên trái là thử nghiệm, bên phải là ổn định: thử nghiệm = chính thức + thử nghiệm, ổn định = chỉ chính thức.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
@@ -85,39 +105,61 @@ URL đăng ký hiển thị dạng ô văn bản ở mục 「Liên kết và đ
   <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
 </p>
 
+URL đăng ký bản ổn định (khuyến nghị)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+```
+
+URL đăng ký bản tiên phong (chính thức + thử nghiệm)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
+
+**Chọn theo mục đích** (nút nào cài bản nào)
+
+1. **Bản chính thức, trình quản lý nhập được từ URL** → copy ô «URL đăng ký bản ổn định» → «Nhập từ liên kết»; sau đó tự cập nhật.
+2. **Bản chính thức, muốn lấy file** → bấm `STABLE · DOWNLOAD` → `Ibili.user.js` → «Nhập từ file».
+3. **Tiện ích cài được từ mã nguồn** → bấm `STABLE · SOURCE` rồi đưa mã nguồn cho tiện ích.
+4. **Thử tính năng mới hoặc giúp kiểm thử** → copy ô «URL đăng ký bản tiên phong» hoặc bấm `PREVIEW · DOWNLOAD`; bản thử nghiệm chỉ có ở kênh này.
+5. **Chỉ đọc mã** → hai nút `SOURCE` là mã của bản tiên phong và ổn định.
+
+#### iOS / iPadOS: Stay + Safari
+
+> Trước hết lấy URL hoặc file theo «Chọn theo mục đích» ở trên, rồi làm theo các bước dưới.
+
+1. Cài **Stay** từ App Store, bật trong «Cài đặt → Safari → Tiện ích mở rộng» và cho phép trên `www.bilibili.com`;
+2. Stay → User scripts → `+` góc phải trên → «Nhập từ liên kết», dán URL trong «Nút và URL đăng ký»; **kiểm tra công tắc script đã bật**;
+3. Trong Safari, «Kích cỡ / aA» bên trái thanh địa chỉ → «Yêu cầu trang web dành cho máy tính», giữ nguyên `www.bilibili.com`;
+4. Tải lại Bilibili; lần đầu sẽ hỏi chọn ngôn ngữ.
+
+#### Android: Edge + Stay (khuyến nghị) / Via (nhẹ)
+
+> Trước hết lấy URL hoặc file theo «Chọn theo mục đích» ở trên, rồi làm theo các bước dưới.
+
+**Cách A · Microsoft Edge + Stay**: cài **Microsoft Edge** bản Android → `⋯` → «Tiện ích mở rộng» → vào cửa hàng tiện ích, tìm và cài **Stay** rồi bật. Mở Stay → User scripts → `+` → «Nhập từ liên kết», dán URL trong «Nút và URL đăng ký»; **kiểm tra công tắc script** và bật «Trang web dành cho máy tính / chế độ desktop» trong menu Edge; tải lại.
+
+**Cách B · Trình duyệt Via**: cài **Via** → Cài đặt → «Script» (một số bản gọi «User script / Tiện ích») → Thêm → «Nhập từ liên kết», dán URL trong «Nút và URL đăng ký»; bật script và «Chế độ desktop / yêu cầu trang web dành cho máy tính»; tải lại.
+
+> Via cung cấp ít API `GM_*` hơn Stay. Script dò năng lực: thiếu API nào thì bỏ qua đúng năng lực đó, không màn hình trắng. Quản lý tải xuống, yêu cầu liên trang và vài năng lực khác có thể không dùng được trên Via; phần còn lại chạy bình thường.
+
+#### Trình duyệt máy tính
+
+> Dùng «Chọn theo mục đích» ở trên trước; trên máy tính cũng có thể dùng tiện ích ở mục tiếp theo.
+
+File đơn này cũng chạy trên Chromium / Firefox máy tính cùng trình quản lý userscript (Tampermonkey / Violentmonkey, v.v.);  Với bàn phím và chuột, cử chỉ cảm ứng không kích hoạt. Bản đóng gói xem mục tiếp theo.
+
+### Tiện ích (gói MV3)
+
+#### Nút
+
 <p align="center">
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
-Ibili có hai cách cài: **userscript** (`.user.js`) dùng được trên điện thoại, máy tính bảng và máy tính; **tiện ích mở rộng** (CRX, Chromium MV3) chỉ dành cho Edge / Chrome trên máy tính. Chọn một trong hai, chúng không phụ thuộc nhau. Luôn mở **`www.bilibili.com`** (`m.bilibili.com` chỉ dùng được một phần tính năng).
-
-| Nút / định dạng | Môi trường | Hướng dẫn |
-|---|---|---|
-| `.user.js` ổn định | Điện thoại / máy tính bảng / trình duyệt máy tính + trình quản lý userscript (Stay / Tampermonkey / Violentmonkey) | Hướng dẫn userscript: iOS / iPadOS, Android, máy tính |
-| `.user.js` thử nghiệm | Cùng thiết bị; để thử tính năng sớm và giúp kiểm thử | Cùng hướng dẫn; xem khối kênh thử nghiệm ở cuối |
-| `.crx` cài ngoài | Edge / Chrome trên máy tính Windows / macOS, cần bật chế độ nhà phát triển | Hướng dẫn tiện ích: Edge / Chrome trên máy tính |
-| `.zip` nộp cửa hàng | Chỉ để nộp và duyệt trên cửa hàng, không dùng cài tay | Hướng dẫn tiện ích: máy tính (ghi chú tệp đính kèm) |
-
-### Hướng dẫn: userscript (theo môi trường)
-
-#### iOS / iPadOS: Stay + Safari
-1. Cài **Stay** từ App Store, bật trong «Cài đặt → Safari → Tiện ích mở rộng» và cho phép trên `www.bilibili.com`;
-2. Stay → User scripts → `+` góc phải trên → «Nhập từ liên kết», dán URL bên dưới; **kiểm tra công tắc script đã bật**;
-3. Trong Safari, «Kích cỡ / aA» bên trái thanh địa chỉ → «Yêu cầu trang web dành cho máy tính», giữ nguyên `www.bilibili.com`;
-4. Tải lại Bilibili; lần đầu sẽ hỏi chọn ngôn ngữ.
-
-#### Android: Edge + Stay (khuyến nghị) / Via (nhẹ)
-**Cách A · Microsoft Edge + Stay**: cài **Microsoft Edge** bản Android → `⋯` → «Tiện ích mở rộng» → vào cửa hàng tiện ích, tìm và cài **Stay** rồi bật. Mở Stay → User scripts → `+` → «Nhập từ liên kết», dán URL; **kiểm tra công tắc script** và bật «Trang web dành cho máy tính / chế độ desktop» trong menu Edge; tải lại.
-
-**Cách B · Trình duyệt Via**: cài **Via** → Cài đặt → «Script» (một số bản gọi «User script / Tiện ích») → Thêm → «Nhập từ liên kết», dán URL; bật script và «Chế độ desktop / yêu cầu trang web dành cho máy tính»; tải lại.
-
-> Via cung cấp ít API `GM_*` hơn Stay. Script dò năng lực: thiếu API nào thì bỏ qua đúng năng lực đó, không màn hình trắng. Quản lý tải xuống, yêu cầu liên trang và vài năng lực khác có thể không dùng được trên Via; phần còn lại chạy bình thường.
-
-#### Trình duyệt máy tính
-File đơn này cũng chạy trên Chromium / Firefox máy tính cùng trình quản lý userscript (Tampermonkey / Violentmonkey, v.v.);  Với bàn phím và chuột, cử chỉ cảm ứng không kích hoạt. Bản đóng gói xem mục tiếp theo.
-
-### Hướng dẫn: tiện ích (theo môi trường)
+Cả hai nút là liên kết thẳng tới file đính kèm Release, bấm là tải ngay: `CRX · DOWNLOAD` là gói cài ngoài, `ZIP · DOWNLOAD` là gói nộp cửa hàng (**không dùng cài tay**). Cài tay chỉ dùng CRX: tải về, bật chế độ nhà phát triển, đổi `.crx` thành `.zip`, giải nén vào thư mục cố định, dùng «Tải tiện ích đã giải nén» chọn thư mục có `manifest.json`. CRX tự ký không tự cập nhật; mỗi bản mới phải tải lại và nạp lại.
 
 #### Edge / Chrome trên máy tính: CRX
 
@@ -135,25 +177,13 @@ Tiện ích là gói MV3 riêng. Tải `Ibili-<V>.crx` từ bản phát hành `d
 
 ### Liên kết và đăng ký
 
-Mọi liên kết nằm ở các nút phía trên và ô văn bản trong mục này, không lặp lại ở nơi khác. Mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký.
-
-URL đăng ký bản ổn định (khuyến nghị)
-
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
-```
-
-URL đăng ký bản tiên phong (chính thức + thử nghiệm)
-
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
-```
+URL đăng ký đã nằm cùng mục với nút userscript; ở đây chỉ ghi quy tắc kênh: mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng nên trình quản lý chỉ kiểm tra URL bạn đăng ký. Liên kết không lặp lại ở nơi khác.
 
 Siêu dữ liệu: `@run-at document-start` cùng các khai báo `@match` / `@connect` / `GM_*` ở đầu script (xem đầu script để có danh sách hiện hành). Trình quản lý thiếu API nào sẽ tự hạ cấp, không màn hình trắng.
 
 <!-- IB_TEST_CHANNEL -->
 > **Tự cập nhật riêng biệt**: mỗi kênh khai báo `@updateURL` / `@downloadURL` riêng; trình quản lý chỉ kiểm tra URL bạn đăng ký, hai kênh không lẫn nhau.
-> **Muốn thử nghiệm?** Người thử nghiệm cài bằng hai nút thử nghiệm ở trên hoặc ô văn bản thử nghiệm ở dưới (URL ổn định chỉ nhận bản chính thức).
+> **Muốn thử nghiệm?** Người thử nghiệm dùng hai nút PREVIEW hoặc URL đăng ký bản tiên phong trong «Nút và URL đăng ký» ở trên (URL ổn định chỉ nhận bản chính thức).
 > Quy tắc phiên bản xem [docs/versioning.md](docs/versioning.md); phiên bản hiện tại theo `@version`, không ghi số cố định trong văn bản.
 > Báo lỗi trong nhóm QQ **1134860332** kèm ảnh chụp và kết quả tự kiểm tra.
 

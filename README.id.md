@@ -33,9 +33,9 @@ Ibunya naga, ayahnya elf. Separuh naga hidup di ujung rambut emas-merah, emas ha
 
 | | | |
 |---|---|---|
-| **35 tingkat** kecepatan, 1/180×–32× | **11 bahasa** antarmuka | **30 pintasan** keyboard |
-| **Tak masuk fullscreen sistem**, danmaku utuh | **1 berkas**, tanpa build, tanpa dependensi | **0** data dikirim |
-| **Proyek Gamma**: beban saat idle jauh turun | **A 5 · D 759**, tanpa B/C | **996** uji, nol FAIL baru |
+| **35** tingkat kecepatan, 1/180×–32× | **11** bahasa | **30** pintasan |
+| **Tanpa layar penuh sistem**, danmaku utuh | **Cari dalam halaman**: saran / tren / kategori | **0** data dikirim |
+| **Wilayah IP** dan peningkatan komentar | **Hak anggota** otomatis | **2 kanal** diperbarui terpisah |
 
 Pengaturan bukan jendela mengambang terpisah: **hidup di dalam jendela pengaturan situs sendiri**, lengkap dengan kotak pencarian yang mencakup semua opsi.
 
@@ -67,13 +67,33 @@ Halaman pemutaran menampilkan tautan MP4 langsung tanpa watermark dari video saa
 
 ---
 
+### ⑦ Hak anggota
+
+**Pengingat kupon B-coin**, **klaim kupon otomatis**, **klaim pengalaman harian anggota otomatis**, status keanggotaan dan pemberitahuan, dikumpulkan di satu halaman «Hak anggota». Hanya memakai API resmi B 站; nyalakan yang perlu dan matikan sisanya satu per satu.
+
+### ⑧ Pencarian, penyesuaian rinci dan data
+
+`s` membuka kotak pencarian asli, `Shift+S` panel mengambang dengan saran / tren / kategori. Penyeimbang volume lokal, rotasi / cermin / sinkron gambar–suara, cahaya sekitar pemutar; peningkatan komentar, filter dinamika lama, favorit diatur sesuai aturan dan disinkronkan setelah triple-action; wilayah IP hanya membaca info yang sudah ada di halaman; ditambah pencarian tanpa personalisasi, blokir iklan, pembersihan tautan, kompatibilitas navigasi beranda lama, dan ekspor / impor / reset pengaturan. Semua punya sakelar sendiri, tidak digabung, tidak menyala semua secara bawaan.
 ## Pemasangan
 
 <!-- IB_INSTALL_CHOOSER -->
 
-Enam tombol di bawah terbagi menjadi sumber / unduh / paket ekstensi: tombol sumber membuka teks skrip (beberapa ekstensi browser bisa memasang skrip dari sumber), tombol unduh mengambil berkas, tombol ekstensi mengunduh `.crx` atau `.zip`.
+Ibili punya dua jalur pemasangan karena dua paket ini dipasang berbeda: **userscript adalah satu berkas `.user.js`** yang dimuat lewat pengelola userscript (Tampermonkey / Stay / Via), sama seperti skrip油猴, dan jalan di ponsel, tablet, serta desktop; **ekstensi adalah paket MV3** (`.crx` / `.zip`) yang dimuat sebagai ekstensi browser di Edge / Chrome desktop. Keduanya tidak saling bergantung, pilih satu; fitur disesuaikan dengan kemampuan platform. Selalu buka **`www.bilibili.com`** (situs desktop); `m.bilibili.com` hanya menyediakan sebagian fitur.
 
-URL langganan ditampilkan sebagai kotak teks di 「Tautan dan langganan」 di bawah; klik tombol salin di pojok kanan atas kotak, lalu tempel ke 「Impor dari tautan」 pengelola.
+| Tombol / format | Lingkungan | Panduan |
+|---|---|---|
+| `.user.js` stabil | Ponsel / tablet / browser desktop + pengelola userscript (Stay / Tampermonkey / Violentmonkey) | Panduan userscript: iOS / iPadOS, Android, desktop |
+| `.user.js` pratinjau | Perangkat sama; untuk mencoba fitur lebih dulu dan ikut uji coba | Panduan yang sama; lihat blok kanal uji di akhir |
+| `.crx` sideload | Edge / Chrome desktop di Windows / macOS, perlu Mode pengembang | Panduan ekstensi: Edge / Chrome desktop |
+| `.zip` untuk toko | Hanya untuk kirim dan tinjau di toko, bukan pasang manual | Panduan ekstensi: desktop (catatan berkas) |
+
+### Userscript (satu `.user.js`)
+
+#### Tombol dan URL langganan
+
+> **Pengembang dan yang ingin ikut uji coba: pilih PREVIEW.** Kanal stabil hanya berisi rilis resmi; versi uji hanya ada di preview. Dua kanal diperbarui terpisah dan tidak tercampur.
+
+Ada tiga jenis kontrol: `SOURCE` membuka teks skrip (beberapa ekstensi browser bisa memasang skrip langsung dari sumber); `DOWNLOAD` mengambil `.user.js` untuk «Impor dari berkas» pengelola; dua kotak teks di bawah adalah URL langganan — klik tombol salin di pojok kanan atas, tempel ke «Impor dari tautan», lalu pengelola memeriksa `@updateURL` sendiri. Di setiap baris, kiri = pratinjau, kanan = stabil: pratinjau = resmi + uji coba, stabil = resmi saja.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
@@ -85,39 +105,61 @@ URL langganan ditampilkan sebagai kotak teks di 「Tautan dan langganan」 di ba
   <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
 </p>
 
+URL langganan stabil (disarankan)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+```
+
+URL langganan pratinjau (resmi + uji coba)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
+
+**Pilih sesuai tujuan** (tombol mana memasang versi apa)
+
+1. **Versi resmi, pengelola bisa impor dari URL** → salin kotak «URL langganan stabil» → «Impor dari tautan»; selanjutnya diperbarui otomatis.
+2. **Versi resmi, ingin berkasnya** → klik `STABLE · DOWNLOAD` → `Ibili.user.js` → «Impor dari berkas».
+3. **Ekstensi bisa pasang dari sumber** → klik `STABLE · SOURCE` lalu serahkan sumber yang terbuka.
+4. **Coba fitur baru atau bantu uji coba** → salin kotak «URL langganan pratinjau» atau klik `PREVIEW · DOWNLOAD`; versi uji hanya di kanal ini.
+5. **Hanya ingin baca kode** → dua `SOURCE` adalah teks pratinjau dan stabil.
+
+#### iOS / iPadOS: Stay + Safari
+
+> Siapkan URL atau berkas lewat «Pilih sesuai tujuan» di atas dulu, lalu ikuti langkah di bawah.
+
+1. Pasang **Stay** dari App Store, aktifkan di «Pengaturan → Safari → Ekstensi» dan izinkan di `www.bilibili.com`;
+2. Stay → User Scripts → `+` kanan atas → «Impor dari tautan», tempel URL dari «Tombol dan URL langganan»; **pastikan sakelar skrip menyala**;
+3. Di Safari, «Ukuran / aA» kiri bilah alamat → «Minta Situs Desktop», domain tetap `www.bilibili.com`;
+4. Muat ulang Bilibili; pertama kali akan diminta memilih bahasa.
+
+#### Android: Edge + Stay (disarankan) / Via (ringan)
+
+> Siapkan URL atau berkas lewat «Pilih sesuai tujuan» di atas dulu, lalu ikuti langkah di bawah.
+
+**Opsi A · Microsoft Edge + Stay**: pasang **Microsoft Edge** versi Android → `⋯` → «Ekstensi» → masuk toko ekstensi, cari dan pasang **Stay** lalu aktifkan. Buka Stay → User Scripts → `+` → «Impor dari tautan», tempel URL dari «Tombol dan URL langganan»; **cek sakelar skrip** dan nyalakan «Situs desktop / mode desktop» di menu Edge; muat ulang.
+
+**Opsi B · Browser Via**: pasang **Via** → Pengaturan → «Skrip» (sebagian versi menyebut «User script / Ekstensi») → Tambah → «Impor dari tautan», tempel URL dari «Tombol dan URL langganan»; aktifkan skrip dan «Mode desktop / minta situs desktop»; muat ulang.
+
+> Via menyediakan lebih sedikit API `GM_*` dibanding Stay. Skrip mendeteksi kemampuan: bila suatu API tidak ada, hanya kemampuan itu yang dilewati — tidak layar putih. Pengelola unduhan, permintaan lintas situs, dan beberapa kemampuan lain mungkin tidak tersedia di Via; sisanya berjalan normal.
+
+#### Browser desktop
+
+> Gunakan «Pilih sesuai tujuan» di atas dulu; di desktop juga bisa memakai ekstensi di bagian berikutnya.
+
+Berkas tunggal ini juga jalan di Chromium / Firefox desktop bersama pengelola userscript (Tampermonkey / Violentmonkey, dll.);  Dengan keyboard dan mouse, gestur sentuh tidak aktif. Untuk versi terpaket, lihat bagian berikutnya.
+
+### Ekstensi (paket MV3)
+
+#### Tombol
+
 <p align="center">
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
-Ibili punya dua jalur pemasangan: **userscript** (`.user.js`) untuk ponsel, tablet, dan desktop; **ekstensi** (CRX, Chromium MV3) hanya untuk Edge / Chrome desktop. Keduanya tidak saling bergantung, pilih satu. Selalu buka **`www.bilibili.com`** (`m.bilibili.com` hanya sebagian fitur).
-
-| Tombol / format | Lingkungan | Panduan |
-|---|---|---|
-| `.user.js` stabil | Ponsel / tablet / browser desktop + pengelola userscript (Stay / Tampermonkey / Violentmonkey) | Panduan userscript: iOS / iPadOS, Android, desktop |
-| `.user.js` pratinjau | Perangkat sama; untuk mencoba fitur lebih dulu dan ikut uji coba | Panduan yang sama; lihat blok kanal uji di akhir |
-| `.crx` sideload | Edge / Chrome desktop di Windows / macOS, perlu Mode pengembang | Panduan ekstensi: Edge / Chrome desktop |
-| `.zip` untuk toko | Hanya untuk kirim dan tinjau di toko, bukan pasang manual | Panduan ekstensi: desktop (catatan berkas) |
-
-### Panduan: userscript (menurut lingkungan)
-
-#### iOS / iPadOS: Stay + Safari
-1. Pasang **Stay** dari App Store, aktifkan di «Pengaturan → Safari → Ekstensi» dan izinkan di `www.bilibili.com`;
-2. Stay → User Scripts → `+` kanan atas → «Impor dari tautan», tempel URL di bawah; **pastikan sakelar skrip menyala**;
-3. Di Safari, «Ukuran / aA» kiri bilah alamat → «Minta Situs Desktop», domain tetap `www.bilibili.com`;
-4. Muat ulang Bilibili; pertama kali akan diminta memilih bahasa.
-
-#### Android: Edge + Stay (disarankan) / Via (ringan)
-**Opsi A · Microsoft Edge + Stay**: pasang **Microsoft Edge** versi Android → `⋯` → «Ekstensi» → masuk toko ekstensi, cari dan pasang **Stay** lalu aktifkan. Buka Stay → User Scripts → `+` → «Impor dari tautan», tempel URL; **cek sakelar skrip** dan nyalakan «Situs desktop / mode desktop» di menu Edge; muat ulang.
-
-**Opsi B · Browser Via**: pasang **Via** → Pengaturan → «Skrip» (sebagian versi menyebut «User script / Ekstensi») → Tambah → «Impor dari tautan», tempel URL; aktifkan skrip dan «Mode desktop / minta situs desktop»; muat ulang.
-
-> Via menyediakan lebih sedikit API `GM_*` dibanding Stay. Skrip mendeteksi kemampuan: bila suatu API tidak ada, hanya kemampuan itu yang dilewati — tidak layar putih. Pengelola unduhan, permintaan lintas situs, dan beberapa kemampuan lain mungkin tidak tersedia di Via; sisanya berjalan normal.
-
-#### Browser desktop
-Berkas tunggal ini juga jalan di Chromium / Firefox desktop bersama pengelola userscript (Tampermonkey / Violentmonkey, dll.);  Dengan keyboard dan mouse, gestur sentuh tidak aktif. Untuk versi terpaket, lihat bagian berikutnya.
-
-### Panduan: ekstensi (menurut lingkungan)
+Kedua tombol adalah tautan langsung ke berkas Release, klik langsung mengunduh: `CRX · DOWNLOAD` paket sideload, `ZIP · DOWNLOAD` paket kirim ke toko (**bukan untuk pasang manual**). Pasang manual hanya pakai CRX: unduh, aktifkan Mode pengembang, ubah `.crx` jadi `.zip`, ekstrak ke folder tetap, lalu «Muat ekstensi yang dibongkar» ke folder berisi `manifest.json`. CRX bertanda tangan sendiri tidak diperbarui otomatis; tiap versi baru harus diunduh dan dimuat ulang.
 
 #### Edge / Chrome desktop: CRX
 
@@ -135,25 +177,13 @@ Ekstensi adalah paket MV3 terpisah. Unduh `Ibili-<V>.crx` dari rilis `dist-v<V>`
 
 ### Tautan dan langganan
 
-Semua tautan ada di tombol atas dan kotak teks di bagian ini, tidak diulang di tempat lain. Tiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan.
-
-URL langganan stabil (disarankan)
-
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
-```
-
-URL langganan pratinjau (resmi + uji coba)
-
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
-```
+URL langganan sudah ada di bagian yang sama dengan tombol userscript; di sini hanya aturan kanal: tiap kanal punya `@updateURL` / `@downloadURL` sendiri, jadi pengelola hanya memeriksa URL yang Anda langgan. Tautan tidak diulang di tempat lain.
 
 Metadata: `@run-at document-start` serta deklarasi `@match` / `@connect` / `GM_*` di header skrip (lihat header untuk daftar terkini). Bila pengelola kekurangan API, otomatis turun kemampuan tanpa layar putih.
 
 <!-- IB_TEST_CHANNEL -->
 > **Pembaruan otomatis terpisah**: setiap kanal punya `@updateURL` / `@downloadURL` sendiri; pengelola hanya memeriksa URL yang Anda langgan, tidak tercampur.
-> **Ingin ikut uji coba?** Penguji pasang lewat dua tombol pratinjau di atas atau kotak teks pratinjau di bawah (URL stabil hanya menerima versi final).
+> **Ingin ikut uji coba?** Penguji memakai dua tombol PREVIEW atau URL langganan pratinjau di «Tombol dan URL langganan» atas (URL stabil hanya menerima versi final).
 > Aturan versi ada di [docs/versioning.md](docs/versioning.md); versi saat ini mengikuti `@version`, bukan angka yang ditulis tetap di sini.
 > Laporkan masalah ke grup QQ **1134860332** dengan tangkapan layar dan hasil self-check.
 

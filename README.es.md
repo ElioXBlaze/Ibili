@@ -33,9 +33,9 @@ Su madre es dragón, su padre elfo. La mitad dragón vive en las puntas oro-carm
 
 | | | |
 |---|---|---|
-| **35 niveles** de velocidad, 1/180× a 32× | **11 idiomas** de interfaz | **30 atajos** de teclado |
-| **Sin pantalla completa del sistema**, danmaku intacto | **1 archivo**, sin build ni dependencias | **0** datos enviados |
-| **Proyecto Gamma**: mucho menos consumo en reposo | **A 5 · D 759**, sin B/C | **996** pruebas, cero fallos nuevos |
+| **35** velocidades, 1/180×–32× | **11** idiomas | **30** atajos |
+| **Sin pantalla completa del sistema**, danmaku intacto | **Búsqueda en página**: sugerencias / tendencias / categorías | **0** datos enviados |
+| **Región IP** y mejoras de comentarios | **Beneficios VIP** automáticos | **Dos canales** independientes |
 
 Los ajustes no abren una ventana flotante aparte: **viven dentro de la propia ventana de ajustes del sitio**, con un buscador que cubre todas las opciones.
 
@@ -67,13 +67,33 @@ En la página de reproducción se listan los enlaces MP4 directos sin marca de a
 
 ---
 
+### ⑦ Beneficios VIP
+
+**Aviso de cupones B-coin**, **reclamación automática de cupones**, **experiencia diaria de VIP automática**, estado de membresía y avisos, todo en una página «Beneficios VIP». Solo usa endpoints oficiales de Bilibili; activa lo que quieras y desactiva el resto por separado.
+
+### ⑧ Búsqueda, ajustes finos y datos
+
+`s` abre el buscador nativo, `Shift+S` un panel flotante con sugerencias / tendencias / categorías. Balance de volumen local, rotación / espejo / sincronía A-V, luz ambiental alrededor del reproductor; mejoras de comentarios, filtros del feed clásico, favoritos organizados por reglas y sincronizados tras el triple-acción; la región IP solo lee lo que la página ya muestra; además búsqueda no personalizada, bloqueo de anuncios, limpieza de enlaces, compatibilidad de navegación del inicio clásico y exportar / importar / restablecer ajustes. Cada opción tiene su propio interruptor, nada se agrupa ni se activa por defecto.
 ## Instalación
 
 <!-- IB_INSTALL_CHOOSER -->
 
-Los seis botones de abajo se agrupan en código fuente / descarga / paquete de extensión: los de código abren el texto del script (algunas extensiones del navegador pueden instalar un script desde el código), los de descarga obtienen el archivo y los de extensión descargan el `.crx` o el `.zip`.
+Ibili tiene dos vías de instalación porque los dos paquetes se instalan de forma distinta: el **userscript es un único archivo `.user.js`** que se carga con un gestor de userscripts (Tampermonkey / Stay / Via), igual que cualquier script de Tampermonkey, y funciona en móvil, tableta y escritorio; la **extensión es un paquete MV3** (`.crx` / `.zip`) que se carga como extensión en Edge / Chrome de escritorio. No dependen entre sí, elige una; las funciones se recortan según la plataforma. Abre siempre **`www.bilibili.com`** (sitio de escritorio); `m.bilibili.com` solo expone parte de las funciones.
 
-Las URL de suscripción se muestran como cuadros de texto en «Enlaces y suscripciones» más abajo; pulsa el botón de copiar de la esquina superior derecha y pégala en «Importar desde enlace» de tu gestor.
+| Botón / formato | Entorno | Tutorial |
+|---|---|---|
+| `.user.js` estable | Móvil / tableta / navegador de escritorio + gestor de userscripts (Stay / Tampermonkey / Violentmonkey) | Tutoriales del userscript: iOS / iPadOS, Android, escritorio |
+| `.user.js` preview | Los mismos dispositivos; para probar antes las novedades y ayudar con las pruebas | Los mismos tutoriales; bloque de canal de pruebas al final |
+| `.crx` sideload | Edge / Chrome de escritorio en Windows / macOS, con Modo de desarrollador | Tutorial de la extensión: Edge / Chrome de escritorio |
+| `.zip` para la tienda | Solo para envío y revisión en la tienda, no para instalar a mano | Tutorial de la extensión: escritorio (notas del adjunto) |
+
+### Userscript (único `.user.js`)
+
+#### Botones y URL de suscripción
+
+> **Desarrolladores y quienes ayuden a probar: elijan PREVIEW.** El canal estable solo recibe versiones finales; las de prueba salen solo en preview. Ambos canales se actualizan por separado y nunca se mezclan.
+
+Tres tipos de control: `SOURCE` abre el texto del script (algunas extensiones del navegador pueden instalar un script desde el código); `DOWNLOAD` obtiene el `.user.js` para «Importar desde archivo» del gestor; los dos cuadros de texto de abajo son URL de suscripción — pulsa el botón de copiar de la esquina superior derecha, pega en «Importar desde enlace» y el gestor consultará `@updateURL` después. En cada fila, preview a la izquierda y estable a la derecha: preview = oficiales + de prueba, estable = solo oficiales.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
@@ -85,39 +105,61 @@ Las URL de suscripción se muestran como cuadros de texto en «Enlaces y suscrip
   <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
 </p>
 
+URL de suscripción estable (recomendada)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+```
+
+URL de suscripción preview (oficiales + de prueba)
+
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
+
+**Elige según objetivo** (qué botón instala cada versión)
+
+1. **Versión oficial, el gestor admite importar por URL** → copia el cuadro «URL de suscripción estable» → «Importar desde enlace»; después se actualiza solo.
+2. **Versión oficial, quieres el archivo** → pulsa `STABLE · DOWNLOAD` → `Ibili.user.js` → «Importar desde archivo».
+3. **Una extensión puede instalar desde el código** → pulsa `STABLE · SOURCE` y pásale el código abierto.
+4. **Probar novedades o ayudar con las pruebas** → copia el cuadro «URL de suscripción preview» o pulsa `PREVIEW · DOWNLOAD`; las versiones de prueba solo están aquí.
+5. **Solo leer el código** → los dos `SOURCE` son el texto de preview y estable.
+
+#### iOS / iPadOS: Stay + Safari
+
+> Primero consigue una URL o un archivo con «Elige según objetivo» de arriba y sigue estos pasos.
+
+1. Instala **Stay** desde App Store, actívalo en «Ajustes → Safari → Extensiones» y permítelo en `www.bilibili.com`;
+2. Stay → Userscripts → `+` arriba a la derecha → «Importar desde enlace», pega la URL de «Botones y URL de suscripción»; **comprueba que el script esté activado**;
+3. En Safari, «Tamaño / aA» a la izquierda de la barra → «Solicitar sitio web de escritorio», manteniendo `www.bilibili.com`;
+4. Recarga Bilibili; la primera vez te pedirá elegir idioma.
+
+#### Android: Edge + Stay (recomendado) / Via (ligero)
+
+> Primero consigue una URL o un archivo con «Elige según objetivo» de arriba y sigue estos pasos.
+
+**Opción A · Microsoft Edge + Stay**: instala **Microsoft Edge** para Android → `⋯` → «Extensiones» → entra a la tienda de extensiones, busca e instala **Stay** y actívalo. Abre Stay → Userscripts → `+` → «Importar desde enlace», pega la URL de «Botones y URL de suscripción»; **comprueba el interruptor del script** y activa «Sitio de escritorio / modo escritorio» en el menú de Edge; recarga.
+
+**Opción B · Navegador Via**: instala **Via** → Ajustes → «Scripts» (en algunas versiones «Userscripts / Extensiones») → Añadir → «Importar desde enlace», pega la URL de «Botones y URL de suscripción»; activa el script y el «Modo escritorio / solicitar sitio de escritorio»; recarga.
+
+> Via expone menos APIs `GM_*` que Stay. El script detecta capacidades: si falta una API, omite solo esa función, sin pantalla en blanco. La gestión de descargas o las peticiones entre sitios pueden no estar disponibles en Via; el resto funciona igual.
+
+#### Navegador de escritorio
+
+> Primero usa «Elige según objetivo» de arriba; en escritorio también puedes usar la extensión de la siguiente sección.
+
+El archivo único también funciona en Chromium / Firefox de escritorio con un gestor de userscripts (Tampermonkey / Violentmonkey, etc.);  Con teclado y ratón no se activan los gestos táctiles. Para la versión empaquetada, véase la siguiente sección.
+
+### Extensión (paquete MV3)
+
+#### Botones
+
 <p align="center">
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
-Ibili tiene dos vías de instalación: el **userscript** (`.user.js`) cubre móvil, tableta y escritorio; la **extensión** (CRX, Chromium MV3) es solo para Edge / Chrome de escritorio. No dependen entre sí, elige una. Abre siempre **`www.bilibili.com`** (la versión de escritorio); `m.bilibili.com` solo ofrece parte de las funciones.
-
-| Botón / formato | Entorno | Tutorial |
-|---|---|---|
-| `.user.js` estable | Móvil / tableta / navegador de escritorio + gestor de userscripts (Stay / Tampermonkey / Violentmonkey) | Tutoriales del userscript: iOS / iPadOS, Android, escritorio |
-| `.user.js` preview | Los mismos dispositivos; para probar antes las novedades y ayudar con las pruebas | Los mismos tutoriales; bloque de canal de pruebas al final |
-| `.crx` sideload | Edge / Chrome de escritorio en Windows / macOS, con Modo de desarrollador | Tutorial de la extensión: Edge / Chrome de escritorio |
-| `.zip` para la tienda | Solo para envío y revisión en la tienda, no para instalar a mano | Tutorial de la extensión: escritorio (notas del adjunto) |
-
-### Tutoriales: userscript (por entorno)
-
-#### iOS / iPadOS: Stay + Safari
-1. Instala **Stay** desde App Store, actívalo en «Ajustes → Safari → Extensiones» y permítelo en `www.bilibili.com`;
-2. Stay → Userscripts → `+` arriba a la derecha → «Importar desde enlace», pega la URL de abajo; **comprueba que el script esté activado**;
-3. En Safari, «Tamaño / aA» a la izquierda de la barra → «Solicitar sitio web de escritorio», manteniendo `www.bilibili.com`;
-4. Recarga Bilibili; la primera vez te pedirá elegir idioma.
-
-#### Android: Edge + Stay (recomendado) / Via (ligero)
-**Opción A · Microsoft Edge + Stay**: instala **Microsoft Edge** para Android → `⋯` → «Extensiones» → entra a la tienda de extensiones, busca e instala **Stay** y actívalo. Abre Stay → Userscripts → `+` → «Importar desde enlace», pega la URL; **comprueba el interruptor del script** y activa «Sitio de escritorio / modo escritorio» en el menú de Edge; recarga.
-
-**Opción B · Navegador Via**: instala **Via** → Ajustes → «Scripts» (en algunas versiones «Userscripts / Extensiones») → Añadir → «Importar desde enlace», pega la URL; activa el script y el «Modo escritorio / solicitar sitio de escritorio»; recarga.
-
-> Via expone menos APIs `GM_*` que Stay. El script detecta capacidades: si falta una API, omite solo esa función, sin pantalla en blanco. La gestión de descargas o las peticiones entre sitios pueden no estar disponibles en Via; el resto funciona igual.
-
-#### Navegador de escritorio
-El archivo único también funciona en Chromium / Firefox de escritorio con un gestor de userscripts (Tampermonkey / Violentmonkey, etc.);  Con teclado y ratón no se activan los gestos táctiles. Para la versión empaquetada, véase la siguiente sección.
-
-### Tutoriales: extensión (por entorno)
+Ambos botones son enlaces directos a adjuntos de Release: `CRX · DOWNLOAD` es el paquete de sideload y `ZIP · DOWNLOAD` el paquete para la tienda (**no para instalar a mano**). La instalación manual solo usa el CRX: descárgalo, activa el modo de desarrollador, renombra `.crx` a `.zip`, extrae en una carpeta fija y usa «Cargar extensión descomprimida» sobre la carpeta con `manifest.json`. Un CRX autofirmado no se actualiza solo; hay que descargarlo y recargarlo en cada versión.
 
 #### Edge / Chrome de escritorio: CRX
 
@@ -135,25 +177,13 @@ La extensión es un paquete MV3 independiente. Descarga `Ibili-<V>.crx` de la re
 
 ### Enlaces y suscripciones
 
-Todos los enlaces están en los botones de arriba y en los cuadros de texto de esta sección, no se repiten en otro sitio. Cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste.
-
-URL de suscripción estable (recomendada)
-
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
-```
-
-URL de suscripción preview (versiones oficiales + de prueba)
-
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
-```
+Las URL de suscripción están junto a los botones del userscript; aquí solo va la regla de canales: cada canal declara su propio `@updateURL` / `@downloadURL`, así que tu gestor solo consulta la URL que suscribiste. Los enlaces no se repiten en otro sitio.
 
 Metadatos: `@run-at document-start` y las declaraciones `@match` / `@connect` / `GM_*` de la cabecera del script (consulta la cabecera para la lista vigente). Si al gestor le falta una API, degrada automáticamente sin pantalla en blanco.
 
 <!-- IB_TEST_CHANNEL -->
 > **Actualización automática independiente**: cada canal declara su propio `@updateURL` / `@downloadURL`; tu gestor solo consulta la URL que suscribiste, sin mezclar canales.
-> **¿Quieres probar las novedades?** Los testers instalan con los dos botones preview de arriba o el cuadro de texto preview de abajo (el estable solo recibe versiones finales).
+> **¿Quieres probar las novedades?** Los testers usan los dos botones PREVIEW o la URL de suscripción preview de «Botones y URL de suscripción» (la estable solo recibe versiones finales).
 > La regla de versiones está en [docs/versioning.md](docs/versioning.md); la versión actual es la que declara `@version`, no un número fijo en este texto.
 > Informa de fallos en el grupo QQ **1134860332** con captura y autodiagnóstico.
 

@@ -33,9 +33,9 @@ Her mother is a dragon, her father an elf. The dragon half lives in the gold-to-
 
 | | | |
 |---|---|---|
-| **35** speed steps, 1/180×–32× | **11** UI languages | **30** shortcuts |
-| **No system fullscreen**, danmaku intact | **1 file**, no build, no deps | **0** telemetry |
-| **Gamma**: far lower idle cost | **A 5 · D 759**, no B/C left | **996** regression checks, zero new fails |
+| **35** speed steps, 1/180×–32× | **11** interface languages | **30** shortcuts |
+| **No system fullscreen**, danmaku intact | **In-page search**: suggestions / trends / categories | **0** data collection |
+| **IP region** and comment enhancements | **VIP benefits** auto-claim | **Two channels** update independently |
 
 Settings are not a floating panel — they **live inside the site's own settings window**, with a search box that finds every setting. Videos you dislike disappear in one tap. Videos you want are always within reach.
 
@@ -82,13 +82,33 @@ On any playback page, Ibili lists the **watermark-free MP4 direct links** of the
 
 ---
 
+### ⑦ VIP benefits
+
+**B-coin coupon reminders**, **automatic B-coin coupon claims**, **daily VIP experience auto-claim**, membership status and notices, all on one "VIP benefits" page. Only Bilibili's own official endpoints are used; enable what you want and turn off the rest individually.
+
+### ⑧ Search, page tweaks and data
+
+`s` opens the native search box, `Shift+S` opens a floating panel with suggestions / trends / categories. Local loudness balancing, rotation / mirror / A-V sync, ambient light around the player; comment enhancements, classic feed filtering, favorites organized by rules and synced after a triple-action; IP region only reads what the page already shows; plus de-personalized search, ad blocking, link cleanup, native home navigation compatibility, and export / import / reset of settings. Every item has its own switch — nothing is bundled or on by default.
 ## Install
 
 <!-- IB_INSTALL_CHOOSER -->
 
-The six buttons below are split into source / download / extension-package groups: source buttons open the script text (some browser extensions can install a script from source), download buttons fetch the file, and the extension buttons download the `.crx` or `.zip`.
+Ibili has two install paths because the two packages install differently: the **userscript is a single `.user.js` file** loaded through a userscript manager (Tampermonkey / Stay / Via), so it works on phones, tablets and desktops; the **extension is an MV3 package** (`.crx` / `.zip`) loaded as a browser extension in desktop Edge / Chrome. They do not depend on each other — pick one. Features are trimmed to what each platform supports. Always open **`www.bilibili.com`** (the desktop site); `m.bilibili.com` only exposes part of the features.
 
-Subscription URLs are shown as text boxes under "Links and subscriptions" below; click the copy button in the top-right corner of a box, then paste into your manager's "Import from URL".
+| Button / format | Environment | Tutorial |
+|---|---|---|
+| `.user.js` stable | Phone / tablet / desktop browser + a userscript manager (Stay / Tampermonkey / Violentmonkey) | Userscript tutorials: iOS / iPadOS, Android, desktop |
+| `.user.js` preview | Same devices; for trying new builds early and helping with testing | Same userscript tutorials; see the test-channel block at the end |
+| `.crx` sideload | Desktop Windows / macOS Edge / Chrome with Developer mode on | Extension tutorial: desktop Edge / Chrome |
+| `.zip` store package | Store submission and review only, not for manual installs | Extension tutorial: desktop (asset notes) |
+
+### Userscript (single `.user.js` file)
+
+#### Buttons and subscription URLs
+
+> **Developers and anyone helping with testing: choose PREVIEW.** The stable channel carries released builds only; test builds ship on preview only. The two channels update independently and never cross-update.
+
+Three kinds of control: `SOURCE` opens the script text (some browser extensions can install a script straight from source); `DOWNLOAD` fetches the `.user.js` file for your manager's "Import from file"; the two text boxes below are subscription URLs — click the copy button in the top-right corner of a box, paste into "Import from URL", and your manager checks `@updateURL` for updates afterwards. Each row is preview on the left, stable on the right: preview = released + test builds, stable = released builds only.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
@@ -100,42 +120,50 @@ Subscription URLs are shown as text boxes under "Links and subscriptions" below;
   <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
-</p>
+Stable subscription URL (recommended)
 
-Ibili has two install paths: the **userscript** (`.user.js`) covers phones, tablets and desktops; the **extension** (CRX, Chromium MV3) is for desktop Edge / Chrome only. Pick one — they do not depend on each other. Always open **`www.bilibili.com`** (the desktop site); `m.bilibili.com` only gets partial functionality.
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+```
 
-| Button / format | Environment | Tutorial |
-|---|---|---|
-| `.user.js` stable | Phone / tablet / desktop browser + a userscript manager (Stay / Tampermonkey / Violentmonkey) | Userscript tutorials: iOS / iPadOS, Android, desktop |
-| `.user.js` preview | Same devices; for trying new builds early and helping with testing | Same userscript tutorials; see the test-channel block at the end |
-| `.crx` sideload | Desktop Windows / macOS Edge / Chrome with Developer mode on | Extension tutorial: desktop Edge / Chrome |
-| `.zip` store package | Store submission and review only, not for manual installs | Extension tutorial: desktop (asset notes) |
+Preview subscription URL (released + test builds)
 
-### Tutorials: userscript (by environment)
+```
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+```
+
+**Pick by goal** (which button installs which build)
+
+1. **Released build, manager supports URL import** → copy the "Stable subscription URL" box → "Import from URL" in your manager; updates are automatic from then on.
+2. **Released build, want the file** → click `STABLE · DOWNLOAD` → `Ibili.user.js` → "Import from file".
+3. **A browser extension can install from source** → click `STABLE · SOURCE` and hand the opened source to it.
+4. **Try new builds or help test** → copy the "Preview subscription URL" box, or click `PREVIEW · DOWNLOAD`; test builds live only on this channel.
+5. **Just reading the code** → the two `SOURCE` buttons are the preview and stable source.
 
 #### iOS / iPadOS: Stay + Safari
 
+> First use "Pick by goal" above to get a subscription URL or file, then follow these steps.
+
 1. Install **Stay** from the App Store, enable it under Settings → Safari → Extensions, and allow it on `www.bilibili.com`;
-2. Stay → Userscripts → `+` → **Import from URL**, paste the address below (or save the file to the Files app and use *Import from file*, or paste the source directly). **Make sure the script switch is on**;
+2. Stay → Userscripts → `+` → **Import from URL**, paste the subscription URL from "Buttons and subscription URLs" (or save the file to the Files app and use *Import from file*, or paste the source directly). **Make sure the script switch is on**;
 3. Safari address bar → "Size / aA" → **Request Desktop Website**, keep `www.bilibili.com`;
 4. Reload Bilibili. The first run asks you to pick a language.
 
 #### Android: Edge + Stay (recommended) / Via (lightweight)
 
+> First use "Pick by goal" above to get a subscription URL or file, then follow these steps.
+
 **Option A · Microsoft Edge + Stay**
 
 1. Install **Microsoft Edge** for Android, open `⋯` → **Extensions** → open the extension store, search for and install **Stay**, then enable it;
-2. Open Stay → Userscripts → `+` → **Import from URL**, paste the address below;
+2. Open Stay → Userscripts → `+` → **Import from URL**, paste the subscription URL from "Buttons and subscription URLs";
 3. **Make sure the script switch is on** and turn on "Desktop site / Desktop mode" in Edge's menu;
 4. Reload Bilibili. The first run asks you to pick a language.
 
 **Option B · Via Browser**
 
 1. Install **Via Browser**;
-2. Settings → **Scripts** (some builds call it *Userscripts / Extensions*) → Add → **Import from URL**, paste the address below;
+2. Settings → **Scripts** (some builds call it *Userscripts / Extensions*) → Add → **Import from URL**, paste the subscription URL from "Buttons and subscription URLs";
 3. Enable the script and turn on "Desktop mode / Request desktop site";
 4. Reload Bilibili.
 
@@ -143,9 +171,20 @@ Ibili has two install paths: the **userscript** (`.user.js`) covers phones, tabl
 
 #### Desktop browsers
 
+> First use "Pick by goal" above; on desktop you can also use the extension in the next section.
+
 The same single file also runs on desktop Chromium / Firefox with a userscript manager (Tampermonkey / Violentmonkey and friends).  Touch gestures do not fire with a mouse. For a packaged desktop build, see the next section.
 
-### Tutorials: extension (by environment)
+### Extension (MV3 package)
+
+#### Buttons
+
+<p align="center">
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
+</p>
+
+Both buttons are direct Release asset links: `CRX · DOWNLOAD` is the sideload package, `ZIP · DOWNLOAD` is the store submission package (**not for manual installs**). Manual desktop install uses the CRX only: download it, enable Developer mode, rename `.crx` to `.zip`, extract to a fixed folder, then "Load unpacked" and select the folder containing `manifest.json`. A self-signed CRX does not auto-update; download and reload it for each new version.
 
 #### Desktop Edge / Chrome: CRX
 
@@ -163,25 +202,13 @@ The extension is a separate MV3 package. Download `Ibili-<V>.crx` from the `dist
 
 ### Links and subscriptions
 
-All links are in the buttons above and the text boxes in this section, not repeated elsewhere. Stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to.
-
-Stable subscription URL (recommended)
-
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
-```
-
-Preview subscription URL (released + test builds)
-
-```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
-```
+Subscription URLs now sit next to the userscript buttons; this section only states the channel rule: stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to. Links are not repeated elsewhere.
 
 Metadata: `@run-at document-start` plus the `@match` / `@connect` / `GM_*` declarations in the script header (see the header for the current list). Missing manager APIs degrade gracefully instead of white-screening.
 
 <!-- IB_TEST_CHANNEL -->
 > **Auto-update is on**: stable and preview builds each declare their own `@updateURL` / `@downloadURL`, so your manager checks only the URL you subscribed to — the two channels never cross-update.
-> **Want to help test?** Testers install via the two preview buttons above or the preview text box below (the stable URL receives released builds only).
+> **Want to help test?** Testers use the two PREVIEW buttons or the preview subscription URL in "Buttons and subscription URLs" above (the stable URL receives released builds only).
 > See [Versioning](docs/versioning.md) for the version rule; the current build is whatever `@version` declares, not a number hard-coded here.
 > Report issues in QQ group **1134860332** with a screenshot + self-check output. Stable builds ship only on the main URL.
 

@@ -70,7 +70,22 @@ INSTALL_MARKS = ["<!-- IB_INSTALL_CHOOSER -->", "<!-- IB_CRX_INSTALL -->",
                  "edge://extensions", "chrome://extensions", "dist-v",
                  "Canary", ".crx", "<V>", "www.bilibili.com",
                  "Extension install by crx", "v134",
-                 "releases/latest/download/", "releases/download/"] + BADGE_FILES
+                 "releases/latest/download/", "releases/download/",
+                 "SOURCE", "DOWNLOAD", "@updateURL"] + BADGE_FILES
+# 订阅地址已移到上方按钮小节，教程不得再写"下方地址"（各语）
+BELOW_WORDS = {
+ "README.md": ["粘贴下方地址"],
+ "README.en.md": ["paste the address below", "paste the URL below"],
+ "README.ja.md": ["下記 URL を貼付"],
+ "README.ko.md": ["아래 URL 붙여넣기"],
+ "README.es.md": ["pega la URL de abajo"],
+ "README.th.md": ["วาง URL ด้านล่าง"],
+ "README.vi.md": ["dán URL bên dưới"],
+ "README.id.md": ["tempel URL di bawah"],
+ "README.ru.md": ["вставьте URL ниже"],
+ "README.zh-HK.md": ["貼上下面的地址"],
+ "README.zh-TW.md": ["貼上下方位址"],
+}
 # 上一轮桌面教程小节里遗留的重复句，禁止再出现（总纲 §5.5 去 AI 感）
 DUP_PHRASES = {
  "README.md": "键鼠下触控手势类功能自然不触发。",
@@ -96,8 +111,9 @@ SPEC_MARKS = ["# Ibili 发布与仓库规范", "## 1 单一真值源", "## 2 版
               "[先行版·测试]", "make_latest", "恰好 2 条", "不与版本号挂钩",
               "四分支", "分发产物", "6.1 四条通道与发布顺序", "11 语 README 门面同构",
               "5.5 自述文件", "IB_CRX_INSTALL", "IB_INSTALL_CHOOSER",
-              "assets/badges/", "6 个按钮", "订阅地址文本框",
-              "fenced code block", "docs(readme):"]
+              "assets/badges/", "6 个按钮", "订阅地址文本框", "按目标选",
+              "先分脚本版与扩展版", "速览与主要功能", "fenced code block",
+              "docs(readme):"]
 TEST_MARK = "<!-- IB_TEST_CHANNEL -->"
 OLD_TERMS = ["学习模式", "學習模式", "与学习无关", "與學習無關",
              "Study mode", "学習モード", "학습 모드", "学習と無関係"]
@@ -309,8 +325,8 @@ def check_readme_install(root: str) -> None:
                 fail("%s 安装章缺少要素: %s" % (f, m))
         h3 = [l for l in lines[st:en] if l.startswith("### ")]
         h4 = [l for l in lines[st:en] if l.startswith("#### ")]
-        if len(h3) != 3 or len(h4) != 5:
-            fail("%s 安装章层级应为 3 个 ### + 5 个 ####（实际 %d / %d）" % (f, len(h3), len(h4)))
+        if len(h3) != 3 or len(h4) != 7:
+            fail("%s 安装章层级应为 3 个 ### + 7 个 ####（实际 %d / %d）" % (f, len(h3), len(h4)))
         btns = [l for l in lines[st:en] if l.strip().startswith("<a href=")]
         rows = [l for l in lines[st:en] if l.startswith("| ") and
                 any(k in l for k in [".user.js", ".crx", ".zip"])]
@@ -338,6 +354,38 @@ def check_readme_install(root: str) -> None:
         for l in btns:
             if "assets/badges/" not in l:
                 fail("%s 按钮徽章未引用仓库内 assets/badges/: %s" % (f, l[:90]))
+        # 分类结构（总纲 §5.5）：先脚本版后扩展版，按钮与链接同节，各接各端教程
+        h3i = [i for i, l in enumerate(lines[st:en]) if l.startswith("### ")]
+        h4i = [i for i, l in enumerate(lines[st:en]) if l.startswith("#### ")]
+        if len(h3i) == 3 and len(h4i) == 7:
+            seg = lines[st:en]
+            btn_seg = "\n".join(seg[h4i[0]:h4i[1]])   # 脚本版按钮与订阅地址
+            ext_seg = "\n".join(seg[h4i[4]:h4i[5]])   # 扩展版按钮
+            if sum(1 for l in seg[h4i[0]:h4i[1]] if l.strip().startswith("<a href=")) != 4:
+                fail("%s 脚本版按钮小节应有 4 个按钮" % f)
+            if sum(1 for l in seg[h4i[4]:h4i[5]] if l.strip().startswith("<a href=")) != 2:
+                fail("%s 扩展版按钮小节应有 2 个按钮" % f)
+            if "PREVIEW" not in btn_seg or not any(l.startswith(">") and "PREVIEW" in l for l in seg[h4i[0]:h4i[1]]):
+                fail("%s 脚本版按钮小节缺少开发者选 PREVIEW 提醒" % f)
+            if "SOURCE" not in btn_seg or "DOWNLOAD" not in btn_seg or "@updateURL" not in btn_seg:
+                fail("%s 脚本版按钮小节缺少按钮区别说明" % f)
+            goal = [l for l in seg[h4i[0]:h4i[1]] if re.match(r"^[1-5]\. ", l)]
+            if len(goal) < 5:
+                fail("%s 缺少「按目标选」手把手清单（应 5 条，实际 %d）" % (f, len(goal)))
+            # 订阅地址文本框必须在脚本版按钮小节内
+            if sum(1 for l in seg[h4i[0]:h4i[1]] if l.strip() == "```") != 4:
+                fail("%s 订阅地址文本框应与脚本版按钮同节（恰好 2 个代码块）" % f)
+            # 扩展版按钮小节要写清附件分工
+            if "CRX · DOWNLOAD" not in ext_seg or "ZIP · DOWNLOAD" not in ext_seg:
+                fail("%s 扩展版按钮小节缺少附件分工说明" % f)
+            # 「链接与订阅」小节不再承载链接
+            links_seg = "\n".join(seg[h3i[2]:])
+            if "```" in links_seg or re.search(r"https://raw\.githubusercontent\.com", links_seg):
+                fail("%s 「链接与订阅」小节不应再放链接 / 代码块" % f)
+            # 各端教程步骤不得再写"下方地址"
+            for w in BELOW_WORDS.get(f, []):
+                if w in sec:
+                    fail("%s 教程仍写「下方地址」（地址已在上方按钮小节）: %s" % (f, w))
         # 一键复制补丁已退役：订阅地址只由 fenced code block 文本框承载（总纲 §5.5）
         if "data-copy-url" in sec or "onclick=" in sec:
             fail("%s 安装章仍含一键复制补丁（应为代码块原生 Copy 按钮）" % f)
@@ -392,6 +440,35 @@ def check_badge_assets(root: str) -> None:
             fail("按钮 SVG 无法解析 %s: %s" % (fn, e))
         if "<svg" not in txt or "http" in txt.replace("http://www.w3.org/2000/svg", ""):
             fail("按钮 SVG 内容异常或引外部资源: %s" % fn)
+
+
+def check_readme_features(root: str) -> None:
+    """总纲 §5.5：速览 3×3 只写用户功能；主要功能 11 语同为 8 节。"""
+    for f in READMES:
+        p = os.path.join(root, f)
+        if not os.path.exists(p):
+            continue
+        lines = read(p).split("\n")
+        ci = next((i for i, l in enumerate(lines) if l == "<!-- IB_INSTALL_CHOOSER -->"), None)
+        if ci is None:
+            continue
+        st = max(i for i in range(ci) if lines[i].startswith("## "))
+        before = lines[:st]
+        feats = [l for l in before if l.startswith("### ")]
+        if len(feats) != 8:
+            fail("%s 主要功能应为 8 节（实际 %d）" % (f, len(feats)))
+        gi = next((i for i, l in enumerate(before) if l.strip().startswith("| |") and
+                   i + 1 < len(before) and before[i + 1].startswith("|---")), None)
+        if gi is None:
+            fail("%s 缺少速览 3×3 表格" % f)
+            continue
+        rows = before[gi + 2:gi + 5]
+        if len(rows) != 3 or any(not l.startswith("| ") for l in rows):
+            fail("%s 速览应为 3 行" % f)
+        for l in rows:
+            for w in ["CDN", "内嵌图", "无构建", "IndexedDB", "localStorage", "cache layer"]:
+                if w in l:
+                    fail("%s 速览出现工程 / 内部指标: %s" % (f, w))
 
 
 def check_policy_consistency(root: str) -> None:
@@ -545,6 +622,7 @@ def main() -> int:
     check_readme_facade(root)
     check_readme_install(root)
     check_badge_assets(root)
+    check_readme_features(root)
     check_policy_consistency(root)
     if a.check_preview:
         check_preview_branch(a.repo)
