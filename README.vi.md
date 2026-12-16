@@ -2,7 +2,7 @@
 
 # Ibili
 
-**Làm lại Bilibili trên điện thoại, máy tính bảng và trình duyệt máy tính.**
+**Bổ sung phát, giao diện, tìm kiếm và quản trị nội dung cho `www.bilibili.com`; dùng được trên điện thoại, máy tính bảng và máy tính.**
 
 [简体中文](README.md)　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　[English](README.en.md)　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　**Tiếng Việt**　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)
 
@@ -29,53 +29,50 @@ Mẹ là rồng, cha là elf. Nửa rồng nằm ở đuôi tóc vàng-đỏ, s�
 
 > © ElioXBlaze（晞 / Xi）· Toàn bộ thiết lập, bản vẽ ba góc và minh họa thuộc về tác giả; cấm đăng lại, cải biên, sáng tác phái sinh khi chưa có cho phép bằng văn bản. [docs/copyright.md](docs/copyright.md)
 > Nguồn chính thức duy nhất cho hồ sơ, bản vẽ ba góc và điều khoản cấp phép: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (giấy phép độc quyền · bảo lưu mọi quyền). Ibili có **giấy phép bằng văn bản đầy đủ** từ chủ sở hữu: sử dụng, cải biên, sáng tác phái sinh, phân phối lại, cấp phép lại và sử dụng thương mại, không giới hạn số lượng, hạng mục hay kênh.
-## Tổng quan nhanh
+## Ibili làm được gì
+
+Ibili có bản userscript `.user.js` đơn file và bản tiện ích MV3 cho máy tính: chọn một trong hai. Mọi cài đặt nằm trong chính cửa sổ cài đặt của Bilibili, lưu trên thiết bị và không thu thập dữ liệu.
 
 | | | |
-|---|---|---|
-| **35** mức tốc độ, 1/180×–32× | **11** ngôn ngữ | **30** phím tắt |
-| **Không vào toàn màn hình hệ thống**, danmaku đủ | **Tìm trong trang**: gợi ý / xu hướng / chuyên mục | **0** dữ liệu gửi đi |
-| **Chế độ tối** và giao diện | **Quyền lợi hội viên** tự nhận | **2 kênh** cập nhật riêng |
+|---|---|---|---|
+| **35** mức tốc độ, 1/180×–32× | **11** ngôn ngữ, gồm UI trang | **30** phím tắt, đổi được |
+| **Không vào toàn màn hình hệ thống**, danmaku đủ | **Tìm trong trang**, không điều hướng | **0** dữ liệu gửi đi |
+| **Userscript / tiện ích**, chọn một | **2 kênh** cập nhật riêng | **Sáng / tối / màu chủ đề** |
 
-Cài đặt không mở cửa sổ nổi riêng mà **nằm ngay trong cửa sổ cài đặt của chính trang**, kèm ô tìm kiếm bao phủ mọi mục. Vùng IP và cải thiện bình luận bật tắt theo ngữ cảnh.
+### ① Phát: bàn phím, tốc độ và danmaku cùng lúc
 
----
+Tự phát thử bật tiếng trước, chỉ tắt khi trình duyệt chặn và trả lại ở cử chỉ đầu. Tốc độ, nhấn giữ, từng nấc, ghi nhớ và mức tùy chỉnh dùng chung một bảng cho bàn phím, cảm ứng, menu gốc và cài đặt. `f` chỉ chuyển tiếp nút «toàn màn hình web» của Bilibili: fullscreen hệ thống làm mất danmaku, thanh điều khiển và cử chỉ. `Shift+F` đổi kiểu lấp đầy. Phát nền và PiP theo dò năng lực, ghi rõ khi không hỗ trợ.
 
-## Tính năng chính
+### ② Cảm ứng: cử chỉ ở tầng web
 
-### ① Phát: đủ bàn phím, đủ tốc độ, không mất danmaku
-Tự động phát thử bật tiếng trước; nếu trình duyệt chặn thì tắt tiếng và trả lại tiếng ở lần chạm đầu. **35 mức tốc độ mở rộng**, nhấn giữ 2× tạm thời, khóa, chỉnh từng nấc và ghi nhớ. `f` chỉ chuyển tiếp nút «toàn màn hình web» của chính Bilibili; fullscreen hệ thống luôn bị chặn vì vào đó là mất danmaku, thanh điều khiển và cử chỉ nhấn giữ. Phát nền và PiP bật theo dò năng lực.
+Nhấn giữ 2× tạm và khóa, vuốt lên tăng nấc / xuống mở khóa, nửa trái độ sáng, nửa phải âm lượng trang; vuốt ngang nhường tua nhanh gốc. Hai thanh HUD dọc 0–100% theo chủ đề và không che giữa hình. Ngưỡng, độ bám tay và thời gian khóa chỉnh được, có thể về cảm giác cũ.
 
-### ② Cảm ứng: giống app, không giống web
-Mọi cử chỉ làm ở tầng web, không giao video cho trình phát hệ thống. Nhấn giữ 2× tạm, giữ để khóa, vuốt lên tăng nấc / vuốt xuống mở khóa, nửa trái chỉnh độ sáng, nửa phải chỉnh âm lượng trang; vuốt ngang nhường cho tua nhanh gốc. Thanh HUD dọc dạng viên thủy tinh 0–100% đi theo chủ đề và không che giữa màn hình.
+### ③ Trang chủ và quản trị nội dung
 
-### ③ Trang chủ do bạn quyết
-**×** góc phải dưới = «không quan tâm» một chạm + báo chính thức, thẻ biến mất ngay. **＋** góc trái dưới ghi vào danh sách chặn của bạn và **chỉ thực sự chặn khi bật chế độ học**. `y` ba tác vụ một chạm, `l` chế độ học, `,` làm mới gợi ý và chỉ báo thành công khi thẻ đổi thật.
+**×** góc phải dưới gọi «không quan tâm» chính thức và xóa thẻ ngay; **＋** góc trái dưới ghi vào danh sách chặn cục bộ, chỉ có tác dụng khi bật chế độ tập trung. `y` ba tác vụ một chạm, `l` chế độ tập trung, `,` làm mới chỉ báo thành công khi thẻ thay đổi thật. 15 chuyên mục chặn, danh sách mid UP và bảng chuyên mục nằm trong cài đặt.
 
-### ④ Thay da toàn trang, cài đặt cũng tìm được
-Trang chủ, tìm kiếm, chuyên mục, động thái, không gian, xem sau, yêu thích được xếp lại cùng lúc: thanh trên và Dock, lưới thẻ, hình nền và kính mờ, chế độ trang tìm kiếm. Màu chủ đề mặc định `#22c55e`, sáng / tối chuyển được. Cài đặt **gộp hoàn toàn vào cửa sổ cài đặt gốc của trang**, kiến trúc 3 cấp, ô «Tìm cài đặt» phía trên nhảy thật tới kết quả.
+### ④ Giao diện và cài đặt
 
-Chế độ tối không chỉ là một công tắc toàn trang: có giờ dùng chế độ sáng, tối chỉ ở trang phát, màu nền tối và nền gradient theo màu chủ đề, cùng hình nền riêng cho sáng / tối. Vòng màu chủ đề sinh toàn bộ bảng màu điều khiển, 34 icon nét tích hợp ăn theo màu chủ đề; kính mờ và độ mờ, chỉ báo segment lỏng, hiệu ứng / tự ẩn icon Dock và tùy chọn chữ đều có công tắc riêng.
+Trang chủ, tìm kiếm, chuyên mục, động thái, không gian, xem sau, yêu thích dùng chung một hệ bố cục; thanh trên và Dock, lưới thẻ, hình nền, kính mờ, chế độ trang tìm kiếm chỉnh riêng được. Cài đặt gộp hoàn toàn vào cửa sổ gốc của trang, có 3 cấp và ô tìm kiếm tìm mọi mục rồi chuyển tới thật. Chế độ tối hỗ trợ giờ sáng, tối chỉ ở trang phát, hình nền riêng cho sáng/tối; vòng màu chủ đề sinh bảng màu điều khiển và nhuộm 34 icon.
 
-### ⑤ 11 ngôn ngữ, hỏi ngay lần mở đầu
-简体中文 · 繁體中文（香港）· 繁體中文（台灣）· English · 日本語 · 한국어 · Español · ไทย · Tiếng Việt · Bahasa Indonesia · Русский
+### ⑤ 11 ngôn ngữ
 
-Khởi động đầu: carousel chào → chọn ngôn ngữ → hộp ủng hộ một lần → đóng đi không tự hiện lại. Đổi bất kỳ lúc nào trong cài đặt; chọn xong tự tải lại một lần và đưa bạn về cửa sổ cài đặt.
+Hỏi một lần khi khởi động đầu, đổi bất kỳ lúc nào trong cài đặt; tiếng Trung giản thể và tiếng Anh nằm trong script, 9 ngôn ngữ còn lại tải khi cần rồi cache. Từ điển phủ cài đặt, menu, 151 chuỗi UI trang và 118 cụm thông báo ở 4 lớp DOM, chỉ trừ nội dung người dùng như tiêu đề / tên UP / bình luận. Từ điển UI lớn của ko / th / vi / id vẫn là bản tiếng Anh, không ảnh hưởng trang cài đặt và menu.
 
-> Ngôn ngữ giao diện không chỉ áp dụng cho văn bản của Ibili: script còn dịch 151 chuỗi UI của trang và 118 cụm thông báo, quét 4 lớp DOM (tài liệu chính, #ib shadow root, các shadow root mở khác, iframe cùng nguồn). Chỉ loại trừ nội dung do người dùng tạo (tiêu đề video / tên UP / bình luận), không dịch không sửa. Cookie ưu tiên ngôn ngữ và `<html lang>` vẫn được ghi. Từ điển UI lớn của ko / th / vi / id hiện vẫn là bản tiếng Anh; không ảnh hưởng trang cài đặt và menu.
+### ⑥ Link thẳng và chụp khung
 
-### ⑥ Link thẳng không watermark và chụp khung
-Trang phát liệt kê link MP4 thẳng không watermark của video hiện tại (chỉ đọc luồng gốc mà trang có quyền phát). `j` chụp khung một chạm (tự dò nhiễm canvas, cạnh dài tối đa 1920).
-
----
+Trang phát liệt kê link MP4 thẳng không watermark mà video có quyền phát; `j` chụp khung (dò nhiễm canvas, cạnh dài tối đa 1920). Tải xuống giao cho trình quản lý userscript, không vượt quyền của trang.
 
 ### ⑦ Quyền lợi hội viên
 
-**Nhắc phiếu B-coin**, **tự nhận phiếu B-coin**, **tự nhận kinh nghiệm hội viên hằng ngày**, trạng thái hội viên và thông báo, gom trong một trang «Quyền lợi hội viên». Chỉ dùng API chính thức của B 站; bật cái cần và tắt từng cái còn lại.
+Nhắc và tự nhận phiếu B-coin, tự nhận kinh nghiệm hội viên hằng ngày, trạng thái và thông báo gom một trang; chỉ dùng API chính thức của Bilibili, bật tắt từng mục.
 
 ### ⑧ Tìm kiếm, tinh chỉnh và dữ liệu
 
-`s` mở ô tìm kiếm gốc, `Shift+S` mở panel nổi với gợi ý / xu hướng / chuyên mục. Cân bằng âm lượng cục bộ, xoay / lật / đồng bộ hình–tiếng, ánh sáng nền quanh trình phát; cải thiện bình luận, lọc dynamic cũ, sắp yêu thích theo quy tắc và đồng bộ sau tam liên; vùng IP chỉ đọc thông tin trang đã có; thêm tìm kiếm không cá nhân hoá, chặn quảng cáo, làm sạch liên kết, tương thích điều hướng trang chủ cũ và xuất / nhập / đặt lại cài đặt. Mọi mục có công tắc riêng, không gói chung, không mặc định bật hết.
+`s` mở ô tìm gốc, `Shift+S` mở panel nổi với gợi ý / xu hướng / chuyên mục. Cân bằng âm lượng cục bộ, xoay / lật / đồng bộ hình–tiếng, ánh sáng nền, bình luận và dynamic cũ, sắp yêu thích, vùng IP, tùy chọn tương thích và sao lưu cài đặt đều có công tắc riêng — không gộp, không mặc định bật hết.
+
+---
+
 ## Cài đặt
 
 <!-- IB_INSTALL_CHOOSER -->

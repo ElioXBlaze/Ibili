@@ -2,7 +2,7 @@
 
 # Ibili
 
-**Bilibili di ponsel, tablet, dan browser desktop, dibuat ulang dari awal.**
+**Melengkapi pemutaran, tampilan, pencarian, dan kelola konten `www.bilibili.com`; jalan di ponsel, tablet, dan desktop.**
 
 [简体中文](README.md)　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　[English](README.en.md)　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　**Bahasa Indonesia**　·　[Русский](README.ru.md)
 
@@ -29,53 +29,50 @@ Ibunya naga, ayahnya elf. Separuh naga hidup di ujung rambut emas-merah, emas ha
 
 > © ElioXBlaze（晞 / Xi）· Seluruh setting, lembar model, dan ilustrasi milik penulis; dilarang menyalin, mengadaptasi, atau membuat karya turunan tanpa izin tertulis. [docs/copyright.md](docs/copyright.md)
 > Satu-satunya sumber resmi untuk profil, lembar model, dan ketentuan lisensi: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (lisensi proprietari · semua hak dilindungi). Ibili memegang **izin tertulis penuh** dari pemegang hak cipta: penggunaan, adaptasi, turunan, redistribusi, sublicensi, dan penggunaan komersial, tanpa batas jumlah, kategori, maupun kanal.
-## Sekilas
+## Apa yang bisa dilakukan
+
+Ibili hadir sebagai userscript `.user.js` satu file atau ekstensi MV3 desktop: pilih salah satu. Semua pengaturan ada di jendela pengaturan asli Bilibili, tersimpan di perangkat, dan tidak mengumpulkan data.
 
 | | | |
-|---|---|---|
-| **35** tingkat kecepatan, 1/180×–32× | **11** bahasa | **30** pintasan |
-| **Tanpa layar penuh sistem**, danmaku utuh | **Cari dalam halaman**: saran / tren / kategori | **0** data dikirim |
-| **Mode gelap** dan tampilan tema | **Hak anggota** otomatis | **2 kanal** diperbarui terpisah |
+|---|---|---|---|
+| **35** tingkat kecepatan, 1/180×–32× | **11** bahasa, termasuk UI situs | **30** pintasan, bisa diubah |
+| **Tanpa layar penuh sistem**, danmaku utuh | **Cari dalam halaman**, tanpa navigasi | **0** data dikirim |
+| **Userscript / ekstensi**, pilih satu | **2 kanal** diperbarui terpisah | **Terang / gelap / warna tema** |
 
-Pengaturan bukan jendela mengambang terpisah: **hidup di dalam jendela pengaturan situs sendiri**, lengkap dengan kotak pencarian yang mencakup semua opsi. Wilayah IP dan peningkatan komentar bisa dinyalakan per konteks.
+### ① Putar: keyboard, kecepatan, dan danmaku bareng
 
----
+Autoplay mencoba bersuara dulu, hanya dibisukan saat browser menolak, lalu suara kembali pada sentuhan pertama. Kecepatan, tahan, naik-turun per tingkat, memori, dan nilai khusus memakai satu tabel untuk keyboard, sentuhan, menu bawaan, dan pengaturan. `f` hanya meneruskan tombol «fullscreen web» milik Bilibili: layar penuh sistem menghilangkan danmaku, bilah kontrol, dan gestur. `Shift+F` ganti mode isi layar. Putar latar dan PiP mengikuti deteksi kemampuan, disebutkan bila tidak didukung.
 
-## Fitur utama
+### ② Sentuh: gestur di lapisan web
 
-### ① Pemutaran: keyboard lengkap, semua kecepatan, danmaku tetap ada
-Autoplay mencoba bersuara dulu; bila browser menolak, dibisukan lalu suara dikembalikan pada sentuhan pertama. **35 tingkat kecepatan**, tahan sebentar 2× sementara, kunci, naik-turun per tingkat, dan memori. `f` hanya meneruskan tombol «fullscreen web» milik Bilibili sendiri; fullscreen sistem selalu dicegah karena di sana danmaku, bilah kontrol, dan gestur tahan hilang semua. Putar latar belakang dan PiP aktif lewat deteksi kemampuan.
+Tahan 2× sementara dan kunci, geser naik naik tingkat / turun buka kunci, paruh kiri kecerahan, paruh kanan volume halaman; geser mendatar diserahkan ke percepatan bawaan. Dua HUD vertikal 0–100% mengikuti tema dan tidak menutup tengah gambar. Ambang, rasa ikut jari, dan durasi kunci bisa diatur, dengan opsi kembali ke rasa lama.
 
-### ② Sentuh: terasa seperti aplikasi, bukan web
-Semua gestur dibuat di lapisan web; video tidak pernah diserahkan ke pemutar sistem. Tahan 2× sementara, tahan untuk mengunci, geser naik untuk naik tingkat / turun untuk buka kunci, paruh kiri mengatur kecerahan, paruh kanan mengatur volume halaman; geser mendatar diserahkan ke percepatan bawaan Bilibili. HUD vertikal kapsul kaca 0–100% mengikuti tema dan tidak menutup tengah layar.
+### ③ Beranda dan kelola konten
 
-### ③ Beranda Anda yang menentukan
-**×** kanan bawah = «tidak tertarik» satu ketuk + lapor resmi, kartu langsung hilang. **＋** kiri bawah masuk daftar blokir Anda dan **baru benar-benar memblokir saat mode belajar aktif**. `y` tiga aksi sekali ketuk, `l` mode belajar, `,` segarkan rekomendasi dan hanya lapor sukses bila kartu benar berubah.
+**×** kanan bawah menjalankan «tidak tertarik» resmi dan kartu langsung hilang; **＋** kiri bawah masuk daftar blokir lokal yang baru berlaku saat mode fokus aktif. `y` tiga aksi sekali ketuk, `l` mode fokus, `,` segarkan yang hanya lapor sukses saat kartu benar berubah. 15 kategori blokir, daftar mid UP, dan panel kategori ada di pengaturan.
 
-### ④ Ganti seluruh situs, pengaturan pun bisa dicari
-Beranda, pencarian, kategori, dinamika, space, tonton nanti, dan favorit ditata ulang bersama: bilah atas dan Dock, kisi kartu, wallpaper dan kaca buram, mode halaman pencarian. Warna tema bawaan `#22c55e`, terang / gelap bisa ganti. Pengaturan **sepenuhnya menyatu ke jendela pengaturan asli situs**, arsitektur tiga tingkat, kotak «Cari pengaturan» di atas benar-benar melompat ke hasil.
+### ④ Tampilan dan pengaturan
 
-Mode gelap bukan sekadar sakelar seluruh situs: jam mode terang, gelap hanya di halaman video, warna dasar gelap dan latar gradien warna tema, serta wallpaper terpisah untuk terang / gelap. Cincin warna tema menurunkan seluruh palet kontrol, 34 ikon garis tersemat mengikuti warna tema; kaca buram dan kekuatan blur, indikator segmen cair, animasi / sembunyi otomatis ikon Dock, dan tipografi semuanya punya sakelar sendiri.
+Beranda, pencarian, kategori, dinamika, space, tonton nanti, dan favorit memakai satu sistem tata letak; bilah atas dan Dock, kisi kartu, wallpaper, kaca buram, mode halaman pencarian diatur terpisah. Pengaturan menyatu penuh ke jendela asli situs, dengan 3 tingkat dan kotak pencarian yang menemukan semua opsi lalu benar-benar berpindah. Mode gelap mendukung jam terang, gelap hanya di halaman video, wallpaper terpisah; cincin warna tema menurunkan palet kontrol dan mewarnai 34 ikon.
 
-### ⑤ 11 bahasa, ditanya saat pertama dibuka
-简体中文 · 繁體中文（香港）· 繁體中文（台灣）· English · 日本語 · 한국어 · Español · ไทย · Tiếng Việt · Bahasa Indonesia · Русский
+### ⑤ 11 bahasa
 
-Pertama kali: carousel sapa → pilih bahasa → dialog dukungan sekali → ditutup tak muncul lagi sendiri. Bisa diganti kapan saja di pengaturan; setelah memilih, halaman dimuat ulang sekali dan Anda kembali ke jendela pengaturan.
+Ditanya sekali saat pertama dibuka, bisa diganti kapan saja di pengaturan; Tionghoa Sederhana dan Inggris tertanam di skrip, sembilan bahasa lain diambil saat perlu lalu di-cache. Kamus mencakup pengaturan, menu, 151 string UI situs, dan 118 frasa notifikasi pada 4 lapis DOM, hanya mengecualikan konten buatan pengguna seperti judul / nama UP / komentar. Kamus UI besar untuk ko / th / vi / id masih salinan Inggris, tanpa pengaruh ke halaman pengaturan dan menu.
 
-> Bahasa antarmuka tidak hanya mengatur teks Ibili: skrip juga menerjemahkan 151 string UI situs dan 118 frasa notifikasi, menjelajah 4 lapis DOM (dokumen utama, #ib shadow root, shadow root terbuka lain, iframe asal sama). Hanya konten buatan pengguna (judul video / nama UP / komentar) yang dikecualikan, tidak diterjemahkan atau diubah. Cookie preferensi bahasa dan `<html lang>` tetap ditulis. Kamus UI besar untuk ko / th / vi / id masih salinan bahasa Inggris; tidak memengaruhi halaman pengaturan dan menu.
+### ⑥ Tautan langsung dan tangkap frame
 
-### ⑥ Tautan langsung tanpa watermark dan tangkapan frame
-Halaman pemutaran menampilkan tautan MP4 langsung tanpa watermark dari video saat ini (hanya aliran asli yang berhak diputar halaman itu). `j` menangkap frame sekali ketuk (mendeteksi kontaminasi canvas otomatis, sisi terpanjang 1920).
-
----
+Halaman pemutaran menampilkan tautan MP4 langsung tanpa watermark yang berhak diputar video itu; `j` menangkap frame (deteksi kontaminasi canvas, sisi terpanjang 1920). Unduhan diserahkan ke pengelola userscript, tanpa melewati hak halaman.
 
 ### ⑦ Hak anggota
 
-**Pengingat kupon B-coin**, **klaim kupon otomatis**, **klaim pengalaman harian anggota otomatis**, status keanggotaan dan pemberitahuan, dikumpulkan di satu halaman «Hak anggota». Hanya memakai API resmi B 站; nyalakan yang perlu dan matikan sisanya satu per satu.
+Pengingat dan klaim otomatis kupon B-coin, klaim pengalaman harian otomatis, status keanggotaan, dan pemberitahuan dalam satu halaman; hanya API resmi Bilibili, tiap item punya sakelar.
 
-### ⑧ Pencarian, penyesuaian rinci dan data
+### ⑧ Pencarian, penyesuaian, dan data
 
-`s` membuka kotak pencarian asli, `Shift+S` panel mengambang dengan saran / tren / kategori. Penyeimbang volume lokal, rotasi / cermin / sinkron gambar–suara, cahaya sekitar pemutar; peningkatan komentar, filter dinamika lama, favorit diatur sesuai aturan dan disinkronkan setelah triple-action; wilayah IP hanya membaca info yang sudah ada di halaman; ditambah pencarian tanpa personalisasi, blokir iklan, pembersihan tautan, kompatibilitas navigasi beranda lama, dan ekspor / impor / reset pengaturan. Semua punya sakelar sendiri, tidak digabung, tidak menyala semua secara bawaan.
+`s` membuka kotak pencarian asli, `Shift+S` panel mengambang dengan saran / tren / kategori. Penyeimbang volume lokal, rotasi / cermin / sinkron gambar–suara, cahaya sekitar, komentar dan dinamika lama, pengatur favorit, wilayah IP, opsi kompatibilitas, dan cadangan pengaturan semuanya punya sakelar sendiri — tidak digabung, tidak menyala semua bawaan.
+
+---
+
 ## Pemasangan
 
 <!-- IB_INSTALL_CHOOSER -->

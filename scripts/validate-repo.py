@@ -443,7 +443,7 @@ def check_badge_assets(root: str) -> None:
 
 
 def check_readme_features(root: str) -> None:
-    """总纲 §5.5：速览 3×3 只写用户功能；主要功能 11 语同为 8 节。"""
+    """总纲 §5.5：「功能概览」单章的 3×3 速览表只写用户功能，8 节 11 语同构。"""
     for f in READMES:
         p = os.path.join(root, f)
         if not os.path.exists(p):

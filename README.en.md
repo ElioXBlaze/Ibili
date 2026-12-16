@@ -2,7 +2,7 @@
 
 # Ibili
 
-**Bilibili on every device, redesigned from scratch.**
+**Playback, looks, search and feed control for `www.bilibili.com`, on phones, tablets and desktops.**
 
 [简体中文](README.md)　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　**English**　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　[Español](README.es.md)　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)
 
@@ -29,68 +29,50 @@ Her mother is a dragon, her father an elf. The dragon half lives in the gold-to-
 
 > © ElioXBlaze (晞 / Xi). The character's written setting, model sheets and all artwork belong to the author; no reposting, adaptation or derivative works without written permission. See [docs/copyright.md](docs/copyright.md).
 > The single authoritative source for her setting, model sheets and licensing: [Iris](https://github.com/ElioXBlaze/Iris-Aierlisi) (proprietary · all rights reserved). Ibili holds the author's **full written permission** covering use, adaptation, derivative works, redistribution, sublicensing and commercial use, with no limit on asset count, category or channel.
-## At a glance
+## What Ibili does
+
+Ibili ships as a single `.user.js` userscript or a desktop MV3 extension — pick one. Every switch lives inside Bilibili's own settings window; settings stay on your device and nothing is collected.
 
 | | | |
-|---|---|---|
-| **35** speed steps, 1/180×–32× | **11** interface languages | **30** shortcuts |
-| **No system fullscreen**, danmaku intact | **In-page search**: suggestions / trends / categories | **0** data collection |
-| **Dark mode** and theming | **VIP benefits** auto-claim | **Two channels** update independently |
+|---|---|---|---|
+| **35** speed steps, 1/180×–32× | **11** languages, UI included | **30** shortcuts, rebindable |
+| **No system fullscreen**, danmaku intact | **In-page search**, no navigation | **0** data collection |
+| **Userscript / extension**, pick one | **Two channels** update independently | **Light / dark / theme color** switchable |
 
-Settings are not a floating panel — they **live inside the site's own settings window**, with a search box that finds every setting. Videos you dislike disappear in one tap. Videos you want are always within reach. IP region and comment enhancements are switchable per scene.
+### ① Playback: keyboard, speed and danmaku together
 
----
+Autoplay tries sound first, mutes only when the browser refuses, and restores audio on your first gesture. Speed steps, long-press, stepping, memory and custom rates share one table used by keyboard, touch, native menus and settings. `f` forwards to Bilibili's own web-fullscreen button only — system fullscreen drops danmaku, the control bar and gestures; `Shift+F` cycles fill modes. Background playback and PiP follow capability detection and say so when unsupported.
 
-## Main features
+### ② Touch: gestures stay in the web layer
 
-### ① Playback: full keyboard, full speed range, danmaku intact
+Long-press for temporary 2× and lock, slide up to step / down to unlock, left half for brightness, right half for page volume; horizontal swipes are left to Bilibili's native seek. Two 0–100% side HUDs follow the theme and leave the picture clear. Thresholds, follow-feel and lock duration are adjustable, with the legacy feel one switch away.
 
-Autoplay tries with sound first, falls back to muted only when the browser refuses, and quietly restores audio on your first gesture. Volume is remembered. **35 extended speed steps** (full range on keyboard, touch hold capped at 6×), with hold, lock, step-through and memory.
+### ③ Feed and content control
 
-`f` forwards to **Bilibili's own web-fullscreen button only**. System fullscreen / AVKit paths are intercepted and redirected, because that layer drops danmaku, the control bar and every long-press gesture. `Shift+F` cycles the fill mode (complete frame by default; switchable in settings).
+Bottom-right **×** runs Bilibili's official "Not interested" entry and removes the card on the spot; bottom-left **＋** writes to a local blocklist that only takes effect when Focus mode is on. `y` triple action, `l` Focus mode, `,` refresh that verifies the cards really changed. 15 checkable blocked zones, an uploader-mid list and a zone panel are in settings.
 
-Background playback and PiP follow capability detection: enabled when supported, exited automatically when you return, media metadata wired into the system Control Center. What cannot be done is reported honestly, never faked.
+### ④ Appearance and settings
 
-### ② Touch: feels like an app, not a page
+Home, search, zones, dynamics, spaces, Watch Later and favorites share one layout system: top bar and Dock, card grid, wallpaper, glass and Search Page Mode are individually adjustable. All settings are merged into the site's native settings window with a three-level structure and a search box that finds every item and really navigates there. Dark mode supports scheduled light hours, video-page-only dark and separate light/dark wallpapers; the theme color ring derives the control palette and tints 34 icons.
 
-All gestures live in the web layer — the video is never handed to the native player: long-press for temporary 2×, hold to lock, slide up/down while holding to step or unlock, left half for visual brightness, right half for page volume, horizontal swipes yield to Bilibili's native seek. The 0–100% glass HUD inherits the theme, blur and opacity of the redesign layer. Since 4.0 the center-screen gesture HUD is gone — only the two side bars remain, so nothing covers the picture.
+### ⑤ Eleven languages
 
-### ③ You control the feed
+Asked once on first run, changeable any time in settings; Simplified Chinese and English are embedded, the other nine are fetched on demand and cached. Dictionaries cover settings, menus, 151 Bilibili site-UI strings and 118 toast phrases across four DOM layers, excluding only UGC such as video titles / uploader names / comments. The large site-UI dictionary for ko / th / vi / id is still an English copy; settings pages and menus are unaffected.
 
-Bottom-right **×** = one-tap "Not interested": it runs the built-in "Not interested" entry, reports the official dislike, and the card disappears on the spot.
-Bottom-left **＋** = your local blocklist, resolved by uploader name (never stores "unknown uploader"), and **only actually hides cards when Focus mode is on**. Two buttons, one visual language, two separate jobs.
+### ⑥ Direct links and frame capture
 
-Plus `y` one-tap triple (auto-substitutes like/favorite when coins run out), `l` Focus mode, and `,` refresh that **verifies the cards actually changed** before reporting success. The factory baseline ships 15 checkable blocked zones.
-
-### ④ A full redesign — settings you can search
-
-Home, search, zones, dynamics, spaces, Watch Later and favorites are all re-laid-out: top bar and Dock, card grid, wallpaper and glass, Search Page Mode (large logo + large search bar). Theme color defaults to `#22c55e`; light and dark modes included.
-
-Ibili's settings are **merged into the site's native settings window**, organized as a three-level information architecture: 7 top-level categories (General / Playback / Pages / Appearance / Interaction / Content / About), second levels mounted on the native sidebar, and a centered "Find settings" search box on top — **it searches every setting, results really navigate there, breadcrumbs stay in sync**. After a category switch or a Vue rebuild the index rescans automatically; no reload needed.
-
-Dark mode is more than a site-wide switch: scheduled light hours, video-page-only dark, dark base color and gradient theme background, plus separate wallpapers for light and dark. The theme color ring drives the whole control palette, 34 inline line icons take the theme tint, and frosted glass with blur strength, liquid segment indicator, Dock icon animation / auto-hide and typography options are all individual toggles.
-
-### ⑤ Eleven languages, asked on first launch
-
-简体中文 · 繁體中文（香港）· 繁體中文（台灣）· English · 日本語 · 한국어 · Español · ไทย · Tiếng Việt · Bahasa Indonesia · Русский
-
-First run: hello carousel → language picker → a one-time support dialog → never prompted again. Change it any time in settings; the page reloads once and brings the settings window back. Settings text, first-run flow and the engineering menu all share one dictionary.
-
-> Interface language covers more than Ibili's own text: the script also localizes 151 Bilibili site-UI strings and 118 toast phrases across four DOM layers (main document, #ib shadow root, other open shadow roots, same-origin iframes). Only UGC — video titles / uploader names / comments — is excluded and never translated or altered. Language preference cookies and `<html lang>` are still written. The large site-UI dictionary for ko / th / vi / id remains an English copy for now; settings pages and menus are unaffected.
-
-### ⑥ Clean direct links and frame capture
-
-On any playback page, Ibili lists the **watermark-free MP4 direct links** of the current video (read-only, only streams the page is allowed to play; the userscript manager's download capability takes over first), and `j` captures a frame (with a canvas-taint probe — if the canvas is untouchable, it says so instead of failing silently; max side 1920).
-
----
+Playback pages list the watermark-free MP4 direct links the current video is allowed to play; `j` captures a frame (canvas-taint probe, max side 1920). Downloads are handed to the userscript manager, without bypassing page permissions.
 
 ### ⑦ VIP benefits
 
-**B-coin coupon reminders**, **automatic B-coin coupon claims**, **daily VIP experience auto-claim**, membership status and notices, all on one "VIP benefits" page. Only Bilibili's own official endpoints are used; enable what you want and turn off the rest individually.
+B-coin coupon reminders and auto-claim, daily VIP experience auto-claim, membership status and notices on one page; only Bilibili's official endpoints, each toggleable.
 
-### ⑧ Search, page tweaks and data
+### ⑧ Search, fine-tuning and data
 
-`s` opens the native search box, `Shift+S` opens a floating panel with suggestions / trends / categories. Local loudness balancing, rotation / mirror / A-V sync, ambient light around the player; comment enhancements, classic feed filtering, favorites organized by rules and synced after a triple-action; IP region only reads what the page already shows; plus de-personalized search, ad blocking, link cleanup, native home navigation compatibility, and export / import / reset of settings. Every item has its own switch — nothing is bundled or on by default.
+`s` opens the native search box, `Shift+S` an overlay with suggestions / trends / categories. Loudness balancing, rotation / mirror / A-V sync, ambient light, comments and the classic feed, favorites organizer, IP region, compatibility options and settings backup all have their own switch — nothing bundled, nothing on by default.
+
+---
+
 ## Install
 
 <!-- IB_INSTALL_CHOOSER -->

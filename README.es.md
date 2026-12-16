@@ -2,7 +2,7 @@
 
 # Ibili
 
-**Bilibili en móvil, tableta y escritorio, rehecho de cero.**
+**Mejora reproducción, apariencia, búsqueda y control del feed en `www.bilibili.com`, en móvil, tableta y escritorio.**
 
 [简体中文](README.md)　·　[繁中(台)](README.zh-TW.md)　·　[繁中(港)](README.zh-HK.md)　·　[English](README.en.md)　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)　·　**Español**　·　[ไทย](README.th.md)　·　[Tiếng Việt](README.vi.md)　·　[Bahasa Indonesia](README.id.md)　·　[Русский](README.ru.md)
 
@@ -29,53 +29,50 @@ Su madre es dragón, su padre elfo. La mitad dragón vive en las puntas oro-carm
 
 > © ElioXBlaze (晞 / Xi). El texto del personaje, las hojas de modelo y todas las ilustraciones pertenecen al autor; prohibido reproducir, adaptar o crear obras derivadas sin permiso por escrito. [docs/copyright.md](docs/copyright.md)
 > Fuente única y oficial de su ficha, hojas de modelo y licencia: [Iris Aierlisi](https://github.com/ElioXBlaze/Iris-Aierlisi) (licencia propietaria · todos los derechos reservados). Ibili cuenta con el **permiso escrito completo** del autor: uso, adaptación, obra derivada, redistribución, sublicencia y uso comercial, sin límite de piezas, categorías o canales.
-## De un vistazo
+## Qué hace Ibili
+
+Ibili se distribuye como un único `.user.js` o como extensión MV3 de escritorio: elige una de las dos. Todos los ajustes viven en la propia ventana de ajustes de Bilibili, se guardan solo en el dispositivo y no se recopilan datos.
 
 | | | |
-|---|---|---|
-| **35** velocidades, 1/180×–32× | **11** idiomas | **30** atajos |
-| **Sin pantalla completa del sistema**, danmaku intacto | **Búsqueda en página**: sugerencias / tendencias / categorías | **0** datos enviados |
-| **Modo oscuro** y apariencia | **Beneficios VIP** automáticos | **Dos canales** independientes |
+|---|---|---|---|
+| **35** velocidades, 1/180×–32× | **11** idiomas, incluida la UI del sitio | **30** atajos reasignables |
+| **Sin pantalla completa del sistema**, danmaku intacto | **Búsqueda en página**, sin navegación | **0** datos enviados |
+| **Userscript / extensión**, elige uno | **Dos canales** independientes | **Claro / oscuro / color de tema** |
 
-Los ajustes no abren una ventana flotante aparte: **viven dentro de la propia ventana de ajustes del sitio**, con un buscador que cubre todas las opciones. La región IP y las mejoras de comentarios se activan por apartado.
+### ① Reproducción: teclado, velocidad y danmaku a la vez
 
----
+El autoplay intenta con sonido, silencia solo si el navegador lo bloquea y lo recupera en el primer gesto. Velocidades, pulsación larga, pasos, memoria y tasas personalizadas comparten una tabla usada por teclado, táctil, menús nativos y ajustes. `f` solo reenvía el botón de «pantalla completa web» de Bilibili: el fullscreen del sistema pierde danmaku, barra de controles y gestos. `Shift+F` cambia el modo de relleno. La reproducción en segundo plano y PiP siguen la detección de capacidades y lo indican si no están disponibles.
 
-## Funciones principales
+### ② Táctil: gestos en la capa web
 
-### ① Reproducción: teclado y velocidades, sin perder danmaku
-El autoplay intenta primero con sonido; si el navegador lo bloquea, silencia y devuelve el volumen al primer toque. **35 niveles de velocidad**, 2× temporal con pulsación larga, bloqueo, cambios por paso y memoria. `f` solo reenvía el botón de «pantalla completa web» del propio sitio: la pantalla completa del sistema se intercepta siempre, porque ahí se pierden danmaku, controles y gestos. La reproducción en segundo plano y PiP se activan por detección de capacidades.
+Pulsación larga para 2× temporal y bloqueo, deslizar arriba para subir de nivel / abajo para desbloquear, mitad izquierda para brillo, mitad derecha para el volumen de la página; el deslizamiento horizontal se cede al avance nativo. Dos HUD verticales 0–100% siguen el tema y dejan la imagen despejada. Umbrales, seguimiento y duración del bloqueo son ajustables, con opción de volver al tacto anterior.
 
-### ② Táctil: se siente como una app, no como una web
-Todos los gestos se implementan en la capa web; el vídeo nunca se entrega al reproductor del sistema. Pulsación larga 2× temporal, mantener para bloquear, deslizar arriba para subir de nivel / abajo para desbloquear, mitad izquierda para brillo, mitad derecha para volumen de página; el deslizamiento horizontal se cede al avance nativo. El HUD vertical de cápsula de cristal 0–100% sigue al tema y no tapa el centro.
+### ③ Portada y control de contenido
 
-### ③ La portada la decides tú
-El **×** inferior derecho es «no me interesa» en un toque + aviso oficial, y la tarjeta desaparece al instante. El **＋** inferior izquierdo escribe en tu lista de bloqueo y **solo actúa con el modo aprendizaje activado**. `y` triple acción en un toque, `l` modo aprendizaje, `,` refresca recomendaciones y solo confirma si las tarjetas cambiaron de verdad.
+El **×** inferior derecho ejecuta la entrada oficial «no me interesa» y quita la tarjeta al instante; el **＋** inferior izquierdo escribe en una lista local que solo actúa con el modo enfoque activado. `y` triple acción, `l` modo enfoque, `,` actualización que verifica que las tarjetas cambiaron. 15 categorías bloqueables, lista de mid de UP y panel de categorías están en ajustes.
 
-### ④ Rediseño integral, ajustes buscables
-Portada, búsqueda, categorías, dinámica, espacio, ver más tarde y favoritos se reordenan juntos: barra superior y Dock, rejilla de tarjetas, fondos y desenfoque, modo de página de búsqueda. Color de tema por defecto `#22c55e`, claro / oscuro. Los ajustes **se integran por completo en la ventana nativa del sitio**, con arquitectura de tres niveles y un buscador «Buscar ajustes» que salta realmente al resultado.
+### ④ Apariencia y ajustes
 
-El modo oscuro no es solo un interruptor global: horario de modo claro, oscuro solo en la página de vídeo, color base oscuro y fondo con degradado del color de tema, además de fondos distintos para claro y oscuro. El anillo de color de tema deriva toda la paleta de controles, 34 iconos de línea integrados siguen ese tinte, y el cristal esmerilado con su intensidad, el indicador de segmento líquido, la animación / ocultado automático del Dock y la tipografía tienen conmutadores propios.
+Portada, búsqueda, categorías, dinámica, espacio, ver más tarde y favoritos comparten un sistema de disposición: barra superior y Dock, rejilla de tarjetas, fondos, cristal esmerilado y modo de página de búsqueda se ajustan por separado. Los ajustes están integrados en la ventana nativa del sitio, con tres niveles y un buscador que encuentra cada opción y navega hasta ella. El modo oscuro admite horario claro, oscuro solo en la página de vídeo y fondos distintos; el anillo de color del tema deriva la paleta de controles y tiñe 34 iconos.
 
-### ⑤ 11 idiomas, se pregunta al abrir por primera vez
-简体中文 · 繁體中文（香港）· 繁體中文（台灣）· English · 日本語 · 한국어 · Español · ไทย · Tiếng Việt · Bahasa Indonesia · Русский
+### ⑤ Once idiomas
 
-Primer inicio: carrusel de bienvenida → elegir idioma → diálogo de apoyo único → nunca vuelve a aparecer solo. Se cambia cuando quieras en ajustes; al elegir se recarga una vez y vuelves a la ventana de ajustes.
+Se pregunta una vez al iniciar y se cambia cuando quieras en ajustes; chino simplificado e inglés van embebidos, los otros nueve se descargan bajo demanda y se cachean. Los diccionarios cubren ajustes, menús, 151 cadenas de la UI del sitio y 118 frases de avisos en cuatro capas DOM, excluyendo solo UGC como títulos / nombres de UP / comentarios. El diccionario grande de UI para ko / th / vi / id sigue siendo copia en inglés, sin afectar a ajustes ni menús.
 
-> El idioma de la interfaz no se limita a los textos de Ibili: el script también traduce 151 cadenas de la UI del sitio y 118 frases de avisos, recorriendo cuatro capas DOM (documento principal, shadow root #ib, otros shadow roots abiertos e iframes del mismo origen). Solo excluye el contenido de usuarios (títulos de vídeo / nombres de UP / comentarios), sin traducirlo ni modificarlo. Las cookies de preferencia de idioma y `<html lang>` se escriben igual. El diccionario grande de la UI del sitio para ko / th / vi / id sigue siendo copia en inglés; no afecta a los ajustes ni a los menús.
+### ⑥ Enlaces directos y captura
 
-### ⑥ Enlace directo sin marca de agua y captura de fotograma
-En la página de reproducción se listan los enlaces MP4 directos sin marca de agua del vídeo actual (solo los flujos originales que la página puede reproducir). `j` captura un fotograma con un toque (detecta contaminación de canvas, lado máximo 1920).
-
----
+La página de reproducción lista los enlaces MP4 sin marca de agua que el vídeo puede reproducir; `j` captura un fotograma (sonda de contaminación de canvas, lado máximo 1920). La descarga se delega al gestor de userscripts, sin eludir permisos de la página.
 
 ### ⑦ Beneficios VIP
 
-**Aviso de cupones B-coin**, **reclamación automática de cupones**, **experiencia diaria de VIP automática**, estado de membresía y avisos, todo en una página «Beneficios VIP». Solo usa endpoints oficiales de Bilibili; activa lo que quieras y desactiva el resto por separado.
+Avisos y reclamación automática de cupones B-coin, experiencia diaria de VIP automática, estado de membresía y notificaciones en una página; solo endpoints oficiales de Bilibili, cada uno con su interruptor.
 
 ### ⑧ Búsqueda, ajustes finos y datos
 
-`s` abre el buscador nativo, `Shift+S` un panel flotante con sugerencias / tendencias / categorías. Balance de volumen local, rotación / espejo / sincronía A-V, luz ambiental alrededor del reproductor; mejoras de comentarios, filtros del feed clásico, favoritos organizados por reglas y sincronizados tras el triple-acción; la región IP solo lee lo que la página ya muestra; además búsqueda no personalizada, bloqueo de anuncios, limpieza de enlaces, compatibilidad de navegación del inicio clásico y exportar / importar / restablecer ajustes. Cada opción tiene su propio interruptor, nada se agrupa ni se activa por defecto.
+`s` abre el buscador nativo, `Shift+S` un panel con sugerencias / tendencias / categorías. Balance de volumen local, rotación / espejo / sincronía A-V, luz ambiental, comentarios y feed clásico, organizador de favoritos, región IP, opciones de compatibilidad y copia de ajustes tienen cada uno su interruptor: nada agrupado, nada activado por defecto.
+
+---
+
 ## Instalación
 
 <!-- IB_INSTALL_CHOOSER -->
