@@ -162,7 +162,8 @@ def check_root(root: str) -> None:
     if zips:
         fail("main 根目录不允许放置扩展包: %s" % zips)
     for name in ["Ibili.user.js", "LICENSE", "docs/versioning.md", "docs/privacy.md",
-                 "docs/iris.md", "docs/copyright.md", "scripts/publish.py", "scripts/validate-repo.py",
+                 "docs/iris.md", "docs/copyright.md", "docs/selection.md", "docs/index.md",
+                 "scripts/publish.py", "scripts/validate-repo.py",
                  ".github/workflows/release.yml", ".github/workflows/validate.yml",
                  SPEC_PATH]:
         if not os.path.exists(os.path.join(root, name)):
