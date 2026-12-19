@@ -1,6 +1,6 @@
 # Ibili 辅助扩展接入标准（Ibili Addon Standard）
 
-**standard: 1（修订 r8）** · 面向第三方用户脚本与浏览器扩展的**声明式接入契约**。
+**standard: 1（修订 r9）** · 面向第三方用户脚本与浏览器扩展的**声明式接入契约**。
 本文是唯一权威落点。设计取向：像使用公版接口一样接入（WebExtensions 声明式清单、JSON Schema 约束、CustomEvent / postMessage、File API、SemVer、RFC 2119），不自造协议、不引运行时框架。
 
 **一条核心规则**：插件只写 manifest 数据 + 订阅事件；设置菜单、按钮、开关、滑块、文本、图标、Dock 按钮、值存储**全部由宿主生成**。插件 MUST NOT 自己画设置界面。
@@ -281,6 +281,7 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 | 顺序与隐藏 | `spec.order`（0–999）/ `spec.hidden`；宿主持久化到 `ib.addon.dock.<safeId>.<key>` = `{hidden, order}`，`Ibili.ui.dockConfig(key)` 读、`dockConfig(key, patch)` 写；`hidden` 不挂按钮，order 只排插件按钮之间 |
 | 查重 | 按 `data-ib-addon-id` + `data-ib-addon-key` 双属性查重，多按钮插件不会互相吞掉；单插件上限 4，超出派发 `dock-limit` 而不静默 |
 | 标签 | `label` 走 `i18n` 的 `dock:<key>` 键，缺失回落原值 |
+| **写入即时同步（r9）** | `ui.dockConfig(key, patch)` 写完持久配置后 MUST **即时**挂/摘对应 `.ib-mini`：`hidden:true` 摘除并回退 `dockCount`，`hidden:false` 从已注册 manifest（或运行期 `dockButton` 登记的 spec）复用 `ibAddonDockAdd` 挂回；幂等，重复写不双挂、不触发 `dock-limit`。写入先**回读确证**（`sset` 会吞配额异常），确证失败不同步并返回 `{}`。同步只由插件主动写配置触发；编辑态稳定与 §12.6 一次性补挂保持原语义 |
 
 ---
 
@@ -336,7 +337,7 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 | `settings.open()` / `settings.go(top, l2)` | 转发宿主设置面板打开 / 跳到指定二级（默认本插件二级） |
 | `diag()` | 只读快照：`standard` / `version` / `list` / `keep` / `index` / `icons` / `dockMax` / `storeMax` / `storeBytes` / `layoutEditing` |
 | `ui.asset(name)` / `ui.icons` | 白名单仓库资源 URL / 18 个语义键数组 |
-| `ui.dockConfig(key, patch?)` | 读 / 写 §8 的 `{hidden, order}` |
+| `ui.dockConfig(key, patch?)` | 读 / 写 §8 的 `{hidden, order}`；带 `patch` 时**写入即时同步 Dock 节点**（r9，见 §8 / §12.7），读路径不变 |
 | `ui.dockButton(spec)` | 运行期追加 §8 的 Dock 按钮 |
 
 同 world 的全局入口 `window.IBILI_ADDONS`（冻结）：`standard` / `register` / `unregister` / `list` / `emit` / `set` / `icons`（18 键数组）/ `icon(name)` / `asset(name)` / `diag()`。
@@ -456,7 +457,10 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 | 资源白名单 | `Ibili.ui.asset(key)` | 只读 URL 字符串，无请求、无任意 URL |
 | 纯函数 | `Ibili.util.debounce/throttle/clamp/escape/lang/t` | 返回的函数由插件自己调用与清理，宿主不调度；`t` 读当前 manifest 的 i18n 并回落 |
 | 设置跳转 | `Ibili.settings.open()` / `go()` | 转发宿主真源 `ibSetGo` / `__IB_OPEN_SETTINGS__`，不复制一份导航逻辑 |
+| **Dock 页面条件（r9）** | `Ibili.ui.dockConfig('key', {hidden: want})` 幂等无条件写 | 宿主写完**即时挂/摘** `.ib-mini`，插件据此表达「只在某个页面出现 Dock 按钮」；无需插件自己查 DOM、无需轮询 / 观察者；dockCount 可回退，反复切换不触发 dock-limit；运行期 `ui.dockButton` 追加的按钮同样闭环 |
 | 自检 | `Ibili.diag()` / `IBILI_ADDONS.diag()` | 只读快照，AI 改造后可据此验收 |
+
+**时序边界（r9）**：`dockConfig` 的即时同步是**插件主动写配置**的同步路径；§12.6 的 1600ms 一次性补挂仍只服务「跨页重放时宿主 Dock 晚于重放挂载」，两者都幂等、不会双挂。若写入时 Dock 容器尚未挂载，`ibAddonDockAdd` 安静返回 `false`，由插件的一次性补写或下一次自然导航接上，宿主不造常驻重试。编辑态期间宿主自动补挂仍跳过；插件主动写配置不视为「宿主搬节点」。
 
 **设置搜索契约**：插件 `name` / `description`（含 i18n 当前语）、`keywords` 别名、每个控件的 `label` / `description` 行文本都 MUST 可搜索；宿主 MUST 在插件集合变化后让行索引缓存失效。搜索是提交式（Enter / 放大镜），命中后不抢焦点到别处。
 
@@ -593,6 +597,7 @@ window.addEventListener('message', function (e) {
 - [ ] Dock 按钮带 `data-layout-edit-target` 与 `data-ib-addon-key`；`ibEditResolve` 的 `dock-addon-` 分支；编辑态补挂跳过；上限 4 派发 `dock-limit`
 - [ ] `ib.addon.data.*` 三档上界 + TTL + 回读确证；`ib.addon.iconcache.*` 命中零网络；`ui.asset` 白名单
 - [ ] 行索引缓存签名含 `IBILI_ADDONS.list()`；`keywords` 进 `alias`；插件名 / 描述 / 控件行可搜
+- [ ] `ui.dockConfig(key, patch)` 写入后即时挂/摘 `.ib-mini`；写入回读确证；幂等；`dockCount` 可回退，反复 5 次不触发 `dock-limit`；运行期 `dockButton` 的 spec 可闭环；`cleanup` 按 id+key 查不累积失效闭包
 - [ ] `Ibili.store` / `util` / `settings` / `diag` / `ui.icons` / `ui.dockConfig` 冻结且不新增全局量形态
 - [ ] `ib.addon.code.*` / `ib.addon.index` / `ib.addon.keep` 三键；写入后回读确证；上界 8 个 / 8 MB
 - [ ] 重放在 `DOMContentLoaded` 后一次性完成；失败隔离；`reason:'restore'`；卸载删代码、保留偏好

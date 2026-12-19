@@ -628,7 +628,8 @@ def check_addon_standard(root: str) -> None:
                  "宿主交互反馈契约", "确定载入", "data-ib-addon-toast", "manifest.dock",
                  "MIME 只作提示", "application/octet-stream", "同一个判定函数", "系统类型",
                  "跨页保留与重放契约", "ib.addon.code", "addon.keep", "一次性重放",
-                 "预设与开发者便利层", "编辑模式（r8）", "ib.addon.data", "行索引失效", "dock-addon-"]:
+                 "预设与开发者便利层", "编辑模式（r8）", "ib.addon.data", "行索引失效", "dock-addon-",
+                 "写入即时同步（r9）", "Dock 页面条件（r9）", "写入回读确证", "dockCount 可回退"]:
         if need not in s:
             fail("docs/addon-standard.md 缺少锚点: %s" % need)
     ex = os.path.join(root, "docs", "examples", "hello-addon.js")
