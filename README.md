@@ -95,13 +95,13 @@ Ibili 分两条安装路线，是因为两种载体的安装方式完全不同�
 按钮分三类：`SOURCE` 打开脚本原文（部分浏览器扩展可以直接从源码安装脚本）；`DOWNLOAD` 直接下载 `.user.js` 文件，走管理器的「文件导入」；下面两个文本框是订阅地址，点文本框右上角的复制按钮，粘到管理器的「链接导入」，之后由管理器按 `@updateURL` 自动检查更新。每行左侧是先行版、右侧是稳定版：先行版 = 正式版 + 测试版，稳定版 = 只放正式版。
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="docs/assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="docs/assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
 </p>
 
 稳定版订阅地址（推荐）
@@ -164,8 +164,8 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 #### 按钮
 
 <p align="center">
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="docs/assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="docs/assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
 两个按钮都是 Release 附件直链，点了直接下载：`CRX · DOWNLOAD` 是侧载包，`ZIP · DOWNLOAD` 是商店提交包（**不用于手动安装**）。桌面手动安装只走 CRX：下载后开启「开发人员模式」，把 `.crx` 改名 `.zip` 解压到固定文件夹，用「加载解压缩的扩展程序」选到含 `manifest.json` 的那一层；自签名 CRX 不自动更新，升级要重新下载并重新加载。

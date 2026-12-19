@@ -95,13 +95,13 @@ Ibili có hai cách cài vì hai gói cài khác nhau: **userscript là một fi
 Ba loại điều khiển: `SOURCE` mở văn bản script (một số tiện ích trình duyệt cài được script thẳng từ mã nguồn); `DOWNLOAD` tải `.user.js` để dùng «Nhập từ file» của trình quản lý; hai ô văn bản dưới là URL đăng ký — bấm nút sao chép góc trên bên phải, dán vào «Nhập từ liên kết», sau đó trình quản lý tự kiểm tra `@updateURL`. Mỗi hàng bên trái là thử nghiệm, bên phải là ổn định: thử nghiệm = chính thức + thử nghiệm, ổn định = chỉ chính thức.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="docs/assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="docs/assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
 </p>
 
 URL đăng ký bản ổn định (khuyến nghị)
@@ -154,8 +154,8 @@ File đơn này cũng chạy trên Chromium / Firefox máy tính cùng trình qu
 #### Nút
 
 <p align="center">
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="docs/assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="docs/assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
 Cả hai nút là liên kết thẳng tới file đính kèm Release, bấm là tải ngay: `CRX · DOWNLOAD` là gói cài ngoài, `ZIP · DOWNLOAD` là gói nộp cửa hàng (**không dùng cài tay**). Cài tay chỉ dùng CRX: tải về, bật chế độ nhà phát triển, đổi `.crx` thành `.zip`, giải nén vào thư mục cố định, dùng «Tải tiện ích đã giải nén» chọn thư mục có `manifest.json`. CRX tự ký không tự cập nhật; mỗi bản mới phải tải lại và nạp lại.

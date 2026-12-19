@@ -95,13 +95,13 @@ Ibili tiene dos vías de instalación porque los dos paquetes se instalan de for
 Tres tipos de control: `SOURCE` abre el texto del script (algunas extensiones del navegador pueden instalar un script desde el código); `DOWNLOAD` obtiene el `.user.js` para «Importar desde archivo» del gestor; los dos cuadros de texto de abajo son URL de suscripción — pulsa el botón de copiar de la esquina superior derecha, pega en «Importar desde enlace» y el gestor consultará `@updateURL` después. En cada fila, preview a la izquierda y estable a la derecha: preview = oficiales + de prueba, estable = solo oficiales.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="docs/assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="docs/assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
 </p>
 
 URL de suscripción estable (recomendada)
@@ -154,8 +154,8 @@ El archivo único también funciona en Chromium / Firefox de escritorio con un g
 #### Botones
 
 <p align="center">
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="docs/assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="docs/assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
 Ambos botones son enlaces directos a adjuntos de Release: `CRX · DOWNLOAD` es el paquete de sideload y `ZIP · DOWNLOAD` el paquete para la tienda (**no para instalar a mano**). La instalación manual solo usa el CRX: descárgalo, activa el modo de desarrollador, renombra `.crx` a `.zip`, extrae en una carpeta fija y usa «Cargar extensión descomprimida» sobre la carpeta con `manifest.json`. Un CRX autofirmado no se actualiza solo; hay que descargarlo y recargarlo en cada versión.

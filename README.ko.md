@@ -95,13 +95,13 @@ Ibili 설치 경로가 두 가지인 것은 두 패키지의 설치 방식이 �
 조작은 3종류: `SOURCE` 는 스크립트 원문을 엽니다(일부 브라우저 확장은 소스에서 바로 설치할 수 있습니다); `DOWNLOAD` 는 `.user.js` 를 받아 관리자의 「파일에서 가져오기」로; 아래 두 텍스트 상자는 구독 URL 로, 상자 오른쪽 위 복사 버튼을 누르고 「링크에서 가져오기」에 붙이면 이후 `@updateURL` 로 자동 업데이트됩니다. 각 줄 왼쪽이 선행판, 오른쪽이 안정판: 선행판＝정식＋테스트, 안정판＝정식만.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="docs/assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="docs/assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
 </p>
 
 안정판 구독 URL(권장)
@@ -154,8 +154,8 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 #### 버튼
 
 <p align="center">
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="docs/assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="docs/assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
 두 버튼 모두 Release 첨부 파일 직링크라 누르면 바로 받습니다: `CRX · DOWNLOAD` 는 사이드로드용, `ZIP · DOWNLOAD` 는 스토어 제출용(**수동 설치에 쓰지 않음**). 수동 설치는 CRX 만: 받은 뒤 개발자 모드 ON, `.crx` 를 `.zip` 으로 바꿔 고정 폴더에 압축 해제, 「압축 해제된 확장 프로그램을 로드」에서 `manifest.json` 이 있는 폴더 선택. 자체 서명 CRX 는 자동 업데이트되지 않아 새 버전마다 다시 받고 다시 로드해야 합니다.

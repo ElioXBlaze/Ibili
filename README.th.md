@@ -95,13 +95,13 @@ Ibili มีวิธีติดตั้ง 2 ทางเพราะแพ�
 มี 3 แบบ: `SOURCE` เปิดข้อความสคริปต์ (ส่วนขยายเบราว์เซอร์บางตัวติดตั้งจากซอร์สได้โดยตรง) `DOWNLOAD` โหลด `.user.js` ไปใช้ «นำเข้าเป็นไฟล์» ของตัวจัดการ กล่องข้อความ 2 กล่องด้านล่างคือ URL ติดตาม กดปุ่มคัดลอกมุมขวาบนแล้ววางใน «นำเข้าจากลิงก์» หลังจากนั้นตัวจัดการเช็ก `@updateURL` เอง แต่ละแถวซ้าย＝รุ่นทดลอง ขวา＝รุ่นเสถียร: รุ่นทดลอง＝ทางการ＋ทดสอบ รุ่นเสถียร＝ทางการเท่านั้น
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="docs/assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="docs/assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
 </p>
 
 URL ติดตามรุ่นเสถียร (แนะนำ)
@@ -154,8 +154,8 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 #### ปุ่ม
 
 <p align="center">
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="docs/assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="docs/assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
 สองปุ่มเป็นลิงก์ตรงไปไฟล์แนบ Release กดแล้วโหลดเลย: `CRX · DOWNLOAD` แพ็กเกจติดตั้งเอง `ZIP · DOWNLOAD` แพ็กเกจส่งสโตร์ (**ไม่ใช้ติดตั้งเอง**) ติดตั้งเองใช้ CRX เท่านั้น: โหลดแล้วเปิดโหมดนักพัฒนา เปลี่ยน `.crx` เป็น `.zip` แตกไฟล์ในโฟลเดอร์คงที่ ใช้ «โหลดส่วนขยายที่แตกไฟล์» เลือกโฟลเดอร์ที่มี `manifest.json` CRX เซ็นเองไม่อัปเดตอัตโนมัติ ต้องโหลดและโหลดใหม่ทุกรุ่น

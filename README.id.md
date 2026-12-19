@@ -95,13 +95,13 @@ Ibili punya dua jalur pemasangan karena dua paket ini dipasang berbeda: **usersc
 Ada tiga jenis kontrol: `SOURCE` membuka teks skrip (beberapa ekstensi browser bisa memasang skrip langsung dari sumber); `DOWNLOAD` mengambil `.user.js` untuk «Impor dari berkas» pengelola; dua kotak teks di bawah adalah URL langganan — klik tombol salin di pojok kanan atas, tempel ke «Impor dari tautan», lalu pengelola memeriksa `@updateURL` sendiri. Di setiap baris, kiri = pratinjau, kanan = stabil: pratinjau = resmi + uji coba, stabil = resmi saja.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.4.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js"><img src="docs/assets/badges/btn-stable-source.svg" alt="btn-stable-source.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/latest/download/Ibili.user.js"><img src="docs/assets/badges/btn-stable-download.svg" alt="btn-stable-download.svg" height="52"></a>
 </p>
 
 URL langganan stabil (disarankan)
@@ -154,8 +154,8 @@ Berkas tunggal ini juga jalan di Chromium / Firefox desktop bersama pengelola us
 #### Tombol
 
 <p align="center">
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0.crx"><img src="docs/assets/badges/btn-crx-download.svg" alt="btn-crx-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/dist-v4.3.4.0/Ibili-4.3.4.0-Extension-Store.zip"><img src="docs/assets/badges/btn-zip-download.svg" alt="btn-zip-download.svg" height="52"></a>
 </p>
 
 Kedua tombol adalah tautan langsung ke berkas Release, klik langsung mengunduh: `CRX · DOWNLOAD` paket sideload, `ZIP · DOWNLOAD` paket kirim ke toko (**bukan untuk pasang manual**). Pasang manual hanya pakai CRX: unduh, aktifkan Mode pengembang, ubah `.crx` jadi `.zip`, ekstrak ke folder tetap, lalu «Muat ekstensi yang dibongkar» ke folder berisi `manifest.json`. CRX bertanda tangan sendiri tidak diperbarui otomatis; tiap versi baru harus diunduh dan dimuat ulang.

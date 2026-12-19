@@ -330,7 +330,7 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
   这是平台自带能力，不需要内联脚本、HTML 或扩展；README 里因此不能有 `onclick` /
   `javascript:` / `data-copy-url` 之类一键复制补丁。两个代码块内容必须逐字等于 §6.1 的
   `STABLE` / `PREVIEW`，由护栏校验。
-- 按钮图片是本仓库 `assets/badges/` 下的 6 个 SVG（`btn-preview-source.svg` /
+- 按钮图片是本仓库 `docs/assets/badges/` 下的 6 个 SVG（`btn-preview-source.svg` /
   `btn-preview-download.svg` / `btn-stable-source.svg` / `btn-stable-download.svg` /
   `btn-crx-download.svg` / `btn-zip-download.svg`），**不引第三方徽章 / CDN 服务**；
   徽章文字是各语通用的技术串，本地化说明放按钮组说明、表格与正文，不为一个语种单独改徽章。
@@ -465,7 +465,7 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
   按钮区别说明与"按目标选"清单、4 条下载按钮为 Release 附件直链且 `<V>` 与 `version.json` 一致、
   订阅地址文本框在脚本版按钮小节（恰好 2 个代码块且内容等于两条订阅地址）、
   无 `data-copy-url` 残留、代码块外无裸链接、各端教程不写"下方地址"、
-  「链接与订阅」小节无链接、`assets/badges/` 六张 SVG 存在且可解析、无 AI 腔禁词
+  「链接与订阅」小节无链接、`docs/assets/badges/` 六张 SVG 存在且可解析、无 AI 腔禁词
 - [ ] 「功能概览」单章含 3×3 速览表（只写用户功能）与 11 语同为 8 节的小节
 
 ---

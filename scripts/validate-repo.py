@@ -66,7 +66,7 @@ def chooser_links(v):
             gh + "/releases/download/dist-v%s/Ibili-%s.crx" % (v, v),
             gh + "/releases/download/dist-v%s/Ibili-%s-Extension-Store.zip" % (v, v)]
 INSTALL_MARKS = ["<!-- IB_INSTALL_CHOOSER -->", "<!-- IB_CRX_INSTALL -->",
-                 "<!-- IB_TEST_CHANNEL -->", "assets/badges/",
+                 "<!-- IB_TEST_CHANNEL -->", "docs/assets/badges/",
                  "edge://extensions", "chrome://extensions", "dist-v",
                  "Canary", ".crx", "<V>", "www.bilibili.com",
                  "Extension install by crx", "v134",
@@ -111,7 +111,7 @@ SPEC_MARKS = ["# Ibili 发布与仓库规范", "## 1 单一真值源", "## 2 版
               "[先行版·测试]", "make_latest", "恰好 2 条", "不与版本号挂钩",
               "四分支", "分发产物", "6.1 四条通道与发布顺序", "11 语 README 门面同构",
               "5.5 自述文件", "IB_CRX_INSTALL", "IB_INSTALL_CHOOSER",
-              "assets/badges/", "6 个按钮", "订阅地址文本框", "按目标选",
+              "docs/assets/badges/", "6 个按钮", "订阅地址文本框", "按目标选",
               "先分脚本版与扩展版", "速览与主要功能", "fenced code block",
               "docs(readme):"]
 TEST_MARK = "<!-- IB_TEST_CHANNEL -->"
@@ -354,8 +354,8 @@ def check_readme_install(root: str) -> None:
         if len(downloads) != 4:
             fail("%s 应有 4 个 Release 附件直链下载按钮（实际 %d）" % (f, len(downloads)))
         for l in btns:
-            if "assets/badges/" not in l:
-                fail("%s 按钮徽章未引用仓库内 assets/badges/: %s" % (f, l[:90]))
+            if "docs/assets/badges/" not in l:
+                fail("%s 按钮徽章未引用仓库内 docs/assets/badges/: %s" % (f, l[:90]))
         # 分类结构（总纲 §5.5）：先脚本版后扩展版，按钮与链接同节，各接各端教程
         h3i = [i for i, l in enumerate(lines[st:en]) if l.startswith("### ")]
         h4i = [i for i, l in enumerate(lines[st:en]) if l.startswith("#### ")]
@@ -431,9 +431,9 @@ def check_badge_assets(root: str) -> None:
     """总纲 §5.5：6 张按钮 SVG 必须在仓库内、可解析、不引外部资源。"""
     import xml.etree.ElementTree as ET
     for fn in BADGE_FILES:
-        p = os.path.join(root, "assets", "badges", fn)
+        p = os.path.join(root, "docs", "assets", "badges", fn)
         if not os.path.exists(p):
-            fail("缺少格式选择按钮 SVG: assets/badges/%s" % fn)
+            fail("缺少格式选择按钮 SVG: docs/assets/badges/%s" % fn)
             continue
         txt = read(p)
         try:
@@ -633,6 +633,37 @@ def check_addon_standard(root: str) -> None:
         fail("docs/index.md 未登记辅助扩展接入标准入口")
 
 
+def check_doc_layout(root: str) -> None:
+    """目录分工：运行时资源域 assets/ 与文档资源域 docs/assets/ 不混放；档案归位；入口覆盖。"""
+    if os.path.isdir(os.path.join(root, "assets", "badges")):
+        fail("文档图片不得放在运行时资源域 assets/badges/（应迁至 docs/assets/badges/）")
+    for fn in BADGE_FILES:
+        if not os.path.exists(os.path.join(root, "docs", "assets", "badges", fn)):
+            fail("docs/assets/badges/ 缺少 %s" % fn)
+    ap = os.path.join(root, "assets")
+    allowed_assets = {"locales", "scenes", "characters", "manifest.json", "version.json"}
+    if os.path.isdir(ap):
+        for x in os.listdir(ap):
+            if x not in allowed_assets:
+                fail("assets/ 出现非运行时资源条目: %s" % x)
+    if os.path.exists(os.path.join(root, "docs", "omicron-baseline.md")):
+        fail("历史审计快照应归档到 docs/archive/omicron-baseline.md")
+    if not os.path.exists(os.path.join(root, "docs", "archive", "omicron-baseline.md")):
+        fail("缺少归档文件 docs/archive/omicron-baseline.md")
+    idx = os.path.join(root, "docs", "index.md")
+    if os.path.exists(idx):
+        s = read(idx)
+        for d in sorted(os.listdir(os.path.join(root, "docs"))):
+            if d.endswith(".md") and d not in ("index.md",) and d not in s:
+                fail("docs/index.md 未登记 %s" % d)
+        if "archive/omicron-baseline.md" not in s or "docs/assets/badges/" not in s:
+            fail("docs/index.md 未登记档案目录或文档图片目录")
+    for f in READMES:
+        p = os.path.join(root, f)
+        if os.path.exists(p) and "src=\"assets/badges/" in read(p):
+            fail("%s 仍引用旧徽章路径 assets/badges/" % f)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -651,6 +682,7 @@ def main() -> int:
     check_readme_features(root)
     check_policy_consistency(root)
     check_addon_standard(root)
+    check_doc_layout(root)
     if a.check_preview:
         check_preview_branch(a.repo)
     if a.check_branches:
