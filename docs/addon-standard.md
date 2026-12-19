@@ -1,6 +1,6 @@
 # Ibili 辅助扩展接入标准（Ibili Addon Standard）
 
-**standard: 1（修订 r4）** · 面向第三方用户脚本与浏览器扩展的**声明式接入契约**。
+**standard: 1（修订 r5）** · 面向第三方用户脚本与浏览器扩展的**声明式接入契约**。
 本文是唯一权威落点。设计取向：像使用公版接口一样接入（WebExtensions 声明式清单、JSON Schema 约束、CustomEvent / postMessage、File API、SemVer、RFC 2119），不自造协议、不引运行时框架。
 
 **一条核心规则**：插件只写 manifest 数据 + 订阅事件；设置菜单、按钮、开关、滑块、文本、图标、Dock 按钮、值存储**全部由宿主生成**。插件 MUST NOT 自己画设置界面。
@@ -349,6 +349,28 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 - 控件渲染复用宿主组件，无新增全局量、常驻轮询、观察者；`slider` 的 `input` 只更新回显、`change` 才发事件。宿主 MUST 对注册 / 控件 / 文件设上限（32 控件 / **4 MB** / 单插件 1 个二级菜单）。
 - 若宿主不支持某 `standard` 版本，MUST 静默忽略并派发 `ib:addon:error`，不得破坏页面。
 
+
+### 12.4 宿主交互反馈契约（r5 · 「选了没反应」的修正）
+
+宿主 MUST 在以下每一步给出**用户可见**的反馈，不得静默完成：
+
+| 步骤 | 宿主 MUST | 用户看到 |
+|---|---|---|
+| 选中本机 `.js` | 先进入**待确认态**，不执行代码 | 「确认载入」条：文件名、大小、风险说明、「确定载入」/「取消」两个按钮 |
+| 点「取消」 | 丢弃待确认文件、清空状态，**不执行任何代码** | 「已取消载入，未执行任何代码」提示 |
+| 点「确定载入」 | 才读文件并受控执行 | 「已载入 <文件名> · 已生成二级菜单」提示 |
+| 校验 / 执行失败 | 不吞错误 | 「仅支持 .js 文件」/「文件超过 4 MB」/「文件类型不符」/「执行失败，文件未生效」 |
+| 注册成功 | 若设置面板正停在「扩展功能」，**主动跳转**到新插件二级（`ibSetGo('ext', nId)`） | 立刻看到宿主生成的控件，不必自己去找 |
+| 卸载 | 跳回「添加脚本」，LIFO 清理 Dock 按钮 / 二级菜单 / 样式 | 不会停在已删除的页面上 |
+
+- 反馈条 MUST 用 `data-ib-addon-toast` 挂在 `#ib-settings-root` 内，显示**传入的文本**；
+  `Ibili.ui.toast(text)` MUST NOT 被替换成固定「已保存」文案。
+- 面板内状态行、已载入列表、确认条 MUST 用 `.ib-panel-row` 渲染：`ibSetConvertCard` 只搬
+  `.ib-panel-row` 与首个 `.ib-tip`，纯 `.ib-tip` 状态行会被丢弃、用户看不见。
+- Dock 贡献点 MUST 优先在 `ibRoot()`（`#ib` 的 shadowRoot）里找 `.ib-dock` / `[data-ib-dock]`，
+  再回退主文档；宿主自己的 Dock 就在 shadowRoot 内，只查 `document` 会让 `manifest.dock` 全部静默失效。
+- 插件侧无需为上述反馈写任何代码；这些是宿主责任。
+
 ### 12.3 已知边界（如实）
 
 - 非行为沙箱：本机 `.js` 拥有页面脚本权限；隔离世界桥只做来源 / 标记校验，不做加密 nonce。
@@ -462,6 +484,11 @@ window.addEventListener('message', function (e) {
 - [ ] 图标用 §7 语义键；`dock` 若存在符合 §8
 
 **宿主侧（护栏 `scripts/validate-repo.py`）**
+
+- [ ] 待确认态与「确定载入」/「取消」存在；取消不执行代码；失败有可读提示
+- [ ] `Ibili.ui.toast` 显示传入文本（`ibAddonToast`）；注册成功主动跳到新二级；卸载跳回 `a_load`
+- [ ] Dock 贡献点优先在 shadowRoot 内查找 `.ib-dock`，`manifest.dock` 能生成 `.ib-mini`
+- [ ] 状态行 / 已载入列表用 `.ib-panel-row`，不被 `ibSetConvertCard` 丢弃
 
 - [ ] `docs/addon-standard.md` 与示例存在；`window.IBILI_ADDONS` / `ib:addon:` 事件族 / 5 种控件渲染器 / 「扩展功能」一级 / 「添加脚本」文件选择器在产物中可检出
 - [ ] `IB_SETTINGS_TOPS` 含 `ext`，`IB_SETTINGS_SVG.ext` 与 `IB_TEXT_SETTINGS.ibSet_ext` 存在
