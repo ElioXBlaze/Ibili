@@ -1,6 +1,6 @@
 # Ibili 辅助扩展接入标准（Ibili Addon Standard）
 
-**standard: 1（修订 r2）** · 面向第三方用户脚本与浏览器扩展的**声明式接入契约**。
+**standard: 1（修订 r3）** · 面向第三方用户脚本与浏览器扩展的**声明式接入契约**。
 本文是唯一权威落点；项目版本规则见 `docs/versioning.md`，发布与描述规则见 `docs/release-spec.md`，命名白名单见 `docs/naming.md`，资源与缓存口径见 `docs/asset-layer.md` / `docs/privacy.md`。
 
 > 设计取向：像使用公版接口一样接入。凡能沿用互联网公认标准的，不自造协议；凡宿主已预写好的控件，第三方不重复实现 UI。
@@ -310,14 +310,31 @@ window.addEventListener('message', e => {
   注销时自动移除，不残留节点。
 - 也可走事件 / postMessage：`ib:addon:action` 与 `ib:addon:ready` 带 `source:'dock'` 供诊断。
 
-## 18 扩展功能菜单契约（r2）
+## 18 扩展功能菜单契约（r3 · 真源修正）
 
-- 设置一级菜单 `id:'ext'`，中文「扩展功能」（`IB_TEXT_MENU_ITEMS.ext`），glyph `puzzle`。
-- **第一个**二级恒为 `id:'a_load'`「添加脚本」：本机 `.js` 文件选择器（`accept=".js,text/javascript"`、
-  512 KiB、`FileReader.readAsText`），载入即由宿主在「扩展功能」下新建**一个**二级菜单。
-- `renderUnifiedIA` 在真机设置窗口结构不符时会安静退出；宿主用 `ibAddonEnsureTop(ul)` 兜底，
-  保证 `ext` 一级与 `a_load` 二级仍存在，不隐藏原生项、不造第三套皮。
-- 面板控件、图标、Dock 按钮一律由宿主生成；插件 MUST NOT 自己 `appendChild` 到设置窗口或 Dock。
+**设置面板由宿主 `ibSetRender` 自绘**（`window.__IB_SETTINGS_INTERNAL__` 恒为真，
+`renderUnifiedIA` / `findMenuList` 那条克隆原生 `ul` 的链已不参与真机渲染）。
+因此入口必须挂在这条真源链上，r2 把契约写在 `IB_MENU_TREE` 一级、`ibAddonEnsureTop` 兜底
+是**错的**，真机上不会显示。现行链路：
+
+```
+IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
+  → ibSetL2 / ibSetFindL2 取 IB_MENU_TREE 的 ext.l2
+  → ibSetContent 按 node.blocks 调 cardsOf('@addon:<id>', 0)
+  → extraCards → ibAddonCard（宿主生成卡片与 5 种控件）
+  → ibSetConvertCard 搬进 .ibs-row（移动真实节点，事件监听保留）
+```
+
+- 一级 `id:'ext'`，中文「扩展功能」（`IB_TEXT_SETTINGS.ibSet_ext`），图标 `IB_SETTINGS_SVG.ext`；
+  「关于信息」仍最底。**第一个**二级恒为 `id:'a_load'`「添加脚本」。
+- `ibAddonRegister` / `ibAddonUnregister` 之后由 `ibAddonRefreshMenu()` 调
+  `ibSetRender(w, true)` 即时刷新一级岛、二级与内容，插件二级菜单当次生效，不需重开设置。
+- 控件值走**宿主配置存储**：键 `ibx.addon.<safeId>.<key>`，注册时 `getVal` 恢复、
+  变更时 `setVal` 落盘；注销只清运行时态、保留偏好值，下次载入同一脚本按原生设置习惯恢复。
+  变更同时派发 `ib:addon:change` / `set`，插件订阅即生效。
+- 面板行由 `ibSetConvertCard` 转成 `.ibs-row` / `.ibs-ctl`，与原生设置项同一套样式与交互；
+  插件只声明 manifest，不自己 `appendChild` 到设置窗口或 Dock。
+- **禁止**在页面层再造浮层 / Dock 按钮当作「安装脚本入口」；入口只在设置里。
 
 ## 19 验收清单（r2 增补）
 
@@ -327,3 +344,12 @@ window.addEventListener('message', e => {
 - [ ] `manifest.dock` 与 `Ibili.ui.dockButton` 生成 `.ib-mini` 且带 `data-ib-addon-dock`
 - [ ] 注销后 Dock 按钮、二级菜单、内联样式全部移除（LIFO）
 - [ ] 「扩展功能」一级下第一个二级是「添加脚本」，载入 `.js` 后新增二级菜单
+
+## 20 r3 验收清单（增补）
+
+- [ ] `IB_SETTINGS_TOPS` 含 `ext`，`IB_SETTINGS_SVG.ext` 与 `IB_TEXT_SETTINGS.ibSet_ext` 存在
+- [ ] 设置面板一级岛出现「扩展功能」、点击后二级第一项是「添加脚本」
+- [ ] `ibSetContent` 把 `@addon:__loader__` 卡片转成 `.ibs-row`，文件选择器可点、可选 `.js`
+- [ ] 载入脚本后 `ibAddonRefreshMenu` 触发 `ibSetRender(w,true)`，新二级当次出现
+- [ ] 控件值落 `ibx.addon.*`、跨刷新恢复、变更派发事件；注销不误删偏好值
+- [ ] 产物不含 `ibAddonEntryPanel` / `ibAddonEnsureEntry`（页面层浮层入口已撤）
