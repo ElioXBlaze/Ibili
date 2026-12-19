@@ -1,6 +1,6 @@
 # Ibili 辅助扩展接入标准（Ibili Addon Standard）
 
-**standard: 1** · 面向第三方用户脚本与浏览器扩展的**声明式接入契约**。
+**standard: 1（修订 r2）** · 面向第三方用户脚本与浏览器扩展的**声明式接入契约**。
 本文是唯一权威落点；项目版本规则见 `docs/versioning.md`，发布与描述规则见 `docs/release-spec.md`，命名白名单见 `docs/naming.md`，资源与缓存口径见 `docs/asset-layer.md` / `docs/privacy.md`。
 
 > 设计取向：像使用公版接口一样接入。凡能沿用互联网公认标准的，不自造协议；凡宿主已预写好的控件，第三方不重复实现 UI。
@@ -234,3 +234,96 @@ window.addEventListener('message', e => {
 - 插件 `i18n` 只覆盖名称/说明/标签，不覆盖宿主控件内部固定文案。
 - 设置页未打开时注册仍生效（菜单在下次打开时渲染），但不保证即时 UI 反馈。
 - 首版不提供插件间互相调用、插件排序、权限申请与异步 `register` 返回值之外的握手。
+
+---
+
+## 15 预置图标语义表（standard: 1 · r2）
+
+图标由项目**预先生成并入库**，线性 SVG（`stroke="currentColor"`、24×24），与设置菜单图标同源风格。
+宿主把同一组路径内嵌为 `IB_ADDON_ICONS`；`window.IBILI_ADDONS.icons` 可枚举全部键，
+`window.IBILI_ADDONS.icon(name)` 返回内联 SVG。**MUST NOT** 由插件自绘 UI 或引用第三方图标库 / CDN。
+
+| 键 | 表示什么 | 仓库文件 |
+|---|---|---|
+| `add` | 添加 / 新建脚本 | `assets/icons/add.svg` |
+| `script` | 脚本 / .js 文件 | `assets/icons/script.svg` |
+| `button` | 按钮控件 | `assets/icons/button.svg` |
+| `switch` | 开关控件 | `assets/icons/switch.svg` |
+| `slider` | 滑块控件 | `assets/icons/slider.svg` |
+| `text` | 文本输入控件 | `assets/icons/text.svg` |
+| `label` | 说明文字 / 标签 | `assets/icons/label.svg` |
+| `dock` | 停靠栏新按钮贡献点 | `assets/icons/dock.svg` |
+| `puzzle` | 扩展 / 插件总入口 | `assets/icons/puzzle.svg` |
+| `wrench` | 设置 / 维护 | `assets/icons/wrench.svg` |
+| `play` | 执行 / 播放 | `assets/icons/play.svg` |
+| `search` | 搜索 | `assets/icons/search.svg` |
+| `star` | 收藏 / 常用 | `assets/icons/star.svg` |
+| `shield` | 安全 / 权限边界 | `assets/icons/shield.svg` |
+| `image` | 图片 / 素材 | `assets/icons/image.svg` |
+| `link` | 链接 / 仓库来源 | `assets/icons/link.svg` |
+| `refresh` | 刷新 / 重载 | `assets/icons/refresh.svg` |
+| `trash` | 卸载 / 删除 | `assets/icons/trash.svg` |
+
+`assets/manifest.json` 的 `icons` 是这批图标的清单真值；新增图标 MUST 同步该清单、
+`extension/assets/resources.json` 镜像、本表与护栏 `check_addon_icons()`。
+
+### 15.1 来源由脚本声明（本地 / 仓库）
+- `icon` 字段一律填上表的**语义键**，不填路径、不填 URL、不填 data URI。
+- `iconSrc` 可选：`"local"`（默认，宿主内嵌路径生成内联 SVG，零网络、零延迟）或
+  `"repo"`（宿主按 `https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/assets/icons/<key>.svg`
+  拉取，做形态校验后内联，走页面 origin 缓存）。**是本地的还是从仓库拉取，由脚本调用时声明，宿主负责生成**。
+- `repo` 仅接受 `<svg` 开头、无 `<script` / `on*=` / 外部 URL 的文本；失败静默回退 `local`。
+- `Ibili.ui.icon(name)` 返回内联 SVG 字符串；`Ibili.ui.icon(name, 'repo')` 返回 `Promise<string>`，
+  调用方 SHOULD `await`。`Ibili.ui.iconEl(name, src)` 返回宿主创建的 `<span data-ib-addon-icon>`。
+
+## 16 三层调用链（内置脚本 → 主脚本 → 宿主渲染）
+
+```
+插件脚本（本机 .js / 内置脚本）
+   └─ 只调用 Ibili 上下文（主脚本提供、冻结）
+        └─ 主脚本再调用宿主渲染层：设置面板控件 / 图标 / Dock 按钮
+```
+
+- 第一层：脚本通过 `new Function('Ibili', code)` 受控执行，只拿到冻结的 `Ibili`。
+- 第二层：`Ibili.register(manifest)`、`Ibili.ui.*`、`Ibili.dockButton(...)`、`Ibili.emit(...)`
+  是主脚本暴露的**唯一调用面**；脚本不碰 `document` 结构、不碰宿主内部变量。
+- 第三层：宿主按 manifest 生成 UI，控件与 `data-ib-addon-*` 命名空间、`.ib-panel-*` / `.ib-mini` 样式
+  都由宿主给，**新生成的和原生的一样**。
+- 控件（`button` / `switch` / `slider` / `text` / `label`）、二级菜单、图标、Dock 按钮全部**声明式**：
+  脚本只写数据，宿主只画 UI。
+
+## 17 Dock 栏贡献点
+
+`manifest.dock` 是数组，每项：
+
+| 键 | 必填 | 说明 |
+|---|---|---|
+| `id` / `key` | 是 | 点击时 `ib:addon:action` 的 `key`，同插件内唯一 |
+| `label` | 是 | 按钮文案 |
+| `icon` | 否 | §15 语义键，默认 `puzzle` |
+| `iconSrc` | 否 | `local` / `repo`，见 §15.1 |
+
+- 注册时宿主自动按 `dock` 生成 `.ib-mini` 按钮追加到 `.ib-dock`（没有 Dock 容器时安静跳过，
+  不新造容器）；按钮带 `data-ib-addon-dock="1"` 与 `data-ib-addon-id`，避开原生项隐藏规则。
+- 点击只派发 `ib:addon:action`（带 `source:'dock'`），**不调用插件内部函数**；插件用 `Ibili.on` 订阅。
+- `Ibili.ui.dockButton(spec)` 可在运行期追加同类按钮；两者都进 `Ibili.cleanup` 的 LIFO 栈，
+  注销时自动移除，不残留节点。
+- 也可走事件 / postMessage：`ib:addon:action` 与 `ib:addon:ready` 带 `source:'dock'` 供诊断。
+
+## 18 扩展功能菜单契约（r2）
+
+- 设置一级菜单 `id:'ext'`，中文「扩展功能」（`IB_TEXT_MENU_ITEMS.ext`），glyph `puzzle`。
+- **第一个**二级恒为 `id:'a_load'`「添加脚本」：本机 `.js` 文件选择器（`accept=".js,text/javascript"`、
+  512 KiB、`FileReader.readAsText`），载入即由宿主在「扩展功能」下新建**一个**二级菜单。
+- `renderUnifiedIA` 在真机设置窗口结构不符时会安静退出；宿主用 `ibAddonEnsureTop(ul)` 兜底，
+  保证 `ext` 一级与 `a_load` 二级仍存在，不隐藏原生项、不造第三套皮。
+- 面板控件、图标、Dock 按钮一律由宿主生成；插件 MUST NOT 自己 `appendChild` 到设置窗口或 Dock。
+
+## 19 验收清单（r2 增补）
+
+- [ ] `assets/icons/` 18 张 SVG 可解析，与 `assets/manifest.json` 的 `icons` 清单一致
+- [ ] `window.IBILI_ADDONS.icons` 枚举与清单一致，`icon()` 返回内联 SVG
+- [ ] `iconSrc:'repo'` 走仓库路径、失败回退 `local`，不引第三方域
+- [ ] `manifest.dock` 与 `Ibili.ui.dockButton` 生成 `.ib-mini` 且带 `data-ib-addon-dock`
+- [ ] 注销后 Dock 按钮、二级菜单、内联样式全部移除（LIFO）
+- [ ] 「扩展功能」一级下第一个二级是「添加脚本」，载入 `.js` 后新增二级菜单

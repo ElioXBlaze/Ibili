@@ -20,5 +20,25 @@
   "stable": "main",
   "preview": "preview"
  },
- "note": "资源直连仓库 main 分支，随分支内容更新；脚本每次启动静默校验 ETag。版本规则见 docs/versioning.md。"
+ "note": "资源直连仓库 main 分支，随分支内容更新；脚本每次启动静默校验 ETag。版本规则见 docs/versioning.md。",
+ "icons": [
+  "add",
+  "button",
+  "dock",
+  "image",
+  "label",
+  "link",
+  "play",
+  "puzzle",
+  "refresh",
+  "script",
+  "search",
+  "shield",
+  "slider",
+  "star",
+  "switch",
+  "text",
+  "trash",
+  "wrench"
+ ]
 }

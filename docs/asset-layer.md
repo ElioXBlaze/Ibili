@@ -60,6 +60,10 @@ textHit / blobHit / prefetched`。
 - ⚠️ **诚实边界**：`full/stars.jpg` 6.6 MB，实测 raw 单根 35s 超时。首次后台补缓存可能慢，
   期间 CSS fallback 直连 URL 仍能显示；拉到后即变本地。弱网可重试，或在工程面板点 `assetSync`
 
+## 预置图标
+- `assets/icons/` 下 18 张线性 SVG 是扩展接入标准的预置语义图标（清单见 `assets/manifest.json` 的 `icons`、含义见 `docs/addon-standard.md`）；
+  宿主默认内嵌同款路径、零网络，`iconSrc:"repo"` 时才按仓库路径拉取并做形态校验，走页面 origin 缓存，不进 `IB_MEDIA` 预取队列。
+
 ## 配置文件
 `assets/manifest.json` 的 `assets_tag` 保留为 `main`（与脚本 `ASSETS_TAG` 对齐，仅作兼容键）；
 `assets_root` 指向仓库直连根，不再有不可变素材 tag。

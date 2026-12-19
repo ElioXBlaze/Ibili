@@ -622,7 +622,8 @@ def check_addon_standard(root: str) -> None:
                  "window.postMessage", "data-ib-addon-", "共存契约",
                  "`button`", "`switch`", "`slider`", "`text`", "`label`",
                  "ib:addon:ready", "ib:addon:change", "ib:addon:action",
-                 "ib:addon:unload", "512 KiB", "FileReader", "new Function('Ibili'"]:
+                 "ib:addon:unload", "512 KiB", "FileReader", "new Function('Ibili'",
+                 "预置图标语义表", "iconSrc", "Dock 栏贡献点", "ibAddonEnsureTop"]:
         if need not in s:
             fail("docs/addon-standard.md 缺少锚点: %s" % need)
     ex = os.path.join(root, "docs", "examples", "hello-addon.js")
@@ -647,7 +648,7 @@ def check_doc_layout(root: str) -> None:
         if not os.path.exists(os.path.join(root, "docs", "assets", "badges", fn)):
             fail("docs/assets/badges/ 缺少 %s" % fn)
     ap = os.path.join(root, "assets")
-    allowed_assets = {"locales", "scenes", "characters", "manifest.json", "version.json"}
+    allowed_assets = {"locales", "scenes", "characters", "icons", "manifest.json", "version.json"}
     if os.path.isdir(ap):
         for x in os.listdir(ap):
             if x not in allowed_assets:
@@ -685,8 +686,8 @@ def check_script_truth(root: str) -> None:
         return
     if not ver or ver != vs.get("main"):
         fail("@version(%s) 与 versions.main(%s) 不一致" % (ver, vs.get("main")))
-    if vs.get("main") != vs.get("preview"):
-        fail("正式版收敛后 versions.main 应等于 versions.preview")
+    if vs.get("preview", "").split(".")[-1] == "0" and vs.get("main") != vs.get("preview"):
+        fail("正式版收敛后 versions.main 应等于 versions.preview（测试版允许 preview 领先）")
     dv = vs.get("dist")
     if not dv or not VERSION_RE.match(dv):
         fail("versions.dist 缺失或不符合 X.Y.Z.N")
@@ -701,8 +702,51 @@ def check_script_truth(root: str) -> None:
         fail("脚本内品牌文案仍写「桌面独立版本规划中」")
     if "window.IBILI_ADDONS" not in s or "const IB_ADDON_STD" not in s:
         fail("正式版脚本缺少辅助扩展接入接口（IBILI_ADDONS / IB_ADDON_STD）")
-    if "id:'a11y'" not in s:
-        fail("正式版脚本缺少「辅助功能」一级菜单")
+    if "IB_ADDON_ICONS" in s:
+        if "id:'ext'" not in s:
+            fail("脚本含图标表但缺少「扩展功能」一级菜单")
+        if "添加脚本" not in s or "ibAddonDockAdd" not in s or "ibAddonEnsureTop" not in s:
+            fail("脚本缺少添加脚本 / Dock 贡献点 / 一级兜底")
+
+
+def check_addon_icons(root: str) -> None:
+    """预置图标语义表：清单、SVG 形态、manifest 镜像一致（标准 §15）。"""
+    import xml.etree.ElementTree as ET
+    p = os.path.join(root, "assets", "manifest.json")
+    if not os.path.exists(p):
+        return
+    try:
+        names = json.loads(read(p)).get("icons", [])
+    except Exception:
+        fail("assets/manifest.json 的 icons 清单无法解析")
+        return
+    if not names or len(names) != len(set(names)):
+        fail("assets/manifest.json 的 icons 清单为空或有重复")
+    d = os.path.join(root, "assets", "icons")
+    got = sorted(x for x in os.listdir(d) if x.endswith(".svg")) if os.path.isdir(d) else []
+    if sorted(n + ".svg" for n in names) != got:
+        fail("assets/icons/ 与 manifest.icons 清单不一致: %s / %s" % (names, got))
+    for n in names:
+        f = os.path.join(d, n + ".svg")
+        if not os.path.exists(f):
+            continue
+        t = read(f)
+        try:
+            ET.fromstring(t)
+        except ET.ParseError as e:
+            fail("预置图标 SVG 无法解析 %s.svg: %s" % (n, e))
+        if "<svg" not in t or "currentColor" not in t or "http" in t.replace("http://www.w3.org/2000/svg", ""):
+            fail("预置图标形态异常 %s.svg" % n)
+    std = os.path.join(root, "docs", "addon-standard.md")
+    if os.path.exists(std):
+        s = read(std)
+        for need in ["预置图标语义表", "assets/icons/", "iconSrc", "Dock 栏贡献点",
+                     "扩展功能菜单契约", "三层调用链", "添加脚本"]:
+            if need not in s:
+                fail("docs/addon-standard.md 缺少 r2 锚点: %s" % need)
+        for n in names:
+            if "`assets/icons/%s.svg`" % n not in s:
+                fail("docs/addon-standard.md 语义表未登记 %s" % n)
 
 
 def main() -> int:
@@ -725,6 +769,7 @@ def main() -> int:
     check_addon_standard(root)
     check_doc_layout(root)
     check_script_truth(root)
+    check_addon_icons(root)
     if a.check_preview:
         check_preview_branch(a.repo)
     if a.check_branches:

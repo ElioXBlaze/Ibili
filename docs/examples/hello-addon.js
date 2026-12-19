@@ -40,3 +40,25 @@
     offChange(); offAction();
   });
 })();
+
+/* r2：Dock 贡献点与图标来源由脚本声明，UI 一律由宿主生成。 */
+Ibili.register({
+  standard: 1,
+  id: 'com.example.dock',
+  name: 'Dock 示例',
+  version: '1.0.0',
+  icon: 'dock',
+  controls: [
+    { type: 'label', key: 'hint', label: '点右下角 Dock 新按钮会派发 ib:addon:action' },
+    { type: 'button', key: 'ping', label: '也点这里', icon: 'zap' }
+  ],
+  dock: [
+    { key: 'hello', label: '你好', icon: 'play', iconSrc: 'local' }
+  ]
+});
+Ibili.on('ib:addon:action', function (e) {
+  if (e.detail && e.detail.id === 'com.example.dock' && e.detail.key === 'hello') {
+    Ibili.ui.toast('Dock 按钮由宿主生成');
+  }
+});
+Ibili.cleanup(function () { /* 卸载时自动移除 Dock 按钮，这里只放插件自己的清理 */ });
