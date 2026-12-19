@@ -1,6 +1,6 @@
 # Ibili 辅助扩展接入标准（Ibili Addon Standard）
 
-**standard: 1（修订 r7）** · 面向第三方用户脚本与浏览器扩展的**声明式接入契约**。
+**standard: 1（修订 r8）** · 面向第三方用户脚本与浏览器扩展的**声明式接入契约**。
 本文是唯一权威落点。设计取向：像使用公版接口一样接入（WebExtensions 声明式清单、JSON Schema 约束、CustomEvent / postMessage、File API、SemVer、RFC 2119），不自造协议、不引运行时框架。
 
 **一条核心规则**：插件只写 manifest 数据 + 订阅事件；设置菜单、按钮、开关、滑块、文本、图标、Dock 按钮、值存储**全部由宿主生成**。插件 MUST NOT 自己画设置界面。
@@ -110,6 +110,8 @@
 |---|---|
 | 文件大小上限 | **4 MB** = `4 * 1024 * 1024` = 4,194,304 字节 |
 | 跨页保留上界 | 最多 **8 个**、代码合计 **8 MB**（只存本机，不上传；见 §12.6） |
+| Dock 上界 | 单插件 **4 个**贡献点（见 §8） |
+| 插件缓存上界 | 单插件 **64 键** / 合计 **256 KiB** / 单值 **64 KiB**（见 §12.7） |
 | 文件扩展名 | `.js`（不区分大小写）；`accept=".js,text/javascript"` |
 | 文件 MIME | **只作提示，不作验证**；空 / `application/octet-stream` / `text/x-javascript` / `application/x-javascript` 等一律按 `.js` 兼容放行（见 §12.5） |
 | `controls` 数量 | 1–32 项 |
@@ -164,7 +166,9 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 | `icon` | ✖ | string | §7 语义键，默认 `puzzle` |
 | `iconSrc` | ✖ | string | `local`（默认）/ `repo`，见 §7.1 |
 | `i18n` | ✖ | object | `{ "zh-CN": {...}, "en": {...} }`，键为 11 语 locale；值可覆盖 `name` / `description` 与控件 `label` / `text` / `placeholder`，宿主按当前语言取，缺失回落原值 |
-| `dock` | ✖ | array | §8 贡献点数组 |
+| `dock` | ✖ | array | §8 贡献点数组，≤4 项 |
+| `presets` | ✖ | array | 预设控件名数组，≤6 项，见 §12.7 |
+| `keywords` | ✖ | array | 设置搜索别名，≤8 条、每条 ≤24 字，见 §12.7 |
 
 **校验失败行为**：宿主 MUST 拒绝注册、不创建菜单、派发 `ib:addon:error`（detail 含 `id` / `reason`），且不得抛异常影响页面。
 
@@ -176,6 +180,12 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 | `unknown-control:<type>` | 控件类型未知（忽略该项，不使整个 manifest 失效） |
 | `render` | 单个控件渲染异常（跳过该控件） |
 | `style-scope` | `ui.injectStyle` 的 CSS 越过作用域 |
+| `id-reserved` | id 命中保留前缀（`ib` / `ibili` / `__loader__`） |
+| `control` / `key` / `key-dup` / `slider` | 控件项非对象 / key 不合规 / 同插件 key 重复 / slider 区间不合规 |
+| `presets` / `keywords` / `dock` / `iconSrc` | 可选字段形态或上界不合规 |
+| `dock-limit` | 单插件 Dock 贡献点超过 4 个 |
+| `store-count` / `store-value` / `store-quota` | 插件缓存键数 / 单值 / 总量越界（由 `Ibili.store.set` 返回，**不派发事件**） |
+| `restore` | 跨页重放时单个插件执行失败 |
 | `exec` / `load` | 文件执行 / 读取失败 |
 
 ---
@@ -187,7 +197,7 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 
 | `type` | 值类型 | 专属字段 | 交互 → 事件 |
 |---|---|---|---|
-| `button` | — | `label`（按钮文字）、可选 `icon` | 点击 → `ib:addon:action` |
+| `button` | — | `label`（按钮文字）、可选 `icon` / `iconSrc`（§7 语义键，宿主渲染内联图标） | 点击 → `ib:addon:action` |
 | `switch` | boolean | `default` (boolean) | 切换 → `ib:addon:change`（`value` 为 boolean） |
 | `slider` | number | `min`, `max`, `step`, `default` (number) | `input` 只更新数字回显；`change` 才派发 → `ib:addon:change` |
 | `text` | string | `placeholder`, `default` (string), `maxlength` | 回车或失焦提交 → `ib:addon:change` |
@@ -199,7 +209,8 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 2. 未知 `type` MUST 被**忽略该项**并记入 `ib:addon:error`（`unknown-control:<type>`），不得使整个 manifest 失效（降级而非失败）。
 3. 所有文本按纯文本渲染（`textContent`），MUST NOT 解析为 HTML。
 4. 初值来自 `default`；之后由宿主按 §11 持久化，插件不自行存控件值。
-5. 宿主读 `controls[]` 按 `type` 分派预写渲染器；每项生成一行 `.ib-panel-row`（`label` 生成一段 `.ib-tip`）；交互只派发 §9 标准事件，**不调用插件内部函数**；菜单重绘 / 语言切换按同一 manifest 重渲染，值不丢。
+5. i18n 键固定为 `label:<key>` / `description:<key>` / `placeholder:<key>` / `text:<key>`；`label` 控件可带可选 `key` 作 i18n 标识，缺省时用 `text:<label 文本>`。
+6. 宿主读 `controls[]` 按 `type` 分派预写渲染器；每项生成一行 `.ib-panel-row`（`label` 生成一段 `.ib-tip`）；交互只派发 §9 标准事件，**不调用插件内部函数**；菜单重绘 / 语言切换按同一 manifest 重渲染，值不丢。
 
 ---
 
@@ -237,6 +248,9 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 - `iconSrc: "repo"`：宿主按 `https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/assets/icons/<key>.svg` 拉取，形态校验（`<svg` 开头、无 `<script` / `on*=` / 外部 URL）后内联，走页面 origin 缓存；失败静默回退 `local`。
 - `Ibili.ui.icon(name)` 同步返回 SVG 字符串；`Ibili.ui.icon(name, 'repo')` 返回 `Promise<string>`，调用方 SHOULD `await`；`Ibili.ui.iconEl(name, src)` 返回宿主创建的 `<span data-ib-addon-icon>`。
 - 未知键回退 `puzzle`。
+- `iconSrc:"repo"` 的结果由宿主**缓存**（内存 + 本机文本键 `ib.addon.iconcache.<key>`，≤4096 B 且形态复验），命中零网络；缓存失败不影响 `local` 回退。
+- `Ibili.ui.asset(name)` / `Ibili.ui.icons` 只读：按语义键或 `assets/icons/<key>.svg|png|jpg` 白名单返回**仓库内资源 URL 字符串**，不暴露任意 URL、不发起请求；未知键回退 `puzzle`。
+- `Ibili.ui.iconEl(name, src)` 返回宿主创建的 `<span data-ib-addon-icon>`；`button` / Dock 的 `icon` 由宿主放在原生组件内，插件 MUST NOT 自己插图标节点。
 
 ---
 
@@ -255,6 +269,18 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 - 点击只派发 `ib:addon:action`（带 `source:'dock'`），**不调用插件内部函数**；插件用 `Ibili.on` 订阅。
 - `Ibili.ui.dockButton(spec)` 可在运行期追加同类按钮；两者都进 LIFO 清理栈，注销时自动移除，不残留节点。
 - 隔离世界可走事件 / postMessage；`ib:addon:action` 与 `ib:addon:ready` 带 `source:'dock'` 供诊断。
+
+**编辑模式（r8）**：生成的按钮 MUST 与原生 Dock 按钮同构且**参与原生布局编辑模式**，不另造编辑器：
+
+| 项 | 契约 |
+|---|---|
+| 原生形态 | `.ib-mini` + `.ib-mini-label` + 可选 `.ib-mini-key`（`keyHint`）+ `role="button"` / `tabindex` / `title` / `aria-label`；图标由 §7 宿主生成 |
+| 编辑器识别 | 宿主打 `data-layout-edit-target="dock-addon-<safeId>-<key>"` 与 `data-layout-settings-menu="IbAddons"` / `-page="dock"` / `-title-key`；原生 `.layout-edit-helper` 因此生成 proxy / 绿框 |
+| 点击跳转 | 编辑模式点 proxy 由 `ibEditResolve` 的 `dock-addon-` 分支映射到 **「扩展功能 › 该插件二级」**；`Ibili.settings.go()` 可主动跳同一处 |
+| 编辑态稳定 | 跨页重放的一次性补挂在**编辑态期间跳过**（`.layout-edit-helper` / `.layout-edit-target-proxy` 存在即视为编辑态），不反复搬节点、不破坏绿框 bbox；退出编辑态后下一次自然导航生效 |
+| 顺序与隐藏 | `spec.order`（0–999）/ `spec.hidden`；宿主持久化到 `ib.addon.dock.<safeId>.<key>` = `{hidden, order}`，`Ibili.ui.dockConfig(key)` 读、`dockConfig(key, patch)` 写；`hidden` 不挂按钮，order 只排插件按钮之间 |
+| 查重 | 按 `data-ib-addon-id` + `data-ib-addon-key` 双属性查重，多按钮插件不会互相吞掉；单插件上限 4，超出派发 `dock-limit` 而不静默 |
+| 标签 | `label` 走 `i18n` 的 `dock:<key>` 键，缺失回落原值 |
 
 ---
 
@@ -305,9 +331,15 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 | `ui.toast(text)` | 宿主统一提示（不承诺跨版本稳定） |
 | `ui.icon(name)` / `ui.icon(name,'repo')` | 内联 SVG 字符串 / `Promise<string>` |
 | `ui.iconEl(name, src)` | 宿主创建的 `<span data-ib-addon-icon>` |
+| `store` | 冻结对象：`get(key, fallback)` / `set(key, value, ttlMs?)` / `remove(key)` / `keys()` / `clear()`；见 §12.7 |
+| `util` | 冻结纯函数组：`debounce` / `throttle` / `clamp` / `escape` / `lang()` / `t(key, fallback)`（读当前 manifest 的 i18n）；宿主不自动调度 |
+| `settings.open()` / `settings.go(top, l2)` | 转发宿主设置面板打开 / 跳到指定二级（默认本插件二级） |
+| `diag()` | 只读快照：`standard` / `version` / `list` / `keep` / `index` / `icons` / `dockMax` / `storeMax` / `storeBytes` / `layoutEditing` |
+| `ui.asset(name)` / `ui.icons` | 白名单仓库资源 URL / 18 个语义键数组 |
+| `ui.dockConfig(key, patch?)` | 读 / 写 §8 的 `{hidden, order}` |
 | `ui.dockButton(spec)` | 运行期追加 §8 的 Dock 按钮 |
 
-同 world 的全局入口 `window.IBILI_ADDONS`（冻结）：`standard` / `register` / `unregister` / `list` / `emit` / `set` / `icons`（18 键数组）/ `icon(name)`。
+同 world 的全局入口 `window.IBILI_ADDONS`（冻结）：`standard` / `register` / `unregister` / `list` / `emit` / `set` / `icons`（18 键数组）/ `icon(name)` / `asset(name)` / `diag()`。
 
 ---
 
@@ -318,7 +350,7 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 1. 注册 → 校验 → 在「扩展功能」下创建**一个**二级菜单（名称 = `name`，内容由宿主按 `controls` 渲染）。
 2. 注册成功派发 `ib:addon:ready`；同 id 重复注册视作**更新**（先注销旧的再注册新的）。
 3. **控件值持久化**：键 `ibx.addon.<safeId>.<key>`，注册时 `getVal` 恢复、变更时 `setVal` 落盘；注销只清运行时态、**保留偏好值**，下次载入同一脚本按原生设置习惯恢复。变更同时派发 `ib:addon:change` / `set`，插件订阅即生效。插件 MUST NOT 另建一套控件值存储。
-4. 控件交互派发 `ib:addon:change` / `action`；插件据此执行自身逻辑。
+4. 控件交互派发 `ib:addon:change` / `action`；插件据此执行自身逻辑。插件自己的缓存 / 临时数据一律走 `Ibili.store`（§12.7），不得自造 `GM_*` / `localStorage` 键。
 5. 注销 / 卸载 / 重载：宿主按 **LIFO** 执行 `Ibili.cleanup` 回调、移除 `ib-addon-css-<safeId>` 样式、移除二级菜单与 Dock 按钮，最后派发 `ib:addon:unload`。
 6. 插件 SHOULD 用 `Ibili.on('ib:addon:unload', fn)` 或 `Ibili.cleanup(fn)` 撤销定时器、监听器与自建 DOM；不撤销的常驻副作用不在宿主保证范围内。
 
@@ -409,6 +441,24 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 | 关闭保留 | 开关关 = 仅本次会话（旧行为）；状态与 toast 必须写出，不静默 |
 
 真判据仍是 `.js` 后缀 + `readAsText` + `new Function`；持久化只改变**何时再次执行**，不改变接入契约。GM 存储跨 origin 由用户脚本容器按脚本隔离提供；`localStorage` 每源 5 MiB，大代码不应依赖它。
+
+### 12.7 预设与开发者便利层（r8 · 「能预设好就预设好」）
+
+目标：第三方只声明，宿主把重复样板全部预写好；**不新增全局量形态、观察者、常驻定时器、配置键族**。
+
+| 能力 | 开发者写法 | 宿主行为 |
+|---|---|---|
+| 预设控件 | `presets: ["enabled","confirm","interval","debug","openSettings"]`（≤6 项） | 展开成标准 §6 控件拼在 `controls` 前，key 去重，总数仍 ≤32；可用名只有这 5 个，其它忽略 |
+| 搜索别名 | `keywords: ["动态清理","批量取关"]`（≤8 条 / ≤24 字） | 作为 `IB_MENU_TREE` 节点的 `alias` 进入 `iaBuildSearchIndex`，与插件名 / 描述 / 控件行一起可被设置搜索命中，命中跳「扩展功能 › 该插件二级」 |
+| 行索引失效 | 无需写 | `iaBuildRowIndex` 的缓存签名含 `IBILI_ADDONS.list()`；注册 / 注销 / 跨页重放后自动重建，不会「刚载入搜不到 / 卸载后还命中」 |
+| 缓存 / TTL | `Ibili.store.set(k, v, ttlMs)` / `get(k, fallback)` | 键 `ib.addon.data.<safeId>.<key>`；GM 优先、无 GM 退 localStorage；纯 JSON 值；TTL 过期自动删；上界 64 键 / 256 KiB / 单值 64 KiB；写入后回读确证，越界返回 `store-*` 字符串不抛异常 |
+| 图标缓存 | `iconSrc:'repo'` | §7 的内存 + 本机文本缓存，零网络命中，形态复验后回退 local |
+| 资源白名单 | `Ibili.ui.asset(key)` | 只读 URL 字符串，无请求、无任意 URL |
+| 纯函数 | `Ibili.util.debounce/throttle/clamp/escape/lang/t` | 返回的函数由插件自己调用与清理，宿主不调度；`t` 读当前 manifest 的 i18n 并回落 |
+| 设置跳转 | `Ibili.settings.open()` / `go()` | 转发宿主真源 `ibSetGo` / `__IB_OPEN_SETTINGS__`，不复制一份导航逻辑 |
+| 自检 | `Ibili.diag()` / `IBILI_ADDONS.diag()` | 只读快照，AI 改造后可据此验收 |
+
+**设置搜索契约**：插件 `name` / `description`（含 i18n 当前语）、`keywords` 别名、每个控件的 `label` / `description` 行文本都 MUST 可搜索；宿主 MUST 在插件集合变化后让行索引缓存失效。搜索是提交式（Enter / 放大镜），命中后不抢焦点到别处。
 
 ### 12.3 已知边界（如实）
 
@@ -539,6 +589,11 @@ window.addEventListener('message', function (e) {
 - [ ] `manifest.dock` 与 `Ibili.ui.dockButton` 生成 `.ib-mini` 且带 `data-ib-addon-dock`；注销后 Dock 按钮 / 二级菜单 / 内联样式按 LIFO 全移除
 - [ ] 产物不含 `ibAddonEntryPanel` / `ibAddonEnsureEntry`（页面层浮层入口已撤）
 - [ ] `ibAddonAsk` 与 `ibAddonLoadFile` 共用同一 MIME 判定；`application/octet-stream`、空串、`text/x-javascript` 等按 `.js` 放行；明显非文本拒绝且带出具体值
+- [ ] `presets` / `keywords` / `dock` / `iconSrc` 形态与上界；`reason` 表与 `ibAddonValidate` 逐项对齐
+- [ ] Dock 按钮带 `data-layout-edit-target` 与 `data-ib-addon-key`；`ibEditResolve` 的 `dock-addon-` 分支；编辑态补挂跳过；上限 4 派发 `dock-limit`
+- [ ] `ib.addon.data.*` 三档上界 + TTL + 回读确证；`ib.addon.iconcache.*` 命中零网络；`ui.asset` 白名单
+- [ ] 行索引缓存签名含 `IBILI_ADDONS.list()`；`keywords` 进 `alias`；插件名 / 描述 / 控件行可搜
+- [ ] `Ibili.store` / `util` / `settings` / `diag` / `ui.icons` / `ui.dockConfig` 冻结且不新增全局量形态
 - [ ] `ib.addon.code.*` / `ib.addon.index` / `ib.addon.keep` 三键；写入后回读确证；上界 8 个 / 8 MB
 - [ ] 重放在 `DOMContentLoaded` 后一次性完成；失败隔离；`reason:'restore'`；卸载删代码、保留偏好
 - [ ] 文件上限 `4 * 1024 * 1024` 且提示文案为 **4 MB**；不新增全局量以外的机制、不新增观察者 / 常驻定时器；业务 pageerror 0

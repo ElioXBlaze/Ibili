@@ -13,7 +13,7 @@ the site's own settings window, stay on the device, and no data is collected.
 - [发布与仓库规范（开发者总纲，四分支镜像）](https://github.com/ElioXBlaze/Ibili/blob/main/docs/release-spec.md)
 - [版本规则](https://github.com/ElioXBlaze/Ibili/blob/main/docs/versioning.md)
 - [命名规范](https://github.com/ElioXBlaze/Ibili/blob/main/docs/naming.md)
-- [辅助扩展接入标准 r7（AI 改造协议 / 按钮 / 开关 / 滑块 / 文本 / 预置图标 / Dock 贡献点 / 4 MB）](https://github.com/ElioXBlaze/Ibili/blob/main/docs/addon-standard.md)
+- [辅助扩展接入标准 r8（AI 改造协议 / 按钮 / 开关 / 滑块 / 文本 / 预置图标 / Dock 贡献点 / 4 MB）](https://github.com/ElioXBlaze/Ibili/blob/main/docs/addon-standard.md)
 - [可加载示例插件](https://github.com/ElioXBlaze/Ibili/blob/main/docs/examples/hello-addon.js)
 
 ## 资源、数据与隐私
