@@ -1,8 +1,8 @@
 {
- "version": "4.3.4.0",
- "sourceBytes": 6237424,
- "sourceSha256": "ef4c8e10d61b19d7246c03ba8f9eee4f1af2922cb32925d5b3f4434b660fb972",
- "sourceRef": "main / v4.3.3.0 tag（逐字节一致；4.3.4.0 为商店验证事故重建包名，脚本源未随之升级）",
+ "version": "4.3.6.0",
+ "sourceBytes": 6265294,
+ "sourceSha256": "279724cac8cb05ab3de83378af5e3cecc910adf20467f20cdde9fff8a4cdcc3f",
+ "sourceRef": "main / v4.3.6.0（core 由本版主脚本同段重派生，逐字节等价）",
  "assetCount": 24,
  "assetBytes": 15889893,
  "localeCount": 11,
@@ -22,7 +22,7 @@
  ],
  "worker": "workers/i18n-worker.js（ISOLATED world 起，预解析 11 语包；失败静默降级）",
  "patches": [
-  "core = v4.3.3.0 脚本 L1269 起，逐字节等价；前置层按 IIFE 边界拆为 8 个模块",
+  "core = v4.3.6.0 脚本 L1269 起，逐字节等价；前置层按 IIFE 边界拆为 8 个模块",
   "移植 __IB_REG__ 注册表引导层，loadPack/rawGet 的 fetch 回源禁用，语包走 __IB_PACKS__",
   "资源层 __IB_ASSETS__ 九个方法保留为包内语义：无 ETag 校验、无 IndexedDB 预取、无网络",
   "00-gm-shim.js 增加包内 GM_xmlhttpRequest 分支：/assets/ 请求命中随包文本或返回 304",
@@ -68,14 +68,13 @@
   "docs/naming.md": "命名规范，与 main 逐字节一致",
   "docs/versioning.md": "版本号规则，与 main 逐字节一致",
   "docs/attribution.md": "Iris 完整书面许可说明，与 main 逐字节一致",
-  "assets/version.json": "扩展包内版本指针（随包快照，4.3.3.0/4.3.3.0），与 main 不同，不参与双通道发版",
+  "assets/version.json": "扩展包内版本指针（随包快照，4.3.6.0/4.3.6.0），与 main 同版本，不参与双通道发版",
   "LICENSE": "GPL-3.0 与角色资产权利保留，与 main 逐字节一致",
   "removed": [
    "assets-iris-版权.txt（旧『书面自用许可』口径，与完整书面许可矛盾，已删）"
   ],
   "_policy": "发行 / tag / 标题 / 描述 / 分支树 / 分发产物规则以 docs/release-spec.md 为唯一落点；原 release-naming-addendum.md 已并入并删除"
  },
- "_note": "本文件是 4.3.4.0 扩展包构建快照（脚本源 v4.3.3.0）：patches / runtimeGuards / modules 为当次产物记录；namingPolicy 与 ruleFiles 为现行规则指向，按最新为准。sourceSha256 与 v4.3.3.0 tag 脚本一致。",
- "scriptSourceVersion": "4.3.3.0（本包为商店验证事故重建，脚本源仍为 v4.3.3.0，功能代码未变）",
- "incidentRebuild": "原 extension-v4.3.3.0 / dist-v4.3.3.0 因包内双 manifest.json 被商店拒绝；同名 tag 被 immutable release 永久占用，按规则递增版本号重建"
+ "_note": "4.3.6.0 扩展源码版：core 由 main/v4.3.6.0 主脚本同段重派生；前置模块沿用 4.3.4.0 拆分规则。",
+ "scriptSourceVersion": "4.3.6.0（core 已从 v4.3.3.0 重派生到本版）"
 }
