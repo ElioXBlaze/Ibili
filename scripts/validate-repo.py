@@ -622,8 +622,9 @@ def check_addon_standard(root: str) -> None:
                  "window.postMessage", "data-ib-addon-", "共存契约",
                  "`button`", "`switch`", "`slider`", "`text`", "`label`",
                  "ib:addon:ready", "ib:addon:change", "ib:addon:action",
-                 "ib:addon:unload", "512 KiB", "FileReader", "new Function('Ibili'",
-                 "预置图标语义表", "iconSrc", "Dock 栏贡献点", "ibAddonEnsureTop"]:
+                 "ib:addon:unload", "4 MB", "FileReader", "new Function('Ibili'",
+                 "预置图标语义表", "iconSrc", "Dock 栏贡献点", "ibAddonEnsureTop",
+                 "AI 改造协议", "改造模板", "唯一验收清单", "4 MB"]:
         if need not in s:
             fail("docs/addon-standard.md 缺少锚点: %s" % need)
     ex = os.path.join(root, "docs", "examples", "hello-addon.js")
