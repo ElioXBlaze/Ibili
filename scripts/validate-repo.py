@@ -449,6 +449,11 @@ def check_badge_assets(root: str) -> None:
 
 def check_readme_features(root: str) -> None:
     """总纲 §5.5：「功能概览」单章的 3×3 速览表只写用户功能，8 节 11 语同构。"""
+    dp = os.path.join(root, "README.md")
+    if os.path.exists(dp):
+        for need in ["4.3.7.7 修订", "两张自有打赏码 JPEG", "支持与打赏"]:
+            if need not in read(dp):
+                fail("README.md 缺少打赏回捞口径: %s" % need)
     for f in READMES:
         p = os.path.join(root, f)
         if not os.path.exists(p):
