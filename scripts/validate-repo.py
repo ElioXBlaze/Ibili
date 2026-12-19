@@ -163,6 +163,7 @@ def check_root(root: str) -> None:
         fail("main 根目录不允许放置扩展包: %s" % zips)
     for name in ["Ibili.user.js", "LICENSE", "docs/versioning.md", "docs/privacy.md",
                  "docs/iris.md", "docs/copyright.md", "docs/selection.md", "docs/index.md",
+                 "docs/addon-standard.md", "docs/examples/hello-addon.js",
                  "scripts/publish.py", "scripts/validate-repo.py",
                  ".github/workflows/release.yml", ".github/workflows/validate.yml",
                  SPEC_PATH]:
@@ -608,6 +609,30 @@ def check_preview_branch(repo: str) -> None:
             fail("preview 脚本 %s 未指向 preview 分支" % key)
 
 
+def check_addon_standard(root: str) -> None:
+    """辅助扩展接入标准：文档锚点、示例、文档站入口，防回退。"""
+    p = os.path.join(root, "docs", "addon-standard.md")
+    if not os.path.exists(p):
+        return
+    s = read(p)
+    for need in ["standard: 1", "公版标准拼装表", "SemVer 2.0.0", "CustomEvent",
+                 "window.postMessage", "data-ib-addon-", "共存契约",
+                 "`button`", "`switch`", "`slider`", "`text`", "`label`",
+                 "ib:addon:ready", "ib:addon:change", "ib:addon:action",
+                 "ib:addon:unload", "512 KiB", "FileReader", "new Function('Ibili'"]:
+        if need not in s:
+            fail("docs/addon-standard.md 缺少锚点: %s" % need)
+    ex = os.path.join(root, "docs", "examples", "hello-addon.js")
+    if os.path.exists(ex):
+        e = read(ex)
+        for need in ["Ibili.register", "standard: 1", "'button'", "'switch'", "'slider'", "'text'"]:
+            if need not in e:
+                fail("docs/examples/hello-addon.js 缺少示例锚点: %s" % need)
+    idx = os.path.join(root, "docs", "index.md")
+    if os.path.exists(idx) and "addon-standard.md" not in read(idx):
+        fail("docs/index.md 未登记辅助扩展接入标准入口")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -625,6 +650,7 @@ def main() -> int:
     check_badge_assets(root)
     check_readme_features(root)
     check_policy_consistency(root)
+    check_addon_standard(root)
     if a.check_preview:
         check_preview_branch(a.repo)
     if a.check_branches:

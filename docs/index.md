@@ -16,6 +16,7 @@ the site's own settings window, stay on the device, and no data is collected.
 - [资源层与缓存](https://github.com/ElioXBlaze/Ibili/blob/main/docs/asset-layer.md)
 - [版本规则](https://github.com/ElioXBlaze/Ibili/blob/main/docs/versioning.md)
 - [发布与仓库规范](https://github.com/ElioXBlaze/Ibili/blob/main/docs/release-spec.md)
+- [辅助扩展接入标准（按钮 / 开关 / 滑块 / 文本）](https://github.com/ElioXBlaze/Ibili/blob/main/docs/addon-standard.md)
 - [角色设定](https://github.com/ElioXBlaze/Ibili/blob/main/docs/iris.md)
 - [版权与授权](https://github.com/ElioXBlaze/Ibili/blob/main/docs/copyright.md)
 
