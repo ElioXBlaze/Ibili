@@ -1,6 +1,6 @@
 # Ibili 辅助扩展接入标准（Ibili Addon Standard）
 
-**standard: 1（修订 r6）** · 面向第三方用户脚本与浏览器扩展的**声明式接入契约**。
+**standard: 1（修订 r7）** · 面向第三方用户脚本与浏览器扩展的**声明式接入契约**。
 本文是唯一权威落点。设计取向：像使用公版接口一样接入（WebExtensions 声明式清单、JSON Schema 约束、CustomEvent / postMessage、File API、SemVer、RFC 2119），不自造协议、不引运行时框架。
 
 **一条核心规则**：插件只写 manifest 数据 + 订阅事件；设置菜单、按钮、开关、滑块、文本、图标、Dock 按钮、值存储**全部由宿主生成**。插件 MUST NOT 自己画设置界面。
@@ -109,6 +109,7 @@
 | 常量 | 值 |
 |---|---|
 | 文件大小上限 | **4 MB** = `4 * 1024 * 1024` = 4,194,304 字节 |
+| 跨页保留上界 | 最多 **8 个**、代码合计 **8 MB**（只存本机，不上传；见 §12.6） |
 | 文件扩展名 | `.js`（不区分大小写）；`accept=".js,text/javascript"` |
 | 文件 MIME | **只作提示，不作验证**；空 / `application/octet-stream` / `text/x-javascript` / `application/x-javascript` 等一律按 `.js` 兼容放行（见 §12.5） |
 | `controls` 数量 | 1–32 项 |
@@ -360,6 +361,8 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 | 点「取消」 | 丢弃待确认文件、清空状态，**不执行任何代码** | 「已取消载入，未执行任何代码」提示 |
 | 点「确定载入」 | 才读文件并受控执行 | 「已载入 <文件名> · 已生成二级菜单」提示 |
 | 校验 / 执行失败 | 不吞错误 | 「仅支持 .js 文件」/「文件超过 4 MB」/「文件类型不符：具体 MIME（仅接受 .js 文本文件）」/「执行失败，文件未生效」；MIME 兼容放行时在状态与确认条写出系统给的类型（§12.5） |
+| 跨页保留开关 | 确认条 MUST 提供「跨页面保留（推荐）」开关，默认开；关 = 仅本次会话，状态/toast 写出「仅本次会话」/「已跨页保留」/具体失败原因 |
+| 换页 / 刷新 | 宿主在 `DOMContentLoaded` 后一次性重放已保留插件、失败隔离并写出「已恢复 N 个扩展（本机）」/「恢复失败：…」；卸载后不再恢复 |
 | 注册成功 | 若设置面板正停在「扩展功能」，**主动跳转**到新插件二级（`ibSetGo('ext', nId)`） | 立刻看到宿主生成的控件，不必自己去找 |
 | 卸载 | 跳回「添加脚本」，LIFO 清理 Dock 按钮 / 二级菜单 / 样式 | 不会停在已删除的页面上 |
 
@@ -386,6 +389,26 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 - 真判据是 **`.js` 后缀 + `FileReader.readAsText` + `new Function` 语法校验**：非文本文件内容会在执行阶段失败并提示「执行失败，文件未生效」，不靠 MIME 猜。
 - `accept` 只影响文件选择器显示，**MUST NOT** 当作验证或限制依据；为兼容 iPadOS，`.js` 必须写在首位。
 - 插件侧无需为 MIME 写任何代码；这是宿主责任。
+
+### 12.6 跨页保留与重放契约（r7 · 「换个页面就没了」的修正）
+
+`ibAddons` 是内存 Map，`File` 对象与执行上下文都不跨文档导航；`@run-at document-start` 每次注入都重新执行宿主。旧版只把控件偏好 `ibx.addon.*` 落盘、没把**代码文本**落盘，所以换页后 `list()` 为空、二级只剩「添加脚本」。
+
+宿主 MUST 按以下处理，插件侧**无需写任何代码**：
+
+| 项 | 契约 |
+|---|---|
+| 存储 | 代码文本只存**本机**：优先 `GM_setValue`（按脚本隔离、跨刷新与浏览器会话持久），无 GM 时退 `localStorage`；**不上传**、不进 `ibx.cfg` 单文件、不写 CDN |
+| 键 | 代码 `ib.addon.code.<safeId>`，清单 `ib.addon.index`（数组），保留开关 `ib.addon.keep`（默认 `true`） |
+| 上界 | 最多 8 个、代码合计 8 MB；超限明确拒绝「保留数量已满 / 保留容量已满，请先卸载」，不静默丢弃 |
+| 写入确证 | `sset` 会吞 `QuotaExceededError`，写入后 **MUST 回读**；不一致则删除并提示「本机存储不足，仅本次有效」，不假装记住 |
+| 重放 | `DOMContentLoaded` 后**一次性重放**（错峰约 1200ms）读清单逐个 `new Function('Ibili', …)(Ibili)`；**一次性、无常驻轮询 / 观察者**；期间抑制重复菜单刷新与主动跳转，末尾统一刷新一次 |
+| 失败隔离 | 单个插件无代码 / 未注册 / 执行失败只记该 id，派发 `ib:addon:error`（`reason:'restore'`），其余照常；状态行写出「恢复失败：…」 |
+| Dock | 宿主 Dock 可能晚于重放挂载：重放后约 1600ms **一次性补挂** `manifest.dock`，按 `data-ib-addon-id` 查重；仍无容器则如实登记，不造常驻重试 |
+| 卸载 | 删除代码键与清单项，**保留** `ibx.addon.*` 偏好（下次载入按原生设置恢复）；卸载后换页/刷新不再自动执行 |
+| 关闭保留 | 开关关 = 仅本次会话（旧行为）；状态与 toast 必须写出，不静默 |
+
+真判据仍是 `.js` 后缀 + `readAsText` + `new Function`；持久化只改变**何时再次执行**，不改变接入契约。GM 存储跨 origin 由用户脚本容器按脚本隔离提供；`localStorage` 每源 5 MiB，大代码不应依赖它。
 
 ### 12.3 已知边界（如实）
 
@@ -516,6 +539,8 @@ window.addEventListener('message', function (e) {
 - [ ] `manifest.dock` 与 `Ibili.ui.dockButton` 生成 `.ib-mini` 且带 `data-ib-addon-dock`；注销后 Dock 按钮 / 二级菜单 / 内联样式按 LIFO 全移除
 - [ ] 产物不含 `ibAddonEntryPanel` / `ibAddonEnsureEntry`（页面层浮层入口已撤）
 - [ ] `ibAddonAsk` 与 `ibAddonLoadFile` 共用同一 MIME 判定；`application/octet-stream`、空串、`text/x-javascript` 等按 `.js` 放行；明显非文本拒绝且带出具体值
+- [ ] `ib.addon.code.*` / `ib.addon.index` / `ib.addon.keep` 三键；写入后回读确证；上界 8 个 / 8 MB
+- [ ] 重放在 `DOMContentLoaded` 后一次性完成；失败隔离；`reason:'restore'`；卸载删代码、保留偏好
 - [ ] 文件上限 `4 * 1024 * 1024` 且提示文案为 **4 MB**；不新增全局量以外的机制、不新增观察者 / 常驻定时器；业务 pageerror 0
 
 **演进与同步面**

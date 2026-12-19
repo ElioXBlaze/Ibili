@@ -2,7 +2,7 @@
  "schema": 1,
  "versions": {
   "main": "4.3.7.0",
-  "preview": "4.3.7.3",
+  "preview": "4.3.7.4",
   "dist": "4.3.4.0"
  },
  "locales": [
