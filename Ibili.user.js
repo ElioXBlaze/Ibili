@@ -17,9 +17,9 @@
 // @supportURL   https://github.com/ElioXBlaze/Ibili/issues
 // @license      GPL-3.0-or-later
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJpYiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iMCIgeDI9IjgwMCIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzAwQUVFQyIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiM3QjYxRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGQjcyOTkiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGZpbGw9InVybCgjaWIpIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik02NDkgMzI2IDYzOSAzMjYgNjI5IDMzMCA2MjAgMzM5IDYxNyAzNDUgNjE1IDM1OSA2MTEgNTEwIDYxNyA1MjIgNjI0IDUyOCA2MzIgNTMxIDY0NSA1MzEgNjU1IDUyNiA2NjMgNTE3IDY2NiA1MTAgNjY3IDUwMiA2NzEgMzQ5IDY2NiAzMzcgNjU5IDMzMFogTTQ4MiAzMjUgNDcyIDMyNiA0NjIgMzMxIDQ1NCAzNDEgNDUxIDM1MCA0NDUgNTA4IDQ1MCA1MjAgNDU5IDUyOCA0NjcgNTMxIDQ4MSA1MzAgNDkxIDUyNCA0OTkgNTEyIDUwMSA1MDAgNTA2IDM1MCA1MDEgMzM3IDQ5MSAzMjhaIE00NzQgMjQwIDQ2MyAyNDUgNDUzIDI1NSA0NDggMjY1IDQ0NyAyODAgNDUxIDI5MiA0NTkgMzAyIDQ3MSAzMDggNDg1IDMwOSA0OTcgMzA0IDUwNyAyOTUgNTEzIDI4MSA1MTMgMjY3IDUwOSAyNTYgNTAwIDI0NiA0ODggMjQwWiBNNjQxIDIzOSA2MjggMjQ0IDYxNyAyNTUgNjEyIDI2NSA2MTEgMjgwIDYxNiAyOTQgNjIzIDMwMiA2MzQgMzA4IDY1MCAzMDkgNjYzIDMwMyA2NzIgMjk0IDY3NiAyODYgNjc4IDI3MiA2NzMgMjU2IDY2MyAyNDUgNjUzIDI0MFogTTU1OCAyMzEgNTQ5IDIzNSA1NDEgMjQzIDUzNiAyNTQgNTI3IDQ5NiA1MzIgNTEzIDU0MyA1MjUgNTU3IDUzMSA1NzAgNTMxIDU4NiA1MjQgNTkyIDUxOCA1OTYgNTA5IDU5NSA0OTYgNTg1IDQ4OSA1ODIgNDgyIDU5MSAyNTcgNTg5IDI0OSA1ODIgMjM4IDU3NSAyMzMgNTY5IDIzMVogTTE5MSAyMzEgMTgwIDIzMSAxNjcgMjM3IDE1OCAyNDcgMTU0IDI1OCAxNDIgNDg1IDE0MiA1MDggMTQ3IDUxOSAxNTQgNTI2IDE1OSA1MjkgMTcyIDUzMiAxNzkgNTMxIDE5MCA1MjYgMTk5IDUxNiAyMDMgNTAzIDIxMiAzMjEgMjEwIDMxNSAyMDEgMzAxIDIwMCAyODcgMjA3IDI3MyAyMTYgMjY2IDIxNiAyNTggMjE0IDI1MSAyMDggMjQxIDIwMSAyMzVaIE0yNjggMjMxIDI1OSAyMzUgMjUxIDI0MyAyNDYgMjU1IDIzNSA0NzQgMjM1IDUxMCAyMzggNTE3IDI0NiA1MjUgMjU1IDUyOSAyNzAgNTI4IDI3OCA1MjQgMjg1IDUxNiAyODcgNTE2IDI5NyA1MjMgMzEzIDUyOCAzMzUgNTI5IDM1NiA1MjUgMzc5IDUxNSAzOTAgNTA3IDQwNSA0OTIgNDE2IDQ3NiA0MjUgNDU2IDQzMCA0MzEgNDMwIDQxMSA0MjYgMzkwIDQxOSAzNzIgNDAzIDM0OSAzODYgMzM1IDM2OSAzMjcgMzQ0IDMyMiAzMzAgMzIzIDMxMiAzMjkgMzA0IDMzNiAzMDEgMzQxIDI5OCAzNDAgMzAwIDI4MSAzMDIgMjYyIDMwMSAyNTIgMjk1IDI0MCAyODggMjM0IDI3NiAyMzBaIE0yOTggMzU4IDMwMSAzNTkgMzA0IDM2OCAzMTMgMzc1IDMzOCAzNzQgMzU1IDM4MiAzNjUgMzkyIDM3MyA0MDkgMzc0IDQzMCAzNzEgNDQyIDM2NiA0NTIgMzUyIDQ2NyAzMzIgNDc2IDMxNyA0NzYgMzA0IDQ3MSAyOTcgNDY0IDI5MyA0NTYgMjkyIDQ0NloiLz48L3N2Zz4=
-// @version      4.3.7.0
-// @updateURL    https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
-// @downloadURL    https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
+// @version      4.3.7.6
+// @updateURL    https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+// @downloadURL    https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 // @description  Ibili · 全设备 B 站增强：11 语界面、35 档倍速、手势、画中画、页内搜索、三连、屏蔽、截帧、IP 属地。direct-repo assets / zero CDN / persistent local cache / startup ETag check · all assets hosted on main · 11 langs (zh-CN/en resident, 9 on demand) · settings stay local
 // @description:en  Ibili · Bilibili enhancer: 11 langs, 35 speeds, gestures, PiP, capture, IP location. direct-repo assets / zero CDN / persistent local cache / startup ETag check · all assets hosted on main · 11 langs (zh-CN/en resident, 9 on demand) · settings stay local
 // @description:zh-CN  Ibili · 全设备 B 站增强：11 语、35 档倍速、手势、画中画、页内搜索、三连、屏蔽、截帧、IP 属地。direct-repo assets / zero CDN / persistent local cache / startup ETag check · all assets hosted on main · 11 langs (zh-CN/en resident, 9 on demand) · settings stay local
@@ -572,7 +572,7 @@
     bump: function (k) { try { live[k] = (live[k] || 0) + 1; } catch (e) { /* 诊断计数失败不影响业务 */ } },
     snapshot: function () {
       return {
-        schema: 1, version: '4.3.7.0', baseline: B,
+        schema: 1, version: '4.3.7.6', baseline: B,
         live: { attachBound: live.attachBound, attachSkipped: live.attachSkipped },
         guardedPolls: 14, unguardedPolls: 0,
         hidden: (typeof document !== 'undefined' && !!document.hidden),
@@ -1291,7 +1291,7 @@ function ibResolveAsset(v) {
 /* 菜单命令在 document-start 注册，随后派发。 */
 (function () {
   'use strict';
-  var W = window; W.__IB_VER__ = '4.3.7.0';   window.IB_TEXT_DANMAKU = window.__IB_REG__("IB_TEXT_DANMAKU", {"zh-CN":{"dmPresets":"弹幕预设","dmPresets_desc":"按住弹幕快捷键 + 数字 1~9 / 0 切换 10 套官方样式","dmPause":"输入弹幕时暂停视频","dmPause_desc":"聚焦官方弹幕框自动暂停，Enter 发送或 Esc 退出后继续播放","tripleFs":"三击画面切换全屏","keyVolHide":"键盘调音量隐藏音量条","brightSmooth":"亮度滑动跟手优化","dmPresetTitle":"10 套弹幕预设（颜色 / 字号 / 位置）","dmPresetTip":"切换预设时驱动 B 站官方弹幕样式控件；若页面改版未识别到控件，只记录预设并提示，不会静默失败。","key_dmInput":"弹幕输入 / 预设","dmInput":"弹幕输入","preset":"预设","color":"颜色","size":"字号","pos":"位置","roll":"滚动","top":"顶部","bottom":"底部","dmInOk":"弹幕输入已聚焦","dmInFail":"未找到官方弹幕输入框","dmPicked":"已切换弹幕预设","dmPart":"官方样式控件仅命中","dmMiss":"未识别到官方弹幕样式控件，仅保存预设","triple_fs":"三击 · 已切换网页全屏","dmPaused":"输入弹幕 · 已暂停","dmResumed":"弹幕输入结束 · 已继续播放"},"en":{"dmPresets":"Danmaku presets","dmPresets_desc":"Hold the danmaku key + 1~9 / 0 to switch 10 official styles","dmPause":"Pause video while typing danmaku","dmPause_desc":"Auto-pause when the official danmaku input is focused; resume on Enter or Esc","tripleFs":"Triple-tap to toggle fullscreen","keyVolHide":"Hide volume bar on keyboard volume keys","brightSmooth":"Smooth brightness swipe","dmPresetTitle":"10 danmaku presets (color / size / position)","dmPresetTip":"Presets drive Bilibili's official danmaku style controls. If the controls are not found, the preset is only saved and a hint is shown.","key_dmInput":"Danmaku input / presets","dmInput":"Danmaku input","preset":"Preset","color":"Color","size":"Size","pos":"Position","roll":"Rolling","top":"Top","bottom":"Bottom","dmInOk":"Danmaku input focused","dmInFail":"Official danmaku input not found","dmPicked":"Danmaku preset switched","dmPart":"Official style controls matched","dmMiss":"Official danmaku style controls not found; preset saved only","triple_fs":"Triple tap · web fullscreen toggled","dmPaused":"Typing danmaku · paused","dmResumed":"Danmaku input closed · resumed"}}, "dict"); window.IB_DANMAKU_DEFAULTS = [ {color:"#FFFFFF",fontsize:25,mode:1},{color:"#FE0302",fontsize:25,mode:1}, {color:"#FF7204",fontsize:25,mode:1},{color:"#FFAA02",fontsize:25,mode:5}, {color:"#A0EE00",fontsize:25,mode:1},{color:"#019899",fontsize:25,mode:4}, {color:"#4266BE",fontsize:36,mode:1},{color:"#CC0273",fontsize:25,mode:1}, {color:"#FF69B4",fontsize:18,mode:5},{color:"#FFFFFF",fontsize:36,mode:4} ]; window.IB_DANMAKU_T = function (k, fb) { try { var d = window.IB_TEXT_DANMAKU || {}, lg = document.documentElement.getAttribute("data-ib-lang") || "zh-CN"; var s = d[lg] || d.en || {}; return s[k] || (d.en && d.en[k]) || (d["zh-CN"] && d["zh-CN"][k]) || fb || k; } catch (e) { return fb || k; } }; /* 键位表与官方动作 */ window.IB_TEXT_SHORTCUT = window.__IB_REG__("IB_TEXT_SHORTCUT", {"zh-CN":{"officialTitle":"官方键位（可改键）","officialDesc":"B 站原生不给改键；这里给每个官方动作一个「自定义别名键」，按别名键时脚本模拟官方原键交给播放器。原键默认仍有效。","officialDefault":"官方默认","officialAlias":"自定义键","officialSet":"点右侧录键","conflictFree":"当前无冲突","conflictWith":"与","conflictClash":"冲突","conflictSame":"同功能接管","conflictAvoid":"一键避让冲突键","conflictAvoidDone":"已避让","conflictAvoidNone":"没有需要避让的键","conflictReject":"该键已被占用：","remapOn":"启用官方键位重映射","remapOnDesc":"关掉后所有官方别名键失效，完全回到 B 站原生键位","takeOver":"接管官方原键（实验）","takeOverDesc":"开启后官方原键被吞掉，只认你设的别名键；B 站升级可能导致失效，可随时关","groupPlay":"播放与进度","groupRate":"倍速","groupDm":"弹幕","groupSocial":"互动（点赞 / 投币 / 收藏）","groupView":"视图","aliasNone":"未设置","aliasClear":"清除别名","scriptKeys":"Ibili 键位（可改键）","scriptDesc":"下面这些是脚本自己的命令；与官方键撞车时脚本会抢走该键，官方动作就失效。可用「一键避让」自动挪开。","remapFail":"官方重映射未生效？关掉本页的总开关即可完全回到原生键位"},"en":{"officialTitle":"Built-in keys (rebindable)","officialDesc":"Bilibili does not offer key rebinding. Each built-in action gets a custom alias key; pressing it makes the script replay the original key to the player. Original keys stay active by default.","officialDefault":"Default","officialAlias":"Alias","officialSet":"Click to bind","conflictFree":"No conflicts","conflictWith":"vs","conflictClash":"clash","conflictSame":"same action, taken over","conflictAvoid":"Auto-avoid clashes","conflictAvoidDone":"Avoided","conflictAvoidNone":"Nothing to avoid","conflictReject":"Key already used by ","remapOn":"Enable built-in key remap","remapOnDesc":"Turn off to disable every alias key and return to stock Bilibili keys","takeOver":"Take over original keys (experimental)","takeOverDesc":"Original built-in keys are swallowed; only your alias works. May break after a Bilibili update.","groupPlay":"Playback & seek","groupRate":"Speed","groupDm":"Danmaku","groupSocial":"Social (like / coin / favorite)","groupView":"View","aliasNone":"Not set","aliasClear":"Clear alias","scriptKeys":"Ibili keys (rebindable)","scriptDesc":"These are the script's own commands. When one collides with a built-in key, the script wins and the built-in action stops working. Use Auto-avoid to move them.","remapFail":"Remap not working? Turn off the master switch to return to stock keys"}}, "dict");  window.IB_SHORTCUT_OFFICIAL = [ {id:"biliPlay",   def:"Space",      zh:"播放 / 暂停",            en:"Play / Pause",              g:"play"}, {id:"biliBack",   def:"ArrowLeft",  zh:"快退 5 秒",              en:"Seek -5s",                  g:"play"}, {id:"biliFwd",    def:"ArrowRight", zh:"快进 5 秒 / 长按倍速",   en:"Seek +5s / hold fast",      g:"play"}, {id:"biliVolUp",  def:"ArrowUp",    zh:"音量 +10%",              en:"Volume +10%",               g:"play"}, {id:"biliVolDn",  def:"ArrowDown",  zh:"音量 -10%",              en:"Volume -10%",               g:"play"}, {id:"biliFull",   def:"f",          zh:"全屏 / 退出全屏",        en:"Fullscreen",                g:"play"}, {id:"biliEsc",    def:"Escape",     zh:"退出全屏",               en:"Exit fullscreen",           g:"play"}, {id:"biliPrev",   def:"[",          zh:"上一 P",                 en:"Previous part",             g:"play"}, {id:"biliNext",   def:"]",          zh:"下一 P",                 en:"Next part",                 g:"play"}, {id:"biliRate1",  def:"Shift+!",    zh:"1 倍速（Shift+1）",      en:"1× (Shift+1)",              g:"rate"}, {id:"biliRate2",  def:"Shift+@",    zh:"2 倍速（Shift+2）",      en:"2× (Shift+2)",              g:"rate"}, {id:"biliDm",     def:"d",          zh:"弹幕开关",               en:"Danmaku on / off",          g:"dm"}, {id:"biliSend",   def:"Enter",      zh:"发弹幕（聚焦输入框）",   en:"Send danmaku (Enter)",      g:"dm"}, {id:"biliMute",   def:"m",          zh:"静音开关",               en:"Mute",                      g:"play"}, {id:"biliLike",   def:"q",          zh:"点赞 / 长按一键三连",    en:"Like / hold triple",        g:"social"}, {id:"biliCoin",   def:"w",          zh:"投币",                   en:"Coin",                      g:"social"}, {id:"biliFav",    def:"e",          zh:"收藏",                   en:"Favorite",                  g:"social"}, {id:"biliTriple", def:"r",          zh:"长按一键三连",           en:"Hold triple",               g:"social"}, {id:"biliFollow", def:"g",          zh:"关注 UP 主",             en:"Follow UP",                 g:"social"}, {id:"biliPip",    def:"i",          zh:"网页全屏 / 画中画（部分版本）", en:"Web fullscreen / PiP (some builds)", g:"view", note:1}, {id:"biliWide",   def:"t",          zh:"宽屏模式（部分版本）",   en:"Widescreen (some builds)",  g:"view", note:1}, {id:"biliP",      def:"p",          zh:"画中画（部分版本）",     en:"PiP (some builds)",         g:"view", note:1} ]; window.IB_SHORTCUT_T = function (k, fb) { try { var d = window.IB_TEXT_SHORTCUT || {}, lg = document.documentElement.getAttribute("data-ib-lang") || "zh-CN"; var s = d[lg] || {}, e = d.en || {}, z = d["zh-CN"] || {}; return s[k] || e[k] || z[k] || fb || k; } catch (err) { return fb || k; } }; window.IB_SHORTCUT_ACT = function (o) { var lg = document.documentElement.getAttribute("data-ib-lang") || "zh-CN"; return (lg === "zh-CN" || lg === "zh-HK" || lg === "zh-TW") ? (o.zh || o.en) : (o.en || o.zh); };  window.IB_B413 = (function () { var rev = {}; try { var N = window.IB_TEXT_NATIVE || {}; Object.keys(N).forEach(function (lg) { var m = N[lg] || {}; Object.keys(m).forEach(function (zh) { var v = m[zh]; if (v) rev[String(v).trim()] = String(zh).trim(); }); }); } catch (e) {} function toZh(x) { var s = String(x == null ? '' : x).replace(/\s+/g, ' ').trim(); return rev[s] || s; }  var ROWS = [ '使用 Bilibili 默认自动播放行为', '合集视频', '分P视频', '收藏列表', '单视频推荐', '稍后再看', '播放列表起点', '自定义播放倍速', '记住倍速', '加速播放', '减速播放', '重置播放速度', '弹幕默认状态', '弹幕开关跳过精简弹幕', '覆盖弹幕字体', '方向键音量调节', '方向键音量调节幅度', '全屏滚轮调节音量', '滚轮音量调节幅度', '启用键盘快捷键', '重置所有扩展快捷键', '界面语言', '恢复默认设置' ]; /* 整组归同一分组标题：命中则连同标题一并收起。 */ var GROUPS = ['自动连播', '播放结束行为', '音量控制', '收藏夹整理', '播放倍速', '键盘快捷键', '鍵盤快捷鍵', '快捷键', '快速鍵']; var R = {}, G = {}; ROWS.forEach(function (s) { R[s] = 1; }); GROUPS.forEach(function (s) { G[s] = 1; }); function hidden(x) { return !!R[toZh(x)]; } function groupHidden(x) { return !!G[toZh(x)]; } function groupTitle(g) { try { var h = g.querySelector('.group-title, .settings-section-heading__content, .group-heading-main, p, h2'); return h ? String(h.textContent || '').trim() : ''; } catch (e) { return ''; } } function hiddenRow(el, txt) { if (hidden(txt)) return true; try { var g = el && el.closest && el.closest('.b-settings-item-group, .settings-item-group, section'); if (g && groupHidden(groupTitle(g))) return true; } catch (e) {} return false; }  function hideIn(root) { if (!root || !root.querySelectorAll) return 0; var n = 0; try { var rows = root.querySelectorAll('.b-settings-item[data-settings-title]'); for (var i = 0; i < rows.length; i++) { var r = rows[i]; if (!hidden(r.getAttribute('data-settings-title'))) continue; r.setAttribute('data-b413-hidden', '1'); try { r.style.setProperty('display', 'none', 'important'); } catch (e) {} n++; } var gs = root.querySelectorAll('.b-settings-item-group, .settings-item-group, section'); for (var j = 0; j < gs.length; j++) { var g = gs[j], rs = g.querySelectorAll('.b-settings-item[data-settings-title]'); var allHidden = rs.length > 0; for (var q = 0; q < rs.length; q++) { if (rs[q].getAttribute('data-b413-hidden') !== '1') { allHidden = false; break; } } if (groupHidden(groupTitle(g)) || allHidden) { g.setAttribute('data-b413-group-hidden', '1'); try { g.style.setProperty('display', 'none', 'important'); } catch (e) {} } } } catch (e) {} return n; }  function clickFirst(sels) { for (var i = 0; i < sels.length; i++) { var el = null; try { el = document.querySelector(sels[i]); } catch (e) {} if (el) { try { el.click(); return true; } catch (e) {} } } return false; } function betaCapture() { return clickFirst(['.ib-video-screenshot-control', '.bpx-player-ctrl-screenshot', '[class*="screenshot"][role="button"]']); } function betaPip() { if (clickFirst(['.bpx-player-ctrl-pip', '.bilib-player-video-btn-pip', '[class*="pip"][role="button"]'])) return true; try { var v = document.querySelector('video'); if (v && v.requestPictureInPicture && !document.pictureInPictureElement) { v.requestPictureInPicture(); return true; } } catch (e) {} return false; } function betaAction(which) { return which === 'capture' ? betaCapture() : betaPip(); }  function hotkey(k, e, sc) { try { if (e && e.repeat) return false; sc = sc || {}; var w = null; if (k && k === sc.capture) w = 'capture'; else if (k && k === sc.bgPip) w = 'pip'; if (!w) return false; if (betaAction(w)) { try { e.preventDefault(); e.stopPropagation(); } catch (_) {} return true; } } catch (_) {} return false; } return { toZh: toZh, hidden: hidden, groupHidden: groupHidden, hiddenRow: hiddenRow, hideIn: hideIn, betaAction: betaAction, hotkey: hotkey, rows: ROWS.length, groups: GROUPS.length }; })();  window.IB_KEY414 = (function () { var LABEL_MAP = { playPause: 'biliPlay', seekBack: 'biliBack', seekFwd: 'biliFwd', volUp: 'biliVolUp', volDn: 'biliVolDn', prevPart: 'biliPrev', nextPart: 'biliNext', rateSet1: 'biliRate1', rateSet2: 'biliRate2', like: 'biliLike', coin: 'biliCoin', fav: 'biliFav', follow: 'biliFollow', tripleHold: 'biliTriple', wideMode: 'biliWide' }; function T(cmd) { var id = LABEL_MAP[cmd]; if (!id) return cmd; var OFF = window.IB_SHORTCUT_OFFICIAL || []; for (var i = 0; i < OFF.length; i++) { if (OFF[i].id === id) { return window.IB_SHORTCUT_ACT ? window.IB_SHORTCUT_ACT(OFF[i]) : (OFF[i].zh || OFF[i].en || cmd); } } return cmd; } function editable(e) { var t = null; try { t = (e.composedPath && e.composedPath()[0]) || e.target; } catch (_) { t = e.target; } if (!t) return false; var tag = String(t.tagName || '').toLowerCase(); return tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable === true || (t.getAttribute && t.getAttribute('contenteditable') === 'true'); } function exempt(k, e) { if (!k) return true; if (e && (e.metaKey || e.ctrlKey || e.altKey)) return true; if (k === 'Escape' || k === 'Enter' || /^F([1-9]|1[0-2])$/.test(k)) return true; if (editable(e)) return true; /* 焦点在按钮 / 链接上时空格是「激活控件」，不是播放器快捷键，放行 */ if (k === 'Space') { try { var t = (e.composedPath && e.composedPath()[0]) || e.target; var tg = String(t && t.tagName || '').toLowerCase(); if (tg === 'button' || tg === 'a' || tg === 'summary' || (t && t.getAttribute && t.getAttribute('role') === 'button')) return true; } catch (_) {} } try { if (document.querySelector('.ib-rec')) return true; } catch (_) {} return false; } function allKeys(sc) { var set = Object.create(null), OFF = window.IB_SHORTCUT_OFFICIAL || []; for (var i = 0; i < OFF.length; i++) if (OFF[i].def) set[OFF[i].def] = 1; if (sc) Object.keys(sc).forEach(function (id) { if (sc[id]) set[sc[id]] = 1; }); return set; } function swallow(e, withDefault) { if (withDefault) { try { e.preventDefault(); } catch (_) {} } try { e.stopImmediatePropagation(); } catch (_) {} try { e.stopPropagation(); } catch (_) {} } /* 主分发在 keydown 开头调用。吞掉官方键但【不打断主分发】， 后面的 keyMap[k] → Bus.exec(cmd) 照常执行我们自己的命令。 */ function guard(e, k, sc, takeAll) { if (takeAll === false || exempt(k, e)) return false; if (!allKeys(sc)[k]) return false; swallow(e, true); return true; } /* keyup 对称面：B 站常在 keyup 结算长按（三连 / 3× 恢复），只吞 keydown 会漏一次。 */ function guardUp(e, k, sc, takeAll) { if (takeAll === false || exempt(k, e)) return false; if (!allKeys(sc)[k]) return false; swallow(e, false); return true; } /* 纯函数给契约/冒烟用：某键是否会被吞 */ function wouldSwallow(k, sc, takeAll) { if (takeAll === false || !k || k === 'Escape' || /^F([1-9]|1[0-2])$/.test(k)) return false; return !!allKeys(sc)[k]; } return { T: T, guard: guard, guardUp: guardUp, wouldSwallow: wouldSwallow, allKeys: allKeys, exempt: exempt, labelMap: LABEL_MAP }; })(); window.__IB_DEFAULT_CFG__ = {"schema":40,"enabled":true,"nativeSearchToggle":true,"nativeFallbackFloat":true,"floatSuggest":true,"floatHot":true,"floatHistory":true,"rateEnabled":true,"rememberRate":true,"rate":1,"rateList":(window.__IB_RATE_TABLE__||[]).slice(),"touchRateCap":6,"touchV3Rates":(window.__IB_RATE_TABLE__||[]).filter(function(r){return r>=1&&r<=6}),"longPressCancelRate":true,"officialHoldToNormal":true,"rateCoalesce":true,"rateCoalesceMs":160,"rateNoPitch":false,"rateMuteSwap":false,"hidePlaceholder":true,"holdThresholdMs":340,"touchRate":true,"touchHoldMs":280,"touchLockSec":10,"touchSlidePx":44,"touchSlideLocks":true,"touchBrightVolume":true,"touchLockRate":0,"fillEnabled":true,"fillMode":"contain","autoPlay":true,"autoUnmute":true,"rememberVolume":true,"preferredVolume":1,"dmClipEnabled":true,"dmArea":0.25,"gestureLayer":true,"tapPassthrough":true,"touchV3":true,"touchV3HoldMs":280,"touchV3LockSec":10,"touchV3SlidePx":44,"touchAxisPx":28,"touchAxisRatio":1.35,"touchSlideScale":420,"touchHudSec":3,"touchSeekPass":true,"touchNeutralizeNativeEnd":true,"touchVolumeHold":true,"touchVolumeHoldMs":900,"touchVolumePin":true,"touchKillVolHud":true,"touchOwnVolume":true,"bgPlay":true,"bgAutoPip":true,"bgExitOnReturn":true,"bgMediaSession":true,"bgMetadata":true,"bgPrewarm":true,"bgPipButton":true,"bgNativePlayer":false,"touchBlockNative":true,"touchVolume":1,"touchReleaseEnd":true,"learnMode":false,"barMinimized":false,"barAvoidSearch":true,"focusText":"","focusImage":"","dockFocusShow":true,"dockFocusOrder":-1,"blockedTids":[1,3,4,5,11,23,119,129,155,160,181,211,217,223,234],"blockedUps":[],"zoneLookup":true,"showBlockButtons":true,"shortcuts":{"refresh":",","danmu":"d","dmInput":"u","searchZoom":"s","floatSearch":"Shift+S","triple":"y","capture":"j","playPause":"Space","fullscreen":"f","fillToggle":"Shift+F","fillReset":"Shift+R","mute":"m","rateDown":"-","rateUp":"=","learn":"l","bgPip":"x","seekBack":"ArrowLeft","seekFwd":"ArrowRight","volUp":"ArrowUp","volDn":"ArrowDown","prevPart":"【","nextPart":"】","rateSet1":"Shift+!","rateSet2":"Shift+@","like":"q","coin":"w","fav":"e","follow":"g","tripleHold":"r","wideMode":"t"},"confirmTriple":false,"searchMode":"panel","searchNewTab":false,"searchFallbackTab":false,"captureMaxWidth":1920,"downloadEnabled":true,"uiConsole":true,"uiToast":true,"uiTouchHud":true,"uiNoSelect":true,"searchGuard":true,"floatFocusBlur":true,"keyExclusive":true,"dmPresets":true,"dmPauseOnInput":true,"dmPresetList":null,"dmActive":0,"tripleTapFs":true,"keyVolHudHide":true,"brightSmooth":true,"officialRemap":true,"officialTakeOver":true,"officialKeys":{},"keyTakeAll":true,"legacyRemap":false,"volStep":6,"seekStep":5}; window.__IB_DEFAULT_HOST__ = {"ambilightEnabled":false,"ambilightPreset":"cinema","ambilightDiffusion":"gaussian","ambilightDiffusionQuality":"medium","ambilightDiffusionDecay":60,"ambilightDiffusionIterations":12,"ambilightDiffusionFeather":2,"ambilightStrength":80,"ambilightSpread":100,"ambilightSmoothing":65,"ambilightBlur":72,"ambilightSaturation":130,"ambilightFps":24,"playerPictureAdjustmentEnabled":true,"playerAudioDelayEnabled":true,"showLocalLoudnessControl":true,"localLoudnessEnabled":false,"localLoudnessTarget":-18,"localLoudnessStrength":75,"touchScreenOptimization":true,"showHomeButtonInTouchMode":true,"openTopBarItemsInIb":true,"enableGridLayoutSwitcher":true,"enableHorizontalScrolling":false,"showIPLocation":true,"showSex":true,"showCommentHostTag":true,"enableCommentReplyTreeDisplay":true,"commentReplyTreeMode":"lineKeepMain","commentReplyPaginationMode":"loadMore","enableCommentReplyTreeContainer":false,"commentReplyTreeContainerHeight":480,"adjustCommentImageHeight":true,"hideCommentImageScrollbar":false,"imageViewerCloseAtBottom":false,"enableCommentAiFilter":false,"commentAiFilterAutoScan":true,"commentAiFilterDisplayMode":"collapse","commentAiFilterIncludeReplies":true,"commentAiFilterDimensions":["spam","lowEffort","toxic","spoilerOrBait","aiSlop"],"commentAiFilterCustomPrompt":"","commentAiFilterBatchSize":3,"enlargeFavoriteDialog":false,"enableSidebarCoverBlur":true,"externalWatchLaterButton":true,"favoriteOrganizerFolders":[],"favoriteOrganizerSyncAfterTriple":false,"gridColumns":{"base":1,"sm":2,"md":3,"lg":4,"xl":5,"xxl":6},"autoSwitchListLayout":true,"autoSwitchListLayoutBreakpoint":640,"videoCardCoverRatioOneColumn":40,"videoCardCoverRatioTwoColumns":50,"language":"cmn-CN","customizeFont":"recommend","fontFamily":"CJKEmDash, Numbers, Onest, ShangguSansSCVF, -apple-system, BlinkMacSystemFont, InterVariable, Inter, \"Segoe UI\", Cantarell, \"Noto Sans\", \"Roboto Flex\", Roboto, sans-serif, ui-sans-serif, system-ui, \"Apple Color Emoji\", \"Twemoji Mozilla\", \"Noto Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", emoji","overrideDanmakuFont":true,"removeTheIndentFromChinesePunctuation":false,"enableCjkLatinAutospace":true,"enableFrostedGlass":true,"frostedGlassBlurIntensity":8,"enableLiquidSegmentIndicator":false,"enableShadow":true,"videoCardLinkOpenMode":"newTab","topBarLinkOpenMode":"currentTabIfNotHomepage","searchBarLinkOpenMode":"currentTabIfNotHomepage","closeDrawerWithoutPressingEscAgain":false,"showDrawerEscHint":true,"blockAds":true,"blockTopSearchPageAds":false,"cleanUrlArgument":true,"enableCleanShareLink":false,"cleanShareLinkIncludeTitle":false,"cleanShareLinkRemoveTrackingParams":true,"enableVideoPreview":true,"enableVideoCtrlBarOnVideoCard":false,"enableVideoPreviewSwipeSeek":false,"resumeFromVideoPreview":false,"hoverVideoCardDelayed":true,"onlyCoverVideoPreview":false,"showVideoCardAuthorAvatar":true,"showVideoCardAuthorName":true,"showVideoCardCategory":true,"showVideoCardVideoTag":true,"showVideoCardRecommendTag":true,"showVideoCardPublishTime":true,"showVideoCardViewCount":true,"showVideoCardDanmakuCount":true,"showVideoCardLikeCount":true,"showVideoCardDuration":true,"showVideoCardWatchLater":true,"showVideoCardMoreButton":true,"showVideoWatchedBadge":false,"videoCardContextMenuConfig":[{"key":"notInterested","visible":true},{"key":"notInterestedUploader","visible":true},{"key":"openInNewTab","visible":true},{"key":"openInBackground","visible":true},{"key":"openInNewWindow","visible":true},{"key":"openInCurrentTab","visible":true},{"key":"openInDrawer","visible":true},{"key":"openInDialog","visible":true},{"key":"favorite","visible":true},{"key":"copyVideoLink","visible":true},{"key":"copyCleanVideoLink","visible":true},{"key":"copyBVNumber","visible":true},{"key":"copyAVNumber","visible":true},{"key":"viewOriginalCover","visible":true},{"key":"followUser","visible":true},{"key":"blockUser","visible":true},{"key":"customizeMenu","visible":true}],"otherPageTopBarConfig":"alwaysShow","showLayoutEditButton":true,"videoPageTopBarConfig":"showOnScroll","topBarStyle":"default","showTopBarThemeColorGradient":true,"showIbOrBiliPageSwitcher":false,"showIbOrBiliPageSwitcherOnMorePages":false,"topBarLogoStyle":"icon","topBarComponentsConfig":[{"key":"moments","visible":true,"badgeType":"number"},{"key":"favorites","visible":true,"badgeType":"none"},{"key":"history","visible":true,"badgeType":"none"},{"key":"watchLater","visible":true,"badgeType":"number"},{"key":"creatorCenter","visible":true,"badgeType":"none"},{"key":"upload","visible":true,"badgeType":"none"},{"key":"notifications","visible":true,"badgeType":"number"},{"key":"pinnedChannels","visible":true,"badgeType":"none"},{"key":"avatar","visible":true,"badgeType":"none"},{"key":"topBarSwitcher","visible":false,"badgeType":"none"}],"topBarPinnedChannels":[],"openNotificationsPageAsDrawer":true,"showReplyNotificationReminder":true,"showAtNotificationReminder":true,"showLikeNotificationReminder":false,"showSystemNotificationReminder":true,"showFollowedPrivateMessageUnreadCount":true,"showUnfollowedPrivateMessageUnreadCount":false,"showTopBarUserPanelLv6LastLoginLocation":true,"showBCoinReceiveReminder":true,"autoReceiveBCoinCoupon":false,"autoReceiveVipExp":true,"filterArticlesInMoments":true,"originalMomentsShowUserCard":true,"originalMomentsShowLiveList":true,"originalMomentsShowCommunityCenter":true,"originalMomentsShowHotSearch":true,"originalMomentsShowUpList":true,"originalMomentsUseIbFilters":false,"originalMomentsShowFoldCommentsButton":true,"originalMomentsClickBlankToFoldComments":false,"momentsSidebarShowUserCard":true,"momentsSidebarShowPublish":true,"momentsSidebarShowLive":true,"momentsSidebarShowHotSearch":true,"momentsShowUpList":true,"momentsTabsPosition":"left","momentsStartFromLastSeen":true,"momentsEnableLivePreview":true,"momentsEnableVideoPreview":true,"momentsEnableVideoControls":false,"momentsEnableVideoPreviewSwipeSeek":false,"momentsVideoPreviewDelayed":false,"momentsOnlyCoverVideoPreview":true,"momentsGridColumns":"2","momentsShowFilterEntry":true,"momentsFilterUpRecommendation":false,"momentsHideChargeExclusive":false,"momentsHideVideoReservation":false,"momentsHideLiveReservation":false,"momentsHideLiveDynamics":false,"momentsHideVideoDynamics":false,"momentsHideDrawDynamics":false,"momentsHideUgcSeasonDynamics":false,"momentsHideForwardDynamics":false,"momentsHidePgcDynamics":false,"momentsHideArticleDynamics":false,"momentsEnableKeywordFilter":false,"momentsBlockedKeywords":"","momentsCardOpenMode":"dialog","momentsVideoCardOpenMode":"inherit","alwaysUseDock":true,"autoHideDock":false,"halfHideDock":false,"dockPosition":"right","dockItemsConfig":[{"page":"Home","visible":true,"openInNewTab":false,"useOriginalBiliPage":false},{"page":"Search","visible":true,"openInNewTab":false,"useOriginalBiliPage":false},{"page":"Favorites","visible":true,"openInNewTab":false,"useOriginalBiliPage":false},{"page":"Anime","visible":false,"openInNewTab":false,"useOriginalBiliPage":false},{"page":"History","visible":true,"openInNewTab":false,"useOriginalBiliPage":false},{"page":"WatchLater","visible":true,"openInNewTab":false,"useOriginalBiliPage":false},{"page":"Moments","visible":true,"openInNewTab":false,"useOriginalBiliPage":true}],"enableDockGlowingEffect":true,"enableDockIconAnimation":true,"enableLightDarkModeSwitcherOnDock":true,"enableBackToTopButtonOnDock":true,"enableRefreshButtonOnDock":true,"backToTopAndRefreshButtonsAreSeparated":true,"alwaysShowDockActionsWhenAutoHide":false,"enableUndoRefreshButton":true,"enableNativeHomeFeedHistory":true,"sidebarPosition":"right","autoHideSidebar":false,"theme":"dark","themeScheduleStart":"06:00","themeScheduleEnd":"18:00","videoPageDarkMode":false,"videoPageGlassStyle":false,"videoPageGlassStyleOverlay":true,"roundedVideoPlayer":false,"themeColor":"#22c55e","darkModeBaseColor":"#2a2d32","useLinearGradientThemeColorBackground":false,"enableBackground":true,"individuallySetDarkModeWallpaper":false,"wallpaperMode":"buildIn","wallpaper":IB_MEDIA["/scenes/full/clouds.jpg"],"darkModeWallpaperMode":"buildIn","darkModeWallpaper":"","enableWallpaperMasking":true,"wallpaperMaskOpacity":60,"wallpaperBlurIntensity":0,"wallpaperCacheTime":0,"searchPageDarkenOnSearchFocus":true,"searchPageBlurredOnSearchFocus":true,"searchPageLogoColor":"themeColor","searchPageLogoGlow":true,"searchPageShowLogo":true,"searchPageSearchBarFocusCharacter":IB_MEDIA["/characters/iris/surprise.png"],"individuallySetSearchPageWallpaper":true,"searchPageIndividuallySetDarkModeWallpaper":false,"searchPageWallpaperMode":"buildIn","searchPageWallpaper":IB_MEDIA["/scenes/full/moonlight.jpg"],"searchPageDarkModeWallpaperMode":"buildIn","searchPageDarkModeWallpaper":"","searchPageEnableWallpaperMasking":false,"searchPageWallpaperMaskOpacity":0,"searchPageWallpaperBlurIntensity":0,"searchPageWallpaperCacheTime":0,"showHotSearchInTopBar":true,"showSearchRecommendation":false,"enableSearchHistory":true,"usePluginSearchResultsPage":true,"depersonalizeSearchResults":false,"showSearchIdentitySwitcher":false,"searchResultsPaginationMode":"scroll","recommendationMode":"web","appRecommendationColumn":"single","showRecommendationModeSwitcher":false,"recommendationModeSwitcherOptions":[{"mode":"web","visible":true},{"mode":"webNoCookie","visible":true},{"mode":"appSingle","visible":true},{"mode":"appDouble","visible":true}],"showImmersiveModeEntry":true,"immersiveWheelSwitch":true,"immersiveKeyboardSwitch":true,"immersiveAutoPlay":true,"immersiveAutoNext":true,"immersivePreloadNext":false,"autoSwitchRecommendationMode":true,"showRecommendationFilterEntry":true,"showRecommendationFilterRiskWarning":true,"disableFilterForFollowedUser":false,"filterOutVerticalVideos":false,"enableFilterByViewCount":false,"filterByViewCount":10000,"enableFilterByLikeCount":false,"filterByLikeCount":1000,"enableFilterByDuration":false,"filterByDuration":3600,"enableFilterByTitle":false,"filterByTitle":[],"enableFilterByUser":false,"filterByUser":[],"enableFilterByPublishTime":false,"filterByPublishTime":30,"followingTabShowLivestreamingVideos":false,"followingFilterChargingVideos":false,"followingFilterDynamicVideos":false,"useFollowingNewLayout":false,"followingUploaderSort":"updated","collectedSeasonPlayAllMode":"beginning","homePageTabVisibilityList":[{"page":"ForYou","visible":true},{"page":"Following","visible":true},{"page":"SubscribedSeries","visible":true},{"page":"Trending","visible":true},{"page":"Weekly","visible":true},{"page":"Precious","visible":false},{"page":"Ranking","visible":true},{"page":"Live","visible":true}],"homeTabsPosition":"left","fixedHomeTabsOnHomePage":false,"enableVersionReminder":true,"lastAcknowledgedVersion":"4.1.4","videoCardTitleFontSize":"base","videoCardAuthorFontSize":"sm","videoCardMetaFontSize":"xs","videoCardLayout":"modern","useSearchPageModeOnHomePage":true,"searchPageModeWallpaperFixed":false,"preserveForYouState":false,"rememberNoCookieRecommendationState":true,"adaptToOtherPageStyles":true,"enableTopBarModule":true,"enableTopBar":true,"enableDock":true,"enableSideBar":true,"enableCommentEnhancements":true,"enablePlayerEnhancements":true,"pluginModulesMigrated":true,"useOriginalBilibiliTopBar":false,"useOriginalBilibiliHomepage":false,"preventMobileRedirect":false,"enableFirefoxScrollbarRepaint":false,"defaultVideoPlayerMode":"default","ibWidescreenSidebarPosition":"right","ibWidescreenSidebarPriority":"video","ibWidescreenCenterVerticalVideo":false,"enableIbWidescreenSidebarResize":false,"defaultDanmakuState":"remember","defaultCaptionState":"system","skipConciseDanmaku":true,"lastDanmakuState":true,"lastCaptionState":false,"enableVideoPlayerModeOverrides":false,"videoPlayerModeOverrides":{"multipart":"inherit","collection":"inherit","bangumi":"inherit","watchLater":"inherit","playlist":"inherit","momentsDialog":"inherit"},"autoExitFullscreenOnEnd":false,"showVerticalVideoZoomButton":true,"showIbWidescreenButton":true,"showVideoScreenshotButton":true,"showVideoPipButton":true,"useBilibiliDefaultAutoPlay":true,"autoRemoveWatchLaterOnEnd":false,"autoPlayMultipart":"autoPlay","autoPlayCollection":"autoPlay","autoPlayRecommend":"autoPlay","autoPlayWatchLater":"autoPlay","autoPlayPlaylist":"autoPlay","keyboard":true,"videoPlayerScroll":true,"videoPlayerScrollMode":"sendingBar","shortcuts":{"danmuStatus":{"key":"Shift+D","enabled":true},"webFullscreen":{"key":"Shift+W","enabled":true},"widescreen":{"key":"T","enabled":true},"ibWidescreen":{"key":"Shift+T","enabled":true},"shortStepBackward":{"key":"J","enabled":false},"longStepBackward":{"key":"Shift+J","enabled":true},"playPause":{"key":"K","enabled":true},"shortStepForward":{"key":"L","enabled":true},"longStepForward":{"key":"Shift+L","enabled":true},"pip":{"key":"P","enabled":true},"turnOffLight":{"key":"I","enabled":true},"caption":{"key":"C","enabled":true},"videoScreenshot":{"key":"Shift+S","enabled":false},"increasePlaybackRate":{"key":"+","enabled":true},"decreasePlaybackRate":{"key":"-","enabled":false},"resetPlaybackRate":{"key":"0","enabled":true},"previousFrame":{"key":",","enabled":true},"nextFrame":{"key":".","enabled":true},"replay":{"key":"Shift+Backspace","enabled":true},"increaseVideoSize":{"key":"","enabled":false},"decreaseVideoSize":{"key":"","enabled":false},"resetVideoSize":{"key":"","enabled":false},"videoTitle":{"key":"B","enabled":false},"videoTime":{"key":"G","enabled":false},"clockTime":{"key":"H","enabled":true},"homeRefresh":{"key":"R","enabled":false},"toggleFollow":{"key":"Shift+F","enabled":false}},"rememberPlaybackRate":false,"savedPlaybackRate":1,"customFullscreenWheelVolume":false,"fullscreenWheelVolumeStep":3,"customKeyboardVolume":true,"keyboardVolumeStep":6,"rememberVideoQuality":false,"savedVideoQuality":null,"rememberVideoAspectRatio":false,"savedVideoAspectRatio":null,"enableRandomPlay":false,"defaultCustomPlayOrder":"random","enableCustomPlayOrderOverrides":false,"customPlayOrderOverrides":{"multipart":"inherit","collection":"inherit","watchLater":"inherit","playlist":"inherit"},"randomPlayMode":"manual","minVideosForRandom":5}; /* IP 属地显示 */ (function () {   'use strict';   var W = window, D = document;   var KEY = 'ibili.ipReveal.v1';   var MARK = 'data-ib-ip';   var LANGS = ['zh-CN', 'zh-HK', 'zh-TW', 'en', 'ja', 'ko', 'es', 'th', 'vi', 'id', 'ru'];       var I18N = {     'zh-CN': { title: '显示 IP 属地', desc: '在评论区与专栏显示 B 站已公开的 IP 属地（默认开启）',       format: '显示格式', raw: '原样（B 站原文）', region: '仅地区（去前缀）', country: '国家/地区 + 属地',       prefix: 'IP属地：', cn: '中国', prov: '省级', countryOnly: '仅国家/地区', unknown: '属地未知',       note: '境内精确到省，境外精确到国家/地区；B 站不下发原始 IP 或城市，无法精确到地级市。',       ia: 'IP 属地' },     'zh-HK': { title: '顯示 IP 屬地', desc: '在留言區與專欄顯示 B 站已公開的 IP 屬地（預設開啟）',       format: '顯示格式', raw: '原樣（B 站原文）', region: '只顯示地區', country: '國家／地區 + 屬地',       prefix: 'IP屬地：', cn: '中國', prov: '省級', countryOnly: '只到國家／地區', unknown: '屬地未知',       note: '境內精確到省，境外精確到國家／地區；B 站不提供原始 IP 或城市，無法精確到地級市。',       ia: 'IP 屬地' },     'zh-TW': { title: '顯示 IP 屬地', desc: '在留言區與專欄顯示 B 站已公開的 IP 屬地（預設開啟）',       format: '顯示格式', raw: '原樣（B 站原文）', region: '只顯示地區', country: '國家／地區 + 屬地',       prefix: 'IP屬地：', cn: '中國', prov: '省級', countryOnly: '只到國家／地區', unknown: '屬地未知',       note: '境內精確到省，境外精確到國家／地區；B 站不提供原始 IP 或城市，無法精確到地級市。',       ia: 'IP 屬地' },     'en': { title: 'Show IP location', desc: 'Show Bilibili\'s public IP location in comments and articles (on by default)',       format: 'Display format', raw: 'Original (Bilibili text)', region: 'Region only', country: 'Country/Region + area',       prefix: 'IP: ', cn: 'China', prov: 'province-level', countryOnly: 'country/region only', unknown: 'Unknown',       note: 'Domestic = province, overseas = country/region. Bilibili never sends the raw IP or city, so prefecture-level detail is impossible.',       ia: 'IP location' },     'ja': { title: 'IP 属地を表示', desc: 'コメントと記事に B 站が公開している IP 属地を表示します（既定でオン）',       format: '表示形式', raw: 'そのまま（B 站の表記）', region: '地域名のみ', country: '国・地域 + 属地',       prefix: 'IP属地：', cn: '中国', prov: '省レベル', countryOnly: '国・地域のみ', unknown: '属地不明',       note: '国内は省、海外は国・地域までです。B 站は生 IP や都市を配信しないため、地級市までは表示できません。',       ia: 'IP 属地' },     'ko': { title: 'IP 지역 표시', desc: '댓글과 칼럼에 Bilibili가 공개한 IP 지역을 표시합니다 (기본 켜짐)',       format: '표시 형식', raw: '원문 (Bilibili 표기)', region: '지역명만', country: '국가/지역 + 지역',       prefix: 'IP 지역: ', cn: '중국', prov: '성(省) 단위', countryOnly: '국가/지역만', unknown: '지역 불명',       note: '국내는 성(省), 해외는 국가/지역까지입니다. Bilibili는 원본 IP나 도시를 보내지 않으므로 시(市) 단위 표시는 불가능합니다.',       ia: 'IP 지역' },     'es': { title: 'Mostrar ubicación IP', desc: 'Muestra la ubicación IP pública de Bilibili en comentarios y artículos (activado por defecto)',       format: 'Formato', raw: 'Original (texto de Bilibili)', region: 'Solo región', country: 'País/región + zona',       prefix: 'IP: ', cn: 'China', prov: 'nivel provincial', countryOnly: 'solo país/región', unknown: 'Desconocida',       note: 'Dentro de China se muestra la provincia; fuera, el país/región. Bilibili no envía la IP ni la ciudad, así que no es posible llegar al nivel de prefectura.',       ia: 'Ubicación IP' },     'th': { title: 'แสดงที่อยู่ IP', desc: 'แสดงที่อยู่ IP ที่ Bilibili เปิดเผยในคอมเมนต์และบทความ (เปิดตามค่าเริ่มต้น)',       format: 'รูปแบบการแสดง', raw: 'ตามต้นฉบับ (ข้อความ Bilibili)', region: 'เฉพาะภูมิภาค', country: 'ประเทศ/ภูมิภาค + พื้นที่',       prefix: 'IP: ', cn: 'จีน', prov: 'ระดับมณฑล', countryOnly: 'เฉพาะประเทศ/ภูมิภาค', unknown: 'ไม่ทราบ',       note: 'ในประเทศแสดงถึงมณฑล ต่างประเทศแสดงถึงประเทศ/ภูมิภาค Bilibili ไม่ส่ง IP ดิบหรือเมือง จึงไม่สามารถแสดงระดับจังหวัดย่อยได้',       ia: 'ที่อยู่ IP' },     'vi': { title: 'Hiện vị trí IP', desc: 'Hiện vị trí IP công khai của Bilibili trong bình luận và bài viết (mặc định bật)',       format: 'Định dạng', raw: 'Nguyên bản (Bilibili)', region: 'Chỉ khu vực', country: 'Quốc gia/khu vực + vùng',       prefix: 'IP: ', cn: 'Trung Quốc', prov: 'cấp tỉnh', countryOnly: 'chỉ quốc gia/khu vực', unknown: 'Không rõ',       note: 'Trong nước hiển thị đến tỉnh, nước ngoài đến quốc gia/khu vực. Bilibili không gửi IP gốc hay thành phố nên không thể xuống cấp thành phố trực thuộc.',       ia: 'Vị trí IP' },     'id': { title: 'Tampilkan lokasi IP', desc: 'Tampilkan lokasi IP publik Bilibili di komentar dan artikel (aktif secara default)',       format: 'Format tampilan', raw: 'Asli (teks Bilibili)', region: 'Hanya wilayah', country: 'Negara/wilayah + daerah',       prefix: 'IP: ', cn: 'Tiongkok', prov: 'tingkat provinsi', countryOnly: 'hanya negara/wilayah', unknown: 'Tidak diketahui',       note: 'Domestik sampai provinsi, luar negeri sampai negara/wilayah. Bilibili tidak mengirim IP mentah atau kota, jadi tingkat kabupaten/kota tidak mungkin.',       ia: 'Lokasi IP' },     'ru': { title: 'Показывать регион IP', desc: 'Показывать открытый регион IP Bilibili в комментариях и статьях (включено по умолчанию)',       format: 'Формат', raw: 'Как у Bilibili', region: 'Только регион', country: 'Страна/регион + область',       prefix: 'IP: ', cn: 'Китай', prov: 'уровень провинции', countryOnly: 'только страна/регион', unknown: 'Неизвестно',       note: 'Внутри страны — до провинции, за рубежом — до страны/региона. Bilibili не передаёт исходный IP или город, поэтому уровень городского округа недоступен.',       ia: 'Регион IP' }   };    /* 中国 34 个省级行政区：只用来判断「这是国内省份」，不推城市 */   var PROV = ['北京', '天津', '河北', '山西', '内蒙古', '辽宁', '吉林', '黑龙江', '上海', '江苏',     '浙江', '安徽', '福建', '江西', '山东', '河南', '湖北', '湖南', '广东', '广西',     '海南', '重庆', '四川', '贵州', '云南', '西藏', '陕西', '甘肃', '青海', '宁夏',     '新疆', '香港', '澳门', '台湾'];    var state = { enabled: true, format: 'raw' };   try {     var saved = JSON.parse(W.localStorage.getItem(KEY) || 'null');     if (saved && typeof saved.enabled === 'boolean') state.enabled = saved.enabled;     if (saved && ['raw', 'region', 'country'].indexOf(saved.format) >= 0) state.format = saved.format;   } catch (e) {}    var curLang = 'zh-CN';   function T(k, fb) {     var d = I18N[curLang] || I18N['en'] || I18N['zh-CN'];     return d[k] != null ? d[k] : (I18N['en'][k] != null ? I18N['en'][k] : (fb != null ? fb : k));   }    /* 把 B 站下发的「IP属地：广东」按当前语言与格式重写。      只做显示层格式化：绝不补地级市，境外明确标「仅国家/地区」。 */   function strip(raw) {     return String(raw == null ? '' : raw).replace(/^\s*IP\s*属地\s*[：:\s]*/u, '').trim();   }   function formatLocation(raw, lg, fmt) {     var region = strip(raw);     if (!region) return '';     var old = curLang; if (lg && I18N[lg]) curLang = lg;     var f = fmt || state.format, out;     if (f === 'region') out = region;     else if (f === 'country') {       var domestic = PROV.some(function (p) { return region.indexOf(p) === 0; });       out = domestic ? (T('cn') + ' · ' + region + ' (' + T('prov') + ')')                      : (region + ' (' + T('countryOnly') + ')');     } else out = T('prefix') + region;     curLang = old;     return out;   }    function hostRef() {     try { var r = W.__IB_SETTINGS__; return r && r.value ? r.value : null; } catch (e) { return null; }   }      function syncHost() {     try {       var r = hostRef(); if (!r) return;       r.showIPLocation = state.enabled;       if (typeof W.__IB_PERSIST__ === 'function') {         var o = {}; o.showIPLocation = state.enabled;         W.__IB_PERSIST__(o);       }       try { W.dispatchEvent(new CustomEvent('ib-ip-change', { detail: { enabled: state.enabled, format: state.format } })); } catch (e) {}     } catch (e) {}   }   function save(patch) {     if (!patch || typeof patch !== 'object') return state;     if (typeof patch.enabled === 'boolean') state.enabled = patch.enabled;     if (['raw', 'region', 'country'].indexOf(patch.format) >= 0) state.format = patch.format;     if (patch.lang && I18N[patch.lang]) curLang = patch.lang;     try { W.localStorage.setItem(KEY, JSON.stringify({ enabled: state.enabled, format: state.format })); } catch (e) {}     syncHost();     if (!state.enabled) clearInjected();     else reformatAll();     return { enabled: state.enabled, format: state.format };   }    function clearInjected() {     try {       var list = D.querySelectorAll('[' + MARK + ']');       for (var i = 0; i < list.length; i++) { var el = list[i]; if (el && el.parentNode) el.parentNode.removeChild(el); }     } catch (e) {}   }   function reformatAll() {     try {       var list = D.querySelectorAll('[' + MARK + ']');       for (var i = 0; i < list.length; i++) {         var el = list[i], raw = el.getAttribute('data-raw');         if (raw != null) el.textContent = formatLocation(raw, curLang, state.format);       }     } catch (e) {}   }    /* 统一的插入器：带去重标记，绝不重复插 */   function inject(anchor, raw, cls, where) {     if (!state.enabled || !anchor || !raw) return null;     try {       var parent = anchor.parentNode || anchor;       if (parent && parent.querySelector && parent.querySelector('[' + MARK + ']')) return null;       var el = D.createElement('span');       el.setAttribute(MARK, '1');       el.setAttribute('data-raw', String(raw));       if (cls) el.className = cls;       el.textContent = formatLocation(raw, curLang, state.format);       if (where === 'before') anchor.insertAdjacentElement('beforebegin', el);       else anchor.insertAdjacentElement('afterend', el);       return el;     } catch (e) { return null; }   }       function articleLocation(url) {     var m = String(url).match(/\/read\/cv(\d+)/) || String(url).match(/\/opus\/(\d+)/);     var cv = m && m[1];     if (!cv) return;     try {       fetch('https://api.bilibili.com/x/article/viewinfo?id=' + encodeURIComponent(cv),             { credentials: 'include' })         .then(function (r) { return r.json(); })         .then(function (j) {           var loc = j && j.data && j.data.location;           if (!loc) return;           placeArticle(loc);         }).catch(function () {});     } catch (e) {}   }   function placeArticle(loc) {     var tries = 0;     (function tick() {       if (!state.enabled) return;       var a = D.querySelector('.article-detail .publish-text');       var b = D.querySelector('.opus-module-author__pub');       if (a) inject(a, loc, 'ib-ip-article');       else if (b) inject(b, loc, 'ib-ip-article', 'before');       if (!a && !b && tries++ < 40) setTimeout(tick, 250);     })();   }       function locationOf(node) {     try {       var v = node && node.__vue__;       var p = v && v.vnode && v.vnode.props;       var item = p && (p.reply || p.subReply);       return item && item.reply_control && item.reply_control.location;     } catch (e) { return null; }   }   function processReply(node) {     if (!state.enabled) return;     var cn = String(node.className || '');     if (['reply-item', 'sub-reply-item'].indexOf(cn) < 0) return;     var raw = locationOf(node);     if (!raw) return;     var info = node.querySelector(cn.indexOf('sub') === 0 ? '.sub-reply-info' : '.reply-info');     var anchor = info && info.children && info.children[0];     if (anchor) inject(anchor, raw, 'ib-ip-reply', 'before');   }   function observeReplies() {     var tries = 0;     (function tick() {       var root = D.querySelector('.reply-list');       if (!root) { if (tries++ < 40) setTimeout(tick, 250); return; }       try {         var seed = root.querySelectorAll('.reply-item, .sub-reply-item');         for (var i = 0; i < seed.length; i++) processReply(seed[i]);       } catch (e) {}       try {         new MutationObserver(function (recs) {           if (!state.enabled) return;           for (var i = 0; i < recs.length; i++) {             var n = recs[i].addedNodes;             for (var j = 0; j < n.length; j++) {               if (n[j].nodeType !== 1) continue;               processReply(n[j]);               try {                 var sub = n[j].querySelectorAll && n[j].querySelectorAll('.sub-reply-item');                 for (var k = 0; k < sub.length; k++) processReply(sub[k]);               } catch (e2) {}             }           }         }).observe(root, { childList: true, subtree: true });       } catch (e) {}     })();   }       function hookBBComment(variation) {     var Proto = W.bbComment && W.bbComment.prototype;     function patch(P) {       if (!P) return;       ['_createListCon', '_createSubReplyItem'].forEach(function (name) {         var orig = P[name];         if (typeof orig !== 'function' || orig.__ibiliIp) return;         var wrapped = function () {           var res = Reflect.apply(orig, this, arguments);           try {             var item = arguments[0], raw = item && item.reply_control && item.reply_control.location;             if (!state.enabled || !raw || typeof res !== 'string') return res;             var txt = formatLocation(raw, curLang, state.format);             var re = variation ? /<span class="time">(.*?)<\/span>/ : /<span class="reply-time">(.*?)<\/span>/;             if (!re.test(res)) return res;             return variation ? res.replace(re, '<span class="time">$1&nbsp;&nbsp;' + txt + '</span>')                              : res.replace(re, '<span class="reply-time">$1</span><span class="reply-location">' + txt + '</span>');           } catch (e) { return res; }         };         wrapped.__ibiliIp = true;         P[name] = wrapped;       });     }     if (Proto) { patch(Proto); return; }     var val;     try {       Object.defineProperty(W, 'bbComment', {         configurable: true,         get: function () { return val; },         set: function (v) { val = v; patch(v && v.prototype); }       });     } catch (e) {}   }    /* 路由：只处理首页未覆盖的页面；评论区沿用站点自定义元素。 */   function route() {     var u = location.href;     if (/\/read\/cv\d+/.test(u) || /\/opus\/\d+/.test(u)) articleLocation(u);     if (/blackboard\//.test(u) || /blackroom\/ban\//.test(u)) hookBBComment(/blackroom\/ban\//.test(u));     if (/\.bilibili\.com\/(video|list|bangumi|cheese|read|opus|festival)\//.test(u) ||         /t\.bilibili\.com\//.test(u) || /manga\.bilibili\.com\//.test(u)) observeReplies();   }    var API = {     version: '4.3.7.0',     langs: LANGS.slice(),     get: function () { return { enabled: state.enabled, format: state.format, lang: curLang }; },     set: save,     setLang: function (l) { if (I18N[l]) { curLang = l; reformatAll(); } return curLang; },     t: T,     i18n: I18N,     format: formatLocation,     diag: function () {       return { enabled: state.enabled, format: state.format, lang: curLang,                injected: D.querySelectorAll('[' + MARK + ']').length,                hostShowIPLocation: (hostRef() || {}).showIPLocation,                litHandledByBundle: true, proxyHooked: false };     }   };   W.__IB_IP__ = API;   W.IB_IP_T = function (k, fb) { return T(k, fb); };    try {     if (W.document.readyState === 'loading') W.document.addEventListener('DOMContentLoaded', boot, { once: true });     else boot();   } catch (e) { try { boot(); } catch (e2) {} }   function boot() {     syncHost();     route();     try { W.addEventListener('ib-ip-change', reformatAll); } catch (e) {}     /* 4.3.1.0 · SPA 路由改为事件驱动，去掉 1200ms 常驻轮询（W02） */
+  var W = window; W.__IB_VER__ = '4.3.7.6';   window.IB_TEXT_DANMAKU = window.__IB_REG__("IB_TEXT_DANMAKU", {"zh-CN":{"dmPresets":"弹幕预设","dmPresets_desc":"按住弹幕快捷键 + 数字 1~9 / 0 切换 10 套官方样式","dmPause":"输入弹幕时暂停视频","dmPause_desc":"聚焦官方弹幕框自动暂停，Enter 发送或 Esc 退出后继续播放","tripleFs":"三击画面切换全屏","keyVolHide":"键盘调音量隐藏音量条","brightSmooth":"亮度滑动跟手优化","dmPresetTitle":"10 套弹幕预设（颜色 / 字号 / 位置）","dmPresetTip":"切换预设时驱动 B 站官方弹幕样式控件；若页面改版未识别到控件，只记录预设并提示，不会静默失败。","key_dmInput":"弹幕输入 / 预设","dmInput":"弹幕输入","preset":"预设","color":"颜色","size":"字号","pos":"位置","roll":"滚动","top":"顶部","bottom":"底部","dmInOk":"弹幕输入已聚焦","dmInFail":"未找到官方弹幕输入框","dmPicked":"已切换弹幕预设","dmPart":"官方样式控件仅命中","dmMiss":"未识别到官方弹幕样式控件，仅保存预设","triple_fs":"三击 · 已切换网页全屏","dmPaused":"输入弹幕 · 已暂停","dmResumed":"弹幕输入结束 · 已继续播放"},"en":{"dmPresets":"Danmaku presets","dmPresets_desc":"Hold the danmaku key + 1~9 / 0 to switch 10 official styles","dmPause":"Pause video while typing danmaku","dmPause_desc":"Auto-pause when the official danmaku input is focused; resume on Enter or Esc","tripleFs":"Triple-tap to toggle fullscreen","keyVolHide":"Hide volume bar on keyboard volume keys","brightSmooth":"Smooth brightness swipe","dmPresetTitle":"10 danmaku presets (color / size / position)","dmPresetTip":"Presets drive Bilibili's official danmaku style controls. If the controls are not found, the preset is only saved and a hint is shown.","key_dmInput":"Danmaku input / presets","dmInput":"Danmaku input","preset":"Preset","color":"Color","size":"Size","pos":"Position","roll":"Rolling","top":"Top","bottom":"Bottom","dmInOk":"Danmaku input focused","dmInFail":"Official danmaku input not found","dmPicked":"Danmaku preset switched","dmPart":"Official style controls matched","dmMiss":"Official danmaku style controls not found; preset saved only","triple_fs":"Triple tap · web fullscreen toggled","dmPaused":"Typing danmaku · paused","dmResumed":"Danmaku input closed · resumed"}}, "dict"); window.IB_DANMAKU_DEFAULTS = [ {color:"#FFFFFF",fontsize:25,mode:1},{color:"#FE0302",fontsize:25,mode:1}, {color:"#FF7204",fontsize:25,mode:1},{color:"#FFAA02",fontsize:25,mode:5}, {color:"#A0EE00",fontsize:25,mode:1},{color:"#019899",fontsize:25,mode:4}, {color:"#4266BE",fontsize:36,mode:1},{color:"#CC0273",fontsize:25,mode:1}, {color:"#FF69B4",fontsize:18,mode:5},{color:"#FFFFFF",fontsize:36,mode:4} ]; window.IB_DANMAKU_T = function (k, fb) { try { var d = window.IB_TEXT_DANMAKU || {}, lg = document.documentElement.getAttribute("data-ib-lang") || "zh-CN"; var s = d[lg] || d.en || {}; return s[k] || (d.en && d.en[k]) || (d["zh-CN"] && d["zh-CN"][k]) || fb || k; } catch (e) { return fb || k; } }; /* 键位表与官方动作 */ window.IB_TEXT_SHORTCUT = window.__IB_REG__("IB_TEXT_SHORTCUT", {"zh-CN":{"officialTitle":"官方键位（可改键）","officialDesc":"B 站原生不给改键；这里给每个官方动作一个「自定义别名键」，按别名键时脚本模拟官方原键交给播放器。原键默认仍有效。","officialDefault":"官方默认","officialAlias":"自定义键","officialSet":"点右侧录键","conflictFree":"当前无冲突","conflictWith":"与","conflictClash":"冲突","conflictSame":"同功能接管","conflictAvoid":"一键避让冲突键","conflictAvoidDone":"已避让","conflictAvoidNone":"没有需要避让的键","conflictReject":"该键已被占用：","remapOn":"启用官方键位重映射","remapOnDesc":"关掉后所有官方别名键失效，完全回到 B 站原生键位","takeOver":"接管官方原键（实验）","takeOverDesc":"开启后官方原键被吞掉，只认你设的别名键；B 站升级可能导致失效，可随时关","groupPlay":"播放与进度","groupRate":"倍速","groupDm":"弹幕","groupSocial":"互动（点赞 / 投币 / 收藏）","groupView":"视图","aliasNone":"未设置","aliasClear":"清除别名","scriptKeys":"Ibili 键位（可改键）","scriptDesc":"下面这些是脚本自己的命令；与官方键撞车时脚本会抢走该键，官方动作就失效。可用「一键避让」自动挪开。","remapFail":"官方重映射未生效？关掉本页的总开关即可完全回到原生键位"},"en":{"officialTitle":"Built-in keys (rebindable)","officialDesc":"Bilibili does not offer key rebinding. Each built-in action gets a custom alias key; pressing it makes the script replay the original key to the player. Original keys stay active by default.","officialDefault":"Default","officialAlias":"Alias","officialSet":"Click to bind","conflictFree":"No conflicts","conflictWith":"vs","conflictClash":"clash","conflictSame":"same action, taken over","conflictAvoid":"Auto-avoid clashes","conflictAvoidDone":"Avoided","conflictAvoidNone":"Nothing to avoid","conflictReject":"Key already used by ","remapOn":"Enable built-in key remap","remapOnDesc":"Turn off to disable every alias key and return to stock Bilibili keys","takeOver":"Take over original keys (experimental)","takeOverDesc":"Original built-in keys are swallowed; only your alias works. May break after a Bilibili update.","groupPlay":"Playback & seek","groupRate":"Speed","groupDm":"Danmaku","groupSocial":"Social (like / coin / favorite)","groupView":"View","aliasNone":"Not set","aliasClear":"Clear alias","scriptKeys":"Ibili keys (rebindable)","scriptDesc":"These are the script's own commands. When one collides with a built-in key, the script wins and the built-in action stops working. Use Auto-avoid to move them.","remapFail":"Remap not working? Turn off the master switch to return to stock keys"}}, "dict");  window.IB_SHORTCUT_OFFICIAL = [ {id:"biliPlay",   def:"Space",      zh:"播放 / 暂停",            en:"Play / Pause",              g:"play"}, {id:"biliBack",   def:"ArrowLeft",  zh:"快退 5 秒",              en:"Seek -5s",                  g:"play"}, {id:"biliFwd",    def:"ArrowRight", zh:"快进 5 秒 / 长按倍速",   en:"Seek +5s / hold fast",      g:"play"}, {id:"biliVolUp",  def:"ArrowUp",    zh:"音量 +10%",              en:"Volume +10%",               g:"play"}, {id:"biliVolDn",  def:"ArrowDown",  zh:"音量 -10%",              en:"Volume -10%",               g:"play"}, {id:"biliFull",   def:"f",          zh:"全屏 / 退出全屏",        en:"Fullscreen",                g:"play"}, {id:"biliEsc",    def:"Escape",     zh:"退出全屏",               en:"Exit fullscreen",           g:"play"}, {id:"biliPrev",   def:"[",          zh:"上一 P",                 en:"Previous part",             g:"play"}, {id:"biliNext",   def:"]",          zh:"下一 P",                 en:"Next part",                 g:"play"}, {id:"biliRate1",  def:"Shift+!",    zh:"1 倍速（Shift+1）",      en:"1× (Shift+1)",              g:"rate"}, {id:"biliRate2",  def:"Shift+@",    zh:"2 倍速（Shift+2）",      en:"2× (Shift+2)",              g:"rate"}, {id:"biliDm",     def:"d",          zh:"弹幕开关",               en:"Danmaku on / off",          g:"dm"}, {id:"biliSend",   def:"Enter",      zh:"发弹幕（聚焦输入框）",   en:"Send danmaku (Enter)",      g:"dm"}, {id:"biliMute",   def:"m",          zh:"静音开关",               en:"Mute",                      g:"play"}, {id:"biliLike",   def:"q",          zh:"点赞 / 长按一键三连",    en:"Like / hold triple",        g:"social"}, {id:"biliCoin",   def:"w",          zh:"投币",                   en:"Coin",                      g:"social"}, {id:"biliFav",    def:"e",          zh:"收藏",                   en:"Favorite",                  g:"social"}, {id:"biliTriple", def:"r",          zh:"长按一键三连",           en:"Hold triple",               g:"social"}, {id:"biliFollow", def:"g",          zh:"关注 UP 主",             en:"Follow UP",                 g:"social"}, {id:"biliPip",    def:"i",          zh:"网页全屏 / 画中画（部分版本）", en:"Web fullscreen / PiP (some builds)", g:"view", note:1}, {id:"biliWide",   def:"t",          zh:"宽屏模式（部分版本）",   en:"Widescreen (some builds)",  g:"view", note:1}, {id:"biliP",      def:"p",          zh:"画中画（部分版本）",     en:"PiP (some builds)",         g:"view", note:1} ]; window.IB_SHORTCUT_T = function (k, fb) { try { var d = window.IB_TEXT_SHORTCUT || {}, lg = document.documentElement.getAttribute("data-ib-lang") || "zh-CN"; var s = d[lg] || {}, e = d.en || {}, z = d["zh-CN"] || {}; return s[k] || e[k] || z[k] || fb || k; } catch (err) { return fb || k; } }; window.IB_SHORTCUT_ACT = function (o) { var lg = document.documentElement.getAttribute("data-ib-lang") || "zh-CN"; return (lg === "zh-CN" || lg === "zh-HK" || lg === "zh-TW") ? (o.zh || o.en) : (o.en || o.zh); };  window.IB_B413 = (function () { var rev = {}; try { var N = window.IB_TEXT_NATIVE || {}; Object.keys(N).forEach(function (lg) { var m = N[lg] || {}; Object.keys(m).forEach(function (zh) { var v = m[zh]; if (v) rev[String(v).trim()] = String(zh).trim(); }); }); } catch (e) {} function toZh(x) { var s = String(x == null ? '' : x).replace(/\s+/g, ' ').trim(); return rev[s] || s; }  var ROWS = [ '使用 Bilibili 默认自动播放行为', '合集视频', '分P视频', '收藏列表', '单视频推荐', '稍后再看', '播放列表起点', '自定义播放倍速', '记住倍速', '加速播放', '减速播放', '重置播放速度', '弹幕默认状态', '弹幕开关跳过精简弹幕', '覆盖弹幕字体', '方向键音量调节', '方向键音量调节幅度', '全屏滚轮调节音量', '滚轮音量调节幅度', '启用键盘快捷键', '重置所有扩展快捷键', '界面语言', '恢复默认设置' ]; /* 整组归同一分组标题：命中则连同标题一并收起。 */ var GROUPS = ['自动连播', '播放结束行为', '音量控制', '收藏夹整理', '播放倍速', '键盘快捷键', '鍵盤快捷鍵', '快捷键', '快速鍵']; var R = {}, G = {}; ROWS.forEach(function (s) { R[s] = 1; }); GROUPS.forEach(function (s) { G[s] = 1; }); function hidden(x) { return !!R[toZh(x)]; } function groupHidden(x) { return !!G[toZh(x)]; } function groupTitle(g) { try { var h = g.querySelector('.group-title, .settings-section-heading__content, .group-heading-main, p, h2'); return h ? String(h.textContent || '').trim() : ''; } catch (e) { return ''; } } function hiddenRow(el, txt) { if (hidden(txt)) return true; try { var g = el && el.closest && el.closest('.b-settings-item-group, .settings-item-group, section'); if (g && groupHidden(groupTitle(g))) return true; } catch (e) {} return false; }  function hideIn(root) { if (!root || !root.querySelectorAll) return 0; var n = 0; try { var rows = root.querySelectorAll('.b-settings-item[data-settings-title]'); for (var i = 0; i < rows.length; i++) { var r = rows[i]; if (!hidden(r.getAttribute('data-settings-title'))) continue; r.setAttribute('data-b413-hidden', '1'); try { r.style.setProperty('display', 'none', 'important'); } catch (e) {} n++; } var gs = root.querySelectorAll('.b-settings-item-group, .settings-item-group, section'); for (var j = 0; j < gs.length; j++) { var g = gs[j], rs = g.querySelectorAll('.b-settings-item[data-settings-title]'); var allHidden = rs.length > 0; for (var q = 0; q < rs.length; q++) { if (rs[q].getAttribute('data-b413-hidden') !== '1') { allHidden = false; break; } } if (groupHidden(groupTitle(g)) || allHidden) { g.setAttribute('data-b413-group-hidden', '1'); try { g.style.setProperty('display', 'none', 'important'); } catch (e) {} } } } catch (e) {} return n; }  function clickFirst(sels) { for (var i = 0; i < sels.length; i++) { var el = null; try { el = document.querySelector(sels[i]); } catch (e) {} if (el) { try { el.click(); return true; } catch (e) {} } } return false; } function betaCapture() { return clickFirst(['.ib-video-screenshot-control', '.bpx-player-ctrl-screenshot', '[class*="screenshot"][role="button"]']); } function betaPip() { if (clickFirst(['.bpx-player-ctrl-pip', '.bilib-player-video-btn-pip', '[class*="pip"][role="button"]'])) return true; try { var v = document.querySelector('video'); if (v && v.requestPictureInPicture && !document.pictureInPictureElement) { v.requestPictureInPicture(); return true; } } catch (e) {} return false; } function betaAction(which) { return which === 'capture' ? betaCapture() : betaPip(); }  function hotkey(k, e, sc) { try { if (e && e.repeat) return false; sc = sc || {}; var w = null; if (k && k === sc.capture) w = 'capture'; else if (k && k === sc.bgPip) w = 'pip'; if (!w) return false; if (betaAction(w)) { try { e.preventDefault(); e.stopPropagation(); } catch (_) {} return true; } } catch (_) {} return false; } return { toZh: toZh, hidden: hidden, groupHidden: groupHidden, hiddenRow: hiddenRow, hideIn: hideIn, betaAction: betaAction, hotkey: hotkey, rows: ROWS.length, groups: GROUPS.length }; })();  window.IB_KEY414 = (function () { var LABEL_MAP = { playPause: 'biliPlay', seekBack: 'biliBack', seekFwd: 'biliFwd', volUp: 'biliVolUp', volDn: 'biliVolDn', prevPart: 'biliPrev', nextPart: 'biliNext', rateSet1: 'biliRate1', rateSet2: 'biliRate2', like: 'biliLike', coin: 'biliCoin', fav: 'biliFav', follow: 'biliFollow', tripleHold: 'biliTriple', wideMode: 'biliWide' }; function T(cmd) { var id = LABEL_MAP[cmd]; if (!id) return cmd; var OFF = window.IB_SHORTCUT_OFFICIAL || []; for (var i = 0; i < OFF.length; i++) { if (OFF[i].id === id) { return window.IB_SHORTCUT_ACT ? window.IB_SHORTCUT_ACT(OFF[i]) : (OFF[i].zh || OFF[i].en || cmd); } } return cmd; } function editable(e) { var t = null; try { t = (e.composedPath && e.composedPath()[0]) || e.target; } catch (_) { t = e.target; } if (!t) return false; var tag = String(t.tagName || '').toLowerCase(); return tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable === true || (t.getAttribute && t.getAttribute('contenteditable') === 'true'); } function exempt(k, e) { if (!k) return true; if (e && (e.metaKey || e.ctrlKey || e.altKey)) return true; if (k === 'Escape' || k === 'Enter' || /^F([1-9]|1[0-2])$/.test(k)) return true; if (editable(e)) return true; /* 焦点在按钮 / 链接上时空格是「激活控件」，不是播放器快捷键，放行 */ if (k === 'Space') { try { var t = (e.composedPath && e.composedPath()[0]) || e.target; var tg = String(t && t.tagName || '').toLowerCase(); if (tg === 'button' || tg === 'a' || tg === 'summary' || (t && t.getAttribute && t.getAttribute('role') === 'button')) return true; } catch (_) {} } try { if (document.querySelector('.ib-rec')) return true; } catch (_) {} return false; } function allKeys(sc) { var set = Object.create(null), OFF = window.IB_SHORTCUT_OFFICIAL || []; for (var i = 0; i < OFF.length; i++) if (OFF[i].def) set[OFF[i].def] = 1; if (sc) Object.keys(sc).forEach(function (id) { if (sc[id]) set[sc[id]] = 1; }); return set; } function swallow(e, withDefault) { if (withDefault) { try { e.preventDefault(); } catch (_) {} } try { e.stopImmediatePropagation(); } catch (_) {} try { e.stopPropagation(); } catch (_) {} } /* 主分发在 keydown 开头调用。吞掉官方键但【不打断主分发】， 后面的 keyMap[k] → Bus.exec(cmd) 照常执行我们自己的命令。 */ function guard(e, k, sc, takeAll) { if (takeAll === false || exempt(k, e)) return false; if (!allKeys(sc)[k]) return false; swallow(e, true); return true; } /* keyup 对称面：B 站常在 keyup 结算长按（三连 / 3× 恢复），只吞 keydown 会漏一次。 */ function guardUp(e, k, sc, takeAll) { if (takeAll === false || exempt(k, e)) return false; if (!allKeys(sc)[k]) return false; swallow(e, false); return true; } /* 纯函数给契约/冒烟用：某键是否会被吞 */ function wouldSwallow(k, sc, takeAll) { if (takeAll === false || !k || k === 'Escape' || /^F([1-9]|1[0-2])$/.test(k)) return false; return !!allKeys(sc)[k]; } return { T: T, guard: guard, guardUp: guardUp, wouldSwallow: wouldSwallow, allKeys: allKeys, exempt: exempt, labelMap: LABEL_MAP }; })(); window.__IB_DEFAULT_CFG__ = {"schema":40,"enabled":true,"nativeSearchToggle":true,"nativeFallbackFloat":true,"floatSuggest":true,"floatHot":true,"floatHistory":true,"rateEnabled":true,"rememberRate":true,"rate":1,"rateList":(window.__IB_RATE_TABLE__||[]).slice(),"touchRateCap":6,"touchV3Rates":(window.__IB_RATE_TABLE__||[]).filter(function(r){return r>=1&&r<=6}),"longPressCancelRate":true,"officialHoldToNormal":true,"rateCoalesce":true,"rateCoalesceMs":160,"rateNoPitch":false,"rateMuteSwap":false,"hidePlaceholder":true,"holdThresholdMs":340,"touchRate":true,"touchHoldMs":280,"touchLockSec":10,"touchSlidePx":44,"touchSlideLocks":true,"touchBrightVolume":true,"touchLockRate":0,"fillEnabled":true,"fillMode":"contain","autoPlay":true,"autoUnmute":true,"rememberVolume":true,"preferredVolume":1,"dmClipEnabled":true,"dmArea":0.25,"gestureLayer":true,"tapPassthrough":true,"touchV3":true,"touchV3HoldMs":280,"touchV3LockSec":10,"touchV3SlidePx":44,"touchAxisPx":28,"touchAxisRatio":1.35,"touchSlideScale":420,"touchHudSec":3,"touchSeekPass":true,"touchNeutralizeNativeEnd":true,"touchVolumeHold":true,"touchVolumeHoldMs":900,"touchVolumePin":true,"touchKillVolHud":true,"touchOwnVolume":true,"bgPlay":true,"bgAutoPip":true,"bgExitOnReturn":true,"bgMediaSession":true,"bgMetadata":true,"bgPrewarm":true,"bgPipButton":true,"bgNativePlayer":false,"touchBlockNative":true,"touchVolume":1,"touchReleaseEnd":true,"learnMode":false,"barMinimized":false,"barAvoidSearch":true,"focusText":"","focusImage":"","dockFocusShow":true,"dockFocusOrder":-1,"blockedTids":[1,3,4,5,11,23,119,129,155,160,181,211,217,223,234],"blockedUps":[],"zoneLookup":true,"showBlockButtons":true,"shortcuts":{"refresh":",","danmu":"d","dmInput":"u","searchZoom":"s","floatSearch":"Shift+S","triple":"y","capture":"j","playPause":"Space","fullscreen":"f","fillToggle":"Shift+F","fillReset":"Shift+R","mute":"m","rateDown":"-","rateUp":"=","learn":"l","bgPip":"x","seekBack":"ArrowLeft","seekFwd":"ArrowRight","volUp":"ArrowUp","volDn":"ArrowDown","prevPart":"【","nextPart":"】","rateSet1":"Shift+!","rateSet2":"Shift+@","like":"q","coin":"w","fav":"e","follow":"g","tripleHold":"r","wideMode":"t"},"confirmTriple":false,"searchMode":"panel","searchNewTab":false,"searchFallbackTab":false,"captureMaxWidth":1920,"downloadEnabled":true,"uiConsole":true,"uiToast":true,"uiTouchHud":true,"uiNoSelect":true,"searchGuard":true,"floatFocusBlur":true,"keyExclusive":true,"dmPresets":true,"dmPauseOnInput":true,"dmPresetList":null,"dmActive":0,"tripleTapFs":true,"keyVolHudHide":true,"brightSmooth":true,"officialRemap":true,"officialTakeOver":true,"officialKeys":{},"keyTakeAll":true,"legacyRemap":false,"volStep":6,"seekStep":5}; window.__IB_DEFAULT_HOST__ = {"ambilightEnabled":false,"ambilightPreset":"cinema","ambilightDiffusion":"gaussian","ambilightDiffusionQuality":"medium","ambilightDiffusionDecay":60,"ambilightDiffusionIterations":12,"ambilightDiffusionFeather":2,"ambilightStrength":80,"ambilightSpread":100,"ambilightSmoothing":65,"ambilightBlur":72,"ambilightSaturation":130,"ambilightFps":24,"playerPictureAdjustmentEnabled":true,"playerAudioDelayEnabled":true,"showLocalLoudnessControl":true,"localLoudnessEnabled":false,"localLoudnessTarget":-18,"localLoudnessStrength":75,"touchScreenOptimization":true,"showHomeButtonInTouchMode":true,"openTopBarItemsInIb":true,"enableGridLayoutSwitcher":true,"enableHorizontalScrolling":false,"showIPLocation":true,"showSex":true,"showCommentHostTag":true,"enableCommentReplyTreeDisplay":true,"commentReplyTreeMode":"lineKeepMain","commentReplyPaginationMode":"loadMore","enableCommentReplyTreeContainer":false,"commentReplyTreeContainerHeight":480,"adjustCommentImageHeight":true,"hideCommentImageScrollbar":false,"imageViewerCloseAtBottom":false,"enableCommentAiFilter":false,"commentAiFilterAutoScan":true,"commentAiFilterDisplayMode":"collapse","commentAiFilterIncludeReplies":true,"commentAiFilterDimensions":["spam","lowEffort","toxic","spoilerOrBait","aiSlop"],"commentAiFilterCustomPrompt":"","commentAiFilterBatchSize":3,"enlargeFavoriteDialog":false,"enableSidebarCoverBlur":true,"externalWatchLaterButton":true,"favoriteOrganizerFolders":[],"favoriteOrganizerSyncAfterTriple":false,"gridColumns":{"base":1,"sm":2,"md":3,"lg":4,"xl":5,"xxl":6},"autoSwitchListLayout":true,"autoSwitchListLayoutBreakpoint":640,"videoCardCoverRatioOneColumn":40,"videoCardCoverRatioTwoColumns":50,"language":"cmn-CN","customizeFont":"recommend","fontFamily":"CJKEmDash, Numbers, Onest, ShangguSansSCVF, -apple-system, BlinkMacSystemFont, InterVariable, Inter, \"Segoe UI\", Cantarell, \"Noto Sans\", \"Roboto Flex\", Roboto, sans-serif, ui-sans-serif, system-ui, \"Apple Color Emoji\", \"Twemoji Mozilla\", \"Noto Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", emoji","overrideDanmakuFont":true,"removeTheIndentFromChinesePunctuation":false,"enableCjkLatinAutospace":true,"enableFrostedGlass":true,"frostedGlassBlurIntensity":8,"enableLiquidSegmentIndicator":false,"enableShadow":true,"videoCardLinkOpenMode":"newTab","topBarLinkOpenMode":"currentTabIfNotHomepage","searchBarLinkOpenMode":"currentTabIfNotHomepage","closeDrawerWithoutPressingEscAgain":false,"showDrawerEscHint":true,"blockAds":true,"blockTopSearchPageAds":false,"cleanUrlArgument":true,"enableCleanShareLink":false,"cleanShareLinkIncludeTitle":false,"cleanShareLinkRemoveTrackingParams":true,"enableVideoPreview":true,"enableVideoCtrlBarOnVideoCard":false,"enableVideoPreviewSwipeSeek":false,"resumeFromVideoPreview":false,"hoverVideoCardDelayed":true,"onlyCoverVideoPreview":false,"showVideoCardAuthorAvatar":true,"showVideoCardAuthorName":true,"showVideoCardCategory":true,"showVideoCardVideoTag":true,"showVideoCardRecommendTag":true,"showVideoCardPublishTime":true,"showVideoCardViewCount":true,"showVideoCardDanmakuCount":true,"showVideoCardLikeCount":true,"showVideoCardDuration":true,"showVideoCardWatchLater":true,"showVideoCardMoreButton":true,"showVideoWatchedBadge":false,"videoCardContextMenuConfig":[{"key":"notInterested","visible":true},{"key":"notInterestedUploader","visible":true},{"key":"openInNewTab","visible":true},{"key":"openInBackground","visible":true},{"key":"openInNewWindow","visible":true},{"key":"openInCurrentTab","visible":true},{"key":"openInDrawer","visible":true},{"key":"openInDialog","visible":true},{"key":"favorite","visible":true},{"key":"copyVideoLink","visible":true},{"key":"copyCleanVideoLink","visible":true},{"key":"copyBVNumber","visible":true},{"key":"copyAVNumber","visible":true},{"key":"viewOriginalCover","visible":true},{"key":"followUser","visible":true},{"key":"blockUser","visible":true},{"key":"customizeMenu","visible":true}],"otherPageTopBarConfig":"alwaysShow","showLayoutEditButton":true,"videoPageTopBarConfig":"showOnScroll","topBarStyle":"default","showTopBarThemeColorGradient":true,"showIbOrBiliPageSwitcher":false,"showIbOrBiliPageSwitcherOnMorePages":false,"topBarLogoStyle":"icon","topBarComponentsConfig":[{"key":"moments","visible":true,"badgeType":"number"},{"key":"favorites","visible":true,"badgeType":"none"},{"key":"history","visible":true,"badgeType":"none"},{"key":"watchLater","visible":true,"badgeType":"number"},{"key":"creatorCenter","visible":true,"badgeType":"none"},{"key":"upload","visible":true,"badgeType":"none"},{"key":"notifications","visible":true,"badgeType":"number"},{"key":"pinnedChannels","visible":true,"badgeType":"none"},{"key":"avatar","visible":true,"badgeType":"none"},{"key":"topBarSwitcher","visible":false,"badgeType":"none"}],"topBarPinnedChannels":[],"openNotificationsPageAsDrawer":true,"showReplyNotificationReminder":true,"showAtNotificationReminder":true,"showLikeNotificationReminder":false,"showSystemNotificationReminder":true,"showFollowedPrivateMessageUnreadCount":true,"showUnfollowedPrivateMessageUnreadCount":false,"showTopBarUserPanelLv6LastLoginLocation":true,"showBCoinReceiveReminder":true,"autoReceiveBCoinCoupon":false,"autoReceiveVipExp":true,"filterArticlesInMoments":true,"originalMomentsShowUserCard":true,"originalMomentsShowLiveList":true,"originalMomentsShowCommunityCenter":true,"originalMomentsShowHotSearch":true,"originalMomentsShowUpList":true,"originalMomentsUseIbFilters":false,"originalMomentsShowFoldCommentsButton":true,"originalMomentsClickBlankToFoldComments":false,"momentsSidebarShowUserCard":true,"momentsSidebarShowPublish":true,"momentsSidebarShowLive":true,"momentsSidebarShowHotSearch":true,"momentsShowUpList":true,"momentsTabsPosition":"left","momentsStartFromLastSeen":true,"momentsEnableLivePreview":true,"momentsEnableVideoPreview":true,"momentsEnableVideoControls":false,"momentsEnableVideoPreviewSwipeSeek":false,"momentsVideoPreviewDelayed":false,"momentsOnlyCoverVideoPreview":true,"momentsGridColumns":"2","momentsShowFilterEntry":true,"momentsFilterUpRecommendation":false,"momentsHideChargeExclusive":false,"momentsHideVideoReservation":false,"momentsHideLiveReservation":false,"momentsHideLiveDynamics":false,"momentsHideVideoDynamics":false,"momentsHideDrawDynamics":false,"momentsHideUgcSeasonDynamics":false,"momentsHideForwardDynamics":false,"momentsHidePgcDynamics":false,"momentsHideArticleDynamics":false,"momentsEnableKeywordFilter":false,"momentsBlockedKeywords":"","momentsCardOpenMode":"dialog","momentsVideoCardOpenMode":"inherit","alwaysUseDock":true,"autoHideDock":false,"halfHideDock":false,"dockPosition":"right","dockItemsConfig":[{"page":"Home","visible":true,"openInNewTab":false,"useOriginalBiliPage":false},{"page":"Search","visible":true,"openInNewTab":false,"useOriginalBiliPage":false},{"page":"Favorites","visible":true,"openInNewTab":false,"useOriginalBiliPage":false},{"page":"Anime","visible":false,"openInNewTab":false,"useOriginalBiliPage":false},{"page":"History","visible":true,"openInNewTab":false,"useOriginalBiliPage":false},{"page":"WatchLater","visible":true,"openInNewTab":false,"useOriginalBiliPage":false},{"page":"Moments","visible":true,"openInNewTab":false,"useOriginalBiliPage":true}],"enableDockGlowingEffect":true,"enableDockIconAnimation":true,"enableLightDarkModeSwitcherOnDock":true,"enableBackToTopButtonOnDock":true,"enableRefreshButtonOnDock":true,"backToTopAndRefreshButtonsAreSeparated":true,"alwaysShowDockActionsWhenAutoHide":false,"enableUndoRefreshButton":true,"enableNativeHomeFeedHistory":true,"sidebarPosition":"right","autoHideSidebar":false,"theme":"dark","themeScheduleStart":"06:00","themeScheduleEnd":"18:00","videoPageDarkMode":false,"videoPageGlassStyle":false,"videoPageGlassStyleOverlay":true,"roundedVideoPlayer":false,"themeColor":"#22c55e","darkModeBaseColor":"#2a2d32","useLinearGradientThemeColorBackground":false,"enableBackground":true,"individuallySetDarkModeWallpaper":false,"wallpaperMode":"buildIn","wallpaper":IB_MEDIA["/scenes/full/clouds.jpg"],"darkModeWallpaperMode":"buildIn","darkModeWallpaper":"","enableWallpaperMasking":true,"wallpaperMaskOpacity":60,"wallpaperBlurIntensity":0,"wallpaperCacheTime":0,"searchPageDarkenOnSearchFocus":true,"searchPageBlurredOnSearchFocus":true,"searchPageLogoColor":"themeColor","searchPageLogoGlow":true,"searchPageShowLogo":true,"searchPageSearchBarFocusCharacter":IB_MEDIA["/characters/iris/surprise.png"],"individuallySetSearchPageWallpaper":true,"searchPageIndividuallySetDarkModeWallpaper":false,"searchPageWallpaperMode":"buildIn","searchPageWallpaper":IB_MEDIA["/scenes/full/moonlight.jpg"],"searchPageDarkModeWallpaperMode":"buildIn","searchPageDarkModeWallpaper":"","searchPageEnableWallpaperMasking":false,"searchPageWallpaperMaskOpacity":0,"searchPageWallpaperBlurIntensity":0,"searchPageWallpaperCacheTime":0,"showHotSearchInTopBar":true,"showSearchRecommendation":false,"enableSearchHistory":true,"usePluginSearchResultsPage":true,"depersonalizeSearchResults":false,"showSearchIdentitySwitcher":false,"searchResultsPaginationMode":"scroll","recommendationMode":"web","appRecommendationColumn":"single","showRecommendationModeSwitcher":false,"recommendationModeSwitcherOptions":[{"mode":"web","visible":true},{"mode":"webNoCookie","visible":true},{"mode":"appSingle","visible":true},{"mode":"appDouble","visible":true}],"showImmersiveModeEntry":true,"immersiveWheelSwitch":true,"immersiveKeyboardSwitch":true,"immersiveAutoPlay":true,"immersiveAutoNext":true,"immersivePreloadNext":false,"autoSwitchRecommendationMode":true,"showRecommendationFilterEntry":true,"showRecommendationFilterRiskWarning":true,"disableFilterForFollowedUser":false,"filterOutVerticalVideos":false,"enableFilterByViewCount":false,"filterByViewCount":10000,"enableFilterByLikeCount":false,"filterByLikeCount":1000,"enableFilterByDuration":false,"filterByDuration":3600,"enableFilterByTitle":false,"filterByTitle":[],"enableFilterByUser":false,"filterByUser":[],"enableFilterByPublishTime":false,"filterByPublishTime":30,"followingTabShowLivestreamingVideos":false,"followingFilterChargingVideos":false,"followingFilterDynamicVideos":false,"useFollowingNewLayout":false,"followingUploaderSort":"updated","collectedSeasonPlayAllMode":"beginning","homePageTabVisibilityList":[{"page":"ForYou","visible":true},{"page":"Following","visible":true},{"page":"SubscribedSeries","visible":true},{"page":"Trending","visible":true},{"page":"Weekly","visible":true},{"page":"Precious","visible":false},{"page":"Ranking","visible":true},{"page":"Live","visible":true}],"homeTabsPosition":"left","fixedHomeTabsOnHomePage":false,"enableVersionReminder":true,"lastAcknowledgedVersion":"4.1.4","videoCardTitleFontSize":"base","videoCardAuthorFontSize":"sm","videoCardMetaFontSize":"xs","videoCardLayout":"modern","useSearchPageModeOnHomePage":true,"searchPageModeWallpaperFixed":false,"preserveForYouState":false,"rememberNoCookieRecommendationState":true,"adaptToOtherPageStyles":true,"enableTopBarModule":true,"enableTopBar":true,"enableDock":true,"enableSideBar":true,"enableCommentEnhancements":true,"enablePlayerEnhancements":true,"pluginModulesMigrated":true,"useOriginalBilibiliTopBar":false,"useOriginalBilibiliHomepage":false,"preventMobileRedirect":false,"enableFirefoxScrollbarRepaint":false,"defaultVideoPlayerMode":"default","ibWidescreenSidebarPosition":"right","ibWidescreenSidebarPriority":"video","ibWidescreenCenterVerticalVideo":false,"enableIbWidescreenSidebarResize":false,"defaultDanmakuState":"remember","defaultCaptionState":"system","skipConciseDanmaku":true,"lastDanmakuState":true,"lastCaptionState":false,"enableVideoPlayerModeOverrides":false,"videoPlayerModeOverrides":{"multipart":"inherit","collection":"inherit","bangumi":"inherit","watchLater":"inherit","playlist":"inherit","momentsDialog":"inherit"},"autoExitFullscreenOnEnd":false,"showVerticalVideoZoomButton":true,"showIbWidescreenButton":true,"showVideoScreenshotButton":true,"showVideoPipButton":true,"useBilibiliDefaultAutoPlay":true,"autoRemoveWatchLaterOnEnd":false,"autoPlayMultipart":"autoPlay","autoPlayCollection":"autoPlay","autoPlayRecommend":"autoPlay","autoPlayWatchLater":"autoPlay","autoPlayPlaylist":"autoPlay","keyboard":true,"videoPlayerScroll":true,"videoPlayerScrollMode":"sendingBar","shortcuts":{"danmuStatus":{"key":"Shift+D","enabled":true},"webFullscreen":{"key":"Shift+W","enabled":true},"widescreen":{"key":"T","enabled":true},"ibWidescreen":{"key":"Shift+T","enabled":true},"shortStepBackward":{"key":"J","enabled":false},"longStepBackward":{"key":"Shift+J","enabled":true},"playPause":{"key":"K","enabled":true},"shortStepForward":{"key":"L","enabled":true},"longStepForward":{"key":"Shift+L","enabled":true},"pip":{"key":"P","enabled":true},"turnOffLight":{"key":"I","enabled":true},"caption":{"key":"C","enabled":true},"videoScreenshot":{"key":"Shift+S","enabled":false},"increasePlaybackRate":{"key":"+","enabled":true},"decreasePlaybackRate":{"key":"-","enabled":false},"resetPlaybackRate":{"key":"0","enabled":true},"previousFrame":{"key":",","enabled":true},"nextFrame":{"key":".","enabled":true},"replay":{"key":"Shift+Backspace","enabled":true},"increaseVideoSize":{"key":"","enabled":false},"decreaseVideoSize":{"key":"","enabled":false},"resetVideoSize":{"key":"","enabled":false},"videoTitle":{"key":"B","enabled":false},"videoTime":{"key":"G","enabled":false},"clockTime":{"key":"H","enabled":true},"homeRefresh":{"key":"R","enabled":false},"toggleFollow":{"key":"Shift+F","enabled":false}},"rememberPlaybackRate":false,"savedPlaybackRate":1,"customFullscreenWheelVolume":false,"fullscreenWheelVolumeStep":3,"customKeyboardVolume":true,"keyboardVolumeStep":6,"rememberVideoQuality":false,"savedVideoQuality":null,"rememberVideoAspectRatio":false,"savedVideoAspectRatio":null,"enableRandomPlay":false,"defaultCustomPlayOrder":"random","enableCustomPlayOrderOverrides":false,"customPlayOrderOverrides":{"multipart":"inherit","collection":"inherit","watchLater":"inherit","playlist":"inherit"},"randomPlayMode":"manual","minVideosForRandom":5}; /* IP 属地显示 */ (function () {   'use strict';   var W = window, D = document;   var KEY = 'ibili.ipReveal.v1';   var MARK = 'data-ib-ip';   var LANGS = ['zh-CN', 'zh-HK', 'zh-TW', 'en', 'ja', 'ko', 'es', 'th', 'vi', 'id', 'ru'];       var I18N = {     'zh-CN': { title: '显示 IP 属地', desc: '在评论区与专栏显示 B 站已公开的 IP 属地（默认开启）',       format: '显示格式', raw: '原样（B 站原文）', region: '仅地区（去前缀）', country: '国家/地区 + 属地',       prefix: 'IP属地：', cn: '中国', prov: '省级', countryOnly: '仅国家/地区', unknown: '属地未知',       note: '境内精确到省，境外精确到国家/地区；B 站不下发原始 IP 或城市，无法精确到地级市。',       ia: 'IP 属地' },     'zh-HK': { title: '顯示 IP 屬地', desc: '在留言區與專欄顯示 B 站已公開的 IP 屬地（預設開啟）',       format: '顯示格式', raw: '原樣（B 站原文）', region: '只顯示地區', country: '國家／地區 + 屬地',       prefix: 'IP屬地：', cn: '中國', prov: '省級', countryOnly: '只到國家／地區', unknown: '屬地未知',       note: '境內精確到省，境外精確到國家／地區；B 站不提供原始 IP 或城市，無法精確到地級市。',       ia: 'IP 屬地' },     'zh-TW': { title: '顯示 IP 屬地', desc: '在留言區與專欄顯示 B 站已公開的 IP 屬地（預設開啟）',       format: '顯示格式', raw: '原樣（B 站原文）', region: '只顯示地區', country: '國家／地區 + 屬地',       prefix: 'IP屬地：', cn: '中國', prov: '省級', countryOnly: '只到國家／地區', unknown: '屬地未知',       note: '境內精確到省，境外精確到國家／地區；B 站不提供原始 IP 或城市，無法精確到地級市。',       ia: 'IP 屬地' },     'en': { title: 'Show IP location', desc: 'Show Bilibili\'s public IP location in comments and articles (on by default)',       format: 'Display format', raw: 'Original (Bilibili text)', region: 'Region only', country: 'Country/Region + area',       prefix: 'IP: ', cn: 'China', prov: 'province-level', countryOnly: 'country/region only', unknown: 'Unknown',       note: 'Domestic = province, overseas = country/region. Bilibili never sends the raw IP or city, so prefecture-level detail is impossible.',       ia: 'IP location' },     'ja': { title: 'IP 属地を表示', desc: 'コメントと記事に B 站が公開している IP 属地を表示します（既定でオン）',       format: '表示形式', raw: 'そのまま（B 站の表記）', region: '地域名のみ', country: '国・地域 + 属地',       prefix: 'IP属地：', cn: '中国', prov: '省レベル', countryOnly: '国・地域のみ', unknown: '属地不明',       note: '国内は省、海外は国・地域までです。B 站は生 IP や都市を配信しないため、地級市までは表示できません。',       ia: 'IP 属地' },     'ko': { title: 'IP 지역 표시', desc: '댓글과 칼럼에 Bilibili가 공개한 IP 지역을 표시합니다 (기본 켜짐)',       format: '표시 형식', raw: '원문 (Bilibili 표기)', region: '지역명만', country: '국가/지역 + 지역',       prefix: 'IP 지역: ', cn: '중국', prov: '성(省) 단위', countryOnly: '국가/지역만', unknown: '지역 불명',       note: '국내는 성(省), 해외는 국가/지역까지입니다. Bilibili는 원본 IP나 도시를 보내지 않으므로 시(市) 단위 표시는 불가능합니다.',       ia: 'IP 지역' },     'es': { title: 'Mostrar ubicación IP', desc: 'Muestra la ubicación IP pública de Bilibili en comentarios y artículos (activado por defecto)',       format: 'Formato', raw: 'Original (texto de Bilibili)', region: 'Solo región', country: 'País/región + zona',       prefix: 'IP: ', cn: 'China', prov: 'nivel provincial', countryOnly: 'solo país/región', unknown: 'Desconocida',       note: 'Dentro de China se muestra la provincia; fuera, el país/región. Bilibili no envía la IP ni la ciudad, así que no es posible llegar al nivel de prefectura.',       ia: 'Ubicación IP' },     'th': { title: 'แสดงที่อยู่ IP', desc: 'แสดงที่อยู่ IP ที่ Bilibili เปิดเผยในคอมเมนต์และบทความ (เปิดตามค่าเริ่มต้น)',       format: 'รูปแบบการแสดง', raw: 'ตามต้นฉบับ (ข้อความ Bilibili)', region: 'เฉพาะภูมิภาค', country: 'ประเทศ/ภูมิภาค + พื้นที่',       prefix: 'IP: ', cn: 'จีน', prov: 'ระดับมณฑล', countryOnly: 'เฉพาะประเทศ/ภูมิภาค', unknown: 'ไม่ทราบ',       note: 'ในประเทศแสดงถึงมณฑล ต่างประเทศแสดงถึงประเทศ/ภูมิภาค Bilibili ไม่ส่ง IP ดิบหรือเมือง จึงไม่สามารถแสดงระดับจังหวัดย่อยได้',       ia: 'ที่อยู่ IP' },     'vi': { title: 'Hiện vị trí IP', desc: 'Hiện vị trí IP công khai của Bilibili trong bình luận và bài viết (mặc định bật)',       format: 'Định dạng', raw: 'Nguyên bản (Bilibili)', region: 'Chỉ khu vực', country: 'Quốc gia/khu vực + vùng',       prefix: 'IP: ', cn: 'Trung Quốc', prov: 'cấp tỉnh', countryOnly: 'chỉ quốc gia/khu vực', unknown: 'Không rõ',       note: 'Trong nước hiển thị đến tỉnh, nước ngoài đến quốc gia/khu vực. Bilibili không gửi IP gốc hay thành phố nên không thể xuống cấp thành phố trực thuộc.',       ia: 'Vị trí IP' },     'id': { title: 'Tampilkan lokasi IP', desc: 'Tampilkan lokasi IP publik Bilibili di komentar dan artikel (aktif secara default)',       format: 'Format tampilan', raw: 'Asli (teks Bilibili)', region: 'Hanya wilayah', country: 'Negara/wilayah + daerah',       prefix: 'IP: ', cn: 'Tiongkok', prov: 'tingkat provinsi', countryOnly: 'hanya negara/wilayah', unknown: 'Tidak diketahui',       note: 'Domestik sampai provinsi, luar negeri sampai negara/wilayah. Bilibili tidak mengirim IP mentah atau kota, jadi tingkat kabupaten/kota tidak mungkin.',       ia: 'Lokasi IP' },     'ru': { title: 'Показывать регион IP', desc: 'Показывать открытый регион IP Bilibili в комментариях и статьях (включено по умолчанию)',       format: 'Формат', raw: 'Как у Bilibili', region: 'Только регион', country: 'Страна/регион + область',       prefix: 'IP: ', cn: 'Китай', prov: 'уровень провинции', countryOnly: 'только страна/регион', unknown: 'Неизвестно',       note: 'Внутри страны — до провинции, за рубежом — до страны/региона. Bilibili не передаёт исходный IP или город, поэтому уровень городского округа недоступен.',       ia: 'Регион IP' }   };    /* 中国 34 个省级行政区：只用来判断「这是国内省份」，不推城市 */   var PROV = ['北京', '天津', '河北', '山西', '内蒙古', '辽宁', '吉林', '黑龙江', '上海', '江苏',     '浙江', '安徽', '福建', '江西', '山东', '河南', '湖北', '湖南', '广东', '广西',     '海南', '重庆', '四川', '贵州', '云南', '西藏', '陕西', '甘肃', '青海', '宁夏',     '新疆', '香港', '澳门', '台湾'];    var state = { enabled: true, format: 'raw' };   try {     var saved = JSON.parse(W.localStorage.getItem(KEY) || 'null');     if (saved && typeof saved.enabled === 'boolean') state.enabled = saved.enabled;     if (saved && ['raw', 'region', 'country'].indexOf(saved.format) >= 0) state.format = saved.format;   } catch (e) {}    var curLang = 'zh-CN';   function T(k, fb) {     var d = I18N[curLang] || I18N['en'] || I18N['zh-CN'];     return d[k] != null ? d[k] : (I18N['en'][k] != null ? I18N['en'][k] : (fb != null ? fb : k));   }    /* 把 B 站下发的「IP属地：广东」按当前语言与格式重写。      只做显示层格式化：绝不补地级市，境外明确标「仅国家/地区」。 */   function strip(raw) {     return String(raw == null ? '' : raw).replace(/^\s*IP\s*属地\s*[：:\s]*/u, '').trim();   }   function formatLocation(raw, lg, fmt) {     var region = strip(raw);     if (!region) return '';     var old = curLang; if (lg && I18N[lg]) curLang = lg;     var f = fmt || state.format, out;     if (f === 'region') out = region;     else if (f === 'country') {       var domestic = PROV.some(function (p) { return region.indexOf(p) === 0; });       out = domestic ? (T('cn') + ' · ' + region + ' (' + T('prov') + ')')                      : (region + ' (' + T('countryOnly') + ')');     } else out = T('prefix') + region;     curLang = old;     return out;   }    function hostRef() {     try { var r = W.__IB_SETTINGS__; return r && r.value ? r.value : null; } catch (e) { return null; }   }      function syncHost() {     try {       var r = hostRef(); if (!r) return;       r.showIPLocation = state.enabled;       if (typeof W.__IB_PERSIST__ === 'function') {         var o = {}; o.showIPLocation = state.enabled;         W.__IB_PERSIST__(o);       }       try { W.dispatchEvent(new CustomEvent('ib-ip-change', { detail: { enabled: state.enabled, format: state.format } })); } catch (e) {}     } catch (e) {}   }   function save(patch) {     if (!patch || typeof patch !== 'object') return state;     if (typeof patch.enabled === 'boolean') state.enabled = patch.enabled;     if (['raw', 'region', 'country'].indexOf(patch.format) >= 0) state.format = patch.format;     if (patch.lang && I18N[patch.lang]) curLang = patch.lang;     try { W.localStorage.setItem(KEY, JSON.stringify({ enabled: state.enabled, format: state.format })); } catch (e) {}     syncHost();     if (!state.enabled) clearInjected();     else reformatAll();     return { enabled: state.enabled, format: state.format };   }    function clearInjected() {     try {       var list = D.querySelectorAll('[' + MARK + ']');       for (var i = 0; i < list.length; i++) { var el = list[i]; if (el && el.parentNode) el.parentNode.removeChild(el); }     } catch (e) {}   }   function reformatAll() {     try {       var list = D.querySelectorAll('[' + MARK + ']');       for (var i = 0; i < list.length; i++) {         var el = list[i], raw = el.getAttribute('data-raw');         if (raw != null) el.textContent = formatLocation(raw, curLang, state.format);       }     } catch (e) {}   }    /* 统一的插入器：带去重标记，绝不重复插 */   function inject(anchor, raw, cls, where) {     if (!state.enabled || !anchor || !raw) return null;     try {       var parent = anchor.parentNode || anchor;       if (parent && parent.querySelector && parent.querySelector('[' + MARK + ']')) return null;       var el = D.createElement('span');       el.setAttribute(MARK, '1');       el.setAttribute('data-raw', String(raw));       if (cls) el.className = cls;       el.textContent = formatLocation(raw, curLang, state.format);       if (where === 'before') anchor.insertAdjacentElement('beforebegin', el);       else anchor.insertAdjacentElement('afterend', el);       return el;     } catch (e) { return null; }   }       function articleLocation(url) {     var m = String(url).match(/\/read\/cv(\d+)/) || String(url).match(/\/opus\/(\d+)/);     var cv = m && m[1];     if (!cv) return;     try {       fetch('https://api.bilibili.com/x/article/viewinfo?id=' + encodeURIComponent(cv),             { credentials: 'include' })         .then(function (r) { return r.json(); })         .then(function (j) {           var loc = j && j.data && j.data.location;           if (!loc) return;           placeArticle(loc);         }).catch(function () {});     } catch (e) {}   }   function placeArticle(loc) {     var tries = 0;     (function tick() {       if (!state.enabled) return;       var a = D.querySelector('.article-detail .publish-text');       var b = D.querySelector('.opus-module-author__pub');       if (a) inject(a, loc, 'ib-ip-article');       else if (b) inject(b, loc, 'ib-ip-article', 'before');       if (!a && !b && tries++ < 40) setTimeout(tick, 250);     })();   }       function locationOf(node) {     try {       var v = node && node.__vue__;       var p = v && v.vnode && v.vnode.props;       var item = p && (p.reply || p.subReply);       return item && item.reply_control && item.reply_control.location;     } catch (e) { return null; }   }   function processReply(node) {     if (!state.enabled) return;     var cn = String(node.className || '');     if (['reply-item', 'sub-reply-item'].indexOf(cn) < 0) return;     var raw = locationOf(node);     if (!raw) return;     var info = node.querySelector(cn.indexOf('sub') === 0 ? '.sub-reply-info' : '.reply-info');     var anchor = info && info.children && info.children[0];     if (anchor) inject(anchor, raw, 'ib-ip-reply', 'before');   }   function observeReplies() {     var tries = 0;     (function tick() {       var root = D.querySelector('.reply-list');       if (!root) { if (tries++ < 40) setTimeout(tick, 250); return; }       try {         var seed = root.querySelectorAll('.reply-item, .sub-reply-item');         for (var i = 0; i < seed.length; i++) processReply(seed[i]);       } catch (e) {}       try {         new MutationObserver(function (recs) {           if (!state.enabled) return;           for (var i = 0; i < recs.length; i++) {             var n = recs[i].addedNodes;             for (var j = 0; j < n.length; j++) {               if (n[j].nodeType !== 1) continue;               processReply(n[j]);               try {                 var sub = n[j].querySelectorAll && n[j].querySelectorAll('.sub-reply-item');                 for (var k = 0; k < sub.length; k++) processReply(sub[k]);               } catch (e2) {}             }           }         }).observe(root, { childList: true, subtree: true });       } catch (e) {}     })();   }       function hookBBComment(variation) {     var Proto = W.bbComment && W.bbComment.prototype;     function patch(P) {       if (!P) return;       ['_createListCon', '_createSubReplyItem'].forEach(function (name) {         var orig = P[name];         if (typeof orig !== 'function' || orig.__ibiliIp) return;         var wrapped = function () {           var res = Reflect.apply(orig, this, arguments);           try {             var item = arguments[0], raw = item && item.reply_control && item.reply_control.location;             if (!state.enabled || !raw || typeof res !== 'string') return res;             var txt = formatLocation(raw, curLang, state.format);             var re = variation ? /<span class="time">(.*?)<\/span>/ : /<span class="reply-time">(.*?)<\/span>/;             if (!re.test(res)) return res;             return variation ? res.replace(re, '<span class="time">$1&nbsp;&nbsp;' + txt + '</span>')                              : res.replace(re, '<span class="reply-time">$1</span><span class="reply-location">' + txt + '</span>');           } catch (e) { return res; }         };         wrapped.__ibiliIp = true;         P[name] = wrapped;       });     }     if (Proto) { patch(Proto); return; }     var val;     try {       Object.defineProperty(W, 'bbComment', {         configurable: true,         get: function () { return val; },         set: function (v) { val = v; patch(v && v.prototype); }       });     } catch (e) {}   }    /* 路由：只处理首页未覆盖的页面；评论区沿用站点自定义元素。 */   function route() {     var u = location.href;     if (/\/read\/cv\d+/.test(u) || /\/opus\/\d+/.test(u)) articleLocation(u);     if (/blackboard\//.test(u) || /blackroom\/ban\//.test(u)) hookBBComment(/blackroom\/ban\//.test(u));     if (/\.bilibili\.com\/(video|list|bangumi|cheese|read|opus|festival)\//.test(u) ||         /t\.bilibili\.com\//.test(u) || /manga\.bilibili\.com\//.test(u)) observeReplies();   }    var API = {     version: '4.3.7.6',     langs: LANGS.slice(),     get: function () { return { enabled: state.enabled, format: state.format, lang: curLang }; },     set: save,     setLang: function (l) { if (I18N[l]) { curLang = l; reformatAll(); } return curLang; },     t: T,     i18n: I18N,     format: formatLocation,     diag: function () {       return { enabled: state.enabled, format: state.format, lang: curLang,                injected: D.querySelectorAll('[' + MARK + ']').length,                hostShowIPLocation: (hostRef() || {}).showIPLocation,                litHandledByBundle: true, proxyHooked: false };     }   };   W.__IB_IP__ = API;   W.IB_IP_T = function (k, fb) { return T(k, fb); };    try {     if (W.document.readyState === 'loading') W.document.addEventListener('DOMContentLoaded', boot, { once: true });     else boot();   } catch (e) { try { boot(); } catch (e2) {} }   function boot() {     syncHost();     route();     try { W.addEventListener('ib-ip-change', reformatAll); } catch (e) {}     /* 4.3.1.0 · SPA 路由改为事件驱动，去掉 1200ms 常驻轮询（W02） */
     try {
       var ibRouteTick = function () { try { route(); } catch (e) {} };
       W.addEventListener("popstate", ibRouteTick, true);
@@ -1447,7 +1447,7 @@ function ibResolveAsset(v) {
  try{ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot,{once:true}); else boot(); }
  catch(e){ try{ boot(); }catch(e2){} }
  })();
-  W.__IB_BOOT__ = { version: '4.3.7.0', startedAt: Date.now(), menu: { sync: 0, modern: 0, fallback: true } };
+  W.__IB_BOOT__ = { version: '4.3.7.6', startedAt: Date.now(), menu: { sync: 0, modern: 0, fallback: true } };
 
 
   W.__IB_MENU_LOG__ = [];
@@ -1472,7 +1472,7 @@ function ibResolveAsset(v) {
       if (!gi && W.GM && W.GM.info) gi = (typeof W.GM.info === 'function' ? W.GM.info() : W.GM.info);
       if (gi && gi.scriptHandler) handler = String(gi.scriptHandler); } catch (e) {}
     return {
-      version: (globalThis.__IB_VER__ || '4.3.7.0'), ua: navigator.userAgent || '', href: W.location.href,
+      version: (globalThis.__IB_VER__ || '4.3.7.6'), ua: navigator.userAgent || '', href: W.location.href,
       runtime: (globalThis.__IB_RT_STATS__ ? globalThis.__IB_RT_STATS__.snapshot() : null),
       readyState: W.document.readyState,
       menuEarly: W.__IB_MENU_EARLY__ || null,
@@ -2217,7 +2217,7 @@ function installIbBridge(G, ASSET_MAP, FLV_SOURCE) {
     return G.__IB_BRIDGE_INSTALLED__
   G.__IB_BRIDGE_INSTALLED__ = true
 
-  const VERSION = globalThis.__IB_VER__ || '4.3.7.0'
+  const VERSION = globalThis.__IB_VER__ || '4.3.7.6'
   const IB_RUNTIME_ORIGIN = 'https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/'
   const IB_STORAGE_PREFIX = 'ib:';/* 配置读取：按统一命名规范解析，写入前保留原值以便恢复。 */
   const IB_RUNTIME_ID = 'ibili@runtime'
@@ -9223,7 +9223,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
 
   W.__IB_RUNTIME_STATE__ = function () {
     var out = {
-      version: globalThis.__IB_VER__ || '4.3.7.0',
+      version: globalThis.__IB_VER__ || '4.3.7.6',
       bridge: !!W.__IB_BRIDGE_INSTALLED__,
       nativeFetch: typeof W.__IB_NATIVE_FETCH__,
       fetchName: (W.fetch && W.fetch.name) || '',
@@ -9382,9 +9382,9 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
           var root = d.documentElement || d.head || d.body;
           if (!root || typeof root.setAttribute !== 'function') return false;
           var out = (typeof stateFn === 'function') ? stateFn()
-            : { version: (globalThis.__IB_VER__ || '4.3.7.0'), error: 'state fn missing' };
+            : { version: (globalThis.__IB_VER__ || '4.3.7.6'), error: 'state fn missing' };
           out.diagBuild = 14;
-          out.build = '4.3.7.0';
+          out.build = '4.3.7.6';
           out.probedAt = Date.now();
           out.api = typeof W.__IB_UI_API__;
           out.bridge = typeof W.__IB_XHR_BRIDGE__;
@@ -9453,7 +9453,7 @@ try {
       { capture: true, passive: true }));
   })();
   const CORE = window[NS] = {
-    booted: false, version: '4.3.7.0', started: Date.now(), loginDiag: null,
+    booted: false, version: '4.3.7.6', started: Date.now(), loginDiag: null,
     modules: new Map(), logs: [], hiddenCount: 0,
 // officialHold=B 站官方「长按右方向键 3×」生效期间（脚本此间绝不写 playbackRate）。
     rateHold: null, rightHold: null, officialHold: null, rateDiag: null,
@@ -22669,10 +22669,314 @@ if (id === 'danmaku') {  (function () { var T = window.IB_DANMAKU_T || function 
   /* ── Ibili Addon Standard 1 · 声明式接入（docs/addon-standard.md） ──
      公版拼装：JSON manifest + CustomEvent/postMessage 桥 + 宿主渲染控件 + data-ib-addon-* 命名空间。
      宿主只做形态校验与隔离，不做行为沙箱；不新增全局量以外的机制、观察者或常驻定时器。 */
-  const IB_ADDON_STD = 1, IB_ADDON_FILE_MAX = 512 * 1024;
+  const IB_ADDON_STD = 1, IB_ADDON_FILE_MAX = 4 * 1024 * 1024;
   const ibAddons = new Map(), ibAddonValues = new Map();
   let ibAddonStatus = '', ibAddonLastId = '';
+
+  /* r7 · 跨页保留：只存本机、不上传；默认记住，可关；一次性重放，无常驻机制。
+     GM_setValue 按脚本隔离且跨刷新与浏览器会话持久；localStorage 每源 5 MiB，
+     4 MB 代码绝不塞进 ibx.cfg 单文件，也不写 localStorage 镜像（sset 走 GM 优先）。 */
+  const IB_ADDON_KEEP_MAX = 8, IB_ADDON_KEEP_BYTES = 8 * 1024 * 1024;
+  const AK = 'addon.code.', AI = 'addon.index';
+  let ibAddonRestoring = false;
+  function addonIndex() {
+    try { const a = sget(AI, []); return Array.isArray(a) ? a.slice(0, IB_ADDON_KEEP_MAX) : []; } catch (e) { return []; }
+  }
+  function addonCodeKey(id) { return AK + ibAddonSafe(id); }
+  function addonKeep() { try { return sget('addon.keep', true) !== false; } catch (e) { return true; } }
+  function addonDropCode(id) {
+    try { if (typeof GM_deleteValue === 'function') GM_deleteValue('ib.' + addonCodeKey(id)); } catch (e) {}
+    try { window.localStorage.removeItem('ib.' + addonCodeKey(id)); } catch (e) {}
+    try { sset(AI, addonIndex().filter(x => x !== id)); } catch (e) {}
+  }
+  function addonSaveCode(id, code) {
+    const txt = String(code), idx = addonIndex().filter(x => x !== id).concat([id]);
+    if (idx.length > IB_ADDON_KEEP_MAX) return '保留数量已满（最多 8 个），请先卸载';
+    let bytes = 0;
+    for (const x of idx.slice(0, -1)) { const c = sget(addonCodeKey(x), ''); bytes += typeof c === 'string' ? c.length * 2 : 0; }
+    if (bytes + txt.length * 2 > IB_ADDON_KEEP_BYTES) return '保留容量已满（共 8 MB），请先卸载';
+    try { sset(addonCodeKey(id), txt); sset(AI, idx); } catch (e) { return '本机存储写入失败'; }
+    /* sset 内部会吞配额异常，必须回读确证，不能假装记住 */
+    if (sget(addonCodeKey(id), '') !== txt) { addonDropCode(id); return '本机存储不足，仅本次有效'; }
+    return '';
+  }
+  function ibAddonRestore() {
+    const idx = addonIndex(); if (!idx.length) return;
+    ibAddonRestoring = true;
+    let n = 0; const failed = [];
+    for (const id of idx) {
+      try {
+        const code = sget(addonCodeKey(id), '');
+        if (typeof code !== 'string' || !code.length) { failed.push(id + '（无代码）'); continue; }
+        const fn = new Function('Ibili', '"use strict";\n' + code);
+        fn(ibAddonApi());
+        if (ibAddons.has(id)) n++; else failed.push(id + '（未注册）');
+      } catch (e) { failed.push(id + '（执行失败）'); try { ibAddonErr(id, 'restore'); } catch (e2) {} }
+    }
+    ibAddonRestoring = false;
+    ibAddonStatus = n ? ('已恢复 ' + n + ' 个扩展（本机）' + (failed.length ? ' · 失败：' + failed.join('、') : ''))
+                      : ('恢复失败：' + failed.join('、'));
+    if (n) ibAddonToast('已恢复 ' + n + ' 个本机扩展');
+    try { ibAddonRefreshMenu(); } catch (e) {}
+    /* 宿主 Dock 可能晚于本次重放挂载：一次性补挂，不常驻轮询；编辑态不搬动节点 */
+    setTimeout(function () {
+      try {
+        if (ibAddonLayoutEditing()) return;
+        const r = ibRoot() || document;
+        ibAddons.forEach(function (a, id) {
+          if (!a || !a.m || !Array.isArray(a.m.dock)) return;
+          for (const d of a.m.dock) {
+            try { if (r.querySelector('[data-ib-addon-id="' + String(id) + '"][data-ib-addon-key="' + String(d.key || d.id || 'dock') + '"]')) continue; } catch (e) {}
+            try { ibAddonDockAdd(id, d); } catch (e) {}
+          }
+        });
+      } catch (e) {}
+    }, 1600);
+  }
+  try {
+    const kickRestore = function () { setTimeout(function () { try { ibAddonRestore(); } catch (e) {} }, 1200); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kickRestore, { once: true });
+    else kickRestore();
+  } catch (e) {}
   function ibAddonSafe(s) { return String(s).replace(/[^a-z0-9_-]/gi, '_'); }
+
+  /* r8 · 开发者便利层：缓存 / 图标资源 / Dock 编辑态 / 预设 / 纯函数工具。
+     一律复用宿主已有存储与渲染形态；不新增全局量形态、观察者、常驻定时器、配置键族。 */
+  const IB_ADDON_DOCK_MAX = 4, IB_ADDON_STORE_MAX = 64,
+        IB_ADDON_STORE_BYTES = 256 * 1024, IB_ADDON_STORE_VALUE = 64 * 1024;
+  const DK = 'addon.data.', DOCKK = 'addon.dock.', ICONCACHE = 'addon.iconcache.';
+  const ibAddonIconMem = new Map();
+  function addonDataKey(id, key) { return DK + ibAddonSafe(id) + '.' + String(key).replace(/[^a-zA-Z0-9_-]/g, '_'); }
+  function addonDataKeys(id) {
+    const p = 'ib.' + DK + ibAddonSafe(id) + '.', out = [];
+    try {
+      if (typeof GM_listValues === 'function') {
+        GM_listValues().forEach(function (k) { if (String(k).indexOf(p) === 0) out.push(String(k).slice(p.length)); });
+      } else {
+        for (let i = 0; i < window.localStorage.length; i++) {
+          const k = window.localStorage.key(i);
+          if (k && String(k).indexOf(p) === 0) out.push(String(k).slice(p.length));
+        }
+      }
+    } catch (e) {}
+    return out.slice(0, IB_ADDON_STORE_MAX);
+  }
+  function addonDataRead(id, key, fallback) {
+    try {
+      const v = sget(addonDataKey(id, key), null);
+      if (!v || typeof v !== 'object') return fallback;
+      if (v.__ibExpire && Date.now() > v.__ibExpire) { addonDataRemove(id, key); return fallback; }
+      return v.v === undefined ? fallback : v.v;
+    } catch (e) { return fallback; }
+  }
+  function addonDataWrite(id, key, value, ttlMs) {
+    const k = addonDataKey(id, key);
+    let txt = '';
+    try { txt = JSON.stringify(value); } catch (e) { return 'store-value'; }
+    if (txt === undefined || txt.length > IB_ADDON_STORE_VALUE) return 'store-value';
+    let bytes = txt.length;
+    const keys = addonDataKeys(id);
+    if (keys.indexOf(String(key).replace(/[^a-zA-Z0-9_-]/g, '_')) < 0 && keys.length >= IB_ADDON_STORE_MAX) return 'store-count';
+    for (const x of keys) { try { bytes += String(sget(DK + ibAddonSafe(id) + '.' + x, '') || '').length; } catch (e) {} }
+    if (bytes > IB_ADDON_STORE_BYTES) return 'store-quota';
+    const rec = { v: value }; if (ttlMs > 0) rec.__ibExpire = Date.now() + Number(ttlMs);
+    try { sset(k, rec); } catch (e) { return 'store-quota'; }
+    try { if (sget(k, null) !== rec) { /* 值对象引用不同，按内容确证 */
+      if (JSON.stringify(sget(k, null)) !== JSON.stringify(rec)) return 'store-quota'; } } catch (e) { return 'store-quota'; }
+    return '';
+  }
+  function addonDataRemove(id, key) {
+    const k = 'ib.' + addonDataKey(id, key);
+    try { if (typeof GM_deleteValue === 'function') GM_deleteValue(k); } catch (e) {}
+    try { window.localStorage.removeItem(k); } catch (e) {}
+  }
+  function addonIconCached(name) {
+    const n = String(name || '');
+    if (ibAddonIconMem.has(n)) return Promise.resolve(ibAddonIconMem.get(n));
+    try { const t = sget(ICONCACHE + n, '');
+      if (typeof t === 'string' && t.indexOf('<svg') === 0 && !/<script|onload=|onerror=|https?:\/\//i.test(t)) {
+        ibAddonIconMem.set(n, t); return Promise.resolve(t);
+      } } catch (e) {}
+    return null;
+  }
+  function ibAddonIconCachePut(name, txt) {
+    try { if (String(txt).length <= 4096) { ibAddonIconMem.set(String(name), txt); sset(ICONCACHE + String(name), txt); } } catch (e) {}
+  }
+  function ibAddonAsset(name) {
+    const n = String(name || '').replace(/[^a-z0-9._-]/g, '');
+    const key = (n.indexOf('.svg') > 0 || n.indexOf('.png') > 0 || n.indexOf('.jpg') > 0) ? n : n + '.svg';
+    /* 只读白名单：18 个预置图标 + 仓库图标目录下的同名资源，不暴露任意 URL */
+    const stem = key.replace(/\.svg$/, '');
+    if (!IB_ADDON_ICONS[stem] && !/^[a-z0-9_-]{1,40}\.(svg|png|jpg)$/.test(key)) return '';
+    try { var root = String(window.IB_ASSET_ROOT || 'https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/assets');
+      return root + '/icons/' + key; } catch (e) { return ''; }
+  }
+  function ibAddonDockCfg(id, key) {
+    try { const o = sget(DOCKK + ibAddonSafe(id) + '.' + String(key).replace(/[^a-zA-Z0-9_-]/g, '_'), {});
+      return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
+  }
+  function ibAddonDockCfgSet(id, key, patch) {
+    const k = DOCKK + ibAddonSafe(id) + '.' + String(key).replace(/[^a-zA-Z0-9_-]/g, '_');
+    const o = Object.assign({}, ibAddonDockCfg(id, key), patch || {});
+    if (typeof o.order !== 'number' || !isFinite(o.order)) o.order = 100;
+    o.order = Math.max(0, Math.min(999, Math.round(o.order)));
+    o.hidden = !!o.hidden;
+    try {
+      sset(k, o);
+      /* sset 会吞配额异常：回读确证后再同步，避免「配置没写进去却挂了按钮」 */
+      if (JSON.stringify(sget(k, null)) !== JSON.stringify(o)) return {};
+      try { ibAddonDockSync(id, key); } catch (e) {}
+      return o;
+    } catch (e) { return {}; }
+  }
+  /* r9 · dockConfig 写入即时同步：补 §8 的时序空白，不改契约。
+     只在插件主动写 dockConfig 时调用；与 §12.6 的 1600ms 补挂、§8 编辑态稳定互不冲突。
+     节点属性匹配用 key 原值（与 ibAddonDockAdd 写入 data-ib-addon-key 的口径一致）。 */
+  function ibAddonDockSel(id, key) {
+    return '[data-ib-addon-id="' + String(id) + '"][data-ib-addon-key="' + String(key) + '"]';
+  }
+  function ibAddonDockRemove(id, key) {
+    try {
+      const a = ibAddons.get(id); if (!a) return;
+      const r = ibRoot() || document;
+      const b = r.querySelector(ibAddonDockSel(id, key));
+      if (b) b.remove();
+      /* 让隐藏 / 显示可反复，不累积到 IB_ADDON_DOCK_MAX 触发 dock-limit */
+      a.dockCount = Math.max(0, (a.dockCount || 0) - 1);
+    } catch (e) {}
+  }
+  function ibAddonDockSync(id, key) {
+    try {
+      const a = ibAddons.get(id); if (!a) return;
+      const cfg = ibAddonDockCfg(id, key);
+      const r = ibRoot() || document;
+      const exists = r.querySelector(ibAddonDockSel(id, key));
+      if (cfg.hidden) { if (exists) ibAddonDockRemove(id, key); return; }
+      if (exists) return;                                    /* 幂等：已挂就不动 */
+      /* 从已注册 manifest 取原始 spec；运行期 ui.dockButton 追加的按钮用登记过的 spec 兜底 */
+      let spec = (Array.isArray(a.m && a.m.dock) ? a.m.dock : [])
+        .find(d => String(d && (d.key || d.id || 'dock')) === String(key));
+      if (!spec && a.dockSpecs) spec = a.dockSpecs[String(key)];
+      if (spec) ibAddonDockAdd(id, spec);                     /* 复用全部编辑模式属性与查重 */
+    } catch (e) {}
+  }
+  function ibAddonLayoutEditing() {
+    try {
+      if (document.querySelector('.layout-edit-helper, .layout-edit-target-proxy')) return true;
+      const e = document.getElementById('ib');
+      return !!(e && e.shadowRoot && e.shadowRoot.querySelector('.layout-edit-helper, .layout-edit-target-proxy'));
+    } catch (e) { return false; }
+  }
+  const IB_ADDON_PRESETS = {
+    enabled: function () { return { type:'switch', key:'enabled', label:'启用', default:true, description:'总开关' }; },
+    confirm: function () { return { type:'switch', key:'confirm', label:'删除前确认', default:true, description:'不可恢复操作前二次确认' }; },
+    interval: function () { return { type:'slider', key:'interval', label:'间隔（毫秒）', min:200, max:10000, step:100, default:1000, description:'节流与轮询间隔' }; },
+    debug: function () { return { type:'switch', key:'debug', label:'调试日志', default:false, description:'仅在控制台输出诊断' }; },
+    openSettings: function () { return { type:'button', key:'openSettings', label:'打开本扩展设置', icon:'wrench' }; }
+  };
+  function ibAddonExpandManifest(m0) {
+    if (!m0 || typeof m0 !== 'object') return m0;
+    let list = Array.isArray(m0.controls) ? m0.controls.slice() : [];
+    const pres = Array.isArray(m0.presets) ? m0.presets.slice(0, 6) : [];
+    const seen = Object.create(null);
+    list.forEach(function (c) { if (c && c.key) seen[c.key] = 1; });
+    const add = [];
+    for (const p of pres) {
+      const f = IB_ADDON_PRESETS[String(p)];
+      if (!f) continue;
+      const c = f();
+      if (!seen[c.key]) { seen[c.key] = 1; add.push(c); }
+    }
+    list = add.concat(list).slice(0, 32);
+    return Object.assign({}, m0, { controls: list });
+  }
+  function ibAddonCurrentManifest() { try { const a = ibAddons.get(ibAddonLastId); return a ? a.m : null; } catch (e) { return null; } }
+  function ibAddonUtil() {
+    return Object.freeze({
+      debounce: function (fn, ms) {
+        let t = 0; return function () { const a = arguments, c = this;
+          clearTimeout(t); t = setTimeout(function () { fn.apply(c, a); }, Math.max(0, Number(ms) || 0)); };
+      },
+      throttle: function (fn, ms) {
+        let last = 0; return function () { const n = Date.now();
+          if (n - last >= Math.max(0, Number(ms) || 0)) { last = n; return fn.apply(this, arguments); } };
+      },
+      clamp: function (v, lo, hi) { return Math.min(hi, Math.max(lo, Number(v) || lo)); },
+      escape: function (x) { return ibAddonIconEsc(x); },
+      lang: function () { try { return String(lang || ''); } catch (e) { return ''; } },
+      t: function (key, fallback) { return ibAddonI18n(ibAddonCurrentManifest() || {}, String(key), fallback); }
+    });
+  }
+  function ibAddonDiag() {
+    return Object.freeze({
+      standard: IB_ADDON_STD, version: String(globalThis.__IB_VER__ || ''),
+      list: Array.from(ibAddons.keys()), keep: addonKeep(), index: addonIndex(),
+      icons: Object.keys(IB_ADDON_ICONS).length, dockMax: IB_ADDON_DOCK_MAX,
+      storeMax: IB_ADDON_STORE_MAX, storeBytes: IB_ADDON_STORE_BYTES,
+      layoutEditing: ibAddonLayoutEditing()
+    });
+  }
+
+  /* r5 · 交互反馈真源：待确认文件、面板内 toast、注册后主动跳转。
+     旧版 ui.toast 把文本吞进 toastSaved() 的「已保存」，且 UI.savedTip 在自绘界面恒为 null；
+     旧版状态行是 .ib-tip，会被 ibSetConvertCard 丢弃（只保留首个 tip）。 */
+  let ibAddonPending = null, ibAddonToastTimer = 0;
+  function ibAddonToast(text) {
+    var msg = String(text == null ? '' : text).slice(0, 160);
+    if (!msg) return;
+    try {
+      var r = ibRoot() || document;
+      var root = r.querySelector('#ib-settings-root');
+      if (root) {
+        var el = root.querySelector('[data-ib-addon-toast]');
+        if (!el) {
+          el = h('div', 'ib-tip'); el.setAttribute('data-ib-addon-toast', '1');
+          el.style.cssText = 'position:fixed;left:50%;bottom:48px;transform:translateX(-50%);' +
+            'z-index:2147483000;max-width:min(80vw,520px);padding:10px 16px;border-radius:12px;' +
+            'background:rgba(28,30,36,.94);color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.4);' +
+            'pointer-events:none;opacity:0;transition:opacity .18s';
+          root.appendChild(el);
+        }
+        el.textContent = msg; el.style.opacity = '.96';
+        clearTimeout(ibAddonToastTimer);
+        ibAddonToastTimer = setTimeout(function () { try { el.style.opacity = '0'; } catch (e) {} }, 2600);
+      }
+    } catch (e) {}
+    try { toastSaved(); } catch (e) {}
+  }
+  function ibAddonGoLast() {
+    if (ibAddonRestoring) return;
+    try {
+      var I = window.__IB_SETTINGS_INTERNAL__;
+      if (!I || typeof I.go !== 'function' || !I.state || I.state().top !== 'ext') return;
+      var id = ibAddonLastId; if (!id) return;
+      I.go('ext', 'addon_' + ibAddonSafe(id));
+    } catch (e) {}
+  }
+
+  /* r6 · MIME 只作提示，不作验证。
+     MDN：Blob.type 按扩展名假设、浏览器不读字节流、不常见扩展名返回空字符串，
+     开发者不应该仅依赖此属性作为验证方案；iPadOS 文件 App 给 .js 常报
+     application/octet-stream。真判据是 .js 后缀 + readAsText + new Function 语法校验。 */
+  function ibAddonMimeVerdict(f) {
+    var ty = String((f && f.type) || '').toLowerCase().trim();
+    if (!ty) return { ok: true, type: '', note: '系统未给出 MIME（已按 .js 放行）' };
+    if (/^(image|video|audio|font)\//.test(ty) ||
+        /^(application\/(pdf|zip|x-(zip|rar|7z|tar|gzip)|vnd\.[a-z0-9.+-]+|msword|ms-excel|ms-powerpoint)|text\/(html|css|csv))$/.test(ty))
+      return { ok: false, type: ty, note: '文件类型不符：' + ty + '（仅接受 .js 文本文件）' };
+    return { ok: true, type: ty, note: '系统类型：' + ty + '（已按 .js 兼容放行）' };
+  }
+  function ibAddonAsk(f) {
+    ibAddonPending = null;
+    if (!f || !/\.js$/i.test(f.name || '')) { ibAddonStatus = '仅支持 .js 文件'; ibAddonToast('仅支持 .js 文件'); ibAddonRefreshMenu(); return; }
+    if (f.size > IB_ADDON_FILE_MAX) { ibAddonStatus = '文件超过 4 MB'; ibAddonToast('文件超过 4 MB'); ibAddonRefreshMenu(); return; }
+    var mv = ibAddonMimeVerdict(f);
+    if (!mv.ok) { ibAddonStatus = mv.note; ibAddonToast(mv.note); ibAddonRefreshMenu(); return; }
+    ibAddonPending = f;
+    ibAddonStatus = '待确认：' + f.name + (mv.type ? ' · ' + mv.type : '');
+    ibAddonToast('已选择 ' + f.name + '，请确认载入或取消');
+    ibAddonRefreshMenu();
+  }
   function ibAddonErr(id, reason) {
     try { ibAddonEmit('ib:addon:error', { standard: IB_ADDON_STD, id: id || '', reason: reason }); } catch (e) {}
   }
@@ -22688,6 +22992,10 @@ if (id === 'danmaku') {  (function () { var T = window.IB_DANMAKU_T || function 
     if (typeof m.name !== 'string' || !m.name.trim() || m.name.length > 40) return 'name';
     if (typeof m.version !== 'string' || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(m.version)) return 'version';
     if (!Array.isArray(m.controls) || !m.controls.length || m.controls.length > 32) return 'controls';
+    if (m.presets != null && (!Array.isArray(m.presets) || m.presets.length > 6)) return 'presets';
+    if (m.keywords != null && (!Array.isArray(m.keywords) || m.keywords.length > 8)) return 'keywords';
+    if (m.dock != null && (!Array.isArray(m.dock) || m.dock.length > IB_ADDON_DOCK_MAX)) return 'dock';
+    if (m.iconSrc != null && ['local','repo'].indexOf(m.iconSrc) < 0) return 'iconSrc';
     const seen = Object.create(null);
     for (const c of m.controls) {
       if (!c || typeof c !== 'object') return 'control';
@@ -22718,12 +23026,16 @@ if (id === 'danmaku') {  (function () { var T = window.IB_DANMAKU_T || function 
     const lab = ibAddonI18n(m, 'label:' + key, c.label || key);
     const desc = ibAddonI18n(m, 'description:' + key, c.description || '');
     if (ty === 'label') {
-      cardEl.appendChild(h('div', 'ib-tip', ibAddonI18n(m, 'text:' + key, c.text || ''))); return;
+      cardEl.appendChild(h('div', 'ib-tip', ibAddonI18n(m, 'text:' + (key || String(c.label || '')), c.text || ''))); return;
     }
     if (ty === 'button') {
-      cardEl.appendChild(ibAddonRow(lab, buttonEl(lab, 'ib-primary', () => {
+      const bb = buttonEl(lab, 'ib-primary', () => {
         ibAddonEmit('ib:addon:action', { standard: IB_ADDON_STD, id: id, key: key });
-      }), desc)); return;
+      });
+      if (c.icon && IB_ADDON_ICONS[String(c.icon)]) {
+        const w = h('div', 'ib-uprow'); w.appendChild(ibAddonIconEl(String(c.icon), c.iconSrc)); w.appendChild(bb);
+        cardEl.appendChild(ibAddonRow(lab, w, desc));
+      } else cardEl.appendChild(ibAddonRow(lab, bb, desc)); return;
     }
     if (ty === 'switch') {
       const el = h('input', 'ib-panel-input'); el.type = 'checkbox'; el.setAttribute('role', 'switch');
@@ -22756,13 +23068,35 @@ if (id === 'danmaku') {  (function () { var T = window.IB_DANMAKU_T || function 
     const c = card(); c.setAttribute('data-ib-addon-host', '1');
     if (key === '__loader__') {
       c.appendChild(h('div', 'ib-card-title', '添加脚本'));
-      c.appendChild(h('div', 'ib-tip', '从本机选择 .js 后缀脚本；按接入标准声明后，由宿主生成二级菜单、控件、图标与 Dock 按钮。仅本会话生效，不上传、不持久化。'));
+      c.appendChild(h('div', 'ib-tip', '从本机选择 .js 后缀脚本；按接入标准声明后，由宿主生成二级菜单、控件、图标与 Dock 按钮。只存本机、不上传；默认跨页保留，卸载即删。'));
       const inp = h('input', 'ib-panel-input'); inp.type = 'file'; inp.accept = '.js,text/javascript';
-      inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; if (f) ibAddonLoadFile(f); });
-      c.appendChild(ibAddonRow('选择 .js 脚本', inp, '上限 512 KiB'));
-      if (ibAddonStatus) c.appendChild(h('div', 'ib-tip', ibAddonStatus));
-      const list = h('div', 'ib-tip', ibAddons.size ? '已载入：' + Array.from(ibAddons.keys()).join('、') : '尚未载入');
-      c.appendChild(list);
+      inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; if (f) ibAddonAsk(f); });
+      c.appendChild(ibAddonRow('选择 .js 脚本', inp, '上限 4 MB'));
+      if (ibAddonPending) {
+        const box = h('div', 'ib-panel-row'), lab = h('div', 'lab'), ctl = h('div', 'ctl');
+        lab.appendChild(h('div', 'n', '确认载入'));
+        lab.appendChild(h('div', 'd', '载入即运行本机脚本代码；仅在你确认来源后继续，可随时取消。默认跨页保留，可在下方关闭。'));
+        ctl.appendChild(buttonEl('确定载入', 'ib-primary', () => {
+          const f = ibAddonPending; ibAddonPending = null; ibAddonLoadFile(f);
+        }));
+        ctl.appendChild(buttonEl('取消', '', () => {
+          ibAddonPending = null; ibAddonStatus = '已取消载入，未执行任何代码';
+          ibAddonToast('已取消载入，未执行任何代码'); ibAddonRefreshMenu();
+        }));
+        box.appendChild(lab); box.appendChild(ctl); c.appendChild(box);
+        const keepBox = h('label', 'ib-sw'), keepInp = document.createElement('input');
+        keepInp.type = 'checkbox'; keepInp.checked = addonKeep();
+        keepInp.addEventListener('change', function () { try { sset('addon.keep', keepInp.checked); } catch (e) {} });
+        keepBox.appendChild(keepInp); keepBox.appendChild(h('i'));
+        c.appendChild(ibAddonRow('跨页面保留（推荐）', keepBox,
+          '开：换页 / 刷新自动恢复，直到卸载；关：仅本次会话。代码只存本机，不上传。'));
+        var pd = ibAddonMimeVerdict(ibAddonPending);
+        c.appendChild(ibAddonRow('待确认文件', h('span', 'ib-tip', ibAddonPending.name + ' · ' + Math.ceil(ibAddonPending.size / 1024) + ' KB'),
+          '上限 4 MB' + (pd.type ? ' · ' + pd.note : '')));
+      }
+      if (ibAddonStatus) c.appendChild(ibAddonRow('状态', h('span', 'ib-tip', ibAddonStatus)));
+      c.appendChild(ibAddonRow('已载入扩展', h('span', 'ib-tip',
+        ibAddons.size ? '已载入：' + Array.from(ibAddons.keys()).join('、') : '尚未载入')));
       ibAddons.forEach((a, id) => {
         c.appendChild(ibAddonRow(id, buttonEl('卸载', '', () => ibAddonUnregister(id)), a.m.name + ' · ' + a.m.version));
       });
@@ -22780,6 +23114,7 @@ if (id === 'danmaku') {  (function () { var T = window.IB_DANMAKU_T || function 
     return c;
   }
   function ibAddonRefreshMenu() {
+    if (ibAddonRestoring) return;
     try {
       const w = findWin();
       if (w) {
@@ -22790,7 +23125,8 @@ if (id === 'danmaku') {  (function () { var T = window.IB_DANMAKU_T || function 
       try { refreshMergedBlocks(); } catch (e) {}
     } catch (e) {}
   }
-  function ibAddonRegister(m) {
+  function ibAddonRegister(m0) {
+    const m = ibAddonExpandManifest(m0);
     const bad = ibAddonValidate(m);
     if (bad) { ibAddonErr(m && m.id, bad); return { ok: false, error: bad }; }
     const id = m.id, safe = ibAddonSafe(id), nId = 'addon_' + safe;
@@ -22816,7 +23152,8 @@ if (id === 'danmaku') {  (function () { var T = window.IB_DANMAKU_T || function 
     ibAddonValues.set(id, vals);
     const blocks = [['@addon:' + id, 0]];
     const node = { id: nId, k: nId, label: ibAddonI18n(m, 'name', m.name), glyph: 'wrench',
-                   desc: ibAddonI18n(m, 'description', m.description || ''), blocks: blocks, addonId: id };
+                   desc: ibAddonI18n(m, 'description', m.description || ''), blocks: blocks, addonId: id,
+                   alias: (Array.isArray(m.keywords) ? m.keywords : []).filter(function (x) { return typeof x === 'string'; }).slice(0, 8).map(function (x) { return x.slice(0, 24); }) };
     try {
       const top = IB_MENU_TREE.find(t => t.id === 'ext');
       if (top) { top.l2 = top.l2.filter(n => n.addonId !== id); top.l2.push(node); }
@@ -22826,10 +23163,12 @@ if (id === 'danmaku') {  (function () { var T = window.IB_DANMAKU_T || function 
     try { if (Array.isArray(m.dock)) for (const d of m.dock) ibAddonDockAdd(id, d); } catch (e) {}
     ibAddonEmit('ib:addon:ready', { standard: IB_ADDON_STD, id: id });
     ibAddonRefreshMenu();
+    try { ibAddonGoLast(); } catch (e) {}
     return { ok: true, id: id };
   }
   function ibAddonUnregister(id) {
     const a = ibAddons.get(id); if (!a) return;
+    try { addonDropCode(id); } catch (e) {}
     const cs = a.cleanups || [];
     for (let i = cs.length - 1; i >= 0; i--) { try { cs[i](); } catch (e) {} }
     try { const st = document.getElementById('ib-addon-css-' + ibAddonSafe(id)); if (st) st.remove(); } catch (e) {}
@@ -22842,6 +23181,10 @@ if (id === 'danmaku') {  (function () { var T = window.IB_DANMAKU_T || function 
       delete MENU_BY_ID['addon_' + ibAddonSafe(id)];
     } catch (e) {}
     ibAddonRefreshMenu();
+    try {
+      var I = window.__IB_SETTINGS_INTERNAL__;
+      if (I && I.state && I.state().top === 'ext' && typeof I.go === 'function') I.go('ext', 'a_load');
+    } catch (e) {}
   }
   function ibAddonSet(id, key, value, type) {
     const vals = ibAddonValues.get(id); if (!vals) return;
@@ -22880,13 +23223,15 @@ const IB_ADDON_ICONS = {"add": "M12 5v14 M5 12h14", "script": "M6 3h8l4 4v14H6z 
   function ibAddonIconRepo(name) {
     var n = String(name || '').replace(/[^a-z0-9.-]/g, '');
     if (!n || !IB_ADDON_ICONS[n]) return Promise.resolve(ibAddonIconSvg(n));
+    var hit = addonIconCached(n); if (hit) return hit;
     var u = 'https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/assets/icons/' + n + '.svg';
     return fetch(u, { credentials: 'omit' }).then(function (r) {
       return r.ok ? r.text() : '';
     }).then(function (t) {
       var x = String(t || '');
       if (x.indexOf('<svg') !== 0 || /<script|onload=|onerror=|https?:\/\//i.test(x)) return ibAddonIconSvg(n);
-      return x.replace(/\s+/g, ' ').slice(0, 4096);
+      var out = x.replace(/\s+/g, ' ').slice(0, 4096);
+      ibAddonIconCachePut(n, out); return out;
     }).catch(function () { return ibAddonIconSvg(n); });
   }
   function ibAddonIconEl(name, src) {
@@ -22905,24 +23250,62 @@ const IB_ADDON_ICONS = {"add": "M12 5v14 M5 12h14", "script": "M6 3h8l4 4v14H6z 
   function ibAddonDockAdd(id, spec) {
     try {
       if (!spec || typeof spec !== 'object') return false;
-      var host = document.querySelector('.ib-dock') || document.querySelector('[data-ib-dock]');
-      if (!host) return false;
+      var a0 = ibAddons.get(id), m0 = a0 ? a0.m : null;
       var key = String(spec.key || spec.id || 'dock');
+      var cfg = ibAddonDockCfg(id, key);
+      if (spec.hidden === true || cfg.hidden) return false;
+      a0.dockCount = a0.dockCount || 0;
+      if (a0.dockCount >= IB_ADDON_DOCK_MAX) { ibAddonErr(id, 'dock-limit'); return false; }
+      var sr = ibRoot();
+      var host = (sr && (sr.querySelector('.ib-dock') || sr.querySelector('[data-ib-dock]'))) ||
+        document.querySelector('.ib-dock') || document.querySelector('[data-ib-dock]');
+      if (!host) return false;
+      /* 同 id 同 key 查重：r7 只按 id 查会让多按钮插件的第二个贡献点被跳过 */
+      try { if (host.querySelector('[data-ib-addon-id="' + String(id) + '"][data-ib-addon-key="' + key + '"]')) return false; } catch (e) {}
+      var labText = ibAddonI18n(m0 || {}, 'dock:' + key, spec.label || key);
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'ib-mini';
       b.setAttribute('data-ib-addon-dock', '1');
       b.setAttribute('data-ib-addon-id', String(id));
-      b.title = ibAddonEsc(spec.label || key);
+      b.setAttribute('data-ib-addon-key', key);
+      b.setAttribute('data-ib-addon-order', String(isFinite(spec.order) ? spec.order : (isFinite(cfg.order) ? cfg.order : 100)));
+      /* 原生布局编辑模式：与自带 Dock 按钮同一套 proxy / 绿框 / 跳转语义 */
+      b.setAttribute('data-layout-edit-target', 'dock-addon-' + ibAddonSafe(id) + '-' + key.replace(/[^a-zA-Z0-9_-]/g, '_'));
+      b.setAttribute('data-layout-settings-menu', 'IbAddons');
+      b.setAttribute('data-layout-settings-page', 'dock');
+      b.setAttribute('data-layout-settings-title-key', key);
+      b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
+      b.setAttribute('title', ibAddonEsc(labText));
+      b.setAttribute('aria-label', ibAddonEsc(labText));
       b.appendChild(ibAddonIconEl(spec.icon || 'puzzle', spec.iconSrc));
       var lab = document.createElement('span'); lab.className = 'ib-mini-label';
-      lab.textContent = ibAddonEsc(spec.label || key);
+      lab.textContent = ibAddonEsc(labText);
       b.appendChild(lab);
+      if (spec.keyHint) { var kh = document.createElement('i'); kh.className = 'ib-mini-key'; kh.textContent = ibAddonEsc(spec.keyHint); b.appendChild(kh); }
       b.addEventListener('click', function () {
         ibAddonEmit('ib:addon:action', { standard: IB_ADDON_STD, id: String(id), key: key, source: 'dock' });
       });
-      host.appendChild(b);
-      var a = ibAddons.get(id);
-      if (a) a.cleanups.push(function () { try { b.remove(); } catch (e) {} });
+      /* order 只影响插入位置，不改原生按钮顺序；无 order 时追加 */
+      var ord = Number(b.getAttribute('data-ib-addon-order')), before = null;
+      try {
+        Array.prototype.forEach.call(host.querySelectorAll('[data-ib-addon-dock][data-ib-addon-order]'), function (x) {
+          if (!before && Number(x.getAttribute('data-ib-addon-order')) > ord) before = x;
+        });
+      } catch (e) {}
+      if (before) host.insertBefore(b, before); else host.appendChild(b);
+      if (a0) {
+        a0.dockCount++;
+        /* r9：登记 spec，让运行期 dockButton 追加的按钮也能被 dockConfig 写回显示 */
+        a0.dockSpecs = a0.dockSpecs || Object.create(null);
+        a0.dockSpecs[key] = spec;
+        /* 按 id+key 查询：隐藏→显示反复时不累积指向已移除节点的失效闭包 */
+        a0.cleanups.push(function () {
+          try {
+            const x = (ibRoot() || document).querySelector(ibAddonDockSel(id, key));
+            if (x) x.remove();
+          } catch (e) {}
+        });
+      }
       ibAddonEmit('ib:addon:ready', { standard: IB_ADDON_STD, id: String(id), key: key, source: 'dock' });
       return true;
     } catch (e) { return false; }
@@ -22961,6 +23344,7 @@ const IB_ADDON_ICONS = {"add": "M12 5v14 M5 12h14", "script": "M6 3h8l4 4v14H6z 
   function ibAddonEsc(x) { return ibAddonIconEsc(x); }
 
   function ibAddonApi() {
+    const sid = () => String(ibAddonLastId || '');
     return Object.freeze({
       standard: IB_ADDON_STD,
       version: String(globalThis.__IB_VER__ || ''),
@@ -22976,25 +23360,51 @@ const IB_ADDON_ICONS = {"add": "M12 5v14 M5 12h14", "script": "M6 3h8l4 4v14H6z 
       emit: ibAddonEmit,
       set: (id, key, v) => ibAddonSet(id, key, v, 'set'),
       cleanup: fn => { try { const a = ibAddons.get(ibAddonLastId); if (a && typeof fn === 'function') a.cleanups.push(fn); } catch (e) {} },
-      ui: Object.freeze({ injectStyle: ibAddonStyle, toast: txt => { try { toastSaved(String(txt)); } catch (e) {} },
+      diag: ibAddonDiag,
+      util: ibAddonUtil(),
+      store: Object.freeze({
+        get: (key, fallback) => addonDataRead(sid(), key, fallback),
+        set: (key, value, ttlMs) => addonDataWrite(sid(), key, value, ttlMs),
+        remove: key => { addonDataRemove(sid(), key); return true; },
+        keys: () => addonDataKeys(sid()),
+        clear: () => { addonDataKeys(sid()).forEach(function (k) { addonDataRemove(sid(), k); }); return true; }
+      }),
+      settings: Object.freeze({
+        open: () => { try { if (typeof window.__IB_OPEN_SETTINGS__ === 'function') window.__IB_OPEN_SETTINGS__(); } catch (e) {} },
+        go: (top, l2) => { try { return ibSetGo(top || 'ext', l2 || ('addon_' + ibAddonSafe(sid())), true); } catch (e) { return false; } }
+      }),
+      ui: Object.freeze({ injectStyle: ibAddonStyle, toast: ibAddonToast,
         icon: (name, src) => (String(src) === 'repo' ? ibAddonIconRepo(name) : ibAddonIconSvg(name)),
         iconEl: ibAddonIconEl,
-        dockButton: spec => ibAddonDockAdd(ibAddonLastId, spec) })
+        asset: ibAddonAsset,
+        icons: Object.freeze(Object.keys(IB_ADDON_ICONS)),
+        dockButton: spec => ibAddonDockAdd(ibAddonLastId, spec),
+        dockConfig: (key, patch) => (patch === undefined ? ibAddonDockCfg(sid(), key) : ibAddonDockCfgSet(sid(), key, patch)) })
     });
   }
-  function ibAddonRun(code, name) {
+  function ibAddonRun(code, name, f) {
+    const before = ibAddonLastId;
     const fn = new Function('Ibili', '"use strict";\n' + String(code));
     fn(ibAddonApi());
-    ibAddonStatus = '已载入 ' + String(name || '');
+    const id = (ibAddonLastId !== before && ibAddons.has(ibAddonLastId)) ? ibAddonLastId : '';
+    let keepNote = '';
+    if (f && addonKeep()) {
+      if (!id) keepNote = ' · 未声明注册，不跨页保留';
+      else { const why = addonSaveCode(id, String(code)); keepNote = why ? ' · ' + why : ' · 已跨页保留'; }
+    } else if (f) keepNote = ' · 仅本次会话';
+    ibAddonStatus = '已载入 ' + String(name || '') + keepNote;
+    ibAddonToast('已载入 ' + String(name || '') + ' · 已生成二级菜单' + keepNote);
     ibAddonRefreshMenu();
+    try { ibAddonGoLast(); } catch (e) {}
   }
   function ibAddonLoadFile(f) {
     ibAddonStatus = '';
     if (!f || !/\.js$/i.test(f.name || '')) { ibAddonStatus = '仅支持 .js 文件'; ibAddonRefreshMenu(); return; }
-    if (f.size > IB_ADDON_FILE_MAX) { ibAddonStatus = '文件超过 512 KiB'; ibAddonRefreshMenu(); return; }
-    if (f.type && !/^(text|application)\/(javascript|plain)$/i.test(f.type)) { ibAddonStatus = '文件类型不符'; ibAddonRefreshMenu(); return; }
+    if (f.size > IB_ADDON_FILE_MAX) { ibAddonStatus = '文件超过 4 MB'; ibAddonRefreshMenu(); return; }
+    var mv2 = ibAddonMimeVerdict(f);
+    if (!mv2.ok) { ibAddonStatus = mv2.note; ibAddonToast(mv2.note); ibAddonRefreshMenu(); return; }
     const rd = new FileReader();
-    rd.onload = () => { try { ibAddonRun(String(rd.result || ''), f.name); } catch (e) { ibAddonStatus = '执行失败'; ibAddonErr('', 'exec'); ibAddonRefreshMenu(); } };
+    rd.onload = () => { try { ibAddonRun(String(rd.result || ''), f.name, f); } catch (e) { ibAddonStatus = '执行失败'; ibAddonErr('', 'exec'); ibAddonToast('执行失败，文件未生效'); ibAddonRefreshMenu(); } };
     rd.onerror = () => { ibAddonStatus = '读取失败'; ibAddonRefreshMenu(); };
     try { rd.readAsText(f); } catch (e) { ibAddonStatus = '读取失败'; ibAddonRefreshMenu(); }
   }
@@ -23003,7 +23413,8 @@ const IB_ADDON_ICONS = {"add": "M12 5v14 M5 12h14", "script": "M6 3h8l4 4v14H6z 
       standard: IB_ADDON_STD, register: ibAddonRegister, unregister: ibAddonUnregister,
       list: () => Array.from(ibAddons.keys()), emit: ibAddonEmit,
       set: (id, key, v) => ibAddonSet(id, key, v, 'set'),
-      icons: Object.freeze(Object.keys(IB_ADDON_ICONS)), icon: ibAddonIconSvg
+      icons: Object.freeze(Object.keys(IB_ADDON_ICONS)), icon: ibAddonIconSvg,
+      asset: ibAddonAsset, diag: ibAddonDiag
     });
     window.addEventListener('ib:addon:register', e => { try { ibAddonRegister(e.detail); } catch (err) {} });
     window.addEventListener('ib:addon:unregister', e => { try { ibAddonUnregister(e.detail && e.detail.id); } catch (err) {} });
@@ -23268,7 +23679,7 @@ const IB_ADDON_ICONS = {"add": "M12 5v14 M5 12h14", "script": "M6 3h8l4 4v14H6z 
     return d;
   }
 
-  const ENG_VERSION = globalThis.__IB_VER__ || '4.3.7.0';
+  const ENG_VERSION = globalThis.__IB_VER__ || '4.3.7.6';
 
   const IB_DEFAULTS = { config: JSON.parse(JSON.stringify(window.__IB_DEFAULT_CFG__)), hostSettings: JSON.parse(JSON.stringify(window.__IB_DEFAULT_HOST__)), localStorage: {"bili_lang":"zh-hans","bilibili_lang":"zh-hans"}, cookies: {"always_translate":"0","bili_lang":"zh-hans","lang":"zh-hans","intl_locale":"zh-hans","bilibili_lang":"zh-hans","i18n_locale":"zh-hans"} };
 /* 默认值展开为完整配置。 */
@@ -24817,7 +25228,7 @@ const IB_ADDON_ICONS = {"add": "M12 5v14 M5 12h14", "script": "M6 3h8l4 4v14H6z 
   try {
     window.__IB_MENU_TREE_INFO__ = {
       tops: IB_NAV_TOPS, l2: IB_NAV_L2S, cloudSyncRemoved: true,
-      expanded: true, cloned: true, build: '4.3.7.0',
+      expanded: true, cloned: true, build: '4.3.7.6',
       stageA: true, stageB: true, stageC: true, selfBuilt: true, nativeUiHidden: true,
       l3: 30, searchTop: true, l2Sidebar: true, reorganized: true,
       aboutRemoved: false, ownAboutRestored: true, languageSplit: true,
@@ -25166,7 +25577,7 @@ const IB_ADDON_ICONS = {"add": "M12 5v14 M5 12h14", "script": "M6 3h8l4 4v14H6z 
       top.l2.forEach(function (n) {
         const nl = iaLabel(n);
         push({ top:top.id, l2:n.id, sec:'', kind:'l2', text:nl,
-               topLabel:tl, l2Label:nl });
+               topLabel:tl, l2Label:nl, alias:n.alias || [] });
         (n.blocks || []).forEach(function (b) {
           const sk = b[2];
           const label = t(sk);
@@ -25180,7 +25591,7 @@ const IB_ADDON_ICONS = {"add": "M12 5v14 M5 12h14", "script": "M6 3h8l4 4v14H6z 
   }
   let __bpRowIndexCache = null;
   function iaBuildRowIndex() {
-    const langKey = String(lang || '');
+    const langKey = String(lang || '') + '|' + (function () { try { return window.IBILI_ADDONS ? window.IBILI_ADDONS.list().join(',') : ''; } catch (e) { return ''; } })();
     if (__bpRowIndexCache && __bpRowIndexCache.lang === langKey) return __bpRowIndexCache.rows;
     const rows = [], seen = {};
     try {
@@ -27273,6 +27684,15 @@ var IB_SETTINGS_CSS_4301 = [
   };
   function ibEditResolve(key, menu, page) {
     if (IB_EDIT_NAV[key]) return IB_EDIT_NAV[key];
+    if (/^dock-addon-/.test(key)) {
+      var p = key.slice(11), ids = [];
+      try { ids = window.IBILI_ADDONS ? window.IBILI_ADDONS.list() : []; } catch (e) {}
+      for (var z = 0; z < ids.length; z++) {
+        var sq = String(ids[z]).replace(/[^a-z0-9_-]/gi, '_');
+        if (p === sq || p.indexOf(sq + '-') === 0) return ['ext', 'addon_' + sq];
+      }
+      return ['ext', 'a_load'];
+    }
     if (/^dock-navigation-/.test(key)) {
       var p = key.slice(16);
       if (/Search/i.test(p)) return ['interact', 'i_search'];
@@ -28540,7 +28960,7 @@ html.dark .ib-welcome.ib-scope, html.dark .ib-firstdonate.ib-scope {
 (function () {
   'use strict';
   var W = window, D = document;
-  var TAG = '4.3.7.0';  /* 布局微调 */
+  var TAG = '4.3.7.6';  /* 布局微调 */
   var diag = { rev: TAG, css: 0, engineerKilled: 0, glass: 0, collapse: 0,
     searchLi: 0, searchPage: 0, hiddenHeader: 0, fullIndex: 0, fullPages: 0,
     searchProxy: 0, dockShift: 0 };
@@ -29653,7 +30073,7 @@ html.dark .ib-welcome.ib-scope, html.dark .ib-firstdonate.ib-scope {
   try {
     W.__IB_DOCK_HALF__ = {
       apply: apply, schedule: schedule, probe: probe, presets: PRESETS,
-      isHome: isHome, state: state, css: CSS_TEXT, version: '4.3.7.0'
+      isHome: isHome, state: state, css: CSS_TEXT, version: '4.3.7.6'
     };
     
   } catch (e) {}
