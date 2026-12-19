@@ -23,6 +23,8 @@
 - 集合目录用复数：`assets/`、`scenes/`、`thumbs/`、`characters/`、`figures/`、`locales/`、`docs/`、`scripts/`、`workflows/`
 - 缩写域改为全拼：`i18n` → `locales`
 - 变体目录 `full/` 与 `thumbs/` 是固定分级词，不受复数规则约束
+- **域不混放**：根 `assets/` 只放运行时资源（脚本按 `IB_MEDIA` 拉取：`locales/` / `manifest.json` / `version.json` / `scenes/` / `characters/`）；
+  文档用的图片放 `docs/assets/badges/`，由 11 语 README 引用，不进资源层、不进 manifest
 - 缩略图**不再用** `-thumbnail` 后缀：同名文件放 `thumbs/`，靠目录区分
 
 ## N5 语言代码
@@ -55,6 +57,8 @@
 1. N6 白名单 19 条（平台约定）
 2. N5 的 3 个 `zh-*` 大小写（BCP47）
 3. `full/` / `thumbs/` 两个非复数变体目录
+4. `docs/archive/`：历史审计快照目录，固定分级词；其中文件不是现行规则，
+   不得被发布/资源/隐私文档引用
 4. `__IB_ASSETS__` 的 5 个内嵌键（`data:` 字面量，不是仓库路径，不参与本规范）
 5. **MV3 平台约定例外**（仅 `extension` 分支 / 商店包内，不得回推到 main）：
    - `_locales/<locale>/messages.json`：`zh_CN` / `zh_HK` / `zh_TW` 下划线形态与 `messages.json` 固定名，由 Chromium 规定
@@ -84,5 +88,5 @@
 - [ ] 语言代码在 N5 列表内且形态一致
 - [ ] 未占用 N6 白名单名
 - [ ] `scripts/validate-repo.py` 与 `scripts/publish.py sync-main` 清单已同步
-- [ ] 11 语 README 互链 / 图片路径 / 订阅地址已同步
+- [ ] 11 语 README 互链 / 图片路径 / 订阅地址已同步（文档图片只在 `docs/assets/badges/`）
 - [ ] 若动了素材路径，`ibAssetAlias` 与设置页归一化已同步
