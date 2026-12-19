@@ -1,6 +1,6 @@
 # Ibili 辅助扩展接入标准（Ibili Addon Standard）
 
-**standard: 1（修订 r5）** · 面向第三方用户脚本与浏览器扩展的**声明式接入契约**。
+**standard: 1（修订 r6）** · 面向第三方用户脚本与浏览器扩展的**声明式接入契约**。
 本文是唯一权威落点。设计取向：像使用公版接口一样接入（WebExtensions 声明式清单、JSON Schema 约束、CustomEvent / postMessage、File API、SemVer、RFC 2119），不自造协议、不引运行时框架。
 
 **一条核心规则**：插件只写 manifest 数据 + 订阅事件；设置菜单、按钮、开关、滑块、文本、图标、Dock 按钮、值存储**全部由宿主生成**。插件 MUST NOT 自己画设置界面。
@@ -110,7 +110,7 @@
 |---|---|
 | 文件大小上限 | **4 MB** = `4 * 1024 * 1024` = 4,194,304 字节 |
 | 文件扩展名 | `.js`（不区分大小写）；`accept=".js,text/javascript"` |
-| 文件 MIME | `text/javascript` / `application/javascript` / `text/plain` / 空 |
+| 文件 MIME | **只作提示，不作验证**；空 / `application/octet-stream` / `text/x-javascript` / `application/x-javascript` 等一律按 `.js` 兼容放行（见 §12.5） |
 | `controls` 数量 | 1–32 项 |
 | 单插件二级菜单 | 恰好 1 个 |
 | `standard` | 必须为 `1` |
@@ -342,7 +342,7 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 ### 12.2 本机文件加载 / 安全 / 隐私 / 性能
 
 - 入口：设置 →「扩展功能」→「添加脚本」的文件选择器。
-- 宿主 MUST 校验扩展名、MIME、**4 MB** 上限；超限 / 类型不符拒绝并给出可读提示。读取用 `FileReader.readAsText`，执行用 `new Function('Ibili', '"use strict";' + code)(Ibili)`，只注入 §10 上下文。
+- 宿主 MUST 校验**扩展名**与 **4 MB** 上限；MIME 只作诊断提示（§12.5），仅当系统给出的类型明显是图片 / 音视频 / 字体 / 压缩包 / 文档 / HTML 时才快速拒绝并带出具体值。超限 / 明显非文本拒绝并给出可读提示。读取用 `FileReader.readAsText`，执行用 `new Function('Ibili', '"use strict";' + code)(Ibili)`，只注入 §10 上下文。
 - 文件只在本机读取、只在本会话生效；宿主 MUST NOT 上传、持久化或联网获取该代码。刷新页面后须重新选择文件；**偏好值本身跨刷新保留**（§11）。
 - 一个文件一个 id；重复选择同 id 按「更新」处理。载入即注册：文件代码 SHOULD 在顶层调用一次 `Ibili.register(manifest)`。
 - 不收集、不上传、不持久化插件代码；设置只存本机的总口径见 `docs/privacy.md`。插件自身若沿用原业务网络请求，MUST NOT 借宿主名义上传插件代码或用户数据。
@@ -359,7 +359,7 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 | 选中本机 `.js` | 先进入**待确认态**，不执行代码 | 「确认载入」条：文件名、大小、风险说明、「确定载入」/「取消」两个按钮 |
 | 点「取消」 | 丢弃待确认文件、清空状态，**不执行任何代码** | 「已取消载入，未执行任何代码」提示 |
 | 点「确定载入」 | 才读文件并受控执行 | 「已载入 <文件名> · 已生成二级菜单」提示 |
-| 校验 / 执行失败 | 不吞错误 | 「仅支持 .js 文件」/「文件超过 4 MB」/「文件类型不符」/「执行失败，文件未生效」 |
+| 校验 / 执行失败 | 不吞错误 | 「仅支持 .js 文件」/「文件超过 4 MB」/「文件类型不符：具体 MIME（仅接受 .js 文本文件）」/「执行失败，文件未生效」；MIME 兼容放行时在状态与确认条写出系统给的类型（§12.5） |
 | 注册成功 | 若设置面板正停在「扩展功能」，**主动跳转**到新插件二级（`ibSetGo('ext', nId)`） | 立刻看到宿主生成的控件，不必自己去找 |
 | 卸载 | 跳回「添加脚本」，LIFO 清理 Dock 按钮 / 二级菜单 / 样式 | 不会停在已删除的页面上 |
 
@@ -370,6 +370,22 @@ IB_SETTINGS_TOPS（一级岛固定顺序，含 ext）
 - Dock 贡献点 MUST 优先在 `ibRoot()`（`#ib` 的 shadowRoot）里找 `.ib-dock` / `[data-ib-dock]`，
   再回退主文档；宿主自己的 Dock 就在 shadowRoot 内，只查 `document` 会让 `manifest.dock` 全部静默失效。
 - 插件侧无需为上述反馈写任何代码；这些是宿主责任。
+
+### 12.5 MIME 只作提示（r6 · iPadOS「文件类型不符」的修正）
+
+`Blob.type` 是浏览器按扩展名**假设**的字符串：浏览器不读字节流、不常见扩展名返回空字符串、客户端配置（注册表 / UTI）会给出意外值，MDN 明确「开发者不应该仅依赖此属性作为验证方案」。移动端 Safari 与桌面 Chrome 的取值口径也不一致。iPadOS 从「文件」App 选择 `.js`，系统常给 `application/octet-stream`、空串或 `text/x-javascript`。
+
+宿主 MUST 按以下三类处理，且 `ibAddonAsk` 与 `ibAddonLoadFile` MUST 共用**同一个判定函数**（不得双轨）：
+
+| 类别 | 处理 |
+|---|---|
+| 空 / `text/javascript` / `application/javascript` / `text/plain` / `application/octet-stream` / `text/x-javascript` / `application/x-javascript` 及其它未列入下一行的类型 | **放行**进入待确认态；状态与确认条写出「系统类型：xxx（已按 .js 兼容放行）」 |
+| `image/*` / `video/*` / `audio/*` / `font/*` / `application/pdf` / `application/zip` / `application/x-*` 压缩包 / `application/vnd.*` / `application/ms*` / `text/html` / `text/css` / `text/csv` | 快速拒绝，提示必须带具体值：「文件类型不符：xxx（仅接受 .js 文本文件）」 |
+| 后缀不是 `.js` | 「仅支持 .js 文件」（先于 MIME 判定） |
+
+- 真判据是 **`.js` 后缀 + `FileReader.readAsText` + `new Function` 语法校验**：非文本文件内容会在执行阶段失败并提示「执行失败，文件未生效」，不靠 MIME 猜。
+- `accept` 只影响文件选择器显示，**MUST NOT** 当作验证或限制依据；为兼容 iPadOS，`.js` 必须写在首位。
+- 插件侧无需为 MIME 写任何代码；这是宿主责任。
 
 ### 12.3 已知边界（如实）
 
@@ -499,6 +515,7 @@ window.addEventListener('message', function (e) {
 - [ ] `iconSrc:'repo'` 走仓库路径、失败回退 `local`，不引第三方域
 - [ ] `manifest.dock` 与 `Ibili.ui.dockButton` 生成 `.ib-mini` 且带 `data-ib-addon-dock`；注销后 Dock 按钮 / 二级菜单 / 内联样式按 LIFO 全移除
 - [ ] 产物不含 `ibAddonEntryPanel` / `ibAddonEnsureEntry`（页面层浮层入口已撤）
+- [ ] `ibAddonAsk` 与 `ibAddonLoadFile` 共用同一 MIME 判定；`application/octet-stream`、空串、`text/x-javascript` 等按 `.js` 放行；明显非文本拒绝且带出具体值
 - [ ] 文件上限 `4 * 1024 * 1024` 且提示文案为 **4 MB**；不新增全局量以外的机制、不新增观察者 / 常驻定时器；业务 pageerror 0
 
 **演进与同步面**
