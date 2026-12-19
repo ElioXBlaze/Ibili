@@ -707,6 +707,8 @@ def check_script_truth(root: str) -> None:
             fail("脚本含图标表但缺少「扩展功能」一级菜单")
         if "添加脚本" not in s or "ibAddonDockAdd" not in s or "ibAddonEnsureTop" not in s:
             fail("脚本缺少添加脚本 / Dock 贡献点 / 一级兜底")
+        if "ibAddonEnsureEntry" not in s or "data-ib-addon-entry" not in s:
+            fail("脚本缺少宿主层入口兜底（不依赖设置页 DOM）")
 
 
 def check_addon_icons(root: str) -> None:
