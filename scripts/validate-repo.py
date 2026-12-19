@@ -58,13 +58,15 @@ AI_TONE = {
 BADGE_FILES = ["btn-preview-source.svg", "btn-preview-download.svg",
                "btn-stable-source.svg", "btn-stable-download.svg",
                "btn-crx-download.svg", "btn-zip-download.svg"]
-def chooser_links(v):
-    """按当期 <V> 构造 6 个按钮的 href；<V> 只从 assets/version.json 取，护栏不写死版本号。"""
+def chooser_links(v, dv=None):
+    """按各自通道 <V> 构造 6 个按钮的 href；v = versions.main、dv = versions.dist，
+    均只从 assets/version.json 取，护栏不写死版本号（总纲 §5.5 通道真值分列）。"""
     gh = "https://github.com/%s" % REPO
+    d = dv or v
     return [PREVIEW, gh + "/releases/download/preview-v%s/Ibili.user.js" % v,
             STABLE, gh + "/releases/latest/download/Ibili.user.js",
-            gh + "/releases/download/dist-v%s/Ibili-%s.crx" % (v, v),
-            gh + "/releases/download/dist-v%s/Ibili-%s-Extension-Store.zip" % (v, v)]
+            gh + "/releases/download/dist-v%s/Ibili-%s.crx" % (d, d),
+            gh + "/releases/download/dist-v%s/Ibili-%s-Extension-Store.zip" % (d, d)]
 INSTALL_MARKS = ["<!-- IB_INSTALL_CHOOSER -->", "<!-- IB_CRX_INSTALL -->",
                  "<!-- IB_TEST_CHANNEL -->", "docs/assets/badges/",
                  "edge://extensions", "chrome://extensions", "dist-v",
@@ -338,17 +340,18 @@ def check_readme_install(root: str) -> None:
             fail("%s 格式对照表应为 4 行纯文字（实际 %d）" % (f, len(rows)))
         # <V> 真值源：assets/version.json 的 versions.main
         try:
-            v = json.loads(read(os.path.join(root, "assets", "version.json")))["versions"]["main"]
+            vs = json.loads(read(os.path.join(root, "assets", "version.json")))["versions"]
+            v, dv = vs.get("main"), vs.get("dist", vs.get("main"))
         except Exception:
             v = None
         if not v or not VERSION_RE.match(v):
             fail("%s 无法从 assets/version.json 读取当期 <V>" % f)
         else:
-            expect = chooser_links(v)
+            expect = chooser_links(v, dv)
             got = [re.search(r'<a href="([^"]+)"', l.strip()).group(1) for l in btns
                    if re.search(r'<a href="([^"]+)"', l.strip())]
             if got != expect:
-                fail("%s 按钮 href 顺序 / <V> 与 version.json(%s) 不符" % (f, v))
+                fail("%s 按钮 href 顺序 / 各通道 <V> 与 version.json(main=%s dist=%s) 不符" % (f, v, dv))
         downloads = [l for l in btns if "/releases/download/" in l or
                      "/releases/latest/download/" in l]
         if len(downloads) != 4:
@@ -635,6 +638,9 @@ def check_addon_standard(root: str) -> None:
 
 def check_doc_layout(root: str) -> None:
     """目录分工：运行时资源域 assets/ 与文档资源域 docs/assets/ 不混放；档案归位；入口覆盖。"""
+    pub = os.path.join(root, "scripts", "publish.py")
+    if os.path.exists(pub) and 'tag = "edge-v%s" % version' in read(pub):
+        fail("scripts/publish.py 仍可生成 edge-v tag（总纲 §3.4 已禁新发）")
     if os.path.isdir(os.path.join(root, "assets", "badges")):
         fail("文档图片不得放在运行时资源域 assets/badges/（应迁至 docs/assets/badges/）")
     for fn in BADGE_FILES:
@@ -664,6 +670,41 @@ def check_doc_layout(root: str) -> None:
             fail("%s 仍引用旧徽章路径 assets/badges/" % f)
 
 
+def check_script_truth(root: str) -> None:
+    """§9.1 版本真值四项一致 + 脚本内口径防回退；版本号一律从文件读，不写死。"""
+    p = os.path.join(root, "Ibili.user.js")
+    if not os.path.exists(p):
+        return
+    s = read(p)
+    m = re.search(r"// @version\s+(\S+)", s[:500000])
+    ver = m.group(1) if m else None
+    try:
+        vs = json.loads(read(os.path.join(root, "assets", "version.json")))["versions"]
+    except Exception:
+        fail("无法读取 assets/version.json 的 versions")
+        return
+    if not ver or ver != vs.get("main"):
+        fail("@version(%s) 与 versions.main(%s) 不一致" % (ver, vs.get("main")))
+    if vs.get("main") != vs.get("preview"):
+        fail("正式版收敛后 versions.main 应等于 versions.preview")
+    dv = vs.get("dist")
+    if not dv or not VERSION_RE.match(dv):
+        fail("versions.dist 缺失或不符合 X.Y.Z.N")
+    lit = len(re.findall(r"(?<![\d.])" + re.escape(ver) + r"(?![\d.])", s))
+    if lit != 15:
+        fail("脚本内当期版本真值应恰好 15 处，实际 %d" % lit)
+    # 兜底副本不得再出现旧版字面量（旧注释里的 4.3.1.0 / 缓存签名不在此形态）
+    stale = re.search(r"__IB_VER__\s*\|\|\s*['\"](?!%s)\d+\.\d+\.\d+\.\d+" % re.escape(ver), s)
+    if stale:
+        fail("脚本内存在旧版兜底副本: %s" % stale.group()[:80])
+    if "桌面独立版本规划中" in s:
+        fail("脚本内品牌文案仍写「桌面独立版本规划中」")
+    if "window.IBILI_ADDONS" not in s or "const IB_ADDON_STD" not in s:
+        fail("正式版脚本缺少辅助扩展接入接口（IBILI_ADDONS / IB_ADDON_STD）")
+    if "id:'a11y'" not in s:
+        fail("正式版脚本缺少「辅助功能」一级菜单")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -683,6 +724,7 @@ def main() -> int:
     check_policy_consistency(root)
     check_addon_standard(root)
     check_doc_layout(root)
+    check_script_truth(root)
     if a.check_preview:
         check_preview_branch(a.repo)
     if a.check_branches:

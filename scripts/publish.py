@@ -327,13 +327,10 @@ def publish_sync_main(root: str, message: str) -> None:
     print("main 同步完成（%d 个文件，无新 tag / Release，稳定版不升级）" % len(files))
 
 def publish_extension(version: str, path: str, title: str, notes: str) -> None:
-    base, beta = version_info(version)
-    payload = load_bytes(path)
-    tag = "edge-v%s" % version
-    body = notes or common_body(version, beta, "扩展版附件，脚本版不受影响。")
-    del title
-    release(tag, "[扩展版] Ibili %s" % version, body,
-            "main", os.path.basename(path), payload, beta > 0, False)
+    """已退役入口（总纲 §3.4）：生效后扩展版一律 extension-v / dist-v，
+    由 extension/publish.py 与 dist/publish.py 各自发布；不再生成任何 edge-v tag。"""
+    sys.exit("extension 子命令已退役：请用 extension/publish.py（extension-v<V>）"
+             " 或 dist/publish.py（dist-v<V>）；总纲 §3.4 禁止新发 edge-v")
 
 
 def main() -> int:
