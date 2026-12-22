@@ -20,5 +20,18 @@
   "stable": "main",
   "preview": "preview"
  },
- "note": "资源直连仓库 main 分支，随分支内容更新；脚本每次启动静默校验 ETag。版本规则见 docs/versioning.md。"
+ "note": "资源直连仓库 main 分支；品牌字标 / 徽标 / 打赏码均从仓库拉取并容器级缓存；缓存按清单驱动 + 24h 节流 ETag 校验。版本规则见 docs/versioning.md。",
+ "assets": [
+  "assets/brand.svg",
+  "assets/big-vip.svg",
+  "assets/donate/alipay.jpg",
+  "assets/donate/wechat.jpg"
+ ],
+ "cache_policy": {
+  "text": "localStorage ib.asset.v1.<path>",
+  "blob": "IndexedDB ib-assets-v1 / blobs",
+  "etag_check": "清单驱动 + 24h 节流",
+  "persistent": "容器级；更新 / 卸载重装不清；仅显式 purge() 清",
+  "external_images": "品牌字标 / 徽标 / 打赏码一律仓库拉取；按钮与菜单图标仍内嵌"
+ }
 }

@@ -647,7 +647,7 @@ def check_doc_layout(root: str) -> None:
         if not os.path.exists(os.path.join(root, "docs", "assets", "badges", fn)):
             fail("docs/assets/badges/ 缺少 %s" % fn)
     ap = os.path.join(root, "assets")
-    allowed_assets = {"locales", "scenes", "characters", "manifest.json", "version.json"}
+    allowed_assets = {"locales", "scenes", "characters", "donate", "brand.svg", "big-vip.svg", "manifest.json", "version.json"}
     if os.path.isdir(ap):
         for x in os.listdir(ap):
             if x not in allowed_assets:
@@ -705,6 +705,24 @@ def check_script_truth(root: str) -> None:
         fail("正式版脚本缺少「辅助功能」一级菜单")
 
 
+def check_ui_parity(root: str) -> None:
+    """UI 原生对齐契约（docs/ui-parity.md）：自绘面板不得再另画一套。"""
+    p = os.path.join(root, "docs", "ui-parity.md")
+    if not os.path.exists(p):
+        fail("缺少 docs/ui-parity.md（UI 原生对齐契约）")
+        return
+    s = read(p)
+    for need in ["settings-category-button", "b-settings-item", "dock-item.active",
+                 "--ib-theme-color", "--ibs-active-bg", "mirrorIbsStyles", "图二", "图三"]:
+        if need not in s:
+            fail("docs/ui-parity.md 缺少锚点: %s" % need)
+    sc = os.path.join(root, "preview", "Ibili.user.js")
+    if os.path.exists(sc):
+        t = read(sc)
+        for need in ["--ibs-active-bg", "mirrorIbsStyles", "ASSET_LIST"]:
+            if need not in t:
+                fail("Ibili.user.js 缺少 UI 原生对齐 / 缓存清单真值: %s" % need)
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -725,6 +743,7 @@ def main() -> int:
     check_addon_standard(root)
     check_doc_layout(root)
     check_script_truth(root)
+    check_ui_parity(root)
     if a.check_preview:
         check_preview_branch(a.repo)
     if a.check_branches:

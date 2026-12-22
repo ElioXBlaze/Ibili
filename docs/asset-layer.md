@@ -5,7 +5,7 @@
 
 ## 一句话
 脚本里 **`cdn.jsdelivr.net` 0 处**。资源全部直连 GitHub 仓库 `main` 分支，拉一次缓存到
-**页面 origin 容器**（localStorage + IndexedDB），之后每次启动静默校验一次 ETag。
+**页面 origin 容器**（localStorage + IndexedDB），之后按 24h 节流静默校验一次 ETag（清单驱动）。
 
 ## 为什么改（历史诊断）
 改用直连前的四根全挂在第三方 CDN 上，实测：
@@ -38,6 +38,25 @@
 - 控制台 `__IB_ASSETS__.snapshot()` 看驻留量与校验统计
 
 残留量级：单语包 ~270 KB；图片若全预取最多 ~15 MB。
+
+## 缓存策略调优（4.3.5.1）
+
+用户口径：「不会频繁扫描占用性能，也不会一更新或者卸载重装就得重新缓存，更不要动不动就没了」。
+
+| 项 | 做法 |
+|---|---|
+| 扫描 | `ASSET_LIST` 固定清单驱动，不再启动时扫 localStorage 全表逐键发请求；语包等清单外已缓存文本并入同一批 |
+| 频率 | `ib.asset.v1.checkedAt` 记上次成功校验时间，24h 内跳过；失败不记时间（下次继续试）；后台并发 3 |
+| 生命周期 | 键 `ib.asset.v1.*` / `ib-assets-v1` **不带脚本版本号**：更新 / 卸载重装都不重拉 |
+| 不误删 | `clearCache()` 与 `syncAll()` 默认跳过容器级资源缓存；只有显式 `purge()` / `syncAll(true)` 才清 |
+| 缺失补拉 | `ensureAssets()` 并发 2 后台补，未命中缓存时用仓库直连 URL 兜底（首屏不空白），拉到后 `IB_ASSETS_UPDATED` 事件把 `img[data-ib-asset-path]` 换成本地 blob |
+
+`__IB_ASSETS__.snapshot()` 增 `assetList` / `checkedAt` 真值；出口增 `assetSrc` /
+`ensureAsset` / `ensureAssets` / `bindAssetImgs` / `list`。
+
+**外置口径**：品牌字标 `assets/brand.svg`、徽标 `assets/big-vip.svg`、两张收款码
+`assets/donate/*.jpg` 一律从仓库拉取并缓存；**按钮与菜单图标仍内嵌**（用户点名例外）。
+IB_MEDIA 的 20 张插画 / 壁纸本来就是仓库直连，由 `prefetchMedia()` 持久化缓存。
 
 ## 每次启动静默校验一次 ETag
 实测 `raw.githubusercontent.com` 返回强 ETag（内容 hash），带 `If-None-Match` 正确回 **304 / 0 字节**，

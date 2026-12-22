@@ -20,6 +20,7 @@ the site's own settings window, stay on the device, and no data is collected.
 
 - [隐私说明](https://github.com/ElioXBlaze/Ibili/blob/main/docs/privacy.md)
 - [资源层与缓存](https://github.com/ElioXBlaze/Ibili/blob/main/docs/asset-layer.md)
+- [UI 原生对齐契约与缓存](https://github.com/ElioXBlaze/Ibili/blob/main/docs/ui-parity.md)
 
 ## 角色与权属
 
