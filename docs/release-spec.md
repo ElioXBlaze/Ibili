@@ -179,6 +179,14 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 不要求正文首行与各自 `name` 一致（§5.3 按本条解释）。
 两份脚本除 `@updateURL` / `@downloadURL` 两条地址外**逐字相同**（归一化后相等）。
 
+### 4.6 Contributors 区块（GitHub 派生，不进发布契约）
+
+Release 页的 `Contributors` 由 GitHub 依据提交作者与正文中的 `@` 提及自动派生，
+发布器不设置、不上传、不校验；`author` 字段（发布者）、tag 与附件才是发布契约的一部分。
+正文里任何 `@` 开头的用户脚本元数据名必须写成反引号 code span，
+否则 GitHub 会把它解析成对同名 GitHub 账号的用户提及，生成与提交作者无关的 Contributors 条目。
+禁令见 §5.1，模板见 §5.3，检查项见 §9.1，运行时护栏见 `scripts/publish.py` 的 `reject_bare_mentions()`。
+
 ### 4.5 历史风格不改写
 生效前快照（当时 68 条）的 Release / tag **一律不改**：既有规则已声明"按当时规则解读、不追溯改写"，
 且不可变发布下改 tag 不可能。统一标准只对**生效后第一条新 Release** 起强制。
@@ -199,6 +207,8 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 - 描述**已退役架构**的网络口径（旧资源根、旧版本检查方式、旧缓存语义）；
   说明性文档必须与 `docs/asset-layer.md` 当期口径一致。
 - 营销词、emoji、主观评价、"最 / 第一 / 唯一"类表述。
+- Release 正文与说明性文字出现裸 `@` 提及（如 `@updateURL` / `@downloadURL` 不加反引号）：
+  一律写成 code span，防止 GitHub 派生错误的 Contributors 区块（§4.6）。
 
 ### 5.2 允许（边界，防止误伤）
 - **Release `name` / `tag_name`** 必须含版本号：那是条目标识，不是说明性文字。
@@ -223,11 +233,14 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 ## 订阅
 - 稳定版：<固定 main raw 地址>
 - 先行版：<固定 preview raw 地址>
-- 两条地址各自声明 @updateURL / @downloadURL，订阅哪条只从哪条更新
+- 两条地址各自声明 `@updateURL` / `@downloadURL`，订阅哪条只从哪条更新
 
 ## 已知待办（有则写）
 - 明确"不影响本版哪部分体验"，不写空头承诺
 ```
+
+模板与 `--notes` 传来的正文同样适用 §5.1 的裸 `@` 提及禁令；脚本元数据名一律带反引号。
+`Contributors` 区块由 GitHub 派生，不写入正文、不写进检查清单（§4.6）。
 
 ### 5.4 文档简介
 - 11 语 README：版本描述**只在全文最后一节**，内容指向 Releases / `docs/versioning.md`；
@@ -443,6 +456,7 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 - [ ] `@version` / 运行时真值 / `version.json` 双通道 / 两条订阅地址四项一致
 - [ ] tag 模板符合 §3.4，且 `check_tag_free()` 通过
 - [ ] 标题模板符合 §3.5，正文符合 §5.3，无版本号挂钩、无日期、无营销词
+- [ ] 正文与 `--notes` 无裸 `@` 提及（校验器与发布器运行时护栏双重强制）
 - [ ] 标志位矩阵符合 §4.2；正式版 `make_latest=true` 只给 `v<V>`
 - [ ] 附件恰好 1 个且名 `Ibili.user.js`，与分支 blob 逐字一致
 - [ ] `node --check` 双通道、静态断言、vm 真跑、i18n CI 全绿
@@ -494,3 +508,4 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
   §4.2 / §6.1–6.3 / §9，两分支副本删除；规则仍以本文件为唯一落点。
 - 本文件在 **main / preview / extension / dist 四分支各一份且逐字相同**；只改一份会被远端校验判 FAIL。
 - 规范本身变更须在 commit message 标注 `release(policy):`，并在核验报告里记录前后 sha256。
+- 补充 §4.6 Contributors 派生说明、§5.1 裸 `@` 提及禁令、§5.3 模板反引号、§9.1 检查项。
