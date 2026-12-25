@@ -540,7 +540,7 @@ def check_branches(repo: str) -> None:
         fail("四分支 %s 必须逐字相同（blob sha: %s）" % (SPEC_PATH, spec_shas))
 
 
-BARE_MENTION = re.compile(r"(?<![\w`@])@[A-Za-z][A-Za-z0-9]*")
+BARE_MENTION = re.compile(r"(?<![A-Za-z0-9_`@])@[A-Za-z][A-Za-z0-9]*")
 
 
 def check_release_body_mentions(root: str) -> None:

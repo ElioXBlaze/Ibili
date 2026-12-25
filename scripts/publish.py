@@ -227,7 +227,7 @@ def check_tag_free(tag: str) -> None:
         sys.exit("tag %s 已存在；不可变发布下不能复用，请递增版本号" % tag)
 
 
-BARE_MENTION = re.compile(r"(?<![\w`@])@[A-Za-z][A-Za-z0-9]*")
+BARE_MENTION = re.compile(r"(?<![A-Za-z0-9_`@])@[A-Za-z][A-Za-z0-9]*")
 
 
 def strip_code_spans(text: str) -> str:
