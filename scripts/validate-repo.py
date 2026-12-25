@@ -115,7 +115,7 @@ SPEC_MARKS = ["# Ibili 发布与仓库规范", "## 1 单一真值源", "## 2 版
               "5.5 自述文件", "IB_CRX_INSTALL", "IB_INSTALL_CHOOSER",
               "docs/assets/badges/", "6 个按钮", "订阅地址文本框", "按目标选",
               "先分脚本版与扩展版", "速览与主要功能", "fenced code block",
-              "docs(readme):"]
+              "docs(readme):", "Contributors 区块"]
 TEST_MARK = "<!-- IB_TEST_CHANNEL -->"
 OLD_TERMS = ["学习模式", "學習模式", "与学习无关", "與學習無關",
              "Study mode", "学習モード", "학습 모드", "学習と無関係"]
@@ -540,6 +540,26 @@ def check_branches(repo: str) -> None:
         fail("四分支 %s 必须逐字相同（blob sha: %s）" % (SPEC_PATH, spec_shas))
 
 
+BARE_MENTION = re.compile(r"(?<![\w`@])@[A-Za-z][A-Za-z0-9]*")
+
+
+def check_release_body_mentions(root: str) -> None:
+    """§4.6 / §5.1 / §9.1：发布正文模板不得含裸 @ 提及。"""
+    p = os.path.join(root, "scripts", "publish.py")
+    if not os.path.exists(p):
+        return
+    src = read(p)
+    m = re.search(r"def common_body\([\s\S]*?\n\ndef ", src)
+    seg = m.group(0) if m else src
+    for line in seg.split("\n"):
+        if line.lstrip().startswith("#"):
+            continue
+        clean = re.sub(r"`[^`]*`", "", line)
+        for mm in BARE_MENTION.finditer(clean):
+            fail("%s common_body 出现裸 @ 提及 %s（§4.6：GitHub 会派生错误的 Contributors 区块）"
+                 % (p, mm.group(0)))
+
+
 def check_release_spec(root: str) -> None:
     """开发者总纲：必须存在、章节齐备、且不与当前版本号挂钩。"""
     p = os.path.join(root, SPEC_PATH)
@@ -735,6 +755,7 @@ def main() -> int:
     check_script(root)
     check_docs(root)
     check_release_spec(root)
+    check_release_body_mentions(root)
     check_readme_facade(root)
     check_readme_install(root)
     check_badge_assets(root)

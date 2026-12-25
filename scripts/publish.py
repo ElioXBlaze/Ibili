@@ -227,8 +227,24 @@ def check_tag_free(tag: str) -> None:
         sys.exit("tag %s 已存在；不可变发布下不能复用，请递增版本号" % tag)
 
 
+BARE_MENTION = re.compile(r"(?<![\w`@])@[A-Za-z][A-Za-z0-9]*")
+
+
+def strip_code_spans(text: str) -> str:
+    return re.sub(r"`[^`]*`", "", text)
+
+
+def reject_bare_mentions(body: str) -> None:
+    """docs/release-spec.md §4.6 / §5.1：裸 @ 会被 GitHub 解析成用户提及并派生 Contributors。"""
+    hits = sorted(set(m.group(0) for m in BARE_MENTION.finditer(strip_code_spans(body))))
+    if hits:
+        sys.exit("Release 正文含裸 @ 提及 %s；元数据名请用反引号（docs/release-spec.md §4.6 / §5.1）"
+                 % ", ".join(hits))
+
+
 def release(tag: str, title: str, body: str, target: str, asset_name: str,
             payload: bytes, prerelease: bool, make_latest: bool) -> None:
+    reject_bare_mentions(body)
     check_tag_free(tag)
     st, rel = req("POST", "%s/repos/%s/releases" % (API, REPO), {
         "tag_name": tag, "target_commitish": target, "name": title, "body": body,
@@ -265,7 +281,7 @@ def common_body(version: str, beta: int, extra: str = "") -> str:
             "末位 N>0 为下一个正式版 X.Y.(Z+1).0 的第 N 个测试版。\n\n"
             "稳定版订阅（自动更新）：%s\n"
             "先行版订阅（自动更新）：%s\n\n"
-            "两个地址各自声明 @updateURL / @downloadURL，订阅哪条就只从哪条更新，互不串版。\n"
+            "`@updateURL` / `@downloadURL` 元数据写在各自脚本里，订阅哪条只从哪条更新，互不串版。\n"
             "反馈：QQ 群 1134860332（附截图与自检输出）。\n%s" %
             (kind, STABLE, PREVIEW, ("\n" + extra if extra else "")))
 
