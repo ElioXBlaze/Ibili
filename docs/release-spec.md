@@ -461,6 +461,7 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 - [ ] 附件恰好 1 个且名 `Ibili.user.js`，与分支 blob 逐字一致
 - [ ] `node --check` 双通道、静态断言、vm 真跑、i18n CI 全绿
 - [ ] `scripts/validate-repo.py --check-preview` 与 `--check-branches` 通过（四分支规范逐字相同、四条树白名单）
+- [ ] 真机 / 外部 evidence 与人工回执 decision record 按 §9.4 齐备，且绑定本次发布产物 digest
 - [ ] 令牌残留扫描 0
 
 ### 9.2 发布后
@@ -484,6 +485,27 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
   「链接与订阅」小节无链接、`docs/assets/badges/` 六张 SVG 存在且可解析、无 AI 腔禁词
 - [ ] 「功能概览」单章含 3×3 速览表（只写用户功能）与 11 语同为 8 节的小节
 
+### 9.4 真机 evidence 与发布决策承载面
+
+- **机器可判定层与人工 / 外部层分开**：CI 能产出语法、静态断言、门禁三态与制品绑定；
+  iPad Safari + Stay 在 bilibili 主站的渲染链冒烟属于人工 / 外部层，CI 不产出、也不得以自证
+  evidence 顶替。evidence 由独立执行体产出，校验器只消费、不生成结论。
+- **人工回执最小字段**：`decision_owner`、`outcome`（`release` / `hold`）、`approver`、
+  `evidence_cutoff`、`approval_record_ref`；回执必须绑定本次正式版 main 产物的 sha256 前缀。
+  缺任一字段、`outcome=hold`、或绑定的 digest 与发布产物不一致，决策不成立。
+- **三态判据**：`local → informational`、`fork_pr → not_evaluated`、`ci → fail-closed`。
+  `not_evaluated` 既不是 PASS 也不是 FAIL；静默放行与"永不失败"同形，禁止。
+  机器判据是 signal，绿色结果不等于审批；缺 accountable owner 不得放行。
+- **同源约束**：同步产物的 `--out` 路径、evidence 生成器取 `@version` 与 sha256 的两个源、
+  校验器读取被测产物的注入路径、以及 ③ 的 evidence JSON，必须指向同一次产物。
+  注入路径本身不承载 digest，digest 绑定由制品字段承重；产物覆盖后 evidence 未重采即判 stale。
+  若产物、evidence 与注入协同降级，机器自证无法自证自己被整体换锚，故最终锚是人工回执里的 digest。
+- **手写正式版正文**：正式版沿用 4.3.5.0 的「本版内容 / 删 / 改 / 增 / 目的 / 口径与边界 /
+  验证 / 订阅 / 已知待办」体例，首行标题可挂版本号（§5.3 的不挂钩约束针对模板正文与说明性文字）；
+  数字必须写明统计范围，两个比较基准分列、禁止互相顶替；未做的真跑不得写 PASS 项数。
+- **承载面变更**：改本条或 §9.1 须四分支同步、护栏同步、重跑 §9.1；只加 checkbox 行不产生门禁消费面，
+  机器消费行与独立执行体是另一项动作，不得据"清单已写"宣称放行条件已具备。
+
 ---
 
 ## 10 失败、补档与回滚
@@ -496,6 +518,20 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
   正文注明"补档"仅在正文，不进标题；禁止给旧 tag 加 `-补档` 后缀。
 - **preview 树被写脏**：用 `push_preview_file()` 重建白名单树（force 更新 ref 是既有设计），
   再跑 `--check-preview` 与 `--check-branches`。
+- **平台规则阻止创建 tag ref**：`publish_stable` / `publish_preview` 先推分支文件再建 draft、发布，
+  若发布阶段返回 `pre_receive` 的 `Cannot create ref due to creations being restricted`
+  （常伴 `tag_name was used by an immutable release` / `Published releases must have a valid tag`），
+  会留下「分支脚本已推进、Release 与 tag 未发、`latest` 与 `version.json` 仍旧版」的半态。处置顺序：
+  1. 确认 draft 已由发布器清理、两个 tag 仍 404、分支 blob 与本地产物逐字一致；
+  2. 查 `GET /repos/<owner>/<repo>/immutable-releases` 与 rulesets，确认是平台层限制还是凭据权限；
+  3. **不得**用别的 tag 名、`gh release create` 不带 `--verify-tag`、或强行改规则绕开 §3.4；
+     由维护者在仓库设置放开 tag 创建 / 给凭据 bypass 权限，或先推送合规 tag 后用 `--verify-tag` 形态补建同名 Release；
+  4. 补建时只调 `release()` 发缺失的 Release，**不重跑整个 `publish_stable`**（分支已推，重复提交无益且半态扩大）；
+  5. 若维护者选择不解锁，须显式把分支脚本回退到发布前基线以消除半态，并在核验报告登记；
+  6. 不可变发布下已 published 的条目不可补 asset、不可改 tag；响应丢失先 GET 判存，只改 title / notes；
+     已 published 且资产不全只能 forward-fix，按本文件 §10 的"内容小修 → 新版本"推进。
+- **半态登记**：任何"分支与 Release 不同步"的中间态都要写明当前分支 sha16、待发 tag、
+  `latest` 指向与 `version.json` 三通道值，不冒称已发布。
 
 ---
 
@@ -509,3 +545,5 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 - 本文件在 **main / preview / extension / dist 四分支各一份且逐字相同**；只改一份会被远端校验判 FAIL。
 - 规范本身变更须在 commit message 标注 `release(policy):`，并在核验报告里记录前后 sha256。
 - 补充 §4.6 Contributors 派生说明、§5.1 裸 `@` 提及禁令、§5.3 模板反引号、§9.1 检查项。
+- 4.3.7.0 收口回合补 §9.1 承载面检查项、§9.4 真机 evidence 与发布决策承载面、
+  §10 平台规则阻止创建 tag ref 的半态止血与半态登记；四分支同步，commit message 用 `release(policy):`。
