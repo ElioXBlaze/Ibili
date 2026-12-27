@@ -528,6 +528,9 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
      成功后立刻 `DELETE` 清理，并查 `GET /repos/<owner>/<repo>/immutable-releases` 与 rulesets：
      - 探针 **201**、目标 tag **422** → **目标 tag 名被 immutable release 永久保留**（曾 published 后删除，
        已删条目不出现在 Release / tag 列表）；全权限 token 与 bypass 权限都不改变这一事实，属平台层名字保留；
+       **关闭 `immutable-releases` 设置也不释放已保留的名字**——不可变性只对未来的版本生效，
+       已发条目的 `immutable` 字段不回溯改写，`pre_receive` / `tag_name was used by an immutable release`
+       仍原样返回；该动作不改变探针判据，名字保留分支只有 forward-fix；
      - 探针也 **422** → 仓库级 creations 限制，才考虑放开 tag 创建 / 给凭据 bypass，或先推送合规 tag
        后用 `--verify-tag` 形态补建同名 Release；
   3. **名字保留只有 forward-fix**：推进到下一个合法版本号，重算产物 digest 与人工回执绑定；
@@ -558,3 +561,6 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
   §10 tag ref 创建失败的两分判据、探针步骤、forward-fix 与半态登记；四分支同步，commit message 用 `release(policy):`。
 - 全权限 token 复核后精确化 §10：三条 422 属同一根因的连锁消息；探针 201 / 目标 422 判为
   「tag 名被 immutable release 永久保留」，全权限与 bypass 不改变该事实，名字保留只有 forward-fix 一条路。
+- 维护者关闭 `immutable-releases` 后再试：设置返回 `enabled=false`、已发条目 `immutable` 仍为 true、
+  探针 201 / 两个目标 tag 仍 422、`release()` 发布仍三条 422 → 补 §10「关设置不释放已保留名字」边界；
+  不可变性只对未来生效，名字保留分支判据不变。
