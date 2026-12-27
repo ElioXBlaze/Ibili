@@ -518,18 +518,27 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
   正文注明"补档"仅在正文，不进标题；禁止给旧 tag 加 `-补档` 后缀。
 - **preview 树被写脏**：用 `push_preview_file()` 重建白名单树（force 更新 ref 是既有设计），
   再跑 `--check-preview` 与 `--check-branches`。
-- **平台规则阻止创建 tag ref**：`publish_stable` / `publish_preview` 先推分支文件再建 draft、发布，
-  若发布阶段返回 `pre_receive` 的 `Cannot create ref due to creations being restricted`
-  （常伴 `tag_name was used by an immutable release` / `Published releases must have a valid tag`），
-  会留下「分支脚本已推进、Release 与 tag 未发、`latest` 与 `version.json` 仍旧版」的半态。处置顺序：
-  1. 确认 draft 已由发布器清理、两个 tag 仍 404、分支 blob 与本地产物逐字一致；
-  2. 查 `GET /repos/<owner>/<repo>/immutable-releases` 与 rulesets，确认是平台层限制还是凭据权限；
-  3. **不得**用别的 tag 名、`gh release create` 不带 `--verify-tag`、或强行改规则绕开 §3.4；
-     由维护者在仓库设置放开 tag 创建 / 给凭据 bypass 权限，或先推送合规 tag 后用 `--verify-tag` 形态补建同名 Release；
-  4. 补建时只调 `release()` 发缺失的 Release，**不重跑整个 `publish_stable`**（分支已推，重复提交无益且半态扩大）；
-  5. 若维护者选择不解锁，须显式把分支脚本回退到发布前基线以消除半态，并在核验报告登记；
+- **tag ref 创建失败（名字保留 / 仓库级限制两分）**：`publish_stable` / `publish_preview` 先推分支文件
+  再建 draft、发布；发布阶段 `pre_receive` 报 `Cannot create ref due to creations being restricted`
+  （常伴 `tag_name was used by an immutable release` / `Published releases must have a valid tag`）时，
+  会留下「分支脚本已推进、Release 与 tag 未发、`latest` 与 `version.json` 仍旧版」的半态。三条错误是
+  同一根因的连锁消息，不逐条独立归因。处置顺序：
+  1. 确认 draft 已由发布器清理、目标 tag 仍 404、分支 blob 与本地产物逐字一致；
+  2. **探针判据**：用一个明显无关、不占未来版本号的探针名 `POST /git/refs` 创建 `refs/tags/<probe>`，
+     成功后立刻 `DELETE` 清理，并查 `GET /repos/<owner>/<repo>/immutable-releases` 与 rulesets：
+     - 探针 **201**、目标 tag **422** → **目标 tag 名被 immutable release 永久保留**（曾 published 后删除，
+       已删条目不出现在 Release / tag 列表）；全权限 token 与 bypass 权限都不改变这一事实，属平台层名字保留；
+     - 探针也 **422** → 仓库级 creations 限制，才考虑放开 tag 创建 / 给凭据 bypass，或先推送合规 tag
+       后用 `--verify-tag` 形态补建同名 Release；
+  3. **名字保留只有 forward-fix**：推进到下一个合法版本号，重算产物 digest 与人工回执绑定；
+     在正文「口径与边界」写明跳号原因与平台证据，并对 §9.1 第一条「未跳过 beta 声明的下一个正式版」
+     做例外登记。**不得**用近似 tag 名（补档后缀、去 `v` 前缀、补 `0` 等）绕开 §3.4，
+     也不得只发先行版正式版凑数；
+  4. 若属仓库级限制且已解锁，补建时只调 `release()` 发缺失的 Release，
+     **不重跑整个 `publish_stable`**（分支已推，重复提交无益且半态扩大）；
+  5. 若维护者选择不解锁 / 不 forward-fix，须显式把分支脚本回退到发布前基线以消除半态，并在核验报告登记；
   6. 不可变发布下已 published 的条目不可补 asset、不可改 tag；响应丢失先 GET 判存，只改 title / notes；
-     已 published 且资产不全只能 forward-fix，按本文件 §10 的"内容小修 → 新版本"推进。
+     已 published 且资产不全只能 forward-fix，按本条与"内容小修 → 新版本"推进。
 - **半态登记**：任何"分支与 Release 不同步"的中间态都要写明当前分支 sha16、待发 tag、
   `latest` 指向与 `version.json` 三通道值，不冒称已发布。
 
@@ -546,4 +555,6 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 - 规范本身变更须在 commit message 标注 `release(policy):`，并在核验报告里记录前后 sha256。
 - 补充 §4.6 Contributors 派生说明、§5.1 裸 `@` 提及禁令、§5.3 模板反引号、§9.1 检查项。
 - 4.3.7.0 收口回合补 §9.1 承载面检查项、§9.4 真机 evidence 与发布决策承载面、
-  §10 平台规则阻止创建 tag ref 的半态止血与半态登记；四分支同步，commit message 用 `release(policy):`。
+  §10 tag ref 创建失败的两分判据、探针步骤、forward-fix 与半态登记；四分支同步，commit message 用 `release(policy):`。
+- 全权限 token 复核后精确化 §10：三条 422 属同一根因的连锁消息；探针 201 / 目标 422 判为
+  「tag 名被 immutable release 永久保留」，全权限与 bypass 不改变该事实，名字保留只有 forward-fix 一条路。
