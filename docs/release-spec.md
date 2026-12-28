@@ -39,9 +39,9 @@
 
 **冲突裁决**：真值 > 专项权威文件 > 本总纲 > 脚本注释 > 历史习惯。
 **改规则流程**：先改权威文件 → 同步 `scripts/validate-repo.py` / `scripts/publish.py` 护栏 →
-**四分支同步本文件** → 重跑 §9 全部检查 → commit message 以 `release(policy):` 开头。
-**写入边界**：`main` 是唯一权威写入点；`preview` / `extension` / `dist` 上的本文件都是镜像，
-其余分支自有文件与产物只读。任何"除某分支外全部只读"的旧说法一律作废。
+**六分支同步本文件** → 重跑 §9 全部检查 → commit message 以 `release(policy):` 开头。
+**写入边界**：`main` 是唯一权威写入点；`preview` / `extension` / `dist` /
+`stable-version-source` / `pre-version-source` 上的本文件都是镜像，其余分支自有文件与产物只读。任何"除某分支外全部只读"的旧说法一律作废。
 
 ---
 
@@ -76,8 +76,11 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 | `preview` | 先行通道，白名单树 |
 | `extension` | MV3 扩展版可维护源码 |
 | `dist` | 已打包二进制成品（zip + CRX3） |
+| `stable-version-source` | 稳定通道同源模块源分支：模块块、运行时资源、模块清单、本文件镜像 |
+| `pre-version-source` | 先行通道同源模块源分支：同上，供先行启动器按内容哈希拉取 |
 
-四条分支各有 tag 前缀，互不占用；不得新建长期发布分支；临时分支不得出现在订阅地址或 tag 里。
+四条发布分支（`main` / `preview` / `extension` / `dist`）各有 tag 前缀，互不占用；
+`stable-version-source` / `pre-version-source` 是长期**模块源分支**（§9.1 第一条已登记例外），不带 tag 前缀、不进订阅地址、不发 Release；除这两条外不得新建长期分支；临时分支不得出现在订阅地址或 tag 里。
 
 ### 3.3 分支树白名单（护栏强制）
 | 分支 | 允许的路径 |
@@ -86,11 +89,12 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 | `preview` | **恰好 2 条**：`Ibili.user.js`、`docs/release-spec.md` |
 | `extension` | MV3 源码树：`manifest.json`、`src/`、`assets/`、`_locales/`、`icons/`、`workers/`、`docs/` 镜像、分支自有文件（白名单见 `extension/README.md`） |
 | `dist` | **恰好 7 条**：`Ibili-<V>-Extension-Store.zip`、`Ibili-<V>.crx`、`crx-info.json`、`README.md`、`publish.py`、`.gitignore`、`docs/release-spec.md` |
+| `stable-version-source` / `pre-version-source` | **恰好 106 条**：`modules/manifest.json` + 65 条模块块（`modules/001.js`…`modules/065.js` 与两块 CSS 首批）+ `assets/` 39 条运行时资源 + `docs/release-spec.md` 镜像；两分支逐字同源 |
 
-- 四分支的 `docs/release-spec.md` 必须**逐字相同**（sha256 相等）：
+- 六分支的 `docs/release-spec.md` 必须**逐字相同**（sha256 相等）：
   `main` / `preview` 由 `scripts/validate-repo.py --check-preview` 强制，
-  `extension` / `dist` 由同脚本 `--check-branches` 的 recursive tree 比对强制。
-  四条分支的校验一律读 **recursive tree**（`?recursive=1`）并只筛 `type=blob`：非 recursive 时
+  `extension` / `dist` / 两条源分支由同脚本 `--check-branches` 的 recursive tree 比对强制。
+  六条分支的校验一律读 **recursive tree**（`?recursive=1`）并只筛 `type=blob`：非 recursive 时
   `docs/` 只显示为一条 `tree` 条目，会误判成"缺文件"或"多文件"。
 - preview 不放置 `assets/`、`README`、脚本产物副本、任何运行时可拉取资源；
   规范文件是**开发者文档**，不是运行时资源，`@connect` / 资源层不得引用它。
@@ -460,7 +464,7 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 - [ ] 标志位矩阵符合 §4.2；正式版 `make_latest=true` 只给 `v<V>`
 - [ ] 附件恰好 1 个且名 `Ibili.user.js`，与分支 blob 逐字一致
 - [ ] `node --check` 双通道、静态断言、vm 真跑、i18n CI 全绿
-- [ ] `scripts/validate-repo.py --check-preview` 与 `--check-branches` 通过（四分支规范逐字相同、四条树白名单）
+- [ ] `scripts/validate-repo.py --check-preview` 与 `--check-branches` 通过（六分支规范逐字相同、六条树白名单）
 - [ ] 人工回执 decision record 按 §9.4 齐备，且绑定本次发布产物 digest；真机 / 外部 evidence 缺失按 §9.4 登记为 `not_evaluated`，不单独阻塞发布
 - [ ] 令牌残留扫描 0
 
@@ -475,7 +479,7 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 - [ ] 符合 `docs/naming.md` N1–N8，未占 N6 白名单
 - [ ] `scripts/validate-repo.py` 必需清单、`scripts/publish.py sync-main` 清单已同步
 - [ ] 若是运行时资源：manifest / `@connect` / 11 语包 / 校验器 / 缓存层一并更新
-- [ ] 若改了本规范：四分支同步、护栏同步、重跑 §9.1
+- [ ] 若改了本规范：六分支同步、护栏同步、重跑 §9.1
 - [ ] 11 语 README 门面同构、末章标题不含版本号、说明性文档无退役架构口径
 - [ ] 安装章符合 §5.5：三个锚点、层级 3×`###` + 7×`####`、开头导语讲清两条路线、
   **6 个按钮分脚本版 4 / 扩展版 2** 与 4 行纯文字表格、开发者选 PREVIEW 提醒、
@@ -559,7 +563,7 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 - 生效前快照（当时 68 条）的 Release 与全部历史 tag 保持原样，作为"当时规则"的档案。
 - 原 `docs/release-naming-addendum.md`（分发产物通道补充篇）已并入本文件 §3.4 / §3.5 / §3.6 /
   §4.2 / §6.1–6.3 / §9，两分支副本删除；规则仍以本文件为唯一落点。
-- 本文件在 **main / preview / extension / dist 四分支各一份且逐字相同**；只改一份会被远端校验判 FAIL。
+- 本文件在 **main / preview / extension / dist / stable-version-source / pre-version-source 六分支各一份且逐字相同**；只改一份会被远端校验判 FAIL。
 - 规范本身变更须在 commit message 标注 `release(policy):`，并在核验报告里记录前后 sha256。
 - 补充 §4.6 Contributors 派生说明、§5.1 裸 `@` 提及禁令、§5.3 模板反引号、§9.1 检查项。
 - 4.3.7.0 收口回合补 §9.1 承载面检查项、§9.4 真机 evidence 与发布决策承载面、
@@ -572,3 +576,5 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 - 维护者授权简化发布决策承载面：§9.1 第 10 条与 §9.4 明确「维护者发布会话中的明确指令视为 decision record」，
   真机 / 外部 evidence 缺失按 `not_evaluated` 登记、不单独阻塞；四分支同步、护栏无新增消费面、重跑 §9.1，
   commit message 用 `release(policy):`。
+- 模块化落实 L1：新增 `stable-version-source` / `pre-version-source` 两条模块源分支、§3.2/§3.3 六分支口径、
+  §11 变更记录；规范 sha256 `2cfd22b4ed7feb61…` → `c277f8fdef994497…`（全 64 位见核验报告）；六分支同步、护栏 `--check-branches` 扩为六分支、重跑 §9.1，commit message 用 `release(policy):`。
