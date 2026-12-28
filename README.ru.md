@@ -95,7 +95,7 @@ Ibili поставляется как один файл `.user.js` или как
 Три вида управления: `SOURCE` открывает текст скрипта (некоторые расширения браузера умеют ставить скрипт прямо из исходного кода); `DOWNLOAD` скачивает `.user.js` для «Импорт из файла» менеджера; два текстовых поля ниже — URL подписки: нажмите кнопку копирования в правом верхнем углу, вставьте в «Импорт по ссылке», и менеджер сам будет проверять `@updateURL`. В каждой строке слева preview, справа стабильная: preview = релизы + тестовые, стабильная = только релизы.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
@@ -113,7 +113,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 URL предварительной подписки (релизы + тестовые сборки)
 
 ```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js
 ```
 
 **Выбор по цели** (какая кнопка ставит какую версию)
@@ -228,7 +228,7 @@ URL подписки теперь рядом с кнопками userscript; з�
 - **Плеер**: локальное выравнивание громкости, поворот / зеркало / синхронизация звука и видео, подсветка вокруг плеера по кадру.
 - **Просмотр**: улучшение комментариев, модули и фильтры оригинальной страницы динамики, organizador папок избранного с автосинхронизацией после тройного действия.
 - **Совместимость**: история оригинальной главной, деперсонализация поиска, блокировка рекламы, очистка ссылок.
-- **Ресурсы**: ноль сторонних CDN, ресурсы напрямую из `main`, кэш уровня контейнера (localStorage / IndexedDB), одна тихая проверка ETag при запуске, 34 встроенных SVG унифицированы.
+- **Ресурсы**: ноль сторонних CDN, модули из исходных ветвей с локальным кэшем, кэш уровня контейнера (localStorage / IndexedDB), одна тихая проверка ETag при запуске, 34 встроенных SVG унифицированы.
 - **Скорость и клавиши**: 35 ступеней от 1/180× до 32× из одного источника; `j` — кадр, `l` — режим фокуса, `,` — обновление рекомендаций. Клавиши — по странице настроек и таблице по умолчанию.
 
 ## Известные ограничения

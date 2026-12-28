@@ -8,7 +8,7 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**最新正式版见脚本 `@version` 与 Releases** · 代码 GPL-3.0 · 虚拟形象 © ElioXBlaze，未经书面授权禁止转载与二创 · 单文件用户脚本
+**最新正式版见脚本 `@version` 与 Releases** · 代码 GPL-3.0 · 虚拟形象 © ElioXBlaze，未经书面授权禁止转载与二创 · 轻量启动器脚本
 
 > Formal versions ship on both `main` and `preview`; test builds ship on `preview` only. Each channel updates independently; see [Versioning](docs/versioning.md).
 
@@ -95,7 +95,7 @@ Ibili 分两条安装路线，是因为两种载体的安装方式完全不同�
 按钮分三类：`SOURCE` 打开脚本原文（部分浏览器扩展可以直接从源码安装脚本）；`DOWNLOAD` 直接下载 `.user.js` 文件，走管理器的「文件导入」；下面两个文本框是订阅地址，点文本框右上角的复制按钮，粘到管理器的「链接导入」，之后由管理器按 `@updateURL` 自动检查更新。每行左侧是先行版、右侧是稳定版：先行版 = 正式版 + 测试版，稳定版 = 只放正式版。
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
@@ -113,7 +113,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 先行版订阅地址（正式版 + 测试版）
 
 ```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js
 ```
 
 **按目标选**（点哪个按钮、装什么版本）
@@ -259,7 +259,7 @@ B 币券领取提醒、B 币券自动领取、大会员每日经验自动领取�
 原版首页前进后退、搜索去个性化、广告拦截、链接净化与页面兼容选项；导出备份 / 导入设置 / 恢复默认配置；设置只存本机，0 数据上报。
 
 **资源层与工程**
-静态资源直连本仓库 `main` 分支（主 raw 根 / 同源 302 备根 / contents API 仅文本限流兜底），**脚本内第三方 CDN 字符串归零**；语包、manifest、version 走 localStorage 容器级缓存，壁纸与角色图走 IndexedDB；每次启动对每个已缓存资源静默校验一次 ETag（文本 GET / 图片 HEAD，304 命中、200 才更新并自动重载界面），后台并发 3、失败静默保留缓存、不阻塞首屏；CSS 变量 + 直连 fallback 双保险。提供 `__IB_ASSETS__.purge()` / `snapshot()` 与设置页「重新同步资源」。
+静态资源来自源分支并缓存到本地（主 raw 根 / 同源 302 备根 / contents API 仅文本限流兜底），**脚本内第三方 CDN 字符串归零**；语包、manifest、version 走 localStorage 容器级缓存，壁纸与角色图走 IndexedDB；每次启动对每个已缓存资源静默校验一次 ETag（文本 GET / 图片 HEAD，304 命中、200 才更新并自动重载界面），后台并发 3、失败静默保留缓存、不阻塞首屏；CSS 变量 + 直连 fallback 双保险。提供 `__IB_ASSETS__.purge()` / `snapshot()` 与设置页「重新同步资源」。
 脚本菜单注册提到 document-start 同步执行（根治「无注册菜单项」弹窗）：工程自检入口一键生成统一诊断日志并**自动复制**（总自检 / 触控 / 起播 / 刷新 / 音量 / 后台画中画 / 登录态 / 多语言 / 弹幕 / 主题 / 搜索 / 网络 / 快捷键 / 存储）、强制挂载 Dock、清除缓存恢复出厂、导出 / 导入全局设定（按 `GM_listValues` 自动枚举全部存储键，一份 JSON 自动复制并下载）、重选语言 / 重看问候。
 
 **真机自查**（用户脚本管理器 / 浏览器控制台，均为只读）
@@ -302,7 +302,7 @@ __IB_ASSETS__.snapshot()           // 资源层驻留量与缓存键
 - **主站优先**：`www.bilibili.com` 提供完整功能，`m.bilibili.com` 只能用部分功能；桌面浏览器可运行脚本版或扩展版（见安装章）。
 - **自动画中画**：没有用户手势就想自动切 PiP，Apple 要求 video 走 `AVPlayerViewController`，网页层没有对应开关——做不到的部分会如实说明，不假装成功。
 - **语言边界**：站点 UI 与提示短语由 11 语字典覆盖，视频标题 / UP 名 / 评论等 UGC 不由脚本决定；不改 URL 语言段。ko / th / vi / id 四语的站点 UI 大字典仍为英文副本。
-- **资源缓存残留**：单语包约 270 KB、图片最多约 15 MB 常驻浏览器容器，**卸载脚本不会清掉**；可在 Stay → 设置 → 网站数据里删，或用 `__IB_ASSETS__.purge()` / 工程面板一次清净。超大壁纸首次后台补缓存可能慢，期间直连 fallback 仍能显示。
+- **资源缓存残留**：单语包约 270 KB、图片最多约 15 MB 常驻浏览器容器，**卸载脚本不会清掉**；可在 Stay → 设置 → 网站数据里删，或用 `__IB_ASSETS__.purge()` / 工程面板一次清净；模块缓存另走 `ib.mod.v2.*`（IndexedDB），用 `__IB_MOD_PURGE__()` 单独清，清完下次启动按需重拉 65 块。超大壁纸首次后台补缓存可能慢，期间直连 fallback 仍能显示。
 - **别同时开两个首页美化脚本**：同类脚本会互相抢 DOM，请只留一个。
 - **截图顶部的「在 App 中打开」**：那是移动浏览器的智能横幅（iOS 上叫 Smart App Banner），由网页 meta 触发、系统层绘制，脚本隐藏不了。
 

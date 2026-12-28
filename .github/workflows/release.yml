@@ -16,7 +16,7 @@ on:
         default: ''
         type: string
       asset:
-        description: '附件路径，相对仓库根；sync-main 可留空'
+        description: '附件路径，相对仓库根；稳定器 Ibili.user.js / 先行器可用 Ibili.preview.user.js；sync-main 可留空'
         required: false
         default: 'Ibili.user.js'
         type: string
@@ -28,7 +28,7 @@ on:
       message:
         description: 'sync-main 的 commit message'
         required: false
-        default: 'release(policy): split channels, 4-segment versions, 11-lang test onboarding'
+        default: 'release(policy): six branches, V2 launchers, 11-lang test onboarding'
         type: string
 
 permissions:
@@ -44,7 +44,7 @@ jobs:
           python-version: '3.12'
 
       - name: Contract check before publishing
-        run: python3 scripts/validate-repo.py --check-preview
+        run: python3 scripts/validate-repo.py --check-preview --check-branches
         env:
           GH_TOKEN: ${{ github.token }}
 

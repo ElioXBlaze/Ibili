@@ -95,7 +95,7 @@ Ibili 설치 경로가 두 가지인 것은 두 패키지의 설치 방식이 �
 조작은 3종류: `SOURCE` 는 스크립트 원문을 엽니다(일부 브라우저 확장은 소스에서 바로 설치할 수 있습니다); `DOWNLOAD` 는 `.user.js` 를 받아 관리자의 「파일에서 가져오기」로; 아래 두 텍스트 상자는 구독 URL 로, 상자 오른쪽 위 복사 버튼을 누르고 「링크에서 가져오기」에 붙이면 이후 `@updateURL` 로 자동 업데이트됩니다. 각 줄 왼쪽이 선행판, 오른쪽이 안정판: 선행판＝정식＋테스트, 안정판＝정식만.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
@@ -113,7 +113,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 선행판 구독 URL(정식 + 테스트 버전)
 
 ```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js
 ```
 
 **목적별 선택**（어느 버튼이 어떤 버전을 설치하는지）
@@ -228,7 +228,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 - **플레이어**: 로컬 음량 밸런스, 화면 회전 / 미러 / 음화 동기, 화면을 따라가는 앰비언트 라이트.
 - **탐색**: 댓글 강화, 원본 동적 페이지 모듈과 필터, 즐겨찾기 폴더 정리 및 삼연 후 자동 동기화.
 - **호환성**: 원본 홈 뒤로 / 앞으로, 검색 비개인화, 광고 차단, 링크 정리.
-- **리소스 계층**: 서드파티 CDN 0, `main` 직결, 컨테이너급 캐시(localStorage / IndexedDB), 시작 시 ETag 무음 검증, 34개 인라인 SVG 통일.
+- **리소스 계층**: 서드파티 CDN 0, 소스 브랜치에서 가져와 로컬에 캐시, 컨테이너급 캐시(localStorage / IndexedDB), 시작 시 ETag 무음 검증, 34개 인라인 SVG 통일.
 - **배속과 키**: 35단계 1/180×–32× 단일 진값源. `j` 캡처, `l` 집중 모드, `,` 추천 새로고침. 키는 설정 페이지와 스크립트 기본표를 따름.
 
 ## 알려진 한계

@@ -95,7 +95,7 @@ Ibili tiene dos vías de instalación porque los dos paquetes se instalan de for
 Tres tipos de control: `SOURCE` abre el texto del script (algunas extensiones del navegador pueden instalar un script desde el código); `DOWNLOAD` obtiene el `.user.js` para «Importar desde archivo» del gestor; los dos cuadros de texto de abajo son URL de suscripción — pulsa el botón de copiar de la esquina superior derecha, pega en «Importar desde enlace» y el gestor consultará `@updateURL` después. En cada fila, preview a la izquierda y estable a la derecha: preview = oficiales + de prueba, estable = solo oficiales.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
@@ -113,7 +113,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 URL de suscripción preview (oficiales + de prueba)
 
 ```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js
 ```
 
 **Elige según objetivo** (qué botón instala cada versión)
@@ -228,7 +228,7 @@ El panel `Shift+S` incluye sugerencias, tendencias y categorías sin navegación
 - **Reproductor**: equilibrado de sonoridad local, rotación / espejo / sincronización audio-vídeo, luz ambiental que sigue la imagen.
 - **Navegación**: mejora de comentarios, módulos y filtros de la página de dynamic original, organizador de favoritos con sincronización tras la triple acción.
 - **Compatibilidad**: historial de inicio original, búsqueda despersonalizada, bloqueo de anuncios, limpieza de enlaces.
-- **Recursos**: cero CDN de terceros, recursos directos desde `main`, caché a nivel de contenedor (localStorage / IndexedDB), una comprobación ETag silenciosa al iniciar, 34 SVG en línea unificados.
+- **Recursos**: cero CDN de terceros, módulos de ramas de origen almacenados localmente, caché a nivel de contenedor (localStorage / IndexedDB), una comprobación ETag silenciosa al iniciar, 34 SVG en línea unificados.
 - **Velocidad y atajos**: 35 niveles de 1/180× a 32× con una sola fuente de verdad; `j` captura, `l` modo enfoque, `,` actualiza recomendaciones. Los atajos siguen la página de ajustes y la tabla por defecto del script.
 
 ## Límites conocidos

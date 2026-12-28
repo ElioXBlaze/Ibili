@@ -95,7 +95,7 @@ Ibili có hai cách cài vì hai gói cài khác nhau: **userscript là một fi
 Ba loại điều khiển: `SOURCE` mở văn bản script (một số tiện ích trình duyệt cài được script thẳng từ mã nguồn); `DOWNLOAD` tải `.user.js` để dùng «Nhập từ file» của trình quản lý; hai ô văn bản dưới là URL đăng ký — bấm nút sao chép góc trên bên phải, dán vào «Nhập từ liên kết», sau đó trình quản lý tự kiểm tra `@updateURL`. Mỗi hàng bên trái là thử nghiệm, bên phải là ổn định: thử nghiệm = chính thức + thử nghiệm, ổn định = chỉ chính thức.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
@@ -113,7 +113,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 URL đăng ký bản tiên phong (chính thức + thử nghiệm)
 
 ```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js
 ```
 
 **Chọn theo mục đích** (nút nào cài bản nào)
@@ -228,7 +228,7 @@ Panel `Shift+S` có gợi ý, tìm hot và chuyên mục, không điều hướn
 - **Trình phát**: cân bằng âm lượng cục bộ, xoay / lật gương / đồng bộ âm-hình, ánh sáng môi trường quanh trình phát theo khung hình.
 - **Duyệtweb**: tăng cường bình luận, module và bộ lọc trang động gốc, sắp xếp thư mục yêu thích và tự đồng bộ sau ba tác vụ.
 - **Tương thích**: lịch sử trang chủ gốc, tìm kiếm không cá nhân hoá, chặn quảng cáo, làm sạch liên kết.
-- **Tài nguyên**: không CDN bên thứ ba, tài nguyên trực tiếp từ `main`, bộ nhớ đệm cấp container (localStorage / IndexedDB), một lần kiểm tra ETag im lặng khi khởi động, 34 SVG nội tuyến thống nhất.
+- **Tài nguyên**: không CDN bên thứ ba, mô-đun từ nhánh nguồn, lưu đệm cục bộ, bộ nhớ đệm cấp container (localStorage / IndexedDB), một lần kiểm tra ETag im lặng khi khởi động, 34 SVG nội tuyến thống nhất.
 - **Tốc độ và phím tắt**: 35 mức 1/180×–32× từ một nguồn sự thật; `j` chụp khung, `l` chế độ tập trung, `,` làm mới gợi ý. Phím tắt theo trang cài đặt và bảng mặc định.
 
 ## Giới hạn đã biết

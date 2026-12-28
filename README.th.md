@@ -8,7 +8,7 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**รุ่นเสถียรล่าสุด: ดู `@version` / Releases** · โค้ด GPL-3.0 · มาสคอต © ElioXBlaze ห้ามเผยแพร่ซ้ำหรือดัดแปลงโดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร · userscript ไฟล์เดียว
+**รุ่นเสถียรล่าสุด: ดู `@version` / Releases** · โค้ด GPL-3.0 · มาสคอต © ElioXBlaze ห้ามเผยแพร่ซ้ำหรือดัดแปลงโดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร · ตัวเรียกใช้แบบเบา
 
 > Formal versions ship on both `main` and `preview`; test builds ship on `preview` only. Each channel updates independently; see [Versioning](docs/versioning.md).
 
@@ -95,7 +95,7 @@ Ibili มีวิธีติดตั้ง 2 ทางเพราะแพ�
 มี 3 แบบ: `SOURCE` เปิดข้อความสคริปต์ (ส่วนขยายเบราว์เซอร์บางตัวติดตั้งจากซอร์สได้โดยตรง) `DOWNLOAD` โหลด `.user.js` ไปใช้ «นำเข้าเป็นไฟล์» ของตัวจัดการ กล่องข้อความ 2 กล่องด้านล่างคือ URL ติดตาม กดปุ่มคัดลอกมุมขวาบนแล้ววางใน «นำเข้าจากลิงก์» หลังจากนั้นตัวจัดการเช็ก `@updateURL` เอง แต่ละแถวซ้าย＝รุ่นทดลอง ขวา＝รุ่นเสถียร: รุ่นทดลอง＝ทางการ＋ทดสอบ รุ่นเสถียร＝ทางการเท่านั้น
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
@@ -113,7 +113,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 URL ติดตามรุ่นทดลอง (ทางการ + ทดสอบ)
 
 ```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js
 ```
 
 **เลือกตามเป้าหมาย**（ปุ่มไหนติดตั้งรุ่นไหน）
@@ -228,7 +228,7 @@ URL ติดตามอยู่ข้างปุ่ม userscript แล้�
 - **เพลเยอร์**: ปรับความดังในเครื่อง หมุน / กระจก / ซิงก์ภาพเสียง ไฟบรรยากาศรอบเพลเยอร์ตามภาพ
 - **การเรียกดู**: ปรับปรุงคอมเมนต์ โมดูลและตัวกรองหน้าไดนามิกเดิม จัดระเบียบ favorites และซิงก์อัตโนมัติหลังสาม连
 - **ความเข้ากันได้**: ย้อนกลับ / ไปข้างหน้าหน้าแรกเดิม ค้นหาไม่เฉพาะบุคคล บล็อกโฆษณา ล้างลิงก์
-- **ชั้นทรัพยากร**: ไม่มี CDN บุคคลที่สาม ทรัพยากรตรงจาก `main` แคชระดับคอนเทนเนอร์ (localStorage / IndexedDB) ตรวจ ETag แบบเงียบครั้งเดียวตอนเริ่ม รวม 34 SVG ในตัว
+- **ชั้นทรัพยากร**: ไม่มี CDN บุคคลที่สาม โมดูลจากสาขาต้นทางแคชในเครื่อง แคชระดับคอนเทนเนอร์ (localStorage / IndexedDB) ตรวจ ETag แบบเงียบครั้งเดียวตอนเริ่ม รวม 34 SVG ในตัว
 - **ความเร็วและปุ่มลัด**: 35 ระดับ 1/180×–32× จากแหล่งเดียว `j` แคปเฟรม `l` โหมดโฟกัส `,` รีเฟรชแนะนำ ปุ่มลัดตามหน้าตั้งค่าและตารางเริ่มต้น
 
 ## ขอบเขตที่ทราบ

@@ -8,7 +8,7 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Latest stable: see `@version` / Releases** · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · single-file userscript
+**Latest stable: see `@version` / Releases** · code GPL-3.0 · mascot © ElioXBlaze, no reposting or derivative works without written permission · lightweight launcher
 
 > Formal versions ship on both `main` and `preview`; test builds ship on `preview` only. Each channel updates independently; see [Versioning](docs/versioning.md).
 
@@ -95,7 +95,7 @@ Ibili has two install paths because the two packages install differently: the **
 Three kinds of control: `SOURCE` opens the script text (some browser extensions can install a script straight from source); `DOWNLOAD` fetches the `.user.js` file for your manager's "Import from file"; the two text boxes below are subscription URLs — click the copy button in the top-right corner of a box, paste into "Import from URL", and your manager checks `@updateURL` for updates afterwards. Each row is preview on the left, stable on the right: preview = released + test builds, stable = released builds only.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
@@ -113,7 +113,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 Preview subscription URL (released + test builds)
 
 ```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js
 ```
 
 **Pick by goal** (which button installs which build)
@@ -256,7 +256,7 @@ __BP_I18N_AUDIT__()                // walks the whole page, lists uncovered visi
 - **Player**: local loudness balancing, picture rotation / mirroring / audio sync, ambient light that follows the picture.
 - **Browsing**: comment enhancements, original moments-page modules and filtering, favorite-folder organizer with auto-sync after a triple action.
 - **Compatibility**: original homepage history navigation, depersonalized search, ad blocking, link cleanup.
-- **Assets**: zero third-party CDN, resources served directly from `main`, container-level cache (localStorage / IndexedDB), one silent ETag check at startup, 34 inline SVG icons unified.
+- **Assets**: zero third-party CDN, modules fetched from source branches and cached locally, container-level cache (localStorage / IndexedDB), one silent ETag check at startup, 34 inline SVG icons unified.
 - **Speed & keys**: 35 steps from 1/180× to 32× from one source of truth; `j` captures a frame, `l` toggles Focus Mode, `,` refreshes recommendations. Shortcuts follow the settings page and the script default table.
 
 ## How it is built

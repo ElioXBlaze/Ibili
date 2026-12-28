@@ -27,6 +27,8 @@ import urllib.request
 REPO = "ElioXBlaze/Ibili"
 STABLE = "https://raw.githubusercontent.com/%s/main/Ibili.user.js" % REPO
 PREVIEW = "https://raw.githubusercontent.com/%s/preview/Ibili.user.js" % REPO
+# L4：先行启动器新址（main 上的 Ibili.preview.user.js）；PREVIEW 旧址只在过渡期由 check_preview_branch 消费
+PREVIEW_LAUNCHER = "https://raw.githubusercontent.com/%s/main/Ibili.preview.user.js" % REPO
 LANGUAGES = ["", ".en", ".zh-HK", ".zh-TW", ".ja", ".ko", ".es", ".th", ".vi", ".id", ".ru"]
 READMES = ["README%s.md" % s for s in LANGUAGES]
 VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?$")
@@ -67,7 +69,7 @@ def chooser_links(v, dv=None):
     均只从 assets/version.json 取，护栏不写死版本号（总纲 §5.5 通道真值分列）。"""
     gh = "https://github.com/%s" % REPO
     d = dv or v
-    return [PREVIEW, gh + "/releases/download/preview-v%s/Ibili.user.js" % v,
+    return [PREVIEW_LAUNCHER, gh + "/releases/download/preview-v%s/Ibili.user.js" % v,
             STABLE, gh + "/releases/latest/download/Ibili.user.js",
             gh + "/releases/download/dist-v%s/Ibili-%s.crx" % (d, d),
             gh + "/releases/download/dist-v%s/Ibili-%s-Extension-Store.zip" % (d, d)]
@@ -231,8 +233,8 @@ def check_docs(root: str) -> None:
             fail("%s 头部残留旧版本号 4.1.7" % f)
         if STABLE not in s:
             fail("%s 缺少稳定版订阅地址" % f)
-        if PREVIEW not in s:
-            fail("%s 缺少先行版订阅地址" % f)
+        if PREVIEW_LAUNCHER not in s:
+            fail("%s 缺少先行版订阅地址（main 上的先行启动器新址）" % f)
         if TEST_MARK not in s:
             fail("%s 缺少测试人员引导段落（%s）" % (f, TEST_MARK))
         if "1134860332" not in s:
@@ -407,7 +409,7 @@ def check_readme_install(root: str) -> None:
             if len(body) == 1 and body[0].startswith("https://"):
                 boxes.append(body[0])
             j += 2
-        if len(fences) % 2 or len(boxes) != 2 or set(boxes) != {STABLE, PREVIEW}:
+        if len(fences) % 2 or len(boxes) != 2 or set(boxes) != {STABLE, PREVIEW_LAUNCHER}:
             fail("%s 订阅地址文本框应为恰好 2 个 fenced code block，内容逐字等于 STABLE / PREVIEW" % f)
         # 文本框之外不得再展示裸订阅链接
         inside = set()
@@ -743,6 +745,19 @@ def check_script_truth(root: str) -> None:
            "两启动器通道契约不一致")
     else:
         fail("V2 launcher_pair：缺少 Ibili.preview.user.js")
+
+    # L4：R5 指出的缺口——新启动器头部此前完全不被任何判据读取，改回旧址 0 红。
+    if os.path.exists(q):
+        t = read(q)
+        hh = "\n".join(t.split("\n")[:80])
+        def url(key, text):
+            m = re.search(re.escape(key) + r"\s+(\S+)", text)
+            return m.group(1) if m else None
+        ck("launcher_head_meta",
+           all(url(k, head) == STABLE for k in ("// @updateURL", "// @downloadURL")) and
+           all(url(k, hh) == PREVIEW_LAUNCHER for k in ("// @updateURL", "// @downloadURL")),
+           "stable=%s preview=%s / launcher=%s" % (url("// @updateURL", head), STABLE,
+                                                  url("// @updateURL", hh)))
 
 
 def check_v2_manifest(root: str, source_root: str | None, source_artifact: str | None) -> None:

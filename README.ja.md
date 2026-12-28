@@ -8,7 +8,7 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**最新の正式版は `@version` / Releases を参照** · コードは GPL-3.0 · マスコット © ElioXBlaze、書面許諾なしに転載・二次創作禁止 · 単一ファイルのユーザースクリプト
+**最新の正式版は `@version` / Releases を参照** · コードは GPL-3.0 · マスコット © ElioXBlaze、書面許諾なしに転載・二次創作禁止 · 軽量ランチャー
 
 > Formal versions ship on both `main` and `preview`; test builds ship on `preview` only. Each channel updates independently; see [Versioning](docs/versioning.md).
 
@@ -95,7 +95,7 @@ Ibili の導入手順が 2 系統あるのは、パッケージの導入方法�
 操作は 3 種類：`SOURCE` はスクリプト本文を開きます（一部のブラウザ拡張はソースから直接インストールできます）；`DOWNLOAD` は `.user.js` をダウンロードし、マネージャの「ファイルからインポート」へ；下の 2 つのテキストボックスは購読 URL で、枠右上のコピーボタンを押し「リンクからインポート」に貼ると、以後 `@updateURL` で自動更新されます。各行の左が先行版、右が安定版：先行版＝正式版＋テスト版、安定版＝正式版のみ。
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
@@ -113,7 +113,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 先行版の購読 URL（正式版＋テスト版）
 
 ```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js
 ```
 
 **目的別の選び方**（どのボタンでどの版を入れるか）
@@ -228,7 +228,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 - **プレイヤー**：ローカル音量バランス、画面回転 / ミラー / 音画同期、画面に合わせたアンビエントライト。
 - **ブラウジング**：コメント欄の強化、オリジナル動的ページのモジュールとフィルタ、お気に入りフォルダの整理と三連後の自動同期。
 - **互換性**：オリジナルホームの戻る / 進む、検索の非個人化、広告ブロック、リンク净化。
-- **リソース層**：サードパーティ CDN ゼロ、`main` 直結、コンテナ級キャッシュ（localStorage / IndexedDB）、起動時の ETag サイレント検証、34 個のインライン SVG を統一。
+- **リソース層**：サードパーティ CDN ゼロ、ソースブランチから取得しローカルにキャッシュ、コンテナ級キャッシュ（localStorage / IndexedDB）、起動時の ETag サイレント検証、34 個のインライン SVG を統一。
 - **倍速とキー**：35 段階 1/180×–32× は単一の真値源。`j` キャプチャ、`l` 集中モード、`,` 推薦更新。キーは設定ページとスクリプト既定表に準拠。
 
 ## 既知の制限

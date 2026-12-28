@@ -8,7 +8,7 @@
 
 **Xi/ElioXBlaze**　·　QQ **1134860332**
 
-**Rilis stabil terbaru: lihat `@version` / Releases** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · userscript satu berkas
+**Rilis stabil terbaru: lihat `@version` / Releases** · kode GPL-3.0 · maskot © ElioXBlaze, dilarang menyalin ulang atau membuat turunan tanpa izin tertulis · peluncur ringan
 
 > Formal versions ship on both `main` and `preview`; test builds ship on `preview` only. Each channel updates independently; see [Versioning](docs/versioning.md).
 
@@ -95,7 +95,7 @@ Ibili punya dua jalur pemasangan karena dua paket ini dipasang berbeda: **usersc
 Ada tiga jenis kontrol: `SOURCE` membuka teks skrip (beberapa ekstensi browser bisa memasang skrip langsung dari sumber); `DOWNLOAD` mengambil `.user.js` untuk «Impor dari berkas» pengelola; dua kotak teks di bawah adalah URL langganan — klik tombol salin di pojok kanan atas, tempel ke «Impor dari tautan», lalu pengelola memeriksa `@updateURL` sendiri. Di setiap baris, kiri = pratinjau, kanan = stabil: pratinjau = resmi + uji coba, stabil = resmi saja.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
@@ -113,7 +113,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 URL langganan pratinjau (resmi + uji coba)
 
 ```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js
 ```
 
 **Pilih sesuai tujuan** (tombol mana memasang versi apa)
@@ -228,7 +228,7 @@ Panel `Shift+S` memuat saran, tren, dan kategori tanpa navigasi; `s` menyerahkan
 - **Pemutar**: penyeimbang keras suara lokal, rotasi / cermin / sinkron audio-video, cahaya ambient di sekitar pemutar mengikuti gambar.
 - **Penjelajahan**: peningkatan komentar, modul dan filter halaman dinamika asli, pengatur folder favorit dengan sinkron otomatis setelah tiga aksi.
 - **Kompatibilitas**: riwayat beranda asli, pencarian tanpa personalisasi, blokir iklan, pembersihan tautan.
-- **Aset**: nol CDN pihak ketiga, aset langsung dari `main`, cache tingkat kontainer (localStorage / IndexedDB), satu pemeriksaan ETag senyap saat mulai, 34 SVG inline disatukan.
+- **Aset**: nol CDN pihak ketiga, modul dari cabang sumber disimpan lokal, cache tingkat kontainer (localStorage / IndexedDB), satu pemeriksaan ETag senyap saat mulai, 34 SVG inline disatukan.
 - **Kecepatan dan pintasan**: 35 tingkat 1/180×–32× dari satu sumber kebenaran; `j` tangkap bingkai, `l` mode fokus, `,` segarkan rekomendasi. Pintasan mengikuti halaman pengaturan dan tabel bawaan.
 
 ## Batas yang diketahui

@@ -95,7 +95,7 @@ Ibili 分兩條安裝路線，係因為兩種載體嘅裝法完全唔同：**使
 按鈕分三類：`SOURCE` 開腳本原文（部分瀏覽器擴充功能可以直接由源碼裝腳本）；`DOWNLOAD` 直接下載 `.user.js` 檔，行管理器嘅「檔案匯入」；下面兩個文字框係訂閱地址，撳文字框右上角嘅複製按鈕，貼去管理器嘅「連結匯入」，之後由管理器按 `@updateURL` 自動檢查更新。每行左邊係先行版、右邊係穩定版：先行版＝正式版＋測試版，穩定版＝只放正式版。
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
+  <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
   <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
@@ -113,7 +113,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 先行版訂閱地址（正式版 + 測試版）
 
 ```
-https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
+https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js
 ```
 
 **按目標揀**（撳邊個按鈕裝邊個版）
@@ -228,7 +228,7 @@ https://raw.githubusercontent.com/ElioXBlaze/Ibili/preview/Ibili.user.js
 - **播放器**：本地響度平衡、畫面旋轉 / 鏡像 / 音畫同步、跟住畫面變化嘅環境光。
 - **瀏覽**：評論區增強、原版動態頁模組同過濾、收藏夾按規則整理同三連後自動同步。
 - **相容性**：原版首頁前進後退、搜尋去個人化、廣告攔截、連結淨化。
-- **資源層**：零第三方 CDN、資源直連 `main`、容器級快取（localStorage / IndexedDB）、啟動靜默 ETag 校驗、34 個內嵌 SVG 統一。
+- **資源層**：零第三方 CDN、資源來自源分支並快取到本地、容器級快取（localStorage / IndexedDB）、啟動靜默 ETag 校驗、34 個內嵌 SVG 統一。
 - **倍速同鍵位**：35 檔 1/180×–32× 同一真值源；`j` 擷圖、`l` 專注模式、`,` 刷新推薦，鍵位以設定頁同腳本預設表為準。
 
 ## 已知邊界

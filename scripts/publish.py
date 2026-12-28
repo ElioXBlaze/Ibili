@@ -378,7 +378,7 @@ def publish_stable(version: str, path: str, title: str, notes: str) -> None:
 
 def publish_sync_main(root: str, message: str) -> None:
     names = ["Ibili.user.js", "Ibili.preview.user.js", "LICENSE", ".gitignore", ".gitattributes", ".mailmap",
-             "scripts/publish.py", "scripts/validate-repo.py",
+             "scripts/publish.py", "scripts/validate-repo.py", "scripts/sync-version.py",
              ".github/workflows/release.yml", ".github/workflows/validate.yml"]
     names += sorted(os.path.basename(x) for x in glob.glob(os.path.join(root, "README*.md")))
     # docs/ 与 assets/ 全量随 sync-main 同步（旧清单完全不含资源）
