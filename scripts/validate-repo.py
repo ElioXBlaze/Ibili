@@ -31,6 +31,9 @@ READMES = ["README%s.md" % s for s in LANGUAGES]
 VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?$")
 SPEC_PATH = "docs/release-spec.md"
 PREVIEW_TREE = ["Ibili.user.js", SPEC_PATH]
+BRANCHES = ["main", "preview", "extension", "dist", "stable-version-source", "pre-version-source"]
+SOURCE_BRANCHES = ["stable-version-source", "pre-version-source"]
+SOURCE_TREE = ["modules/manifest.json", "modules/css-1.js", "modules/css-2.js", "modules/001.js", "modules/002.js", "modules/003.js", "modules/004.js", "modules/005.js", "modules/006.js", "modules/007.js", "modules/008.js", "modules/009.js", "modules/010.js", "modules/011.js", "modules/012.js", "modules/013.js", "modules/014.js", "modules/015.js", "modules/016.js", "modules/017.js", "modules/018.js", "modules/019.js", "modules/020.js", "modules/021.js", "modules/022.js", "modules/023.js", "modules/024.js", "modules/025.js", "modules/026.js", "modules/027.js", "modules/028.js", "modules/029.js", "modules/030.js", "modules/031.js", "modules/032.js", "modules/033.js", "modules/034.js", "modules/035.js", "modules/036.js", "modules/037.js", "modules/038.js", "modules/039.js", "modules/040.js", "modules/041.js", "modules/042.js", "modules/043.js", "modules/044.js", "modules/045.js", "modules/046.js", "modules/047.js", "modules/048.js", "modules/049.js", "modules/050.js", "modules/051.js", "modules/052.js", "modules/053.js", "modules/054.js", "modules/055.js", "modules/056.js", "modules/057.js", "modules/058.js", "modules/059.js", "modules/060.js", "modules/061.js", "modules/062.js", "modules/063.js", "assets/big-vip.svg", "assets/brand.svg", "assets/characters/figures/a.png", "assets/characters/figures/b.png", "assets/characters/figures/c.png", "assets/characters/figures/d.png", "assets/characters/iris/cross.png", "assets/characters/iris/surprise.png", "assets/donate/alipay.jpg", "assets/donate/wechat.jpg", "assets/locales/en.json", "assets/locales/es.json", "assets/locales/id.json", "assets/locales/ja.json", "assets/locales/ko.json", "assets/locales/ru.json", "assets/locales/th.json", "assets/locales/vi.json", "assets/locales/zh-CN.json", "assets/locales/zh-HK.json", "assets/locales/zh-TW.json", "assets/scenes/full/clouds.jpg", "assets/scenes/full/gala.jpg", "assets/scenes/full/harbor.jpg", "assets/scenes/full/moonlight.jpg", "assets/scenes/full/orbit.jpg", "assets/scenes/full/ridge.jpg", "assets/scenes/full/spring.jpg", "assets/scenes/full/stage.jpg", "assets/scenes/full/stars.jpg", "assets/scenes/thumbs/clouds.jpg", "assets/scenes/thumbs/gala.jpg", "assets/scenes/thumbs/harbor.jpg", "assets/scenes/thumbs/moonlight.jpg", "assets/scenes/thumbs/orbit.jpg", "assets/scenes/thumbs/ridge.jpg", "assets/scenes/thumbs/spring.jpg", "assets/scenes/thumbs/stage.jpg", "assets/scenes/thumbs/stars.jpg", "docs/release-spec.md"]
 # dist 白名单：5 条固定文件 + 2 条成品（版本无关模板，避免每次发版改护栏）
 DIST_FIXED = ["crx-info.json", "README.md", "publish.py", ".gitignore", SPEC_PATH]
 DIST_ASSET_RE = re.compile(r"^Ibili-(\d+\.\d+\.\d+\.\d+)(-Extension-Store\.zip|\.crx)$")
@@ -111,7 +114,7 @@ RETIRED_ARCH = ["cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@main",
 SPEC_MARKS = ["# Ibili 发布与仓库规范", "## 1 单一真值源", "## 2 版本号规则",
               "## 3 命名规则", "## 4 Releases 规则", "## 5 描述规则",
               "[先行版·测试]", "make_latest", "恰好 2 条", "不与版本号挂钩",
-              "四分支", "分发产物", "6.1 四条通道与发布顺序", "11 语 README 门面同构",
+              "六分支", "分发产物", "6.1 四条通道与发布顺序", "11 语 README 门面同构",
               "5.5 自述文件", "IB_CRX_INSTALL", "IB_INSTALL_CHOOSER",
               "docs/assets/badges/", "6 个按钮", "订阅地址文本框", "按目标选",
               "先分脚本版与扩展版", "速览与主要功能", "fenced code block",
@@ -499,15 +502,15 @@ def check_policy_consistency(root: str) -> None:
 
 
 def check_branches(repo: str) -> None:
-    """四分支白名单 + 四分支总纲镜像逐字相同（总纲 §3.3 / §9）。"""
+    """六分支白名单 + 六分支总纲镜像逐字相同（总纲 §3.3 / §9）。"""
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if not token:
-        notes.append("未设置 GH_TOKEN，跳过四分支远端校验")
+        notes.append("未设置 GH_TOKEN，跳过六分支远端校验")
         return
     hdr = {"Authorization": "Bearer " + token,
            "Accept": "application/vnd.github+json", "User-Agent": "Ibili-validate"}
     trees = {}
-    for b in ["main", "preview", "extension", "dist"]:
+    for b in BRANCHES:
         u = "https://api.github.com/repos/%s/git/trees/%s?recursive=1" % (repo, b)
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers=hdr), timeout=30) as r:
@@ -522,6 +525,8 @@ def check_branches(repo: str) -> None:
         if len(shas) != 1:
             fail("%s 缺少 %s 镜像" % (b, SPEC_PATH))
         spec_shas[b] = shas[0]
+        if b in SOURCE_BRANCHES and sorted(paths) != sorted(SOURCE_TREE):
+            fail("%s 源分支树应为 %d 条白名单，实际 %d 条" % (b, len(SOURCE_TREE), len(paths)))
         if b == "preview" and sorted(paths) != sorted(PREVIEW_TREE):
             fail("preview 树应为白名单 %s，实际 %s" % (PREVIEW_TREE, paths))
         if b == "dist":
@@ -537,7 +542,7 @@ def check_branches(repo: str) -> None:
         if "docs/release-naming-addendum.md" in paths:
             fail("%s 仍保留已并入总纲的补充篇副本" % b)
     if len(set(spec_shas.values())) != 1:
-        fail("四分支 %s 必须逐字相同（blob sha: %s）" % (SPEC_PATH, spec_shas))
+        fail("六分支 %s 必须逐字相同（blob sha: %s）" % (SPEC_PATH, spec_shas))
 
 
 BARE_MENTION = re.compile(r"(?<![A-Za-z0-9_`@])@[A-Za-z][A-Za-z0-9]*")
