@@ -1,7 +1,7 @@
 (function (W) {
   'use strict';
-  var U = 'https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/assets/manifest.json',
-      U2 = 'https://github.com/ElioXBlaze/Ibili/raw/main/assets/manifest.json';
+  var U = 'https://raw.githubusercontent.com/ElioXBlaze/Ibili/stable-version-source/assets/manifest.json',
+      U2 = 'https://github.com/ElioXBlaze/Ibili/raw/stable-version-source/assets/manifest.json';
   function done(txt) {
     try {
       var m = JSON.parse(txt);
