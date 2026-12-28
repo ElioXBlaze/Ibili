@@ -15,6 +15,7 @@
 from __future__ import annotations
 import argparse
 import base64
+import hashlib
 import io
 import json
 import os
@@ -696,38 +697,94 @@ def check_doc_layout(root: str) -> None:
 
 
 def check_script_truth(root: str) -> None:
-    """§9.1 版本真值四项一致 + 脚本内口径防回退；版本号一律从文件读，不写死。"""
+    """L3 V2 本地层：骨架真值 8 项（原「15 处 / IBILI_ADDONS / 辅助菜单」完整脚本口径已退役）。"""
     p = os.path.join(root, "Ibili.user.js")
+    q = os.path.join(root, "Ibili.preview.user.js")
     if not os.path.exists(p):
         return
     s = read(p)
-    m = re.search(r"// @version\s+(\S+)", s[:500000])
-    ver = m.group(1) if m else None
+    head = "\n".join(s.split("\n")[:80])
+    def ck(n, c, d=""):
+        if not c:
+            fail("V2 %s%s" % (n, ("：" + d) if d else ""))
+    mm = re.findall(r"// @version\s+(\S+)", s)
+    ck("head_version_unique", len(mm) == 1, "实际 %d 行" % len(mm))
     try:
         vs = json.loads(read(os.path.join(root, "assets", "version.json")))["versions"]
     except Exception:
-        fail("无法读取 assets/version.json 的 versions")
+        fail("V2 version_pointer：无法读取 assets/version.json 的 versions")
         return
-    if not ver or ver != vs.get("main"):
-        fail("@version(%s) 与 versions.main(%s) 不一致" % (ver, vs.get("main")))
-    if vs.get("main") != vs.get("preview"):
-        fail("正式版收敛后 versions.main 应等于 versions.preview")
-    dv = vs.get("dist")
-    if not dv or not VERSION_RE.match(dv):
-        fail("versions.dist 缺失或不符合 X.Y.Z.N")
-    lit = len(re.findall(r"(?<![\d.])" + re.escape(ver) + r"(?![\d.])", s))
-    if lit != 15:
-        fail("脚本内当期版本真值应恰好 15 处，实际 %d" % lit)
-    # 兜底副本不得再出现旧版字面量（旧注释里的 4.3.1.0 / 缓存签名不在此形态）
-    stale = re.search(r"__IB_VER__\s*\|\|\s*['\"](?!%s)\d+\.\d+\.\d+\.\d+" % re.escape(ver), s)
-    if stale:
-        fail("脚本内存在旧版兜底副本: %s" % stale.group()[:80])
-    if "桌面独立版本规划中" in s:
-        fail("脚本内品牌文案仍写「桌面独立版本规划中」")
-    if "window.IBILI_ADDONS" not in s or "const IB_ADDON_STD" not in s:
-        fail("正式版脚本缺少辅助扩展接入接口（IBILI_ADDONS / IB_ADDON_STD）")
-    if "id:'a11y'" not in s:
-        fail("正式版脚本缺少「辅助功能」一级菜单")
+    ver = mm[0] if mm else None
+    ck("artifact_version", ver == vs.get("main"), "%s vs %s" % (ver, vs.get("main")))
+    ck("version_pointer_parity", vs.get("main") == vs.get("preview") and
+       bool(vs.get("dist") and VERSION_RE.match(vs["dist"])), str(vs))
+    ck("version_format", bool(ver and re.match(r"^\d+\.\d+\.\d+\.0$", ver)), str(ver))
+    # 口径①原 14 处语义字面量：骨架里必须 0 处，塞回即红
+    CTX = re.compile(r"(?:version\s*[:=]|build\s*[:=]|\|\||__IB_VER__\s*=|TAG\s*=)\s*\(?\s*'\d+\.\d+\.\d+\.\d+'")
+    ck("no_legacy_15", len(CTX.findall(s)) == 0, "实际 %d 处" % len(CTX.findall(s)))
+    # 真实骨架 13,095 B，阈值按实际产物重定（不沿用 R8 原型的 8192）
+    ck("skeleton_size", len(s.encode("utf-8", "surrogateescape")) < 32768 and
+       "__IB_ASSETS__" not in s and "IB_MEDIA" not in s,
+       "%d B" % len(s.encode("utf-8", "surrogateescape")))
+    nm = len([x for x in head.split("\n") if re.match(r"^// @name(?:[:]\S+)?\s", x)])
+    ck("skeleton_head_contract",
+       nm == 12 and head.count("// @description") == 12 and
+       head.count("// @match") == 10 and head.count("// @exclude") == 4 and
+       "// @run-at       document-start" in head,
+       "@name %d / desc %d / match %d / excl %d" % (nm, head.count("// @description"),
+         head.count("// @match"), head.count("// @exclude")))
+    if os.path.exists(q):
+        t = read(q)
+        ck("launcher_pair",
+           "// @name         Ibili" in t and "// @namespace    https://ibili.app/" in t and
+           "var SOURCE = 'stable-version-source'" in s and
+           "var SOURCE = 'pre-version-source'" in t and
+           "main/Ibili.user.js" in head and "main/Ibili.preview.user.js" in "\n".join(t.split("\n")[:80]),
+           "两启动器通道契约不一致")
+    else:
+        fail("V2 launcher_pair：缺少 Ibili.preview.user.js")
+
+
+def check_v2_manifest(root: str, source_root: str | None, source_artifact: str | None) -> None:
+    """L3 V2 源树层 8 项：清单 + 65 块 + 装配序 + 参考形态；--source-root 缺失时记 informational。"""
+    if not source_root or not os.path.isfile(os.path.join(source_root, "modules", "manifest.json")):
+        notes.append("未提供 --source-root：V2 源树层 8 项 informational（本地门禁不单独阻塞）")
+        return
+    def ck(n, c, d=""):
+        if not c:
+            fail("V2 %s%s" % (n, ("：" + d) if d else ""))
+    try:
+        man = json.loads(read(os.path.join(source_root, "modules", "manifest.json")))
+    except Exception as e:
+        fail("V2 manifest_source_version：清单解析失败 %s" % str(e)[:80]); return
+    sk = os.path.join(root, "Ibili.user.js")
+    hv = re.search(r"// @version\s+(\S+)", read(sk)) if os.path.isfile(sk) else None
+    ck("manifest_source_version", man.get("sourceVersion") == (hv.group(1) if hv else None),
+       "%s vs %s" % (man.get("sourceVersion"), hv.group(1) if hv else None))
+    sh = man.get("sourceSha256", "")
+    ok = bool(re.match(r"^[0-9a-f]{64}$", sh))
+    if source_artifact and os.path.isfile(source_artifact):
+        ok = ok and sh == hashlib.sha256(io.open(source_artifact, "rb").read()).hexdigest()
+    ck("manifest_source_sha", ok, sh[:16])
+    mods = man.get("modules", [])
+    ck("manifest_count", man.get("count") == len(mods) == 65, "%s/%d" % (man.get("count"), len(mods)))
+    def fbytes(p):
+        q = os.path.join(source_root, p)
+        return io.open(q, "rb").read() if os.path.isfile(q) else None
+    blobs = {m["path"]: fbytes(m["path"]) for m in mods}
+    ck("module_files_exist", all(v is not None for v in blobs.values()),
+       "缺 %d 块" % sum(1 for v in blobs.values() if v is None))
+    ck("module_sha_parity", all(blobs[m["path"]] is not None and
+       m["sha256"] == hashlib.sha256(blobs[m["path"]]).hexdigest() for m in mods),
+       "%d 块不符" % sum(1 for m in mods if blobs[m["path"]] is None or
+                          m["sha256"] != hashlib.sha256(blobs[m["path"]]).hexdigest()))
+    seq = sorted(mods, key=lambda x: (0 if x["priority"] < 0 else 1, x["order"]))
+    ords = [x["order"] for x in seq]
+    paths = set(m["path"] for m in mods)
+    ck("order_and_requires", ords == [901, 902] + list(range(1, 64)) and
+       all(set(m.get("requires", [])) <= paths for m in mods), str(ords[:5]))
+    ck("preview_tree", PREVIEW_TREE == ["Ibili.user.js", SPEC_PATH], str(PREVIEW_TREE))
+    ck("no_workflow_path", not any("workflows" in p for p in PREVIEW_TREE), "ok")
 
 
 def check_ui_parity(root: str) -> None:
@@ -754,6 +811,8 @@ def main() -> int:
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--check-preview", action="store_true")
     ap.add_argument("--check-branches", action="store_true")
+    ap.add_argument("--source-root", default=None, help="V2 源树层：源分支本地副本根目录")
+    ap.add_argument("--source-artifact", default=None, help="V2 源树层：根切换后完整产物（校验 sourceSha256）")
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     check_root(root)
@@ -769,6 +828,7 @@ def main() -> int:
     check_addon_standard(root)
     check_doc_layout(root)
     check_script_truth(root)
+    check_v2_manifest(root, a.source_root, a.source_artifact)
     check_ui_parity(root)
     if a.check_preview:
         check_preview_branch(a.repo)

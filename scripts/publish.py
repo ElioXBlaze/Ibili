@@ -45,6 +45,10 @@ VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?$")
 MSG = "Sync release policy / 11-language READMEs / channel update URLs"
 SPEC_PATH = "docs/release-spec.md"
 PREVIEW_TREE = ["Ibili.user.js", SPEC_PATH]
+PREVIEW_LAUNCHER = "https://raw.githubusercontent.com/%s/main/Ibili.preview.user.js" % REPO
+LAUNCHER_FILES = {"main": "Ibili.user.js", "preview": "Ibili.preview.user.js"}
+SOURCE_ROOTS = {"main": "stable-version-source", "preview": "pre-version-source"}
+WANT_META = {"main": STABLE, "preview": PREVIEW, "preview-launcher": PREVIEW_LAUNCHER}
 
 
 def next_stable(base: str) -> str:
@@ -120,8 +124,14 @@ def declared_version(content: bytes) -> str | None:
     return m.group(1).decode("ascii", "ignore") if m else None
 
 
-def check_channel_meta(content: bytes, version: str, branch: str) -> None:
-    want = STABLE if branch == "main" else PREVIEW
+def check_channel_meta(content: bytes, version: str, channel: str) -> None:
+    """L3：第三参语义由「分支」改「通道」（R5 第 2 冲突点）。
+
+    preview 过渡期仍接受旧址 PREVIEW；main 上的先行启动器用 preview-launcher 通道。
+    """
+    if channel not in WANT_META:
+        sys.exit("未知通道 %s" % channel)
+    want = WANT_META[channel]
     head = content[:500000].decode("utf-8", "ignore")
     v = declared_version(content)
     if v != version:
@@ -129,8 +139,47 @@ def check_channel_meta(content: bytes, version: str, branch: str) -> None:
     for key in ("// @updateURL", "// @downloadURL"):
         m = re.search(re.escape(key) + r"\s+(\S+)", head)
         if not m or m.group(1) != want:
-            sys.exit("%s 分支的 %s 必须指向 %s（实际 %s）" %
-                     (branch, key, want, m.group(1) if m else "缺失"))
+            sys.exit("%s 通道的 %s 必须指向 %s（实际 %s）" %
+                     (channel, key, want, m.group(1) if m else "缺失"))
+
+
+def to_launcher_variant(content: bytes, channel: str) -> bytes:
+    """L3：两张启动器各自成型——SOURCE 与两条订阅地址按通道一次改完，正文无损。"""
+    if channel not in SOURCE_ROOTS:
+        sys.exit("未知启动器通道 %s" % channel)
+    src, want = SOURCE_ROOTS[channel], WANT_META["main" if channel == "main" else "preview-launcher"]
+    text = content.decode("utf-8", "surrogateescape")
+    text = re.sub(r"var SOURCE = '[^']+'", "var SOURCE = '%s'" % src, text)
+    text = re.sub(r"all assets hosted on [a-z-]+", "all assets hosted on " + src, text)
+    text = re.sub(r"(ib\.modules\.v2 · )[a-z-]+( \*/)", lambda m: m.group(1) + src + m.group(2), text)
+    for key in ("// @updateURL", "// @downloadURL"):
+        text = re.sub(re.escape(key) + r"\s+\S+", lambda m, k=key, w=want: k + "    " + w, text)
+    return text.encode("utf-8", "surrogateescape")
+
+
+def to_preview_branch_variant(content: bytes) -> bytes:
+    """L3 过渡期：preview 分支 Ibili.user.js 保留旧订阅地址，SOURCE 指先行源分支。"""
+    text = content.decode("utf-8", "surrogateescape")
+    text = re.sub(r"var SOURCE = '[^']+'", "var SOURCE = 'pre-version-source'", text)
+    text = re.sub(r"all assets hosted on [a-z-]+", "all assets hosted on pre-version-source", text)
+    text = re.sub(r"(ib\.modules\.v2 · )[a-z-]+( \*/)", r"\g<1>pre-version-source\g<2>", text)
+    for key in ("// @updateURL", "// @downloadURL"):
+        text = re.sub(re.escape(key) + r"\s+\S+", lambda m, k=key, w=PREVIEW: k + "    " + w, text)
+    return text.encode("utf-8", "surrogateescape")
+
+
+def check_launcher_pair(main_js: bytes, preview_launcher: bytes, version: str) -> None:
+    """L3：两张启动器各自 check/commit，不再由 to_branch_variant 派生单文件。"""
+    check_channel_meta(main_js, version, "main")
+    check_channel_meta(preview_launcher, version, "preview-launcher")
+    a = main_js.decode("utf-8", "surrogateescape")
+    b = preview_launcher.decode("utf-8", "surrogateescape")
+    for tag, t, want in [("main", a, "stable-version-source"),
+                         ("preview", b, "pre-version-source")]:
+        if "var SOURCE = '%s'" % want not in t:
+            sys.exit("%s 启动器 SOURCE 应为 %s" % (tag, want))
+        if "// @name         Ibili" not in t or "// @namespace    https://ibili.app/" not in t:
+            sys.exit("%s 启动器 @name/@namespace 被改" % tag)
 
 
 def to_branch_variant(content: bytes, branch: str) -> bytes:
@@ -291,6 +340,9 @@ def publish_preview(version: str, path: str, title: str, notes: str) -> None:
     content = load_bytes(path)
     check_channel_meta(content, version, "preview")
     push_preview_file(content, version, "preview %s" % version)
+    launcher = to_launcher_variant(content, "preview")
+    check_channel_meta(launcher, version, "preview-launcher")
+    commit_files("main", {LAUNCHER_FILES["preview"]: launcher}, "preview %s" % version)
     tag = "preview-v%s" % version
     # 标题按 docs/release-spec.md §3.5 模板；--title 保留参数兼容 workflow，不进标题
     del title
@@ -309,10 +361,12 @@ def publish_stable(version: str, path: str, title: str, notes: str) -> None:
     if beta != 0:
         sys.exit("stable 通道只接受正式版 X.Y.Z.0；测试版（末位非 0）请用 preview 通道")
     main_js = load_bytes(path)
-    check_channel_meta(main_js, version, "main")
-    preview_js = to_branch_variant(main_js, "preview")
+    preview_launcher = to_launcher_variant(main_js, "preview")
+    check_launcher_pair(main_js, preview_launcher, version)
+    preview_js = to_preview_branch_variant(main_js)
     check_channel_meta(preview_js, version, "preview")
-    commit_files("main", {"Ibili.user.js": main_js}, "stable %s" % version)
+    commit_files("main", {LAUNCHER_FILES["main"]: main_js,
+                          LAUNCHER_FILES["preview"]: preview_launcher}, "stable %s" % version)
     push_preview_file(preview_js, version, "preview %s (stable sync)" % version)
     body = notes or common_body(version, 0)
     del title
@@ -323,7 +377,7 @@ def publish_stable(version: str, path: str, title: str, notes: str) -> None:
 
 
 def publish_sync_main(root: str, message: str) -> None:
-    names = ["Ibili.user.js", "LICENSE", ".gitignore", ".gitattributes", ".mailmap",
+    names = ["Ibili.user.js", "Ibili.preview.user.js", "LICENSE", ".gitignore", ".gitattributes", ".mailmap",
              "scripts/publish.py", "scripts/validate-repo.py",
              ".github/workflows/release.yml", ".github/workflows/validate.yml"]
     names += sorted(os.path.basename(x) for x in glob.glob(os.path.join(root, "README*.md")))
