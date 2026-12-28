@@ -83,17 +83,7 @@
    "run_at": "document_start",
    "world": "MAIN",
    "js": [
-    "src/00-gm-shim.js",
-    "src/01-config.js",
-    "src/10-packs.js",
-    "src/20-foundation/10-assets.js",
-    "src/20-foundation/20-observability.js",
-    "src/30-i18n/10-boot.js",
-    "src/30-i18n/20-manifest.js",
-    "src/30-i18n/30-config.js",
-    "src/30-i18n/40-rates.js",
-    "src/30-i18n/50-media.js",
-    "src/40-core/ibili.core.js"
+    "src/launcher.js"
    ]
   }
  ],
