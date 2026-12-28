@@ -13,8 +13,8 @@
      主根 raw 实测返回最新内容（270,970 B / aliasClear 有），备根 github.com/raw 302 到同源；
      api.github.com/contents 仅文本末位兜底（实测 403 限流，绝不承载图片）。 */
   var ROOTS = [
-    { u: 'https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/assets/locales', kind: 'json' },
-    { u: 'https://github.com/ElioXBlaze/Ibili/raw/main/assets/locales', kind: 'json' },
+    { u: 'https://raw.githubusercontent.com/ElioXBlaze/Ibili/stable-version-source/assets/locales', kind: 'json' },
+    { u: 'https://github.com/ElioXBlaze/Ibili/raw/stable-version-source/assets/locales', kind: 'json' },
     { u: 'https://api.github.com/repos/ElioXBlaze/Ibili/contents/assets/locales', kind: 'gh' }
   ];
   var REGS = [], DATA = null, CUR = '', APPLIED = {}, PENDING = {};

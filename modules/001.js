@@ -12,7 +12,7 @@
   var _db = null, CHECKED = false, BLOBURLS = {}, MEDIA_SRC = {};
 
   function pathOf(u) {
-    var m = String(u).match(/\/main\/(assets\/[^\s?#]+)/);
+    var m = String(u).match(/\/stable-version-source\/(assets\/[^\s?#]+)/);
     if (m) return m[1];
     m = String(u).match(/\/contents\/(assets\/[^\s?]+)\?ref=/);
     return m ? m[1] : '';
@@ -100,7 +100,7 @@
       var M = W.IB_MEDIA;
       if (M && typeof M === 'object') {
         for (var k in M) {
-          if (typeof M[k] === 'string' && M[k].indexOf('/main/') >= 0) { MEDIA_SRC[k] = M[k]; }
+          if (typeof M[k] === 'string' && M[k].indexOf('/stable-version-source/') >= 0) { MEDIA_SRC[k] = M[k]; }
         }
       }
     } catch (e) {}
@@ -226,7 +226,7 @@
     if (!M || typeof M !== 'object') return;
     var jobs = [];
     for (var k in M) {
-      var v = MEDIA_SRC[k] || M[k], m = typeof v === 'string' && v.match(/\/main\/(assets\/(?:scenes|characters)\/[^\s"')]+)/);
+      var v = MEDIA_SRC[k] || M[k], m = typeof v === 'string' && v.match(/\/stable-version-source\/(assets\/(?:scenes|characters)\/[^\s"')]+)/);
       if (m) jobs.push({ key: k, p: m[1], u: R0 + m[1] });
     }
     jobs.sort(function (a, b) {
