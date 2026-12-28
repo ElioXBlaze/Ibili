@@ -461,7 +461,7 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 - [ ] 附件恰好 1 个且名 `Ibili.user.js`，与分支 blob 逐字一致
 - [ ] `node --check` 双通道、静态断言、vm 真跑、i18n CI 全绿
 - [ ] `scripts/validate-repo.py --check-preview` 与 `--check-branches` 通过（四分支规范逐字相同、四条树白名单）
-- [ ] 真机 / 外部 evidence 与人工回执 decision record 按 §9.4 齐备，且绑定本次发布产物 digest
+- [ ] 人工回执 decision record 按 §9.4 齐备，且绑定本次发布产物 digest；真机 / 外部 evidence 缺失按 §9.4 登记为 `not_evaluated`，不单独阻塞发布
 - [ ] 令牌残留扫描 0
 
 ### 9.2 发布后
@@ -493,13 +493,18 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 - **人工回执最小字段**：`decision_owner`、`outcome`（`release` / `hold`）、`approver`、
   `evidence_cutoff`、`approval_record_ref`；回执必须绑定本次正式版 main 产物的 sha256 前缀。
   缺任一字段、`outcome=hold`、或绑定的 digest 与发布产物不一致，决策不成立。
+  **维护者在发布会话中的明确发布指令视为 decision record**：`decision_owner` 与 `approver` 同为维护者、
+  `outcome=release`，`approval_record_ref` 取该会话，`evidence_cutoff` 取发布前快照时点；
+  digest 绑定由核验报告与台账记录该次产物 sha256 前缀承重，不需另行提交表单。
+- **真机 / 外部 evidence 的处置**：缺该层 evidence 时按三态 `not_evaluated` 在核验报告显式登记，
+  不写成 PASS、不由机器自证顶替；`not_evaluated` 不构成发布阻塞，但不得静默省略该登记。
 - **三态判据**：`local → informational`、`fork_pr → not_evaluated`、`ci → fail-closed`。
   `not_evaluated` 既不是 PASS 也不是 FAIL；静默放行与"永不失败"同形，禁止。
-  机器判据是 signal，绿色结果不等于审批；缺 accountable owner 不得放行。
+  机器判据是 signal，绿色结果不等于审批；无维护者授权不得放行。
 - **同源约束**：同步产物的 `--out` 路径、evidence 生成器取 `@version` 与 sha256 的两个源、
   校验器读取被测产物的注入路径、以及 ③ 的 evidence JSON，必须指向同一次产物。
   注入路径本身不承载 digest，digest 绑定由制品字段承重；产物覆盖后 evidence 未重采即判 stale。
-  若产物、evidence 与注入协同降级，机器自证无法自证自己被整体换锚，故最终锚是人工回执里的 digest。
+  若产物、evidence 与注入协同降级，机器自证无法自证自己被整体换锚，故最终锚是维护者授权回执绑定的 digest。
 - **手写正式版正文**：正式版沿用 4.3.5.0 的「本版内容 / 删 / 改 / 增 / 目的 / 口径与边界 /
   验证 / 订阅 / 已知待办」体例，首行标题可挂版本号（§5.3 的不挂钩约束针对模板正文与说明性文字）；
   数字必须写明统计范围，两个比较基准分列、禁止互相顶替；未做的真跑不得写 PASS 项数。
@@ -564,3 +569,6 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 - 维护者关闭 `immutable-releases` 后再试：设置返回 `enabled=false`、已发条目 `immutable` 仍为 true、
   探针 201 / 两个目标 tag 仍 422、`release()` 发布仍三条 422 → 补 §10「关设置不释放已保留名字」边界；
   不可变性只对未来生效，名字保留分支判据不变。
+- 维护者授权简化发布决策承载面：§9.1 第 10 条与 §9.4 明确「维护者发布会话中的明确指令视为 decision record」，
+  真机 / 外部 evidence 缺失按 `not_evaluated` 登记、不单独阻塞；四分支同步、护栏无新增消费面、重跑 §9.1，
+  commit message 用 `release(policy):`。
