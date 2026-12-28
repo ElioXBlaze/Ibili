@@ -332,7 +332,7 @@ def common_body(version: str, beta: int, extra: str = "") -> str:
             "先行版订阅（自动更新）：%s\n\n"
             "`@updateURL` / `@downloadURL` 元数据写在各自脚本里，订阅哪条只从哪条更新，互不串版。\n"
             "反馈：QQ 群 1134860332（附截图与自检输出）。\n%s" %
-            (kind, STABLE, PREVIEW, ("\n" + extra if extra else "")))
+            (kind, STABLE, PREVIEW_LAUNCHER, ("\n" + extra if extra else "")))
 
 
 def publish_preview(version: str, path: str, title: str, notes: str) -> None:
@@ -353,7 +353,7 @@ def publish_preview(version: str, path: str, title: str, notes: str) -> None:
     release(tag, name,
             notes or common_body(version, beta, "本次仅发布先行版，main 稳定版未改动。"),
             "preview", "Ibili.user.js", content, beta > 0, False)
-    print("preview 订阅地址 %s" % PREVIEW)
+    print("preview 订阅地址 %s（main 上的先行启动器）" % PREVIEW_LAUNCHER)
 
 
 def publish_stable(version: str, path: str, title: str, notes: str) -> None:
