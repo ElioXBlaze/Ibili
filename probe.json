@@ -1,7 +1,7 @@
 {
  "schema": "ib.probe.v1",
- "manifestSha256": "6229f59c6d2395454fa560b4ebe523d7f432ced7dbc2b5b6cd944fbd7b06bd3d",
- "launcher": "1.0.0.2",
+ "manifestSha256": "83a6515b6ccbefa2d426dad7651926e4ec3ef2f1d6e9544d3ac395fb691c3748",
+ "launcher": "1.0.0.3",
  "release": "4.4.0.0",
  "source": "stable-version-source",
  "note": "manifestSha256 由清单 sha256 承重；标记位变化不触发模块更新"
