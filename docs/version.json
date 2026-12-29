@@ -19,5 +19,5 @@
   "ru"
  ],
  "note": "Ibili 版本指针（可变）：资源直连 GitHub 仓库两条资源源分支（<SOURCE> = stable-version-source / pre-version-source），两源公用同一套字节；本地容器级缓存 + 每次启动静默 ETag 校验。main / preview 双通道同版本，门面指针与启动器 L 谱系互不触发。版本规则见 docs/versioning.md。",
- "launcher": "1.0.0.2"
+ "launcher": "1.0.0.3"
 }

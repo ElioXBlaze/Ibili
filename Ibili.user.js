@@ -17,7 +17,7 @@
 // @supportURL   https://github.com/ElioXBlaze/Ibili/issues
 // @license      GPL-3.0-or-later
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJpYiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iMCIgeDI9IjgwMCIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzAwQUVFQyIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiM3QjYxRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGQjcyOTkiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGZpbGw9InVybCgjaWIpIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik02NDkgMzI2IDYzOSAzMjYgNjI5IDMzMCA2MjAgMzM5IDYxNyAzNDUgNjE1IDM1OSA2MTEgNTEwIDYxNyA1MjIgNjI0IDUyOCA2MzIgNTMxIDY0NSA1MzEgNjU1IDUyNiA2NjMgNTE3IDY2NiA1MTAgNjY3IDUwMiA2NzEgMzQ5IDY2NiAzMzcgNjU5IDMzMFogTTQ4MiAzMjUgNDcyIDMyNiA0NjIgMzMxIDQ1NCAzNDEgNDUxIDM1MCA0NDUgNTA4IDQ1MCA1MjAgNDU5IDUyOCA0NjcgNTMxIDQ4MSA1MzAgNDkxIDUyNCA0OTkgNTEyIDUwMSA1MDAgNTA2IDM1MCA1MDEgMzM3IDQ5MSAzMjhaIE00NzQgMjQwIDQ2MyAyNDUgNDUzIDI1NSA0NDggMjY1IDQ0NyAyODAgNDUxIDI5MiA0NTkgMzAyIDQ3MSAzMDggNDg1IDMwOSA0OTcgMzA0IDUwNyAyOTUgNTEzIDI4MSA1MTMgMjY3IDUwOSAyNTYgNTAwIDI0NiA0ODggMjQwWiBNNjQxIDIzOSA2MjggMjQ0IDYxNyAyNTUgNjEyIDI2NSA2MTEgMjgwIDYxNiAyOTQgNjIzIDMwMiA2MzQgMzA4IDY1MCAzMDkgNjYzIDMwMyA2NzIgMjk0IDY3NiAyODYgNjc4IDI3MiA2NzMgMjU2IDY2MyAyNDUgNjUzIDI0MFogTTU1OCAyMzEgNTQ5IDIzNSA1NDEgMjQzIDUzNiAyNTQgNTI3IDQ5NiA1MzIgNTEzIDU0MyA1MjUgNTU3IDUzMSA1NzAgNTMxIDU4NiA1MjQgNTkyIDUxOCA1OTYgNTA5IDU5NSA0OTYgNTg1IDQ4OSA1ODIgNDgyIDU5MSAyNTcgNTg5IDI0OSA1ODIgMjM4IDU3NSAyMzMgNTY5IDIzMVogTTE5MSAyMzEgMTgwIDIzMSAxNjcgMjM3IDE1OCAyNDcgMTU0IDI1OCAxNDIgNDg1IDE0MiA1MDggMTQ3IDUxOSAxNTQgNTI2IDE1OSA1MjkgMTcyIDUzMiAxNzkgNTMxIDE5MCA1MjYgMTk5IDUxNiAyMDMgNTAzIDIxMiAzMjEgMjEwIDMxNSAyMDEgMzAxIDIwMCAyODcgMjA3IDI3MyAyMTYgMjY2IDIxNiAyNTggMjE0IDI1MSAyMDggMjQxIDIwMSAyMzVaIE0yNjggMjMxIDI1OSAyMzUgMjUxIDI0MyAyNDYgMjU1IDIzNSA0NzQgMjM1IDUxMCAyMzggNTE3IDI0NiA1MjUgMjU1IDUyOSAyNzAgNTI4IDI3OCA1MjQgMjg1IDUxNiAyODcgNTE2IDI5NyA1MjMgMzEzIDUyOCAzMzUgNTI5IDM1NiA1MjUgMzc5IDUxNSAzOTAgNTA3IDQwNSA0OTIgNDE2IDQ3NiA0MjUgNDU2IDQzMCA0MzEgNDMwIDQxMSA0MjYgMzkwIDQxOSAzNzIgNDAzIDM0OSAzODYgMzM1IDM2OSAzMjcgMzQ0IDMyMiAzMzAgMzIzIDMxMiAzMjkgMzA0IDMzNiAzMDEgMzQxIDI5OCAzNDAgMzAwIDI4MSAzMDIgMjYyIDMwMSAyNTIgMjk1IDI0MCAyODggMjM0IDI3NiAyMzBaIE0yOTggMzU4IDMwMSAzNTkgMzA0IDM2OCAzMTMgMzc1IDMzOCAzNzQgMzU1IDM4MiAzNjUgMzkyIDM3MyA0MDkgMzc0IDQzMCAzNzEgNDQyIDM2NiA0NTIgMzUyIDQ2NyAzMzIgNDc2IDMxNyA0NzYgMzA0IDQ3MSAyOTcgNDY0IDI5MyA0NTYgMjkyIDQ0NloiLz48L3N2Zz4=
-// @version      1.0.0.2
+// @version      1.0.0.3
 // @updateURL    https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.meta.js
 // @downloadURL    https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.user.js
 // @description  Ibili · 全设备 B 站增强：11 语界面、35 档倍速、手势、画中画、页内搜索、三连、屏蔽、截帧、IP 属地。direct-repo assets / zero CDN / persistent local cache / startup ETag check · all assets hosted on stable-version-source · 11 langs (zh-CN/en resident, 9 on demand) · settings stay local
@@ -84,10 +84,12 @@
   var CHECK_BASE = 24 * 3600 * 1000;
   function leaseMs() { return CHECK_BASE * (0.8 + 0.4 * Math.random()); }  /* GM 租约 24h±20% 抖动 */
   var R = { t0: performance.now(), req: [], net: 0, hit: 0, degraded: [], evalMs: 0,
-            assembled: 0, err: null, phase: '', source: SOURCE, launcher: '1.0.0.1',
+            assembled: 0, err: null, phase: '', source: SOURCE, launcher: '1.0.0.3',
             lease: '', probeCount: 0, leaseTtlMs: 0, decision: '' };
   window.__IB_BOOT__ = R;
-  function gm(u, etag) { return new Promise(function (res, rej) {
+  /* 网络韧性：onerror / timeout / 5xx 最多 2 次短退避重试；SRI 契约不放松 */
+  var RETRY = 2;
+  function gmOnce(u, etag) { return new Promise(function (res, rej) {
     try { GM_xmlhttpRequest({ method: 'GET', url: u,
       headers: etag ? { 'If-None-Match': etag } : {},
       onload: function (r) { R.req.push({ u: u.split('/').slice(-1)[0], s: r.status,
@@ -98,6 +100,17 @@
       onerror: function () { rej(new Error('GM_xhr ' + u)); },
       ontimeout: function () { rej(new Error('GM_xhr timeout ' + u)); } });
     } catch (e) { rej(e); } }); }
+  async function gm(u, etag) {
+    var last;
+    for (var i = 0; i <= RETRY; i++) {
+      try {
+        var r = await gmOnce(u, etag);
+        if (r.status >= 500) { last = new Error('HTTP ' + r.status + ' ' + u); }
+        else return r;
+      } catch (e) { last = e; }
+      if (i < RETRY) await new Promise(function (s) { setTimeout(s, 120 * (i + 1)); });
+    }
+    throw last; }
   function idb() { return new Promise(function (res, rej) {
     var q = indexedDB.open(DB_NAME, 1);
     q.onupgradeneeded = function () { q.result.createObjectStore(STORE); };
@@ -144,14 +157,19 @@
   async function probeLayer(db) {
     var st = (await iget(db, CACHE + 'probe')) || {};
     if (!lease()) return { kind: 'lease-skip', st: st };
-    var p = await gm(ROOT + 'probe.json', st.etag || null);
+    var p;
+    try { p = await gm(ROOT + 'probe.json', st.etag || null); }
+    catch (e) { R.degraded.push('probe'); return { kind: 'warm-304', st: st }; }  /* 网络失败保留旧缓存 */
     if (p.status === 304) return { kind: 'warm-304', st: st };
     if (p.status !== 200) throw new Error('probe ' + p.status);
     st.etag = p.etag;
     var pr = JSON.parse(p.text);
     if (pr.manifestSha256 === st.mSha) return { kind: 'marker-only', st: st };  /* 标记位变化不触发模块更新 */
     st.mSha = pr.manifestSha256;
-    var man = JSON.parse((await gm(ROOT + 'modules/manifest.json')).text);
+    var mr;
+    try { mr = await gm(ROOT + 'modules/manifest.json'); }
+    catch (e) { R.degraded.push('manifest'); return { kind: 'warm-304', st: st }; }
+    var man = JSON.parse(mr.text);
     return { kind: 'manifest', st: st,
       mods: man.modules.slice().sort(function (a, b) { return a.order - b.order; }) };
   }
@@ -162,7 +180,12 @@
     await mapLimit(d.mods, CONC, async function (m) {
       var k = CACHE + m.path, c = await iget(db, k);
       if (c && c.sha === m.sha256) { R.hit++; return; }
-      var r = await gm(ROOT + m.path);
+      var r;
+      try { r = await gm(ROOT + m.path); }
+      catch (e) {
+        if (c) { R.degraded.push(m.path); return; }  /* 网络失败：保留旧缓存，不毁 UI */
+        throw e;
+      }
       if (r.status !== 200) {
         if (c) { R.degraded.push(m.path); return; }  /* 404 精确降级：保留旧缓存 */
         throw new Error('module 404 ' + m.path);
