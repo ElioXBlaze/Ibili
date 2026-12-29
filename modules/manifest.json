@@ -1,7 +1,7 @@
 {
  "schema": "ib.modules.v3",
  "source": "stable-version-source",
- "sourceVersion": "4.4.0.0",
+ "sourceVersion": "4.3.9.1",
  "count": 64,
  "total": 6642674,
  "sha256": "ceac6d5e2a212643ec51215f7300e8c56ef8c67256e49760ad795d7df278786d",

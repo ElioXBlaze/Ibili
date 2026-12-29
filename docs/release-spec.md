@@ -35,14 +35,14 @@
 | 资源层 / 缓存 / ETag | [docs/asset-layer.md](asset-layer.md) | 引用 + 发布时资源清单约束 |
 | 自述文件（11 语 README）写作与更新 | **本文件 §5.5** | 权威（语气 / 章节顺序 / 安装章分类与按钮 / 速览与主要功能 / 同步流程） |
 | Releases、tag、标题、正文、描述、分支树、CI、凭据、分发产物通道 | **本文件**（含 §6.1–6.3） | 权威 |
-| 版本真值（不是规则） | 脚本 `@version`、`assets/version.json`、git tag、Release `tag_name` | 不写进说明性文字（§5） |
+| 版本真值（不是规则） | 脚本 `@version`、`docs/version.json`、git tag、Release `tag_name` | 不写进说明性文字（§5） |
 
 **冲突裁决**：真值 > 专项权威文件 > 本总纲 > 脚本注释 > 历史习惯。
 **改规则流程**：先改权威文件 → 同步 `scripts/validate-repo.py` / `scripts/publish.py` 护栏 →
-**五分支同步本文件** → 重跑 §9 全部检查 → commit message 以 `release(policy):` 开头。
+**四分支同步本文件** → 重跑 §9 全部检查 → commit message 以 `release(policy):` 开头。
 **写入边界（M1 定案）**：`main` 是门面与唯一权威写入点；`extension` / `dist` /
 `stable-version-source` / `pre-version-source` 上的本文件都是镜像，其余分支自有文件与产物只读。
-`preview` 分支已于 **M1 删除**，本文件由**五分支镜像**承重；旧址过渡登记见 §12.5。
+`preview` 分支已于 **M1 删除**，本文件由**四分支镜像**承重；旧址过渡登记见 §12.5。
 任何"除某分支外全部只读"的旧说法一律作废。
 
 ---
@@ -57,14 +57,14 @@
 
 **发布者必须做的协调**（每次发版逐项对）：
 1. `@version` 单处；脚本内运行时版本真值同步（当前 14 处，改版前先重新计数）。
-2. `assets/version.json` 的 `versions.main` / `versions.preview` 双通道值。
+2. `docs/version.json` 的 `versions.main` / `versions.preview` 双通道值。
 3. 两个通道脚本各自 `@updateURL` / `@downloadURL` 指本分支 raw 地址。
 4. 收敛正式版时，确认它正是前序 beta 声明的"下一个正式版"，不得跳号。
 5. `latest` 只能由 `vX.Y.Z.0` 的正式 Release 以 `make_latest=true` 推进。
 
-**双谱系（M0 定案，见 §12）**：发行版 `X.Y.Z.N`（当前目标 `4.4.0.0`）与启动器
+**双谱系（M0 定案，见 §12）**：发行版 `X.Y.Z.N`（当前目标 `4.3.9.1`）与启动器
 `L` 谱系（`1.0.0.0` 起）**互不触发**。启动器 `@version` 是启动器唯一真值，`@updateURL`
-指 `.meta.js`；发行版真值由两源分支树、发行 tag、清单 `sourceVersion` 三者承重。
+指启动器自身；发行版真值由两源分支树、发行 tag、清单 `sourceVersion` 三者承重。
 降号（`1.0.0.0 < 4.3.8.0`）不触发管理器自动更新，须一次性手动覆盖安装。
 
 ---
@@ -92,13 +92,13 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 ### 3.3 分支树白名单（护栏强制）
 | 分支 | 允许的路径 |
 |---|---|
-| `main` | **门面态 44 条**：11 语 README ×11、两个启动器、`docs/` 文档与证书、`scripts/` / workflows / LICENSE 等 9 个维护配套、6 徽章 SVG、**2 个指针文件**（`assets/version.json` 指针与 `assets/manifest.json` 指针）；**不含 39 条运行时资源** |
+| `main` | **门面态 44 条**：11 语 README ×11、两个启动器、`docs/` 文档与证书、`scripts/` / workflows / LICENSE 等 9 个维护配套、6 徽章 SVG、**2 个指针文件**（`docs/version.json` 指针与 `assets/manifest.json` 指针）；**不含 39 条运行时资源** |
 | ~~`preview`~~ | **M1 已删除**，不再计入树白名单校验；`--check-preview` 改判「分支必须不存在」 |
 | `extension` | 瘦身后保留启动器装配契约（`manifest.json` 的 `js[]` 序列）与分支自有文件；扩展包由 main 门面一部分 + 扩展启动器 + 两源模块装配（§12） |
 | `dist` | **暂不管**：仍 **恰好 7 条**，`Ibili-<V>-Extension-Store.zip`、`Ibili-<V>.crx` 等 |
 | `stable-version-source` / `pre-version-source` | **恰好 106 条**：64 条重切模块块 + `modules/manifest.json` + `probe.json` + 39 条 `assets/` + `docs/release-spec.md` 镜像；两源公用同一套（逐字同套），允许后续轮次让先行源领先（§12） |
 
-- **五分支镜像**：`docs/release-spec.md` 在 `main` / `extension` / `dist` / 两条源分支上必须**逐字相同**（sha256 相等），由 `scripts/validate-repo.py --check-branches` 的 recursive tree 比对强制；`--check-preview` 于 M1 改为「preview 分支必须不存在」的删除确认判据。
+- **四分支镜像**：`docs/release-spec.md` 在 `main` / `extension` / `dist` / 两条源分支上必须**逐字相同**（sha256 相等），由 `scripts/validate-repo.py --check-branches` 的 recursive tree 比对强制；`--check-preview` 于 M1 改为「preview 分支必须不存在」的删除确认判据。
   五条分支的校验一律读 **recursive tree**（`?recursive=1`）并只筛 `type=blob`：非 recursive 时
   `docs/` 只显示为一条 `tree` 条目，会误判成"缺文件"或"多文件"。
 - 门面 `main` 不放置 39 条运行时资源；所有图片、资源、模块一律归两条资源源分支，拉取与打包都从那里读（§12）。
@@ -118,7 +118,7 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 任何非版本号后缀。修订一律靠**递增 `N` 或推进三段版本**，不得给同一 tag 加后缀。
 历史 `edge-v4.1.7` 是生效前的不可变归档，只读兼容，不再新发；生效后扩展版一律用 `extension-v`。
 
-**双谱系 tag（M5 落地）**：发行版 `vX.Y.Z.N` 打在**两源分支 HEAD**，其自动 Source code (zip/tar.gz)
+**双谱系 tag（F1 定案）**：发行版 `vX.Y.Z.0` / `preview-vX.Y.Z.N` 打在**两源分支 HEAD**，其自动 Source code (zip/tar.gz)
 即"源分支所有文件"；启动器大更新用独立 `launcher-v<L>` 前缀，两者互不触发。发行版
 Release **0 附件**，回读记 `tag→commit ID` 并对归档提取逐条比对 `sha1("blob <len>\0"+content)`
 （git blob sha 种类，外层 zip 字节不承诺稳定）；immutable release 发布后锁 tag 并出发布证明，
@@ -141,8 +141,8 @@ Release **0 附件**，回读记 `tag→commit ID` 并对归档提取逐条比�
   不写"本版重点"、不写日期、不写功能清单。功能一律进正文。
 
 ### 3.6 附件
-- 主脚本 Release：**恰好 1 个**附件，文件名恒 `Ibili.user.js`，
-  内容与该 Release 对应分支的 `Ibili.user.js` blob **逐字一致**。
+- 发行版 Release：**0 个附件**，`tag_name` 打在源分支 HEAD，GitHub 自动源码归档即「源分支所有文件」；
+- 启动器 Release：**0 个附件**，`launcher-v<L>` 打在 `main` HEAD，两个启动器本体由 `@downloadURL` 分发。
 - 扩展版源码 Release：**恰好 1 个** `.zip`，名为 `Ibili-<V>-Extension-Store.zip`。
 - 分发产物 Release：**恰好 2 个**：`Ibili-<V>-Extension-Store.zip` 与 `Ibili-<V>.crx`；
   CRX 内嵌 zip 与商店 zip **逐字节一致**，`crx-info.json` 只留分支、不进附件。
@@ -192,7 +192,7 @@ Release **0 附件**，回读记 `tag→commit ID` 并对归档提取逐条比�
 正式版两条 Release 的正文**逐字相同**（同一份 body）：正文首行是
 `# Ibili <V> · 正式版` 这一**共同标题**，通道差异只体现在 Release `name` 与 tag（§3.5 / §3.4），
 不要求正文首行与各自 `name` 一致（§5.3 按本条解释）。
-两份脚本除 `@updateURL` / `@downloadURL` 两条地址外**逐字相同**（归一化后相等）。
+两个启动器同源：除 `var SOURCE`、`@updateURL` / `@downloadURL` 与本行注释外**逐字相同**（归一化后相等）。
 
 ### 4.6 Contributors 区块（GitHub 派生，不进发布契约）
 
@@ -247,7 +247,7 @@ Release 页的 `Contributors` 由 GitHub 依据提交作者与正文中的 `@` �
 
 ## 订阅
 - 稳定版：<固定 main raw 地址>
-- 先行版：<固定 preview raw 地址>
+- 先行版：<固定 main 上先行启动器 raw 地址>
 - 两条地址各自声明 `@updateURL` / `@downloadURL`，订阅哪条只从哪条更新
 
 ## 已知待办（有则写）
@@ -261,7 +261,7 @@ Release 页的 `Contributors` 由 GitHub 依据提交作者与正文中的 `@` �
 - 11 语 README：版本描述**只在全文最后一节**，内容指向 Releases / `docs/versioning.md`；
   顶部不写版本号，不写"本版重点"，不做"最近 N 次正式版"列表。
 - `docs/` 下各文件标题中性化，不挂版本号；状态描述写"已生效 / 已落地"，不写"建议稿 · 待入库"。
-- `assets/manifest.json` 的 `note`、`assets/version.json` 的 `note` 只写机制与规则指向。
+- `assets/manifest.json` 的 `note`、`docs/version.json` 的 `note` 只写机制与规则指向。
 - 12 语 `@description` 固定 1 条默认 + 11 语，只描述能力，不写版本号、不写 beta。
 - **11 语 README 门面同构**：`<div align="center">` 块内固定八段——`# Ibili`、
   各语标语、11 项语言互链行、作者行 `**Xi/ElioXBlaze**　·　QQ **1134860332**`、
@@ -364,7 +364,7 @@ Release 页的 `Contributors` 由 GitHub 依据提交作者与正文中的 `@` �
   徽章文字是各语通用的技术串，本地化说明放按钮组说明、表格与正文，不为一个语种单独改徽章。
 - **发版同步 `<V>`**：下载按钮链接里的 `preview-v<V>` / `dist-v<V>` / `Ibili-<V>.*`
   随各自通道版本推进；稳定版下载固定用 `/releases/latest/download/`，天然版本无关。
-  脚本通道 `<V>` 取 `assets/version.json` 的 `versions.main`，分发产物通道 `<V>` 取
+  脚本通道 `<V>` 取 `docs/version.json` 的 `versions.main`，分发产物通道 `<V>` 取
   `versions.dist`（两值可不同：CRX 重建受 §6.3 密钥约束、独立推进）；由护栏按这两个字段
   分别校验按钮 href，发版不改护栏。`versions` 是显式通道真值，不是版本号副本。
 - 表格三列固定：**格式 · 适用环境 · 看哪节教程**，4 行首列是**纯文字格式名**（不带链接）；
@@ -411,7 +411,7 @@ Release 页的 `Contributors` 由 GitHub 依据提交作者与正文中的 `@` �
 - `@updateURL` / `@downloadURL` 各自指向本分支 raw 地址，双通道互不串版。
 - `@connect` 只列运行时真会请求的域；新增资源根先加授权，删资源根同步删授权。
 - 资源层：全部静态资源在 **main**，`assets/locales/` 11 语包、`assets/manifest.json`、
-  `assets/version.json`、`assets/scenes/`、`assets/characters/`；零第三方 CDN。
+  `docs/version.json`、`assets/scenes/`、`assets/characters/`；零第三方 CDN。
 - 语包 `dicts` 键集合、`schema`、`assetsTag` 守恒；每次发版前跑 i18n 键集 CI。
 - 容器级缓存 + 每次启动静默 ETag 校验的语义见 `docs/asset-layer.md`，不得在 Release 正文里
   承诺"永久缓存不更新"。
@@ -482,7 +482,7 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 ### 9.2 发布后
 - [ ] 远端回读：分支 blob / tag→commit ID / Release / **0 附件 + 自动归档逐条 sha1** / `latest` / `version.json` / 发布证明
 - [ ] 两通道脚本归一化逐字相同（仅差两条 URL）
-- [ ] `dist` 恰好 7 条；`main` 门面 44 条、两源恰好 106 条；preview 分支不存在（§12.5 旧址过渡登记齐备）
+- [ ] `dist` 恰好 7 条；`main` 门面 48 条、两源恰好 106 条；preview 分支不存在（§12.5 旧址过渡登记齐备）
 - [ ] 订阅地址 HEAD 可达，`@version` 与预期一致
 - [ ] 核验结果落档（PASS/FAIL 项数写清口径）
 
@@ -548,7 +548,7 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
    `SRI不符` 精确拦（装配 0）、`404降级` 保留旧缓存（装配完整）、10 tab **1 CHECK / 9 SKIP** 真值均由 `docs/m6_realrun.json` 登记。
 5. 更新链四态：降号 `NO_UPDATE` / 手动覆盖 / `UPDATE` 三步 / 幂等；真机 T17 两层拦截顺序（先 `connect-src` 网络出口、再 `unsafe-eval`）。
 6. 11 语门面：66 处徽章相对路径不动、11 处壁纸改指源分支绝对 URL，真机 7/7 渲染；10 origin 的 IDB 隔离 10/10。
-   **M4 消费面**：`assets/version.json` 的 `main` / `preview` 指针与 11 语按钮 `preview-v<V>` href 必须**同批前移**
+   **M4 消费面**：`docs/version.json` 的 `main` / `preview` 指针与 11 语按钮 `preview-v<V>` href 必须**同批前移**
    （第 3 轮「改一个值 +13 红」教训，落为 `chooser_links` + `V2 version_pointer_parity` 判据）；
    每语带 `IB_M4_CSP` 条件句（「站点策略变化时」，不写绝对支持/不支持）与 `IB_M4_MIGRATION`
    （启动器手动重装一次 / iOS 约 7 天可能重拉缓存）；由 `docs/m4_realrun.json` 逐语 7/7 渲染与 `check_m4_facade` 消费。
@@ -640,16 +640,16 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 扩展版启动器之外的 MV3 网络出口与插件功能处置按维护者口径**扩展版先不管**（登记 K05/K60），`dist` 成品（zip/crx）**暂不管**，只保留分支、白名单与规范镜像。
 
 ### 12.2 双谱系与更新链
-- 发行版 `4.4.0.0` 起（**M5 真值落地**）：只发源分支所有文件（分支树即产物 + tag 标记 + Release 0 附件 + 自动源码归档）。
+- 发行版真值按版本规则落在 `4.3.9.1`（**奔向 `4.3.9.1` 的 beta1**，F1 从本地目标态归位）：只发源分支所有文件（分支树即产物 + tag 标记 + Release 0 附件 + 自动源码归档）。
   发行真值由两源 `modules/manifest.json` 的 `sourceVersion` 与 `probe.json` 的 `release` 承重；
   升版**或任何块字节变化**都必须联动重算 `probe.manifestSha256`（清单文件字节 sha），
   并同步 `manifest.sha256` / `sourceSha256` / 该块 sha256 与发行 tag 归档逐条 sha1，否则静默比对层判空。
   `version.json` 门面指针与 11 语 `<V>` 按钮按 M4 同批前移，M5 阶段保持门面态，构成半态三分层的登记项。
-- 启动器 `1.0.0.0` 起（**M6 升 `1.0.0.1`**）：`@version` 单处真值、`@updateURL` 指 `.meta.js`、`@downloadURL` 指完整启动器；9 类改动必须升 `@version`，4 类绝不升（源分支模块/图片/清单、资源根字面、version.json、11 语文档）。
+- 启动器 `1.0.0.0` 起（**F1 升 `1.0.0.4`**）：`@version` 单处真值、`@updateURL` 指启动器自身、`@downloadURL` 指完整启动器；9 类改动必须升 `@version`，4 类绝不升（源分支模块/图片/清单、资源根字面、version.json、11 语文档）。
   M6 首次触发第 8 轮契约判定表「启动器代码体（装配算法 / 缓存键 / 并发数 / 降级策略）必须升」：
-  probe 层与装配层解耦、GM 租约抖动与 `probeCount` 单调改动属代码体，故 L 谱系 `1.0.0.0 → 1.0.0.1`，两启动器与两 `.meta.js` 同批；
-  发行版真值 `4.4.0.0` 与 `tag v4.4.0.0` 不动，两条谱系互不触发（第 16 轮 T-AG：`1.0.0.1` → `UPDATE` 已真机）。
-  `probe.json` 的 `launcher` 标记位随 L 谱系同批写 `1.0.0.1`（S4：probe 视作清单的元数据）；标记位变化只改 1 个文件字节、**不触发三层门控 sha 联动**（`manifestSha256` 仍是清单文件字节 sha），但发行 tag 归档逐条 sha1 与 `tag→commit ID` 必须重算（M6 已重算 106/106）。这正是 marker-only 真值场景：1 跳 / 0 覆盖 / 装配无条件。
+  probe 层与装配层解耦、GM 租约抖动与 `probeCount` 单调改动属代码体，故 L 谱系 `1.0.0.0 → 1.0.0.4`，两启动器与两 `.meta.js` 同批；
+  发行版真值 `4.3.9.1` 与 `tag v4.3.9.1` 不动，两条谱系互不触发（第 16 轮 T-AG：`1.0.0.4` → `UPDATE` 已真机）。
+  `probe.json` 的 `launcher` 标记位随 L 谱系同批写 `1.0.0.4`（S4：probe 视作清单的元数据）；标记位变化只改 1 个文件字节、**不触发三层门控 sha 联动**（`manifestSha256` 仍是清单文件字节 sha），但发行 tag 归档逐条 sha1 与 `tag→commit ID` 必须重算（M6 已重算 106/106）。这正是 marker-only 真值场景：1 跳 / 0 覆盖 / 装配无条件。
 - 低占用比对：probe 门控 + GM 值租约 + ETag 304 + 按 sha 差集；稳态是 1 次 RTT/检查窗口，不是零成本；模块缓存键**带源前缀**（T2 切通道 0 抖动，放大代价如实登记）。
 - 降号不自动更新，门面写明"需手动重装一次"，保留 `@namespace` 以保护本机设置。
 
@@ -661,6 +661,8 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 ### 12.4 证据边界
 合成 strict CSP 与站点 Report-Only 实况分层；脚本版不写"绝对不支持某站点"，站点策略变化或 Chrome MV3 注入模式导致的能力边界以条件句表述。真机 T8（iOS Safari 7 天）、T11（真 GM_xhr `revalidate`）、T12（USER_SCRIPT world）、T19（真 TM/VM 首屏时刻）保持 `not_evaluated`。
 - M0 模块化门面与双谱系定案：20 条裁决收敛、新增 §12、§3.2/§3.3 五分支与门面口径、§9.5 装配/比对检查项、§3.4 双谱系 tag 与 0 附件；规范 sha256 `8014100f15ee2202` → 见 `evidence_m0.json`；六分支镜像同步、护栏本轮不动（M1 同步），commit message 用 `release(policy):`。
+
+- F1 逐步落实：启动器 L 谱系 `1.0.0.3 → 1.0.0.4`（@updateURL 指自身、删两 `.meta.js`）；发行真值 `4.4.0.0 → 4.3.9.1`（按 versioning 归位到奔向 4.4.0.0 的 beta1）；发布器 argparse 修复 + `launcher` 通道、workflow 通道对齐、四分支镜像判据、隐私/资源层/版本规则/索引/命名文档与实现对齐、11 语按钮 `<V>` 前移与 5 语迁移句补齐、两源 probe 去 `launcher` 标记位。commit message 用 `release(policy):`。
 
 ### 12.5 preview 旧址过渡登记（M1 定案）
 
@@ -674,20 +676,20 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
   `IB_M4_CSP` 只写站点策略变化时的条件句；`docs/privacy.md` 旧 CDN / 备用根 / main 托管口径同批改指两源。
 - 回退路径为历史 Release 附件，不靠重建 preview 分支；`push_preview_file()` 已退役，
   `--check-preview` 改判「该分支 ref 必须 404」，并在本地读 `docs/preview-transition.md` 锚点。
-- 五分支镜像同 sha 是删除后的唯一总纲一致性来源；任何「六分支」旧口径只在历史条目里出现。
-- M1 五分支落地：删除 `preview` 分支、旧址过渡登记 §12.5、§9.4 补 T19、护栏 V5 判据同步；规范 sha256 `2a72a5afd7baefd9` → 见 `evidence_m1.json`；五分支镜像同步、差集增量 0，commit message 用 `release(policy):`。
+- 四分支镜像同 sha 是删除后的唯一总纲一致性来源；任何「六分支」旧口径只在历史条目里出现。
+- M1 五分支落地：删除 `preview` 分支、旧址过渡登记 §12.5、§9.4 补 T19、护栏 V5 判据同步；规范 sha256 `2a72a5afd7baefd9` → 见 `evidence_m1.json`；四分支镜像同步、差集增量 0，commit message 用 `release(policy):`。
 
-- M2 落实：64 块重出块落地、双谱系启动器 `1.0.0.0`、扩展 `js[]` 契约、`__IB_ASSETS__` 的 R0/R1 变量拼接根漏网修准 2 处、§3.3 源树由研究期估计 110–116 条收准为**恰好 106 条**；规范 sha256 `bb20bbf0615d158c` → 见 `evidence_m2.json`；五分支镜像同步、护栏 V6 同步，commit message 用 `release(policy):`。
+- M2 落实：64 块重出块落地、双谱系启动器 `1.0.0.0`、扩展 `js[]` 契约、`__IB_ASSETS__` 的 R0/R1 变量拼接根漏网修准 2 处、§3.3 源树由研究期估计 110–116 条收准为**恰好 106 条**；规范 sha256 `bb20bbf0615d158c` → 见 `evidence_m2.json`；四分支镜像同步、护栏 V6 同步，commit message 用 `release(policy):`。
 
-- M5 双谱系与发行版真值落地：发行真值 `4.3.8.0 → 4.4.0.0`、两源清单/probe 联动、启动器 `1.0.0.0` 与 `.meta.js` 零变化、发行 tag 打源分支 HEAD + 0 附件 + 自动归档逐条 sha1 + 发布证明登记、§3.4/§9.2/§12.2 同步；规范 sha256 `5ca4175922c27d2f` → 见 `evidence_m5.json`；五分支镜像同步、护栏 V7 同步，commit message 用 `release(policy):`。
+- M5 双谱系与发行版真值落地：发行真值 `4.3.8.0 → 4.3.9.1`、两源清单/probe 联动、启动器 `1.0.0.0` 与 `.meta.js` 零变化、发行 tag 打源分支 HEAD + 0 附件 + 自动归档逐条 sha1 + 发布证明登记、§3.4/§9.2/§12.2 同步；规范 sha256 `5ca4175922c27d2f` → 见 `evidence_m5.json`；四分支镜像同步、护栏 V7 同步，commit message 用 `release(policy):`。
 
-- M3 根统一与真机复跑：`r002` 正则覆盖两源、门面四字段/三根表改指 `<SOURCE>`、因真实块字节变化触发三层门控与 `tag→commit ID` 归档全链重算（106/106 逐条 sha1）；T-V/T-W/T-W2/T-Y、T-Z1/T-Z2/T-Z3 与 cold/warm/marker/drift 四态真机复跑结果见 `m3_realrun.json`；规范 sha256 `b405112171a9f917` → 见 `evidence_m3.json`；五分支镜像同步、护栏 V8 同步，commit message 用 `release(policy):`。
+- M3 根统一与真机复跑：`r002` 正则覆盖两源、门面四字段/三根表改指 `<SOURCE>`、因真实块字节变化触发三层门控与 `tag→commit ID` 归档全链重算（106/106 逐条 sha1）；T-V/T-W/T-W2/T-Y、T-Z1/T-Z2/T-Z3 与 cold/warm/marker/drift 四态真机复跑结果见 `m3_realrun.json`；规范 sha256 `b405112171a9f917` → 见 `evidence_m3.json`；四分支镜像同步、护栏 V8 同步，commit message 用 `release(policy):`。
 
-- M6 probe 静默比对层与 GM 租约落地：`probeLayer`/`applyDecision` 解耦、装配无条件化、租约 24h±20% 抖动与 `probeCount` 单调不回退、SRI/404 精确降级、§9.5 第 3/4 条升级为可消费面、L 谱系升 `1.0.0.1`；真机登记 `docs/m6_realrun.json`；规范 sha256 `9972f3abfef0e6af` → 见 `evidence_m6.json`；五分支镜像同步、护栏 V9 同步，commit message 用 `release(policy):`。
+- M6 probe 静默比对层与 GM 租约落地：`probeLayer`/`applyDecision` 解耦、装配无条件化、租约 24h±20% 抖动与 `probeCount` 单调不回退、SRI/404 精确降级、§9.5 第 3/4 条升级为可消费面、L 谱系升 `1.0.0.4`；真机登记 `docs/m6_realrun.json`；规范 sha256 `9972f3abfef0e6af` → 见 `evidence_m6.json`；四分支镜像同步、护栏 V9 同步，commit message 用 `release(policy):`。
 
-- M4 11 语门面与隐私口径同批：`version.json` 门面指针 `4.3.8.0 → 4.4.0.0`、11 语按钮 href 同批、66 徽章不动 / 11 壁纸改源分支绝对 URL、CSP 条件句与迁移窗口双标记、`docs/privacy.md` 退役架构清零 + 当期资源层口径补齐、CI 补 `source` 通道与 V10 注释；真机登记 `docs/m4_realrun.json`（11 语逐语 7/7）；规范 sha256 `f9d3ab8409dc7287` → 见 `evidence_m4.json`；五分支镜像同步、护栏 V10 同步，commit message 用 `release(policy):`。
+- M4 11 语门面与隐私口径同批：`version.json` 门面指针 `4.3.8.0 → 4.3.9.1`、11 语按钮 href 同批、66 徽章不动 / 11 壁纸改源分支绝对 URL、CSP 条件句与迁移窗口双标记、`docs/privacy.md` 退役架构清零 + 当期资源层口径补齐、CI 补 `source` 通道与 V10 注释；真机登记 `docs/m4_realrun.json`（11 语逐语 7/7）；规范 sha256 `f9d3ab8409dc7287` → 见 `evidence_m4.json`；四分支镜像同步、护栏 V10 同步，commit message 用 `release(policy):`。
 
-- M7 完备回读 + 发 preview：`docs/m7_readback.json` 汇总 18 组证据（覆盖 §9.2 的 15 类清单）（研究期真机证据登记 `docs/m7_research_evidence.json` + 本轮真机 `docs/m7_realrun.json`）、发布器新增 `preview-source` 通道、本地 mock 发 `preview-v4.4.0.1`（0 附件 / immutable / tag_locked / 发布证明 subject 106 条逐条 sha1）、归档逐条 sha1 106/106；规范 sha256 `706924f58c441eac` → 见 `evidence_m7.json`；五分支镜像同步、护栏 V11 同步，commit message 用 `release(policy):`。
+- M7 完备回读 + 发 preview：`docs/m7_readback.json` 汇总 18 组证据（覆盖 §9.2 的 15 类清单）（研究期真机证据登记 `docs/m7_research_evidence.json` + 本轮真机 `docs/m7_realrun.json`）、发布器新增 `preview-source` 通道、本地 mock 发 `preview-v4.4.0.1`（0 附件 / immutable / tag_locked / 发布证明 subject 106 条逐条 sha1）、归档逐条 sha1 106/106；规范 sha256 `706924f58c441eac` → 见 `evidence_m7.json`；四分支镜像同步、护栏 V11 同步，commit message 用 `release(policy):`。
 
 
 ## 13 仓库实体结构（结构落实定案）
@@ -714,7 +716,7 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 
 ### 13.3 升版与全链重算
 
-启动器代码体新增 `__IB_SOURCE__` 发布 → 第 8 轮契约判定表首次真实触发 **`1.0.0.1 → 1.0.0.2`**；真实远端真机暴露网络偶发失败后再次触发 **`1.0.0.2 → 1.0.0.3`**（两启动器 + 两 meta + probe 标记位同批）。4 块字节变化触发清单 `sha256` / `sourceSha256` / `total` / 4 条模块 sha、`probe.manifestSha256`、`tag v4.4.0.0 → commit` 归档逐条 sha1 **106/106** 全链重算。
+启动器代码体新增 `__IB_SOURCE__` 发布 → 第 8 轮契约判定表首次真实触发 **`1.0.0.4 → 1.0.0.2`**；真实远端真机暴露网络偶发失败后再次触发 **`1.0.0.2 → 1.0.0.3`**（两启动器 + 两 meta + probe 标记位同批）。4 块字节变化触发清单 `sha256` / `sourceSha256` / `total` / 4 条模块 sha、`probe.manifestSha256`、`tag v4.3.9.1 → commit` 归档逐条 sha1 **106/106** 全链重算。
 
 护栏改 **V12**：判据围绕五分支实体树、三协作真机与归档登记；V11 的门面登记判据随登记从 `main` 清出而归入落实沙盒，不再套在仓库门面上。
 
