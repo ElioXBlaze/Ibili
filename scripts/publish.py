@@ -12,7 +12,7 @@
     preview    X.Y.Z.N(N>0 下一位正式版的测试版 / N=0 正式版) → 先行源分支树 + 发 preview Release（过渡期说明）
                tag = preview-vX.Y.Z.N，prerelease = (N>0)，make_latest 恒 false
     stable     X.Y.Z.0 → 两源分支树 + 发行 tag + 0 附件 Release
-    launcher   1.0.0.N → 只动 main 上两个启动器 + launcher-v tag / 0 附件 Release
+    launcher   L 谱系 X.Y.Z.N → 只动 main 上两个启动器 + launcher-v tag / 0 附件 Release
                main tag = vX.Y.Z.0（latest）；preview tag = preview-vX.Y.Z.0
     sync-main  把本地仓库文件批量提交到 main（不打 tag / 不发 Release）
     preview 分支树白名单：Ibili.user.js + docs/release-spec.md，
@@ -277,6 +277,14 @@ def check_tag_free(tag: str) -> None:
         sys.exit("tag %s 已存在；不可变发布下不能复用，请递增版本号" % tag)
 
 
+def api(method: str, path: str, payload=None):
+    """F1/R：相对 /repos/<REPO> 的 API 调用（launcher 通道原调用未定义的 api，本轮补齐）。"""
+    st, d = req(method, API + "/repos/" + REPO + path, payload)
+    if st not in (200, 201):
+        die(st, d, "%s %s" % (method, path))
+    return d
+
+
 BARE_MENTION = re.compile(r"(?<![A-Za-z0-9_`@])@[A-Za-z][A-Za-z0-9]*")
 
 
@@ -474,22 +482,38 @@ def publish_extension(version: str, path: str, title: str, notes: str) -> None:
 
 
 def publish_launcher(version: str, notes: str = "") -> None:
-    """F1：启动器独立发布链 —— launcher-v<L> tag 打 main HEAD，Release 0 附件。
+    """F1/Q/R：启动器独立发布链 —— launcher-v<L> tag 打 main HEAD，Release 0 附件。
+    按 §4.3 不可变发布：建 draft → 0 附件 → PATCH publish；§9.1 正文无裸 @。
     只动 main 门面与 git 引用；两源分支、发行 tag、dist 一律不动（§12.2 双谱系）。"""
-    import datetime
     if not VERSION_RE.match(version):
-        raise SystemExit("启动器版本须为 1.0.0.N: " + version)
+        raise SystemExit("启动器版本须为四段 X.Y.Z.N（L 谱系，见 docs/versioning.md）: " + version)
     tag = "launcher-v" + version
     check_tag_free(tag)
-    head = api("GET", "/git/ref/heads/" + "main")["object"]["sha"]
-    body = ("启动器 %s：两个轻量启动器（稳定 / 先行）本体更新，两源分支与发行版真值不变。"
-            "订阅地址见仓库自述文件；老用户从旧完整脚本升到此谱系须手动重装一次。\n\n%s"
-            % (version, notes or "更新链：@updateURL 指各自启动器本体，管理器按 @version 判更新。"))
-    rel = api("POST", "/releases", {"tag_name": tag, "target_commitish": "main",
+    head = api("GET", "/git/ref/heads/main")["object"]["sha"]
+    body = ("启动器 %s：按版本规则由前序测试版序列收敛的 L 谱系正式版。\n\n"
+            "- 启动器以 `@require` 引各自源分支整包，由脚本管理器按文件缓存并注入；"
+            "无字符串求值、无自维护模块缓存、无逐块拉取\n"
+            "- 两个启动器（稳定 / 先行）由 `@updateURL` 与 `@downloadURL` 分发，本 Release 0 个附件\n"
+            "- 两源分支树与发行版真值不变，两条谱系互不触发；整包未注入时给出可见诊断\n"
+            "- 订阅地址见仓库自述文件；从旧完整脚本降号迁移须手动重装一次\n\n%s"
+            % (version, notes or "更新链：管理器按 `@version` 判更新。"))
+    reject_bare_mentions(body)
+    rel = api("POST", "/releases", {"tag_name": tag, "target_commitish": head,
                                     "name": "Ibili 启动器 " + version, "body": body,
-                                    "prerelease": False, "make_latest": False,
-                                    "immutable": True})
-    print("launcher release: %s -> %s (assets 0, target main %s)" % (tag, rel.get("id"), head[:12]))
+                                    "draft": True, "prerelease": False})
+    rid = rel["id"]
+    print("%s: draft id=%s" % (tag, rid))
+    try:
+        st, pub = req("PATCH", "%s/repos/%s/releases/%d" % (API, REPO, rid),
+                      {"draft": False, "make_latest": "false"})
+        if st != 200:
+            die(st, pub, "发布（draft → published）")
+        print("launcher release: %s -> %s (assets 0, target main %s)" % (tag, rid, head[:12]))
+    except SystemExit:
+        req("DELETE", "%s/repos/%s/releases/%d" % (API, REPO, rid))
+        print("已清理未发布的 draft")
+        raise
+
 
 def main() -> int:
     ap = argparse.ArgumentParser()

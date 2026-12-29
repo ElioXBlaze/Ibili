@@ -19,5 +19,5 @@
   "ru"
  ],
  "note": "Ibili 版本指针（可变）：发行版真值由两源分支清单承重，资源直连 GitHub 仓库两条资源源分支（<SOURCE> = stable-version-source / pre-version-source）；稳定 / 先行两个启动器共用 L 谱系，与发行版谱系互不触发。版本规则见 docs/versioning.md。",
- "launcher": "1.0.0.6"
+ "launcher": "1.0.1.0"
 }

@@ -1128,7 +1128,7 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
         ck(fn+" @updateURL 指自身","// @updateURL    https://raw.githubusercontent.com/%s/main/%s"%(REPO,fn) in h)
         ck(fn+" @require 各指各源 bundle","// @require      https://raw.githubusercontent.com/%s/%s/bundle.js"%(REPO,src) in h)
         ck(fn+" SOURCE 各指各源","var SOURCE = '"+src+"'" in s)
-        ck(fn+" Q 形态标记","mode: 'require-bundle'" in s and "1.0.0.6" in s)
+        ck(fn+" Q 形态标记","mode: 'require-bundle'" in s and L in s)
         ck(fn+" 无字符串 eval","(0, eval)" not in s and "new Function" not in s)
         ck(fn+" 无自拉模块 / IDB / 缓存层",all(x not in s for x in
             ["indexedDB","CACHE","GM_xmlhttpRequest({","manifest.json","CONC"]))
@@ -1164,7 +1164,9 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
         t=read(al);ck("资源层含整包缓存层","整包缓存层（Q 形态）" in t and "@require" in t)
         ck("三根表 <SOURCE> 占位",t.count("<SOURCE>")>=3 and "<path>?ref=main" not in t)
     vg=os.path.join(root,"docs","versioning.md")
-    if os.path.isfile(vg):ck("版本规则含双谱系","## 双谱系" in read(vg) and "launcher-v" in read(vg))
+    if os.path.isfile(vg):
+        ck("版本规则含双谱系","## 双谱系" in read(vg) and "launcher-v" in read(vg))
+        ck("版本规则含 L 谱系正式版","**L 谱系正式版（R 定案）**" in read(vg))
     ix=os.path.join(root,"docs","index.md")
     if os.path.isfile(ix):ck("index 四分支镜像口径","四分支镜像" in read(ix) and "五分支镜像" not in read(ix))
     sp=os.path.join(root,"docs","release-spec.md")
@@ -1189,6 +1191,12 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
     if os.path.isfile(pb):
         t=read(pb);ck("发布器通道齐",all(x in t for x in ["def publish_launcher(","def publish_preview_source("]))
         ck("argparse 无重复 --version",len(re.findall(r'add_argument\("--version"',t))==3)
+        ck("发布器 api helper 存在","def api(" in t)
+        ck("launcher 通道 make_latest 字符串口径",'"make_latest": "false"' in t)
+        _li=t.find('def publish_launcher('); _lj=t.find('\ndef main(',_li)
+        _seg=t[_li:_lj] if _li>=0 else ''
+        ck("launcher 通道 draft→publish",'"draft": True' in _seg and 'draft": False' in _seg)
+        ck("launcher 通道裸 @ 强制","reject_bare_mentions(body)" in _seg)
     ck("SOURCE_TREE 64 项自洽",len(SOURCE_TREE)==64 and len(set(SOURCE_TREE))==64)
     # Q 形态：源分支规范镜像须与 main 逐字相同（不依赖 --check-branches 的远端调用）
     if source_root and os.path.isfile(os.path.join(source_root,"docs","release-spec.md")):
