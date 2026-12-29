@@ -13,7 +13,7 @@ function installIbBridge(G, ASSET_MAP, FLV_SOURCE) {
     return G.__IB_BRIDGE_INSTALLED__
   G.__IB_BRIDGE_INSTALLED__ = true
 
-  const VERSION = globalThis.__IB_VER__ || (typeof window !== 'undefined' && window.__IB_VER__) || '4.3.9.2'
+  const VERSION = globalThis.__IB_VER__ || (typeof window !== 'undefined' && window.__IB_VER__) || '4.4.0.0'
   const IB_RUNTIME_ORIGIN = 'https://raw.githubusercontent.com/ElioXBlaze/Ibili/stable-version-source/'
   const IB_STORAGE_PREFIX = 'ib:';/* 配置读取：按统一命名规范解析，写入前保留原值以便恢复。 */
   const IB_RUNTIME_ID = 'ibili@runtime'

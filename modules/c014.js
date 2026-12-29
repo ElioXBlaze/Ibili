@@ -29,7 +29,7 @@ try {
       { capture: true, passive: true }));
   })();
   const CORE = window[NS] = {
-    booted: false, version: '4.3.9.2', started: Date.now(), loginDiag: null,
+    booted: false, version: '4.4.0.0', started: Date.now(), loginDiag: null,
     modules: new Map(), logs: [], hiddenCount: 0,
 // officialHold=B 站官方「长按右方向键 3×」生效期间（脚本此间绝不写 playbackRate）。
     rateHold: null, rightHold: null, officialHold: null, rateDiag: null,

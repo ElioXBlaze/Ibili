@@ -207,7 +207,7 @@
 
   W.__IB_RUNTIME_STATE__ = function () {
     var out = {
-      version: globalThis.__IB_VER__ || '4.3.9.2',
+      version: globalThis.__IB_VER__ || '4.4.0.0',
       bridge: !!W.__IB_BRIDGE_INSTALLED__,
       nativeFetch: typeof W.__IB_NATIVE_FETCH__,
       fetchName: (W.fetch && W.fetch.name) || '',
@@ -366,9 +366,9 @@
           var root = d.documentElement || d.head || d.body;
           if (!root || typeof root.setAttribute !== 'function') return false;
           var out = (typeof stateFn === 'function') ? stateFn()
-            : { version: (globalThis.__IB_VER__ || '4.3.9.2'), error: 'state fn missing' };
+            : { version: (globalThis.__IB_VER__ || '4.4.0.0'), error: 'state fn missing' };
           out.diagBuild = 14;
-          out.build = '4.3.9.2';
+          out.build = '4.4.0.0';
           out.probedAt = Date.now();
           out.api = typeof W.__IB_UI_API__;
           out.bridge = typeof W.__IB_XHR_BRIDGE__;
