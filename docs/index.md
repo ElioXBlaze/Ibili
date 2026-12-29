@@ -11,6 +11,7 @@ the site's own settings window, stay on the device, and no data is collected.
 ## 现行规则与发布
 
 - [发布与仓库规范（开发者总纲，四分支镜像）](https://github.com/ElioXBlaze/Ibili/blob/main/docs/release-spec.md)
+- [三启动器与两源协作流程（2.0.0.0 / 4.4.0.0）](https://github.com/ElioXBlaze/Ibili/blob/main/docs/flow.md)
 - [版本规则](https://github.com/ElioXBlaze/Ibili/blob/main/docs/versioning.md)
 - [preview 旧址过渡登记](https://github.com/ElioXBlaze/Ibili/blob/main/docs/preview-transition.md)
 - [命名规范](https://github.com/ElioXBlaze/Ibili/blob/main/docs/naming.md)
@@ -41,6 +42,6 @@ the site's own settings window, stay on the device, and no data is collected.
 
 ## 目录分工
 
-运行时资源（11 语包、`manifest.json`、64 模块块、壁纸与角色图）全部放在 `stable-version-source` / `pre-version-source` 两条源分支，由脚本按 `docs/asset-layer.md` 拉取；`main` 门面只放文档、证书与两个启动器，门面指针在 `docs/`。文档用的按钮徽章在 `docs/assets/badges/`。文档站首页为 Pages 的 `docs/index.md`。
+运行时资源（11 语包、`manifest.json`、19 传输切片块、壁纸与角色图）全部放在 `stable-version-source` / `pre-version-source` 两条源分支，由脚本按 `docs/asset-layer.md` 拉取；`main` 门面只放文档、证书与两个启动器，门面指针在 `docs/`。文档用的按钮徽章在 `docs/assets/badges/`。文档站首页为 Pages 的 `docs/index.md`。
 
 11 语自述文件、脚本与各分支产物在同一仓库内。与哔哩哔哩官方无关；代码按 GPL-3.0。

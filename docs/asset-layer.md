@@ -1,6 +1,6 @@
 # Ibili 资源层（直连仓库 / 容器级缓存 / ETag 校验）
 
-> 两层缓存分工：**整包缓存层（Q 形态）**（`@require` 引 `bundle.js`，由脚本管理器按文件缓存，退役 `ib.mod.v3.<SOURCE>.*` IndexedDB 层）见本文末「整包缓存层（Q 形态）」；血肉资源层（`ib.asset.v1.*`）见下文。
+> 1.9 起脚本版改用 **运行时装配层（2.0.0.0）**；Q 形态（`@require` 整包）为历史记录，见本文末。两层缓存分工：**整包缓存层（Q 形态，历史）**（`@require` 引 `bundle.js`，由脚本管理器按文件缓存，退役 `ib.mod.v3.<SOURCE>.*` IndexedDB 层）见本文末「整包缓存层（Q 形态）」；血肉资源层（`ib.asset.v1.*`）见下文。
 
 ## 一句话
 脚本里 **`cdn.jsdelivr.net` 0 处**。资源全部直连 GitHub 仓库**两条资源源分支**（`stable-version-source` / `pre-version-source`），拉一次缓存到
@@ -83,3 +83,22 @@ textHit / blobHit / prefetched`。
 脚本版启动器以 `@require` 引对应源分支 `bundle.js`（19 块按 `order` 拼回，sha256 == 清单 `sha256` == `sourceSha256`），由脚本管理器按文件缓存、在 document-start 与启动器同一 realm 注入，**零字符串 eval、零 IDB 模块缓存、零 19 次模块拉取**；这在强制内容世界、扩展自身 CSP 禁 `(0,eval)` 的 iPad Safari 上是唯一可行形态。
 
 门面指针为 `docs/version.json`（`docs/manifest.json` 记资源根），两源 `probe.json` 的 `manifestSha256` 是清单文件字节 sha256；源分支元数据或任何块字节变化都必须联动重算，否则比对层判空。
+
+
+## 运行时装配层（2.0.0.0 起，脚本版唯一承重形态）
+
+Q 形态的 `@require` 由管理器按 URL 缓存，源内容变而启动器不变时用户拿不到新内容。2.0.0.0 把协商层搬进启动器运行时：
+
+| 层 | 介质 / 键 | 语义 |
+|---|---|---|
+| 协商 | `probe.json`（raw 主通道，ETag 304；jsDelivr 分支回退） | 返回 `base`（`@<40 位 commit SHA>` 不可变前缀）与兼容矩阵；源更新只动源 |
+| 传输切片 | IndexedDB `ib-mod-v3/<通道>/chunks`，键 = `path`，值带 sha | 19 块内容寻址，按 `order` 全序拼单串**一次 eval** |
+| 完整性 | `probe.manifestSha256` → 每块 sha → 拼串 sha | 三层各自不可替代；任一不符不执行 |
+| 共享惊群 | `ib.probe.lease/<通道>` 12s±jitter + BroadcastChannel / 轮询 IDB | 同刻 10 tab：1 owner 发 probe、9 waiter 0 跳复用共享缓存 |
+| 降级 | 异步阶段 CSP 能力探测 → `role=status` / `aria-live=polite` DOM 提示 | 禁止字符串求值时引导扩展版，不静默失败 |
+
+不可变前缀形式固定为 `jsdelivr@<commit>`（40 位真实 commit SHA），不是分支名或版本别名。
+
+**与血肉资源层的分工**：本层只管「功能代码产物的传输、校验、装配与重建」；语包 / 壁纸 / 角色图的 `ib.asset.v1.*` 与 `ib-assets-v1 / blobs` 仍是上文那套页面 origin 容器级缓存，二者不互相替代。可重建缓存默认 best-effort：逐出后由缓存完整性守卫触发重建，失败释放租约、下次导航可再试。
+
+**发布顺序（不可变 URL 契约）**：先推源分支 → 用 `scripts/derive-base.py` 取该分支 HEAD 的 40 位真实 commit SHA 生成 `probe.base` → 写回 probe 并推送 → GET 回读 `@<sha>` 下的 probe / 清单 / 抽样块 / bundle 逐字节与本地一致且响应带 `immutable`。jsDelivr 官方语义：精确版本 URL 内容永久、purge 只清 CDN 缓存不改写永久对象；分支 URL 约 12h 窗口，别名最长 7d，**均不得作 base**。

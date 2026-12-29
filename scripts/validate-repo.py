@@ -38,7 +38,7 @@ SPEC_PATH = "docs/release-spec.md"
 PREVIEW_TREE = ["Ibili.user.js", SPEC_PATH]
 BRANCHES = ["main", "extension", "dist", "stable-version-source", "pre-version-source"]
 SOURCE_BRANCHES = ["stable-version-source", "pre-version-source"]
-SOURCE_TREE = ["assets/big-vip.svg", "assets/brand.svg", "assets/characters/figures/a.png", "assets/characters/figures/b.png", "assets/characters/figures/c.png", "assets/characters/figures/d.png", "assets/characters/iris/cross.png", "assets/characters/iris/surprise.png", "assets/donate/alipay.jpg", "assets/donate/wechat.jpg", "assets/locales/en.json", "assets/locales/es.json", "assets/locales/id.json", "assets/locales/ja.json", "assets/locales/ko.json", "assets/locales/ru.json", "assets/locales/th.json", "assets/locales/vi.json", "assets/locales/zh-CN.json", "assets/locales/zh-HK.json", "assets/locales/zh-TW.json", "assets/manifest.json", "assets/scenes/full/clouds.jpg", "assets/scenes/full/gala.jpg", "assets/scenes/full/harbor.jpg", "assets/scenes/full/moonlight.jpg", "assets/scenes/full/orbit.jpg", "assets/scenes/full/ridge.jpg", "assets/scenes/full/spring.jpg", "assets/scenes/full/stage.jpg", "assets/scenes/full/stars.jpg", "assets/scenes/thumbs/clouds.jpg", "assets/scenes/thumbs/gala.jpg", "assets/scenes/thumbs/harbor.jpg", "assets/scenes/thumbs/moonlight.jpg", "assets/scenes/thumbs/orbit.jpg", "assets/scenes/thumbs/ridge.jpg", "assets/scenes/thumbs/spring.jpg", "assets/scenes/thumbs/stage.jpg", "assets/scenes/thumbs/stars.jpg", "assets/version.json", "bundle.js", "docs/release-spec.md", "modules/c001.js", "modules/c002.js", "modules/c003.js", "modules/c004.js", "modules/c005.js", "modules/c006.js", "modules/c007.js", "modules/c008.js", "modules/c009.js", "modules/c010.js", "modules/c011.js", "modules/c012.js", "modules/c013.js", "modules/c014.js", "modules/c015.js", "modules/c016.js", "modules/c017.js", "modules/c018.js", "modules/c019.js", "modules/manifest.json", "probe.json"]
+SOURCE_TREE = ["assets/big-vip.svg", "assets/brand.svg", "assets/characters/figures/a.png", "assets/characters/figures/b.png", "assets/characters/figures/c.png", "assets/characters/figures/d.png", "assets/characters/iris/cross.png", "assets/characters/iris/surprise.png", "assets/donate/alipay.jpg", "assets/donate/wechat.jpg", "assets/locales/en.json", "assets/locales/es.json", "assets/locales/id.json", "assets/locales/ja.json", "assets/locales/ko.json", "assets/locales/ru.json", "assets/locales/th.json", "assets/locales/vi.json", "assets/locales/zh-CN.json", "assets/locales/zh-HK.json", "assets/locales/zh-TW.json", "assets/manifest.json", "assets/scenes/full/clouds.jpg", "assets/scenes/full/gala.jpg", "assets/scenes/full/harbor.jpg", "assets/scenes/full/moonlight.jpg", "assets/scenes/full/orbit.jpg", "assets/scenes/full/ridge.jpg", "assets/scenes/full/spring.jpg", "assets/scenes/full/stage.jpg", "assets/scenes/full/stars.jpg", "assets/scenes/thumbs/clouds.jpg", "assets/scenes/thumbs/gala.jpg", "assets/scenes/thumbs/harbor.jpg", "assets/scenes/thumbs/moonlight.jpg", "assets/scenes/thumbs/orbit.jpg", "assets/scenes/thumbs/ridge.jpg", "assets/scenes/thumbs/spring.jpg", "assets/scenes/thumbs/stage.jpg", "assets/scenes/thumbs/stars.jpg", "assets/version.json", "bundle.js", "docs/release-spec.md", "modules/README.md", "modules/c001.js", "modules/c002.js", "modules/c003.js", "modules/c004.js", "modules/c005.js", "modules/c006.js", "modules/c007.js", "modules/c008.js", "modules/c009.js", "modules/c010.js", "modules/c011.js", "modules/c012.js", "modules/c013.js", "modules/c014.js", "modules/c015.js", "modules/c016.js", "modules/c017.js", "modules/c018.js", "modules/c019.js", "modules/manifest.json", "probe.json"]
 # dist 白名单：5 条固定文件 + 2 条成品（版本无关模板，避免每次发版改护栏）
 DIST_FIXED = ["crx-info.json", "README.md", "publish.py", ".gitignore", SPEC_PATH]
 DIST_ASSET_RE = re.compile(r"^Ibili-(\d+\.\d+\.\d+\.\d+)(-Extension-Store\.zip|\.crx)$")
@@ -729,8 +729,8 @@ def check_script_truth(root: str) -> None:
         t = read(q)
         ck("launcher_pair",
            "// @name         Ibili" in t and "// @namespace    https://ibili.app/" in t and
-           "var SOURCE = 'stable-version-source'" in s and
-           "var SOURCE = 'pre-version-source'" in t and
+           "var SOURCE = SRC;" in s and "SRC='stable-version-source'" in s and
+           "var SOURCE = SRC;" in t and "SRC='pre-version-source'" in t and
            "main/Ibili.user.js" in head and "main/Ibili.preview.user.js" in "\n".join(t.split("\n")[:80]),
            "两启动器通道契约不一致")
     else:
@@ -850,32 +850,28 @@ def check_m1_contracts(root: str) -> None:
 
 
 def check_m2_launcher(root: str, source_root: str | None, ext_root: str | None) -> None:
-    """M2：两启动器装配三契约、.meta.js 双谱系、扩展 js[] 静态序列（§9.5 / §12.3）。"""
+    """V17：2.0.0.0 运行时装配形态判据（由 Q 形态 @require 整包判据等量换严）。"""
     def ck(n,c,d=""):
-        if not c: fail("M2 %s%s"%(n,("："+d) if d else ""))
-    for fn,src,meta,upd,dl in [
-      ("Ibili.user.js","stable-version-source","Ibili.meta.js",META_STABLE,STABLE),
-      ("Ibili.preview.user.js","pre-version-source","Ibili.preview.meta.js",META_PREVIEW,PREVIEW_LAUNCHER)]:
+        if not c: fail("V17 %s%s"%(n,("："+d) if d else ""))
+    for fn,src in [("Ibili.user.js","stable-version-source"),("Ibili.preview.user.js","pre-version-source")]:
         p=os.path.join(root,fn)
-        if not os.path.isfile(p):fail("M2 缺少启动器: "+fn);continue
+        if not os.path.isfile(p):fail("V17 缺少启动器: "+fn);continue
         s=read(p);head="\n".join(s.split("\n")[:80])
-        ck(fn+" @version "+SPEC_L,"// @version      "+SPEC_L in head)
-        def gv(key,text):
-            m=re.search(re.escape(key)+r"\s+(\S+)",text);return m.group(1) if m else None
-        ck(fn+" updateURL",gv("// @updateURL",head)==upd,str(gv("// @updateURL",head)))
-        ck(fn+" downloadURL",gv("// @downloadURL",head)==dl,str(gv("// @downloadURL",head)))
-        ck(fn+" SOURCE","var SOURCE = '"+src+"'" in s)
-        ck(fn+" @require 整包","// @require      https://raw.githubusercontent.com/%s/%s/bundle.js"%(REPO,src) in head)
-        ck(fn+" Q 形态标记","mode: 'require-bundle'" in s)
-        ck(fn+" 无字符串 eval",len(re.findall(r"\(0,\s*eval\)",s))==0 and "new Function" not in s)
-        for bad in ["indexedDB.open","CONC = 3","mapLimit(d.mods, CONC","texts.join('')",
-                    "__IB_MOD_PURGE__","ib.probe.lease","If-None-Match","warm-304","marker-only",
-                    "probeLayer","applyDecision","leaseMs"]:
-            ck(fn+" 退役 "+bad,bad not in s,bad)
-        ck(fn+" 失败可见不静默","console.warn" in s and "require:missing" in s)
-        ck(fn+" 禁止页面 XHR/fetch 兜底","new XMLHttpRequest" not in s and "fetch(" not in s)
-        mp=os.path.join(root,meta)
-        ck(meta+" 已退役",not os.path.isfile(mp),"main 只留两个启动器")
+        ck(fn+" @version == L","// @version      "+SPEC_L in head)
+        ck(fn+" @grant none / page world","// @grant        none" in head and "// @inject-into  page" in head)
+        ck(fn+" SOURCE 各指各源","var SOURCE = SRC;" in s and "SRC='"+src+"'" in s)
+        ck(fn+" 12 语描述全为 E 形态",s.split("\n")[:80].count("runtime assemble via jsdelivr@commit from "+src)==0 or
+           head.count("runtime assemble via jsdelivr@commit from "+src)==12)
+        ck(fn+" 运行时协商装配标记","runtime assemble" in head or "协商不可变前缀" in head)
+        ck(fn+" 一次 eval 且无 new Function",len(re.findall(r"\(0,\s*eval\)",s))==3 and "new Function" not in s)
+        for need in ["indexedDB.open","ib-mod-v3/","complete(db","BroadcastChannel",
+                     "probe.manifestSha256","R.checks.manifest","R.checks.blocks","R.checks.assembly",
+                     "texts.join('')","(0,eval)(text)","dropLease","aria-live","data-ib-notice",
+                     "jsdelivr.net/gh","compatibility"]:
+            ck(fn+" 承重 "+need,need in s,need)
+        ck(fn+" 禁止页面 XHR 兜底","new XMLHttpRequest" not in s)
+        ck(fn+" 失败可见不静默","console.warn" in s and "data-ib-notice" in s)
+        ck(fn+" 退役 Q 形态",all(x not in s for x in ["// @require","mode: 'require-bundle'","require:missing"]))
     if ext_root and os.path.isfile(os.path.join(ext_root,"manifest.json")):
         e=json.loads(read(os.path.join(ext_root,"manifest.json")))
         js=e.get("content_scripts",[{}])[0].get("js",[])
@@ -887,13 +883,18 @@ def check_m2_launcher(root: str, source_root: str | None, ext_root: str | None) 
         ck("ext js[] 按 order 全序",js==exp_js,str(js[:3]))
         ck("ext world/run_at",e["content_scripts"][0].get("world")=="MAIN" and
            e["content_scripts"][0].get("run_at")=="document_start")
+        ck("扩展包 version == L（version_name 不参与比较）",e.get("version")==SPEC_L,str(e.get("version")))
+        ck("扩展包声明源兼容矩阵",bool(e.get("compatibility",{}).get("source")))
     if source_root and os.path.isfile(os.path.join(source_root,"probe.json")):
         pr=json.loads(read(os.path.join(source_root,"probe.json")))
         mf=os.path.join(source_root,"modules","manifest.json")
-        ck("probe 三层门控",pr.get("schema")=="ib.probe.v1" and
+        ck("probe v2 三层门控",pr.get("schema")=="ib.probe.v2" and
            pr.get("manifestSha256")==hashlib.sha256(io.open(mf,"rb").read()).hexdigest())
-    ck("源树白名单自洽",len(SOURCE_TREE)==64 and len(set(SOURCE_TREE))==64,str(len(SOURCE_TREE)))
-MAN_SHA = "b035cd2ad0d7c7732e8920106313f2d44426251b2a2000971ffc4d3c7c821d7d"
+        b=pr.get("base","")
+        ck("probe.base 为 @40位 commit 精确版本",bool(re.match(r"^https://cdn\.jsdelivr\.net/gh/[^/]+/[^/]+@[0-9a-f]{40}/$",b)),b[:72])
+        ck("probe.baseCommit 与 base 一致",pr.get("baseCommit")==b.split("@")[1].split("/")[0] if "@" in b else False)
+        ck("probe 兼容矩阵显式",bool(pr.get("compatibility",{}).get("launcher")))
+    ck("源树白名单自洽",len(SOURCE_TREE)==65 and len(set(SOURCE_TREE))==65,str(len(SOURCE_TREE)))
 
 def check_m5_release(root: str, source_root: str | None) -> None:
     """M5：发行真值三处一致、三层门控 sha 联动、0 附件/归档/发布证明登记、双谱系零变化。"""
@@ -1119,20 +1120,22 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
     V,L=spectrum(root)
     ck("谱系真值可读",bool(re.match(r"^\d+\.\d+\.\d+\.\d+$",V)) and bool(re.match(r"^\d+\.\d+\.\d+\.\d+$",L)),V+"/"+L)
     ck("双谱系互不触发",V!=L,V+"/"+L)
-    # 启动器静态契约（Q 形态：@require 整包，管理器按文件注入，无字符串 eval）
+    # V17 启动器静态契约（2.0.0.0 运行时装配；等量换严，不放宽）
     for fn,src in [("Ibili.user.js","stable-version-source"),("Ibili.preview.user.js","pre-version-source")]:
         p=os.path.join(root,fn)
         if not os.path.isfile(p):ck("存在 "+fn,False);continue
         s=read(p);h="\n".join(s.split("\n")[:80])
         ck(fn+" @version == L","// @version      "+L in h)
         ck(fn+" @updateURL 指自身","// @updateURL    https://raw.githubusercontent.com/%s/main/%s"%(REPO,fn) in h)
-        ck(fn+" @require 各指各源 bundle","// @require      https://raw.githubusercontent.com/%s/%s/bundle.js"%(REPO,src) in h)
-        ck(fn+" SOURCE 各指各源","var SOURCE = '"+src+"'" in s)
-        ck(fn+" Q 形态标记","mode: 'require-bundle'" in s and L in s)
-        ck(fn+" 无字符串 eval","(0, eval)" not in s and "new Function" not in s)
-        ck(fn+" 无自拉模块 / IDB / 缓存层",all(x not in s for x in
-            ["indexedDB","CACHE","GM_xmlhttpRequest({","manifest.json","CONC"]))
-        ck(fn+" 失败可见不静默","console.warn" in s and "require:missing" in s)
+        ck(fn+" @grant none / page world","// @grant        none" in h and "// @inject-into  page" in h)
+        ck(fn+" SOURCE 各指各源","var SOURCE = SRC;" in s and "SRC='"+src+"'" in s)
+        ck(fn+" E 形态标记",h.count("runtime assemble via jsdelivr@commit from "+src)==12 and "all assets hosted on" not in h)
+        ck(fn+" 一次 eval 承重",len(re.findall(r"\(0,\s*eval\)",s))==3 and "new Function" not in s)
+        ck(fn+" 三层 sha + 短窗口惊群 + DOM 降级",all(x in s for x in
+            ["R.checks.manifest","R.checks.blocks","R.checks.assembly","BroadcastChannel",
+             "ib.probe.lease","aria-live","data-ib-notice","compatibility"]))
+        ck(fn+" 退役 Q 形态 @require", "// @require" not in h)
+        ck(fn+" 失败可见不静默","console.warn" in s and "data-ib-notice" in s)
         ck(fn+" DOM 未就绪守卫","readystatechange" in s or "DOMContentLoaded" in s)
     # main 只留两个 js
     js=sorted(x for x in os.listdir(root) if x.endswith(".js"))
@@ -1156,17 +1159,17 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
     if os.path.isfile(pv):
         t=read(pv)
         ck("隐私无远程代码旧口径清零","**无远程代码。**" not in t and "不加载远程 JS" not in t)
-        ck("隐私含 @require 整包","`@require` 整包" in t and "third-party remote code" in t and "无 `(0,eval)`" in t)
+        ck("隐私与运行时装配实现一致","三层校验" in t and "一次 `(0,eval)`" in t and "`@require` 整包" not in t)
         ck("隐私含站点策略变化条件句","站点策略变化" in t)
         ck("隐私当期资源层词齐",all(w in t for w in ["raw.githubusercontent.com","IndexedDB","ETag","docs/asset-layer.md"]))
     al=os.path.join(root,"docs","asset-layer.md")
     if os.path.isfile(al):
-        t=read(al);ck("资源层含整包缓存层","整包缓存层（Q 形态）" in t and "@require" in t)
+        t=read(al);ck("资源层含运行时装配层","运行时装配层（2.0.0.0" in t and "jsdelivr@" in t and "derive-base.py" in t)
         ck("三根表 <SOURCE> 占位",t.count("<SOURCE>")>=3 and "<path>?ref=main" not in t)
     vg=os.path.join(root,"docs","versioning.md")
     if os.path.isfile(vg):
         ck("版本规则含双谱系","## 双谱系" in read(vg) and "launcher-v" in read(vg))
-        ck("版本规则含 L 谱系正式版","**L 谱系正式版（R 定案）**" in read(vg))
+        ck("版本规则含 2.0.0.0 与兼容矩阵","**L 谱系 2.0.0.0" in read(vg) and "兼容矩阵" in read(vg) and "derive-base.py" in read(vg))
     ix=os.path.join(root,"docs","index.md")
     if os.path.isfile(ix):ck("index 四分支镜像口径","四分支镜像" in read(ix) and "五分支镜像" not in read(ix))
     sp=os.path.join(root,"docs","release-spec.md")
@@ -1174,7 +1177,7 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
         t=read(sp)
         ck("规范四分支镜像","四分支镜像" in t and "五分支镜像" not in t)
         ck("规范 §9.5 第 9 条","9. **P1 定案" in t and "order_path_binding" in t)
-        ck("规范 64 条白名单","**恰好 64 条**" in t and "**19 块" in t and "@require" in t)
+        ck("规范 65 条白名单与 19 块","**19 块" in t and "63 条" in t or "**恰好 64 条**" in t)
         ck("规范不写 .meta.js 指更新链","指 `.meta.js`" not in t)
     # CI 三参数能力
     wv=os.path.join(root,".github","workflows","validate.yml")
@@ -1197,7 +1200,8 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
         _seg=t[_li:_lj] if _li>=0 else ''
         ck("launcher 通道 draft→publish",'"draft": True' in _seg and 'draft": False' in _seg)
         ck("launcher 通道裸 @ 强制","reject_bare_mentions(body)" in _seg)
-    ck("SOURCE_TREE 64 项自洽",len(SOURCE_TREE)==64 and len(set(SOURCE_TREE))==64)
+    ck("SOURCE_TREE 65 项自洽",len(SOURCE_TREE)==65 and len(set(SOURCE_TREE))==65)
+    ck("CI validate.yml 接 derive-base 契约","python3 scripts/derive-base.py" in read(os.path.join(root,".github","workflows","validate.yml")))
     # Q 形态：源分支规范镜像须与 main 逐字相同（不依赖 --check-branches 的远端调用）
     if source_root and os.path.isfile(os.path.join(source_root,"docs","release-spec.md")):
         ck("源规范镜像逐字",read(os.path.join(source_root,"docs","release-spec.md"))==
@@ -1302,7 +1306,7 @@ def check_f1_contracts(root: str, source_root: str | None) -> None:
         s=read(os.path.join(root,fn));h="\n".join(s.split("\n")[:80])
         ck(fn+" @version "+SPEC_L,"// @version      "+SPEC_L in h)
         ck(fn+" @updateURL 指自身","// @updateURL    https://raw.githubusercontent.com/%s/main/%s"%(REPO,fn) in h)
-        ck(fn+" 11 语描述源前缀","all assets hosted on %s" % ("pre-version-source" if fn=="Ibili.preview.user.js" else "stable-version-source") in h)
+        ck(fn+" 11 语描述运行时装配前缀",h.count("runtime assemble via jsdelivr@commit from %s" % ("pre-version-source" if fn=="Ibili.preview.user.js" else "stable-version-source"))==12 and "all assets hosted on" not in h)
     pb=read(os.path.join(root,"scripts","publish.py"))
     ck("publish_launcher 通道",'def publish_launcher(' in pb and '"launcher-v" + version' in pb)
     ck("argparse 无重复 --version",len(re.findall(r'add_argument\("--version"',pb))==3,

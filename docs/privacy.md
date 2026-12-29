@@ -26,15 +26,15 @@ Business requests go only to Bilibili-owned domains; all write actions are trigg
 
 ## 远程代码 / Remote code
 
-**无第三方远程代码。** 脚本版启动器只保留骨架与可见诊断；功能整包以 `@require` 从本项目 `stable-version-source` / `pre-version-source` 两条源分支的 `bundle.js` 由脚本管理器按文件缓存并注入，**无 `(0,eval)` 字符串执行**、无自行维护的 IndexedDB 模块缓存（`ib.mod.v3.<SOURCE>.*` 已退役），`@require` 整包与 19 块同源同 sha256。没有 `<script src="https://...">`、没有第三方动态 import；装配用一次 `(0,eval)` 执行本地已校验的模块串，不是执行第三方远程代码。包内 flv.js 源码字符串随源分支模块分发，运行时转 `blob:` URL 由页面 `import()` 加载。
-**No third-party remote code.** The userscript launcher keeps only the skeleton and visible diagnostics; the full bundle is loaded via `@require` from each source branch's `bundle.js` and cached/injected by the userscript manager as a file, with **no `(0,eval)`** and no self-managed IndexedDB module cache.
+**无第三方远程代码。** 脚本版启动器只保留装配骨架与可见诊断；功能代码由启动器运行时从本项目 `stable-version-source` / `pre-version-source` 两条源分支（经 `jsdelivr@<commit>` 不可变前缀）拉取 19 个传输切片，按 `probe.manifestSha256`、每块 sha256、拼串 sha256 三层校验后，**一次 `(0,eval)`** 装配出与完整主脚本逐字节相同的本地产物。缓存是本机的 IndexedDB 内容寻址（`ib-mod-v3/<通道>/chunks`），可随时清除重建。没有 `<script src="https://...">`、没有第三方动态 import；一次字符串求值执行的是**本项目源、已校验的本地拼串**，不是第三方远程代码。包内 flv.js 源码字符串随源分支模块分发，运行时转 `blob:` URL 由页面 `import()` 加载。
+**No third-party remote code.** The userscript launcher keeps only the assembly skeleton and visible diagnostics; at runtime it fetches 19 transport slices from this project's two source branches via an immutable `jsdelivr@<commit>` prefix, verifies three layers of sha256, then assembles the byte-identical local bundle with **one `(0,eval)`** call. Caching is local IndexedDB content-addressing only.
 
 ## 权限用途 / Permission use
 
 | 权限 | 用途 |
 |---|---|
 | `GM_getValue` / `GM_setValue` | 在浏览器本地保存用户设置与语言包缓存，不上传 |
-| `GM_xmlhttpRequest` + `@connect` | 仅用于从本项目两条源分支读取公开静态语言包与 `@require` 整包文本，以及访问 B 站业务接口 |
+| `fetch` + `@connect` | 仅用于从本项目两条源分支读取 probe / 清单 / 传输切片与公开静态语言包，以及访问 B 站业务接口 |
 | `GM_download` | 仅在用户主动点击「导出设置」「保存截帧」「下载直链」时把文件保存到本机 |
 | `GM_registerMenuCommand` | 在脚本管理器菜单中注册工程 / 自检命令入口 |
 | `@match *.bilibili.com` | 仅在 B 站页面注入界面，不作用于其他站点 |
@@ -66,3 +66,16 @@ Commitments: no collection, transmission or sharing of user data; no telemetry o
 ## 站点策略变化时的边界
 
 若目标站点的 CSP 策略在未来收紧到不允许字符串执行，脚本版的装配可能无法完成；出现这种情况时可改用扩展版的静态文件形态。本说明不宣称对任何站点绝对支持或绝对不支持。
+
+
+## 脚本版启动器的远程装配（2.0.0.0 起）
+
+脚本版采用「启动器 + 仓库源」协作：启动器本身不携带功能代码，运行时从本仓库源分支
+（`stable-version-source` / `pre-version-source`，经 jsDelivr 不可变版本 URL 与 raw 主通道）
+拉取清单与传输切片，用**一次字符串求值**装配出与 4.3.8.0 时期完整主脚本逐字节相同的产物，
+并按清单 sha 做三层完整性校验后执行。所有拉取只读取代码与静态素材，不上传任何用户数据；
+缓存只存本机 IndexedDB，可随时清除后重建。
+
+若页面策略禁止字符串求值，启动器不会静默失败：它在页面显示可见提示并引导改用
+**扩展版**（功能资源全部随包在本地，无远程代码拉取、无字符串求值）。
+扩展版由浏览器/商店按整包机制更新，不走网页侧网络拉取。
