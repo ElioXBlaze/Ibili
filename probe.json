@@ -1,7 +1,7 @@
 {
  "schema": "ib.probe.v1",
- "manifestSha256": "d99480e9ce0a0ff2b633b3bcdef605ac45993c5bed32eae075b63899a43b2738",
- "release": "4.3.9.1",
+ "manifestSha256": "8395d94bdfd323f7c7e8099c42d64aa32b0a9ec830c583e1899c5399ca94bd39",
+ "release": "4.3.9.2",
  "source": "pre-version-source",
  "note": "manifestSha256 由清单文件字节 sha256 承重；标记位不参与门控（启动器更新只动 main）"
 }
