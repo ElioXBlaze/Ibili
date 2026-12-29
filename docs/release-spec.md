@@ -625,6 +625,7 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
   真机 / 外部 evidence 缺失按 `not_evaluated` 登记、不单独阻塞；四分支同步、护栏无新增消费面、重跑 §9.1，
   commit message 用 `release(policy):`。
 - 模块化落实 L1：新增 `stable-version-source` / `pre-version-source` 两条模块源分支、§3.2/§3.3 六分支口径、
+- **R 启动器正式版（2026-12-29）**：按 `docs/versioning.md`、`1.0.0.N` 测试版序列收敛到 **`1.0.1.0`** 正式版（不跳号）；两启动器 `@version` / 代码体 `launcher` 字段 / `docs/version.json` 同批，护栏 Q 契约 L 谱系动态化，发布器 launcher 通道补齐 `api` helper、`make_latest` 字符串口径、draft→publish 流程与正文裸 @ 强制；规范四分支镜像同步、`launcher-v1.0.1.0` 打 main HEAD、0 附件，commit message 用 `release(policy):`。§9.5 第 10 条与 §12.6 历史记录里的 `1.0.0.6` 按 §11 不追溯改写。
   §11 变更记录；规范 sha256 `2cfd22b4ed7feb61…` → `c277f8fdef994497…`（全 64 位见核验报告）；六分支同步、护栏 `--check-branches` 扩为六分支、重跑 §9.1，commit message 用 `release(policy):`。
 
 ---
@@ -717,6 +718,7 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 | P5 | 扩展包重打包（`js[]` 20 条、真站域、本地根、WAR、版本常量同步），真站伪装复跑 |
 | P6 | 发 `preview-v4.3.9.2` + 11 语按钮 11 处重指向；归档 63 条逐条 sha1 + 发布证明 subject 63 条 |
 | P7 | 完备回读、T1–T19 登记更新、10 origin 孤儿残留 0、`latest` 守恒 |
+| R | 启动器 L 谱系 `1.0.0.N` beta 序列收敛正式版 `1.0.1.0`；发布器 launcher 通道三处真修 + 四分支镜像 + `launcher-v1.0.1.0`（0 附件） |
 
 **保守默认（未拍板项）**：血肉里 `IB_RUNTIME_ORIGIN` / CSS url 写死稳定源字面**不搭车改动**（守逐字节契约，登记为后续可选项）；扩展包保持**稳定源**口径。§13 的 64/106 为结构落实当时历史真值，自 P2 起由 19/63 取代，按 §11 不追溯改写。
 
