@@ -439,9 +439,9 @@ def publish_preview_source(version: str, source_branch: str, notes: str) -> None
     tag = "preview-v%s" % version
     name = "[先行版·测试] Ibili %s（%s beta%d）" % (version, next_stable(base), beta)
     body = notes or ("Ibili · %s 先行测试版\n\n只发先行源分支所有文件：分支树即产物 + tag + 0 附件，"
-                     "GitHub 自动源码归档按 tag 快照提供。\n启动器 %s 谱系独立更新，互不触发；"
+                     "GitHub 自动源码归档按 tag 快照提供。\n启动器为独立谱系，互不触发；"
                      "版本规则见 docs/versioning.md。\n反馈：QQ 群 1134860332（附截图与自检输出）。"
-                     % (version, "1.0.0.1"))
+                     % version)
     release_source(tag, name, body, source_branch, commit, False)
     print("preview-source 发行 %s → %s @ %s（0 附件 / immutable）" % (tag, source_branch, commit[:12]))
 

@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "versions": {
-  "main": "4.3.9.1",
-  "preview": "4.3.9.1",
+  "main": "4.3.9.2",
+  "preview": "4.3.9.2",
   "dist": "4.3.4.0"
  },
  "locales": [
