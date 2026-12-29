@@ -4,9 +4,9 @@ name: Repo contract
 # 只在 main 上跑全量目录校验；两启动器各自过 node --check 与通道契约判据。
 # V10：11 语门面（按钮 href 与 version.json 同批 / 66 徽章不动 / 11 壁纸绝对 URL /
 # IB_M4_CSP 条件句 / IB_M4_MIGRATION 迁移窗口）与 docs/privacy.md 当期资源层口径由护栏消费。
-# preview 分支是白名单 2 文件树（主脚本 + 规范镜像），
-# 由发布器通过 API 建 tree，其版本 / 更新地址 / 规范逐字一致性由
-# validate-repo.py --check-preview 走远端 API 校验。发布总纲见 docs/release-spec.md。
+# preview 分支已删除；--check-preview 改为「该分支 ref 必须 404」的删除确认判据。
+# 两个启动器各自过 node --check 与 @updateURL 指自身的通道契约判据。
+# 规范镜像由四分支（main / dist / 两源）逐字相同承重。发布总纲见 docs/release-spec.md。
 
 on:
   push:

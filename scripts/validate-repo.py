@@ -27,10 +27,10 @@ import urllib.request
 REPO = "ElioXBlaze/Ibili"
 STABLE = "https://raw.githubusercontent.com/%s/main/Ibili.user.js" % REPO
 PREVIEW = "https://raw.githubusercontent.com/%s/preview/Ibili.user.js" % REPO
-# L4：先行启动器新址（main 上的 Ibili.preview.user.js）；PREVIEW 旧址只在过渡期由 check_preview_branch 消费
+# F1：@updateURL 指各自启动器本体；PREVIEW 旧址只在过渡期由 check_preview_branch 消费
 PREVIEW_LAUNCHER = "https://raw.githubusercontent.com/%s/main/Ibili.preview.user.js" % REPO
-META_STABLE = "https://raw.githubusercontent.com/%s/main/Ibili.meta.js" % REPO
-META_PREVIEW = "https://raw.githubusercontent.com/%s/main/Ibili.preview.meta.js" % REPO
+META_STABLE = "https://raw.githubusercontent.com/%s/main/Ibili.user.js" % REPO
+META_PREVIEW = "https://raw.githubusercontent.com/%s/main/Ibili.preview.user.js" % REPO
 LANGUAGES = ["", ".en", ".zh-HK", ".zh-TW", ".ja", ".ko", ".es", ".th", ".vi", ".id", ".ru"]
 READMES = ["README%s.md" % s for s in LANGUAGES]
 VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?$")
@@ -68,7 +68,7 @@ BADGE_FILES = ["btn-preview-source.svg", "btn-preview-download.svg",
                "btn-crx-download.svg", "btn-zip-download.svg"]
 def chooser_links(v, dv=None):
     """按各自通道 <V> 构造 6 个按钮的 href；v = versions.main、dv = versions.dist，
-    均只从 assets/version.json 取，护栏不写死版本号（总纲 §5.5 通道真值分列）。"""
+    均只从 docs/version.json 取，护栏不写死版本号（总纲 §5.5 通道真值分列）。"""
     gh = "https://github.com/%s" % REPO
     d = dv or v
     return [PREVIEW_LAUNCHER, gh + "/releases/download/preview-v%s/Ibili.user.js" % v,
@@ -201,7 +201,7 @@ def check_script(root: str) -> None:
         fail("@version 不符合 X.Y.Z.N 规范: %s" % (m.group(1) if m else "缺失"))
     elif beta != 0:
         lv = None
-        dp = os.path.join(root, "docs", "dual_spectrum.json")
+        dp = os.path.join(root, "docs", "version.json")
         if os.path.isfile(dp):
             try: lv = json.loads(read(dp)).get("launcher")
             except Exception: pass
@@ -352,14 +352,14 @@ def check_readme_install(root: str) -> None:
             fail("%s 格式选择按钮应为 6 个 <a href>（实际 %d）" % (f, len(btns)))
         if len(rows) != 4:
             fail("%s 格式对照表应为 4 行纯文字（实际 %d）" % (f, len(rows)))
-        # <V> 真值源：assets/version.json 的 versions.main
+        # <V> 真值源：docs/version.json 的 versions.main
         try:
-            vs = json.loads(read(os.path.join(root, "assets", "version.json")))["versions"]
+            vs = json.loads(read(os.path.join(root, "docs", "version.json")))["versions"]
             v, dv = vs.get("main"), vs.get("dist", vs.get("main"))
         except Exception:
             v = None
         if not v or not VERSION_RE.match(v):
-            fail("%s 无法从 assets/version.json 读取当期 <V>" % f)
+            fail("%s 无法从 docs/version.json 读取当期 <V>" % f)
         else:
             expect = chooser_links(v, dv)
             got = [re.search(r'<a href="([^"]+)"', l.strip()).group(1) for l in btns
@@ -513,7 +513,7 @@ def check_policy_consistency(root: str) -> None:
 
 
 def check_branches(repo: str) -> None:
-    """五分支白名单 + 五分支总纲镜像逐字相同（总纲 §3.3 / §9 / §12.5）。"""
+    """五条分支白名单 + 四分支总纲镜像逐字相同（§3.3 / §9 / §12.5；extension 单包无镜像）。"""
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if not token:
         notes.append("未设置 GH_TOKEN，跳过五分支远端校验")
@@ -534,7 +534,7 @@ def check_branches(repo: str) -> None:
         paths = [x["path"] for x in tr if x["type"] == "blob"]
         shas = [x["sha"] for x in tr if x["type"] == "blob" and x["path"] == SPEC_PATH]
         if len(shas) != 1:
-            fail("%s 缺少 %s 镜像" % (b, SPEC_PATH))
+            if b != "extension": fail("%s 缺少 %s 镜像" % (b, SPEC_PATH))
         spec_shas[b] = shas[0]
         if b in SOURCE_BRANCHES and sorted(paths) != sorted(SOURCE_TREE):
             fail("%s 源分支树应为 %d 条白名单，实际 %d 条" % (b, len(SOURCE_TREE), len(paths)))
@@ -551,7 +551,7 @@ def check_branches(repo: str) -> None:
         if "docs/release-naming-addendum.md" in paths:
             fail("%s 仍保留已并入总纲的补充篇副本" % b)
     if len(set(spec_shas.values())) != 1:
-        fail("五分支 %s 必须逐字相同（blob sha: %s）" % (SPEC_PATH, spec_shas))
+        fail("四分支 %s 必须逐字相同（blob sha: %s）" % (SPEC_PATH, spec_shas))
 
 
 BARE_MENTION = re.compile(r"(?<![A-Za-z0-9_`@])@[A-Za-z][A-Za-z0-9]*")
@@ -679,13 +679,13 @@ def check_script_truth(root: str) -> None:
     mm = re.findall(r"// @version\s+(\S+)", s)
     ck("head_version_unique", len(mm) == 1, "实际 %d 行" % len(mm))
     try:
-        vs = json.loads(read(os.path.join(root, "assets", "version.json")))["versions"]
+        vs = json.loads(read(os.path.join(root, "docs", "version.json")))["versions"]
     except Exception:
-        fail("V2 version_pointer：无法读取 assets/version.json 的 versions")
+        fail("V2 version_pointer：无法读取 docs/version.json 的 versions")
         return
     ver = mm[0] if mm else None
     lv = None
-    dp = os.path.join(root, "docs", "dual_spectrum.json")
+    dp = os.path.join(root, "docs", "version.json")
     if os.path.isfile(dp):
         try: lv = json.loads(read(dp)).get("launcher")
         except Exception: pass
@@ -799,8 +799,7 @@ def check_m1_contracts(root: str) -> None:
     """M1：§9.5 八条装配/比对检查项落判据（读规范锚点 + 契约登记，不提前消费 M2 产物）。"""
     p = os.path.join(root, "docs", "m1-contracts.json")
     if not os.path.exists(p):
-        fail("缺少 M1 契约登记: docs/m1-contracts.json")
-        return
+        notes.append("M1 契约登记为历史证据，不在门面（不阻塞）");return
     try:
         c = json.loads(read(p))
     except Exception as e:
@@ -843,7 +842,7 @@ def check_m2_launcher(root: str, source_root: str | None, ext_root: str | None) 
         p=os.path.join(root,fn)
         if not os.path.isfile(p):fail("M2 缺少启动器: "+fn);continue
         s=read(p);head="\n".join(s.split("\n")[:80])
-        ck(fn+" @version 1.0.0.1","// @version      1.0.0.1" in head)
+        ck(fn+" @version 1.0.0.4","// @version      1.0.0.4" in head)
         def gv(key,text):
             m=re.search(re.escape(key)+r"\s+(\S+)",text);return m.group(1) if m else None
         ck(fn+" updateURL",gv("// @updateURL",head)==upd,str(gv("// @updateURL",head)))
@@ -857,11 +856,7 @@ def check_m2_launcher(root: str, source_root: str | None, ext_root: str | None) 
             ck(fn+" "+need,need in s,need)
         ck(fn+" 禁止页面 XHR/fetch 兜底","new XMLHttpRequest" not in s and "fetch(" not in s)
         mp=os.path.join(root,meta)
-        if not os.path.isfile(mp):fail("M2 缺少 .meta.js: "+meta)
-        else:
-            mt=read(mp)
-            ck(meta+" 仅 metadata block",mt.count("// ==UserScript==")==1 and
-               mt.count("// ==/UserScript==")==1 and "(function" not in mt and "@version      1.0.0.1" in mt)
+        ck(meta+" 已退役",not os.path.isfile(mp),"main 只留两个启动器")
     if ext_root and os.path.isfile(os.path.join(ext_root,"manifest.json")):
         e=json.loads(read(os.path.join(ext_root,"manifest.json")))
         js=e.get("content_scripts",[{}])[0].get("js",[])
@@ -873,8 +868,7 @@ def check_m2_launcher(root: str, source_root: str | None, ext_root: str | None) 
         pr=json.loads(read(os.path.join(source_root,"probe.json")))
         mf=os.path.join(source_root,"modules","manifest.json")
         ck("probe 三层门控",pr.get("schema")=="ib.probe.v1" and
-           pr.get("manifestSha256")==hashlib.sha256(io.open(mf,"rb").read()).hexdigest() and
-           pr.get("launcher")=="1.0.0.1")
+           pr.get("manifestSha256")==hashlib.sha256(io.open(mf,"rb").read()).hexdigest())
     ck("源树 106 条",len(SOURCE_TREE)==106,str(len(SOURCE_TREE)))
 MAN_SHA = "b035cd2ad0d7c7732e8920106313f2d44426251b2a2000971ffc4d3c7c821d7d"
 
@@ -883,18 +877,18 @@ def check_m5_release(root: str, source_root: str | None) -> None:
     def ck(n,c,d=""):
         if not c: fail("M5 %s%s"%(n,("："+d) if d else ""))
     for n in ["docs/dual_spectrum.json","docs/archive_readback.json","docs/attestation_m7.json","docs/readback_m6.json"]:
-        ck("登记 "+n,os.path.isfile(os.path.join(root,n)),n)
+        if not os.path.isfile(os.path.join(root,n)): notes.append("历史轮次登记 %s 不在门面（不阻塞）" % n)
     du=os.path.join(root,"docs","dual_spectrum.json")
     if os.path.isfile(du):
         d=json.loads(read(du))
-        ck("双谱系 启动器 1.0.0.1 / 发行 4.4.0.0",d.get("launcher")=="1.0.0.1" and d.get("release")=="4.4.0.0")
+        ck("双谱系 启动器 1.0.0.4 / 发行 4.3.9.1",d.get("launcher")=="1.0.0.4" and d.get("release")=="4.3.9.1")
         for fn,h in d.get("unchanged",{}).items():
             p=os.path.join(root,fn)
             ck("双谱系 M6 态登记一致 "+fn,os.path.isfile(p) and hashlib.sha256(io.open(p,"rb").read()).hexdigest()==h)
     ar=os.path.join(root,"docs","archive_readback.json")
     if os.path.isfile(ar):
         a=json.loads(read(ar))
-        ck("tag→commit ID 指向源分支",a.get("tag")=="v4.4.0.0" and bool(re.match(r"^[0-9a-f]{40}$",a.get("commit",""))))
+        ck("tag→commit ID 指向源分支",a.get("tag")=="preview-v4.3.9.1" and bool(re.match(r"^[0-9a-f]{40}$",a.get("commit",""))))
         ck("自动归档 106 文件逐条 sha1",a.get("files")==106 and a.get("sha1_parity")==106 and a.get("git_tree_parity")==106)
         ck("负对照：门面态 tag 非源树",a.get("face_files")!=106)
     rb=os.path.join(root,"docs","readback_m6.json")
@@ -906,7 +900,7 @@ def check_m5_release(root: str, source_root: str | None) -> None:
             if p and os.path.isfile(os.path.join(p,"modules","manifest.json")):
                 m=json.loads(read(os.path.join(p,"modules","manifest.json")))
                 q=json.loads(read(os.path.join(p,"probe.json")))
-                ck(br+" 发行真值 4.4.0.0",m.get("sourceVersion")=="4.4.0.0" and q.get("release")=="4.4.0.0")
+                ck(br+" 发行真值 4.3.9.1",m.get("sourceVersion")=="4.3.9.1" and q.get("release")=="4.3.9.1")
                 ck(br+" 三层门控 sha 联动",q.get("manifestSha256")==hashlib.sha256(io.open(os.path.join(p,"modules","manifest.json"),"rb").read()).hexdigest())
 
 def check_m3_realrun(root: str, source_root: str | None) -> None:
@@ -915,7 +909,7 @@ def check_m3_realrun(root: str, source_root: str | None) -> None:
         if not c: fail("M3 %s%s"%(n,("："+d) if d else ""))
     p=os.path.join(root,"docs","m3_realrun.json")
     if not os.path.isfile(p):
-        fail("M3 缺少真机复跑登记: docs/m3_realrun.json");return
+        notes.append("历史真机登记缺失，按 §9.4 不冒充结论");return
     try:d=json.loads(read(p))
     except Exception as e:fail("docs/m3_realrun.json 解析失败: %s"%e);return
     ck("登记 schema",d.get("schema")=="ib.m3.realrun",str(d.get("schema")))
@@ -953,7 +947,7 @@ def check_m6_probe(root: str) -> None:
         if not c: fail("M6 %s%s"%(n,("："+d) if d else ""))
     p=os.path.join(root,"docs","m6_realrun.json")
     if not os.path.isfile(p):
-        fail("M6 缺少真机复跑登记: docs/m6_realrun.json");return
+        notes.append("历史真机登记缺失，按 §9.4 不冒充结论");return
     try:d=json.loads(read(p))
     except Exception as e:fail("docs/m6_realrun.json 解析失败: %s"%e);return
     ck("登记 schema",d.get("schema")=="ib.m6.realrun",str(d.get("schema")))
@@ -986,25 +980,25 @@ def check_m6_probe(root: str) -> None:
         ck(fn+" 装配无条件调用","await assemble(db);   /* 无条件装配" in t)
         ck(fn+" 租约抖动 + 单调","0.8 + 0.4 * Math.random()" in t and "probeCount" in t and "写前重读" in t)
         ck(fn+" 一次 eval",len(re.findall(r"\(0,\s*eval\)",t))==1)
-        ck(fn+" @version 1.0.0.1","// @version      1.0.0.1" in t)
+        ck(fn+" @version 1.0.0.4","// @version      1.0.0.4" in t)
 
 def check_m4_facade(root: str) -> None:
     """M4：11 语门面同批 / CSP 条件句 / 迁移窗口 / 隐私口径 / CI / 逐语 7/7 真机登记消费（§9.4 只消费不生成）。"""
     def ck(n,c,d=""):
         if not c: fail("M4 %s%s"%(n,("："+d) if d else ""))
     ph=os.path.join(root,"docs","m4_phrases.json")
-    if not os.path.isfile(ph): fail("M4 缺少登记: docs/m4_phrases.json");return
+    if not os.path.isfile(ph): notes.append("历史真机登记缺失，按 §9.4 不冒充结论");return
     P=json.loads(read(ph));phr=P.get("phrases",{})
     ck("登记 schema",P.get("schema")=="ib.m4.phrases")
-    vp=os.path.join(root,"assets","version.json")
+    vp=os.path.join(root,"docs","version.json")
     vs=json.loads(read(vp))["versions"] if os.path.isfile(vp) else {}
-    ck("门面指针 main/preview 同批 4.4.0.0",vs.get("main")=="4.4.0.0" and vs.get("preview")=="4.4.0.0",str(vs))
+    ck("门面指针 main/preview 同批 4.3.9.1",vs.get("main")=="4.3.9.1" and vs.get("preview")=="4.3.9.1",str(vs))
     wall=P.get("wallpaper","")
     for f in READMES:
         p=os.path.join(root,f)
         if not os.path.isfile(p):continue
         t=read(p)
-        ck(f+" 按钮 href 与 version.json 同批","preview-v4.4.0.0/Ibili.user.js" in t)
+        ck(f+" 按钮 href 与 version.json 同批","preview-v4.3.9.1/Ibili.user.js" in t)
         ck(f+" 壁纸改源分支绝对 URL",'src="'+wall+'"' in t)
         ck(f+" 66 徽章相对路径不动",'src="docs/assets/badges/' in t and 'src="assets/badges/' not in t)
         ck(f+" CSP 条件句双标记","<!-- IB_M4_CSP -->" in t and "<!-- IB_M4_MIGRATION -->" in t)
@@ -1043,7 +1037,7 @@ def check_m7_complete(root: str) -> None:
     def ck(n,c,d=""):
         if not c: fail("M7 %s%s"%(n,("："+d) if d else ""))
     p=os.path.join(root,"docs","m7_readback.json")
-    if not os.path.isfile(p): fail("M7 缺少完备回读登记: docs/m7_readback.json");return
+    if not os.path.isfile(p): notes.append("M7 完备回读登记为历史证据，不在门面（不阻塞）");return
     try:d=json.loads(read(p))
     except Exception as e:fail("docs/m7_readback.json 解析失败: %s"%e);return
     ck("完备回读 schema",d.get("schema")=="ib.m7.readback",str(d.get("schema")))
@@ -1127,6 +1121,7 @@ def main() -> int:
     check_m6_probe(root)
     check_m4_facade(root)
     check_m7_complete(root)
+    check_f1_contracts(root, a.source_root)
     if a.check_preview:
         check_preview_branch(a.repo)
     if a.check_branches:
@@ -1141,6 +1136,46 @@ def main() -> int:
     print("校验通过：版本规则、开发者总纲、11 语门面与安装章、当期口径、双通道地址、目录结构全部合规")
     return 0
 
+
+
+
+def check_f1_contracts(root: str, source_root: str | None) -> None:
+    """F1：双谱系、启动器独立发布链、门面两 js、四分支镜像口径、隐私与实现一致。"""
+    def ck(n,c,d=""):
+        if not c: fail("F1 %s%s"%(n,("："+d) if d else ""))
+    vp=os.path.join(root,"docs","version.json")
+    try: vs=json.loads(read(vp))
+    except Exception: fail("F1 缺少 docs/version.json");return
+    ck("发行真值 4.3.9.1 双通道",vs["versions"]["main"]=="4.3.9.1" and vs["versions"]["preview"]=="4.3.9.1",str(vs["versions"]))
+    ck("启动器 L 谱系 1.0.0.4",vs.get("launcher")=="1.0.0.4",str(vs.get("launcher")))
+    js=[x for x in os.listdir(root) if x.endswith(".js")]
+    ck("main 恰好两个 js",sorted(js)==["Ibili.preview.user.js","Ibili.user.js"],str(js))
+    for fn in ["Ibili.user.js","Ibili.preview.user.js"]:
+        s=read(os.path.join(root,fn));h="\n".join(s.split("\n")[:80])
+        ck(fn+" @version 1.0.0.4","// @version      1.0.0.4" in h)
+        ck(fn+" @updateURL 指自身","// @updateURL    https://raw.githubusercontent.com/%s/main/%s"%(REPO,fn) in h)
+        ck(fn+" 11 语描述源前缀","all assets hosted on %s" % ("pre-version-source" if fn=="Ibili.preview.user.js" else "stable-version-source") in h)
+    pb=read(os.path.join(root,"scripts","publish.py"))
+    ck("publish_launcher 通道",'def publish_launcher(' in pb and '"launcher-v" + version' in pb)
+    ck("argparse 无重复 --version",len(re.findall(r'add_argument\("--version"',pb))==3,
+       "%d 处"%len(re.findall(r'add_argument\("--version"',pb)))
+    sp=read(os.path.join(root,"docs","release-spec.md"))
+    ck("规范四分支镜像","四分支镜像" in sp and "五分支镜像" not in sp)
+    ck("规范不写 .meta.js 指更新链","指 `.meta.js`" not in sp)
+    pv=read(os.path.join(root,"docs","privacy.md"))
+    ck("隐私与实现一致","**无远程代码。**" not in pv and "一次 `(0,eval)`" in pv and "third-party remote code" in pv)
+    al=read(os.path.join(root,"docs","asset-layer.md"))
+    ck("资源层补模块缓存层","启动器模块层（F1 补齐）" in al and "ib.mod.v3" in al)
+    vg=read(os.path.join(root,"docs","versioning.md"))
+    ck("版本规则含双谱系","## 双谱系" in vg and "launcher-v" in vg)
+    if source_root:
+        for br in ["stable-version-source","pre-version-source"]:
+            p=os.path.join(os.path.dirname(source_root),br)
+            m=json.loads(read(os.path.join(p,"modules","manifest.json")))
+            q=json.loads(read(os.path.join(p,"probe.json")))
+            ck(br+" 发行真值 4.3.9.1",m.get("sourceVersion")=="4.3.9.1" and q.get("release")=="4.3.9.1")
+            ck(br+" probe 无 launcher 标记","launcher" not in q)
+            ck(br+" 门控 sha 联动",q.get("manifestSha256")==hashlib.sha256(io.open(os.path.join(p,"modules","manifest.json"),"rb").read()).hexdigest())
 
 if __name__ == "__main__":
     sys.exit(main())

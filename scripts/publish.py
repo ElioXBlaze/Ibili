@@ -9,9 +9,10 @@
     数字严格升序且与发布顺序一致：X.Y.Z.0 < X.Y.Z.1 < … < X.Y.(Z+1).0
 
 通道：
-    preview    X.Y.Z.N(N>0 下一位正式版的测试版 / N=0 正式版) → 推 preview 分支 + 发 preview Release
+    preview    X.Y.Z.N(N>0 下一位正式版的测试版 / N=0 正式版) → 先行源分支树 + 发 preview Release（过渡期说明）
                tag = preview-vX.Y.Z.N，prerelease = (N>0)，make_latest 恒 false
-    stable     X.Y.Z.0 → 推 main + preview 两份脚本 + 分别发 Release
+    stable     X.Y.Z.0 → 两源分支树 + 发行 tag + 0 附件 Release
+    launcher   1.0.0.N → 只动 main 上两个启动器 + launcher-v tag / 0 附件 Release
                main tag = vX.Y.Z.0（latest）；preview tag = preview-vX.Y.Z.0
     sync-main  把本地仓库文件批量提交到 main（不打 tag / 不发 Release）
     preview 分支树白名单：Ibili.user.js + docs/release-spec.md，
@@ -471,25 +472,50 @@ def publish_extension(version: str, path: str, title: str, notes: str) -> None:
              " 或 dist/publish.py（dist-v<V>）；总纲 §3.4 禁止新发 edge-v")
 
 
+
+def publish_launcher(version: str, notes: str = "") -> None:
+    """F1：启动器独立发布链 —— launcher-v<L> tag 打 main HEAD，Release 0 附件。
+    只动 main 门面与 git 引用；两源分支、发行 tag、dist 一律不动（§12.2 双谱系）。"""
+    import datetime
+    if not VERSION_RE.match(version):
+        raise SystemExit("启动器版本须为 1.0.0.N: " + version)
+    tag = "launcher-v" + version
+    check_tag_free(tag)
+    head = api("GET", "/git/ref/heads/" + "main")["object"]["sha"]
+    body = ("启动器 %s：两个轻量启动器（稳定 / 先行）本体更新，两源分支与发行版真值不变。"
+            "订阅地址见仓库自述文件；老用户从旧完整脚本升到此谱系须手动重装一次。\n\n%s"
+            % (version, notes or "更新链：@updateURL 指各自启动器本体，管理器按 @version 判更新。"))
+    rel = api("POST", "/releases", {"tag_name": tag, "target_commitish": "main",
+                                    "name": "Ibili 启动器 " + version, "body": body,
+                                    "prerelease": False, "make_latest": False,
+                                    "immutable": True})
+    print("launcher release: %s -> %s (assets 0, target main %s)" % (tag, rel.get("id"), head[:12]))
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ["preview", "stable", "extension", "source", "preview-source"]:
+    for name in ["preview", "stable", "extension"]:
         p = sub.add_parser(name)
         p.add_argument("--version", required=True,
                        help="X.Y.Z.N（N=0 正式 / N>0 下一位正式版的第 N 个测试版；见 docs/versioning.md）")
         p.add_argument("--file", required=True)
         p.add_argument("--title", default="功能与兼容更新")
         p.add_argument("--notes", default="")
-    psrc = sub.choices.get("source") or sub.add_parser("source")
-    psrc.add_argument("--version", required=True)
-    psrc.add_argument("--source-branch", default="stable-version-source")
-    psrc.add_argument("--notes", default="")
+    for name in ["source", "preview-source"]:
+        p = sub.choices.get(name) or sub.add_parser(name)
+        p.add_argument("--version", required=True)
+        p.add_argument("--source-branch", default="stable-version-source" if name == "source" else "pre-version-source")
+        p.add_argument("--notes", default="")
+    pl = sub.add_parser("launcher")
+    pl.add_argument("--version", required=True)
+    pl.add_argument("--notes", default="")
     ps = sub.add_parser("sync-main")
     ps.add_argument("--root", default=".")
     ps.add_argument("--message", default=MSG)
     a = ap.parse_args()
-    if a.cmd == "source":
+    if a.cmd == "launcher":
+        publish_launcher(a.version, a.notes)
+    elif a.cmd == "source":
         publish_source(a.version, a.source_branch, a.notes)
     elif a.cmd == "preview-source":
         publish_preview_source(a.version, getattr(a, "source_branch", "pre-version-source"), a.notes)

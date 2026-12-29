@@ -9,8 +9,8 @@
 
 | 形态 | 含义 | 发布通道 |
 |---|---|---|
-| `X.Y.Z.0` | `X.Y.Z` 的**正式版**（stable） | `main` + `preview` 双通道 |
-| `X.Y.Z.N`（`N > 0`） | **下一个正式版** `X.Y.(Z+1).0` 的第 `N` 个**测试版**（beta） | 仅 `preview` |
+| `X.Y.Z.0` | `X.Y.Z` 的**正式版**（stable） | 两源分支树 + `vX.Y.Z.0` |
+| `X.Y.Z.N`（`N > 0`） | **下一个正式版** `X.Y.(Z+1).0` 的第 `N` 个**测试版**（beta） | 先行源分支树 + `preview-vX.Y.Z.N` |
 | `X.Y.Z` | 历史三位写法，等价 `N = 0`；只读兼容，不再新发 | — |
 
 ## 为什么是「下一个正式版」
@@ -36,10 +36,9 @@ X / Y 位需要进位时同样递推（例：`4.3.9.1` 奔向 `4.4.0.0`）。
 
 - 历史版本一律按**当时的规则**解读，本文件不追溯改写更新日志与 git tag。
 - 规则切换发生在 `4.3.1.0` 正式版之后；此后第一个测试版为 `4.3.1.1`（奔向 `4.3.2.0`）。
-- `main` 只放正式版（末位 0）；`preview` 放正式版与测试版。两个地址各自声明
-  `@updateURL` / `@downloadURL`，订阅哪条就只从哪条更新，互不串版。
-- 当前正式版版本号**不写进任何说明性文字**：以脚本头 `@version`、
-  `assets/version.json` 与 [Releases](https://github.com/ElioXBlaze/Ibili/releases) 为准。
+- 发行版真值由两源分支清单 `sourceVersion` 与 `probe.json` 的 `release` 承重；`main` 门面不放发行版产物。
+- 两个启动器各有独立 **L 谱系** `1.0.0.N`（见下节），`@updateURL` 指各自自身、`@downloadURL` 指完整启动器；订阅哪条只从哪条更新，互不串版。
+- 当前发行版版本号**不写进任何说明性文字**：以两源清单、`docs/version.json` 与 [Releases](https://github.com/ElioXBlaze/Ibili/releases) 为准；脚本头 `@version` 是**启动器**号，不是发行版号。
 
 ## 实现位置
 
@@ -48,7 +47,17 @@ X / Y 位需要进位时同样递推（例：`4.3.9.1` 奔向 `4.4.0.0`）。
 | `scripts/publish.py` | 解析版本号、按末位决定通道 / prerelease / tag |
 | `scripts/validate-repo.py` | 校验 `main` 末位必须为 0、双通道更新地址 |
 | `.github/workflows/release.yml` | 手动发布入口 |
-| `assets/version.json` | 运行时版本指针（可变，不参与规则定义） |
+| `docs/version.json` | 门面版本指针（可变，不参与规则定义） |
 
 完整发布记录见 [Releases](https://github.com/ElioXBlaze/Ibili/releases)；
 README 的「更新日志」只保留历史要点摘录，不再是版本真值源。
+
+## 双谱系 / Dual spectrum
+
+发行版 `X.Y.Z.N` 与启动器 `L` 谱系 `1.0.0.N` **互不触发**：
+- 发行版更新 = 只动两条源分支（清单 / probe / 模块 / 素材）+ 发行 tag + 0 附件 Release；
+- 启动器优化 = 只动 `main` 上两个启动器 + `launcher-v<L>` tag / Release，不动两源；
+- `1.0.0.0 < 4.3.8.0` 属降号，管理器判「无更新」，老用户须手动覆盖安装一次；
+- 双谱系由 `docs/version.json` 的 `versions.*` 与 `launcher` 分列承重，护栏校验二者独立。
+
+按本文件规则 `4.3.9.1` 是奔向 `4.4.0.0` 的 beta1；`4.4.0.0` 此前只作为本地目标态真值、从未发布 tag / Release，故本轮把源分支真值归位到 `4.3.9.1` 不构成与已发布条目倒挂（F1 登记）。

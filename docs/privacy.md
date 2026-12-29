@@ -21,20 +21,20 @@ Preferences (language, theme, wallpaper, playback speed, shortcuts, filters, fir
 
 用户脚本的业务请求只发往哔哩哔哩自有域名：读取推荐、搜索联想、一键三连、不感兴趣、稍后再看、收藏等由用户在页面上单次手动点击触发，走页面 `fetch` 并附带用户已有的登录凭据；`*.hdslb.com` 用于加载 B 站自有的图片与视频资源。
 
-界面语言包、壁纸与角色图等**静态素材**从本项目 GitHub 仓库读取（`https://raw.githubusercontent.com/ElioXBlaze/Ibili/<SOURCE>/...` 直连两条资源源分支，`<SOURCE>` 为 `stable-version-source` / `pre-version-source`），版本规则与当期版本以 `docs/versioning.md` 与公开 Release 元数据为准。这些都是**只读的公开静态文件请求，不携带 Cookie、登录凭据或任何用户数据**；简中 / 英两种语言常驻脚本内，其余 9 语按需拉取并缓存在本机。不加载远程 JS / Wasm、不连接第三方服务、无遥测与统计。关于页的「项目主页」与作者公开主页链接仅在用户主动点击时打开浏览器新标签页。
-Business requests go only to Bilibili-owned domains; all write actions are triggered by a single explicit user click and use the page's own `fetch` with the user's existing session. Static assets (language packs, wallpapers, character art) are read from this project's own GitHub repository via `https://raw.githubusercontent.com/ElioXBlaze/Ibili/<SOURCE>/...` (two source branches), and the version rule and current version follow `docs/versioning.md` and public release metadata. These are read-only requests for public static files, carrying no cookies, credentials or user data. zh-CN and English ship inside the script; the other 9 languages are fetched on demand and cached locally. No remote JS/Wasm, no third-party service, no telemetry. Links on the About page open only when the user clicks them.
+界面语言包、壁纸与角色图等**静态素材**从本项目 GitHub 仓库读取（`https://raw.githubusercontent.com/ElioXBlaze/Ibili/<SOURCE>/...` 直连两条资源源分支，`<SOURCE>` 为 `stable-version-source` / `pre-version-source`），版本规则与当期版本以 `docs/versioning.md` 与公开 Release 元数据为准。这些都是**只读的公开静态文件请求，不携带 Cookie、登录凭据或任何用户数据**；简中 / 英两种语言常驻脚本内，其余 9 语按需拉取并缓存在本机。模块文本同样只来自本项目两条源分支，按清单 sha256 校验后在本地装配；不加载第三方 JS / Wasm、不连接第三方服务、无遥测与统计。关于页的「项目主页」与作者公开主页链接仅在用户主动点击时打开浏览器新标签页。
+Business requests go only to Bilibili-owned domains; all write actions are triggered by a single explicit user click and use the page's own `fetch` with the user's existing session. Static assets (language packs, wallpapers, character art) are read from this project's own GitHub repository via `https://raw.githubusercontent.com/ElioXBlaze/Ibili/<SOURCE>/...` (two source branches), and the version rule and current version follow `docs/versioning.md` and public release metadata. These are read-only requests for public static files, carrying no cookies, credentials or user data. zh-CN and English ship inside the script; the other 9 languages are fetched on demand and cached locally. Module text also comes only from this project's two source branches, verified against the manifest sha256 and assembled locally; no third-party JS/Wasm, no third-party service, no telemetry. Links on the About page open only when the user clicks them.
 
 ## 远程代码 / Remote code
 
-**无远程代码。** 全部 JavaScript、CSS 与依赖都随用户脚本包分发，静态引用；没有 `<script src="https://...">`、没有远程动态 import、没有 `eval()` / `new Function()` 求值字符串。包内有一段 flv.js 源码字符串，运行时转成 `blob:` URL 后由页面 `import()` 加载——该源码随包分发、不是从网络获取、也不经 eval。
-**No remote code.** All JavaScript, CSS and dependencies ship inside the package. No external script tags, no remote dynamic import, no `eval()` / `new Function()` string evaluation. A bundled flv.js source string is turned into a `blob:` URL at runtime and imported; this source is included in the package, not fetched from the network, and is never evaluated as a string.
+**无第三方远程代码。** 脚本版启动器只保留骨架与版本比对逻辑；功能模块按 `modules/manifest.json` 从本项目 `stable-version-source` / `pre-version-source` 两条源分支拉取，逐块 sha256 校验、按 order 拼串一次装配，并缓存到本机 IndexedDB（`ib.mod.v3.<SOURCE>.*`）。没有 `<script src="https://...">`、没有第三方动态 import；装配用一次 `(0,eval)` 执行本地已校验的模块串，不是执行第三方远程代码。包内 flv.js 源码字符串随源分支模块分发，运行时转 `blob:` URL 由页面 `import()` 加载。
+**No third-party remote code.** The userscript launcher keeps only the skeleton and version check; feature modules are fetched from this project's `stable-version-source` / `pre-version-source` branches per `modules/manifest.json`, each verified by sha256, joined in `order` and assembled once, then cached locally in IndexedDB. No external script tags, no third-party dynamic import; a single `(0,eval)` runs the locally verified module string. The bundled flv.js source string ships inside the source modules and is turned into a `blob:` URL for `import()`.
 
 ## 权限用途 / Permission use
 
 | 权限 | 用途 |
 |---|---|
 | `GM_getValue` / `GM_setValue` | 在浏览器本地保存用户设置与语言包缓存，不上传 |
-| `GM_xmlhttpRequest` + `@connect` | 仅用于从本项目仓库读取公开静态语言包，以及访问 B 站业务接口 |
+| `GM_xmlhttpRequest` + `@connect` | 仅用于从本项目两条源分支读取公开静态语言包与模块文本，以及访问 B 站业务接口 |
 | `GM_download` | 仅在用户主动点击「导出设置」「保存截帧」「下载直链」时把文件保存到本机 |
 | `GM_registerMenuCommand` | 在脚本管理器菜单中注册工程 / 自检命令入口 |
 | `@match *.bilibili.com` | 仅在 B 站页面注入界面，不作用于其他站点 |
@@ -51,17 +51,17 @@ Advertising, credit or lending decisions, selling data, cross-site tracking, or 
 
 ## 适用范围 / Scope
 
-本说明适用于仓库的 **`Ibili.user.js`**（单文件用户脚本，供 Stay / Via / Tampermonkey 等脚本管理器使用），即 `main` 稳定分支与 `preview` 先行分支所发布的正式 / 测试版本。桌面扩展版（MV3 包）与脚本版为两条独立安装路线，历史扩展附件仅作存档，其说明以该版本随包文档为准。
+本说明适用于仓库的 **`Ibili.user.js`** / **`Ibili.preview.user.js`**（两个轻量启动器，供 Stay / Via / Tampermonkey 等脚本管理器使用），二者都位于 `main` 门面分支；发行 / 测试版本由两条源分支的清单与 tag 承重。桌面扩展版（MV3 包）与脚本版为两条独立安装路线，历史扩展附件仅作存档，其说明以该版本随包文档为准。
 
-本版本的静态素材（壁纸、角色图、11 语界面语言包）全部托管在**本项目两条资源源分支**，经 `raw.githubusercontent.com` 只读直连，`api.github.com/contents` 仅作文本末位兜底；语包 / manifest 走 localStorage、壁纸 / 角色图走 IndexedDB，每次启动静默校验 ETag（详见 `docs/asset-layer.md`）。这些请求不携带 Cookie、登录凭据或任何用户数据，不加载或执行远程代码。
+本版本的静态素材（壁纸、角色图、11 语界面语言包）全部托管在**本项目两条资源源分支**，经 `raw.githubusercontent.com` 只读直连，`api.github.com/contents` 仅作文本末位兜底；语包 / manifest 走 localStorage、壁纸 / 角色图走 IndexedDB，每次启动静默校验 ETag（详见 `docs/asset-layer.md`）。这些请求不携带 Cookie、登录凭据或任何用户数据；模块文本经 sha256 校验后仅在本机装配，不加载第三方远程代码。
 
-共同承诺：**不收集、不上传、不共享用户数据；无遥测与第三方统计；设置只存本机；不加载远程代码；不用于广告、信用评估或跨站跟踪。**
+共同承诺：**不收集、不上传、不共享用户数据；无遥测与第三方统计；设置只存本机；不加载第三方远程代码；不用于广告、信用评估或跨站跟踪。**
 
-This notice applies to **`Ibili.user.js`**, the single-file userscript shipped on both the `main` (stable) and `preview` (early) channels for Stay / Via / Tampermonkey. The desktop extension (MV3 package) and the userscript are two independent install routes; the historical `edge-v4.1.7` asset is kept only as an archive.
+This notice applies to the two lightweight launchers **`Ibili.user.js`** and **`Ibili.preview.user.js`** on the `main` facade branch for Stay / Via / Tampermonkey; release / test versions are carried by the two source branches. The desktop extension (MV3 package) and the userscript are two independent install routes; the historical `edge-v4.1.7` asset is kept only as an archive.
 
-Static assets (wallpapers, character art, 11-language packs) are hosted on this project's two source branches and read through `raw.githubusercontent.com`, with `api.github.com/contents` as a text-only last resort; locale packs / manifest use localStorage, images use IndexedDB, and ETag is checked once per launch (see `docs/asset-layer.md`). These requests carry no cookies, credentials or user data and never load or execute remote code.
+Static assets (wallpapers, character art, 11-language packs) are hosted on this project's two source branches and read through `raw.githubusercontent.com`, with `api.github.com/contents` as a text-only last resort; locale packs / manifest use localStorage, images use IndexedDB, and ETag is checked once per launch (see `docs/asset-layer.md`). These requests carry no cookies, credentials or user data; module text is sha256-verified and assembled locally only, with no third-party remote code.
 
-Commitments: no collection, transmission or sharing of user data; no telemetry or third-party analytics; local-only settings; no remote code; no advertising, credit decisions or cross-site tracking.
+Commitments: no collection, transmission or sharing of user data; no telemetry or third-party analytics; local-only settings; no third-party remote code; no advertising, credit decisions or cross-site tracking.
 
 ## 站点策略变化时的边界
 

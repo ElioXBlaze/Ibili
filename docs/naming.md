@@ -61,8 +61,8 @@
 1. 更新 `IB_MEDIA` 的键；
 2. 在 `ibAssetAlias()` 补「旧名 → 新名」映射。
 
-用户设置里存的是解析后的完整 CDN URL，读取时必须先过 `ibResolveAsset(cur)` 再与预设比对，
-禁止直接 `p.value === cur` 字符串相等。历史旧 tag 是不可变快照，旧 URL 在 tag 生命周期内仍可用。
+用户设置里存的是解析后的完整资源 URL（直连两条源分支），读取时必须先过 `ibResolveAsset(cur)` 再与预设比对，
+禁止直接 `p.value === cur` 字符串相等。仓库已无第三方 CDN 根；历史素材 tag 仅作档案，运行时不再引用。
 
 ## 新增文件检查清单
 - [ ] 全小写 kebab-case，无中文、无下划线、无驼峰

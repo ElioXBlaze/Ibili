@@ -1,5 +1,7 @@
 # Ibili 资源层（直连仓库 / 容器级缓存 / ETag 校验）
 
+> 两层缓存分工：启动器模块层（`ib.mod.v3.<SOURCE>.*`，IndexedDB，清单 sha256 门控 + GM 租约低频比对）见本文末「启动器模块层」；血肉资源层（`ib.asset.v1.*`）见下文。
+
 ## 一句话
 脚本里 **`cdn.jsdelivr.net` 0 处**。资源全部直连 GitHub 仓库**两条资源源分支**（`stable-version-source` / `pre-version-source`），拉一次缓存到
 **页面 origin 容器**（localStorage + IndexedDB），之后每次启动静默校验一次 ETag。
@@ -61,7 +63,7 @@ textHit / blobHit / prefetched`。
 ## 配置文件
 `assets/manifest.json` 的四字段于 **M3 根统一** 改指两源：`assets_tag` / `assets_root` 用 `<SOURCE>`
 占位（`stable-version-source` / `pre-version-source`），`channels.stable` / `channels.preview` 分别
-映射到两源；两源公用同一套 106 条文件，门面只留两个指针文件（`assets/manifest.json`、`assets/version.json`）。
+映射到两源；两源公用同一套 106 条文件，门面只留两个指针文件（`docs/manifest.json`、`docs/version.json`）。
 `locales_root` 仍为仓库相对路径；不再有不可变素材 tag。
 
 ## 升级兼容
@@ -75,3 +77,9 @@ textHit / blobHit / prefetched`。
 真跑把 `cdn.jsdelivr.net` 全部 `abort('failed')`，仍应满足：切语言拿到新语包、
 91 条译文生效、壁纸能显示、ETag 校验 304 命中、reload 后缓存仍在容器、
 二次读取零阻塞、`purge()` 一次删净、pageerror 0。
+
+## 启动器模块层（F1 补齐）
+
+脚本版启动器按 `modules/manifest.json` 从对应源分支拉 64 块模块文本，逐块 sha256 校验、并发限流 3 拉齐、按 `order` 拼单串一次 `(0,eval)` 装配；缓存键 `ib.mod.v3.<SOURCE>.<id>` 落在 IndexedDB（键带源前缀，切通道 0 抖动）。低频比对走 `ib.probe.v1`：GM 值租约 24h±20% 抖动 + ETag `If-None-Match`，304 零下行即不动作，**但每个启动分支都无条件重新装配**；清单变化按 sha 差集只覆盖变化块。清理用 `__IB_MOD_PURGE__()`（只清 64 个模块键，不误伤 `ib.asset.v1.*`），清完下次启动重拉 64 块。
+
+门面指针为 `docs/version.json`（`docs/manifest.json` 记资源根），两源 `probe.json` 的 `manifestSha256` 是清单文件字节 sha256；源分支元数据或任何块字节变化都必须联动重算，否则比对层判空。

@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "versions": {
-  "main": "4.4.0.0",
-  "preview": "4.4.0.0",
+  "main": "4.3.9.1",
+  "preview": "4.3.9.1",
   "dist": "4.3.4.0"
  },
  "locales": [
@@ -18,6 +18,6 @@
   "id",
   "ru"
  ],
- "note": "Ibili 版本指针（可变）：资源直连 GitHub 仓库两条资源源分支（<SOURCE> = stable-version-source / pre-version-source），两源公用同一套字节；本地容器级缓存 + 每次启动静默 ETag 校验。main / preview 双通道同版本，门面指针与启动器 L 谱系互不触发。版本规则见 docs/versioning.md。",
- "launcher": "1.0.0.3"
+ "note": "Ibili 版本指针（可变）：发行版真值由两源分支清单承重，资源直连 GitHub 仓库两条资源源分支（<SOURCE> = stable-version-source / pre-version-source）；稳定 / 先行两个启动器共用 L 谱系，与发行版谱系互不触发。版本规则见 docs/versioning.md。",
+ "launcher": "1.0.0.4"
 }

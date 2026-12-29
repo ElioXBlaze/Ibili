@@ -96,7 +96,7 @@ Ibili มีวิธีติดตั้ง 2 ทางเพราะแพ�
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.4.0.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.9.1/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -301,4 +301,5 @@ URL ติดตามอยู่ข้างปุ่ม userscript แล้�
 หาก CSP ของไซต์เป้าหมายเข้มงวดขึ้นในอนาคตจนไม่อนุญาตให้รันสตริง เวอร์ชันuserscript อาจประกอบไม่สำเร็จ กรณีนั้นสามารถใช้รูปแบบไฟล์คงที่ของส่วนขยายได้
 
 <!-- IB_M4_MIGRATION -->
+> หากอัปเดตจากสคริปต์เดิม ให้ติดตั้งตัวเรียกใช้ใหม่ด้วยตนเองหนึ่งครั้ง; บน iOS หลังไม่ได้ใช้งานราว 7 วัน พื้นที่จัดเก็บอาจถูกล้างและต้องดึงแคชใหม่
 การย้ายเมื่อหมายเลขลดลง: ต้องติดตั้งตัวเรียกใช้ใหม่ด้วยตนเองหนึ่งครั้งที่อยู่ใหม่; iOS / iPadOS อาจดึงแคชใหม่หลังประมาณ 7 วัน

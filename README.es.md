@@ -96,7 +96,7 @@ Tres tipos de control: `SOURCE` abre el texto del script (algunas extensiones de
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.4.0.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.9.1/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -301,4 +301,5 @@ Y sigue estando todo lo demás: **35 niveles de velocidad** (0,0312×–32×, un
 Si en el futuro la CSP de un sitio se endurece y no permite ejecutar cadenas, la versión userscript podría no completar el ensamblado; en ese caso los archivos estáticos de la extensión son una opción.
 
 <!-- IB_M4_MIGRATION -->
+> Si actualizas desde una versión anterior, reinstala el lanzador una vez manualmente; en iOS, tras unos 7 días sin uso se puede borrar el almacenamiento y la caché se volverá a descargar.
 Migración por descenso de versión: hay que reinstalar el lanzador manualmente una vez en la nueva dirección; iOS / iPadOS puede volver a descargar la caché al cabo de unos 7 días.

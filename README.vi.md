@@ -96,7 +96,7 @@ Ba loại điều khiển: `SOURCE` mở văn bản script (một số tiện í
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.4.0.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.9.1/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -301,4 +301,5 @@ Và vẫn còn đầy đủ: **35 mức tốc độ** (0,0312×–32×, một ng
 Nếu CSP của trang đích siết chặt trong tương lai đến mức không cho thực thi chuỗi, bản userscript có thể không lắp ráp được; khi đó dạng tệp tĩnh của bản mở rộng là một lựa chọn.
 
 <!-- IB_M4_MIGRATION -->
+> Nếu nâng cấp từ script cũ, hãy cài lại trình khởi chạy một lần thủ công; trên iOS, sau khoảng 7 ngày không tương tác bộ nhớ có thể bị xóa và cache sẽ được tải lại.
 Di cư hạ số: cần cài lại launcher thủ công một lần tại địa chỉ mới; iOS / iPadOS có thể tải lại bộ nhớ đệm sau khoảng 7 ngày.

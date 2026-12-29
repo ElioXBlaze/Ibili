@@ -96,7 +96,7 @@ Three kinds of control: `SOURCE` opens the script text (some browser extensions 
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.4.0.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.9.1/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -393,4 +393,5 @@ Still there, all of it: **35 speed steps** (1/180×–32×, one source of truth 
 If a target site's CSP is tightened in the future so that string execution is not allowed, the userscript build may fail to assemble; the extension build's static files are an option in that case.
 
 <!-- IB_M4_MIGRATION -->
+> If you are updating from an older script, reinstall the launcher once manually; on iOS, storage may be cleared after about 7 days of inactivity and the cache will be fetched again.
 Downgrade migration: install the launcher manually once at the new address; iOS / iPadOS may refetch cached assets after about 7 days.

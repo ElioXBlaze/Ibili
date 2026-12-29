@@ -1,9 +1,9 @@
 # Ibili 文档 / Ibili docs
 
-Ibili 给 `www.bilibili.com` 主站补齐播放、外观、搜索与内容治理。脚本版是单个 `.user.js` 用户脚本，扩展版是桌面 MV3 扩展包；手机、平板、桌面浏览器可用。设置并入站点原生设置窗口，只存本机、不收集数据。稳定版订阅 `main`，先行版订阅 `preview`，两条通道各自更新。
+Ibili 给 `www.bilibili.com` 主站补齐播放、外观、搜索与内容治理。脚本版是 `main` 门面上的两个轻量启动器（稳定 / 先行），按需从两条源分支拉取同源模块；扩展版是桌面 MV3 扩展包；手机、平板、桌面浏览器可用。设置并入站点原生设置窗口，只存本机、不收集数据。两条通道各自更新。
 
 Ibili adds playback, appearance, search and feed-control options to `www.bilibili.com`.
-It ships as a single `.user.js` userscript or a desktop MV3 extension. Settings live inside
+It ships as two lightweight launchers on the `main` facade (fetching shared modules from two source branches) or as a desktop MV3 extension. Settings live inside
 the site's own settings window, stay on the device, and no data is collected.
 
 先读 [方案选型](https://github.com/ElioXBlaze/Ibili/blob/main/docs/selection.md) 判断要哪类方案；安装与两条订阅通道见[中文自述文件](https://github.com/ElioXBlaze/Ibili#安装)，功能与边界见[功能概览](https://github.com/ElioXBlaze/Ibili#功能概览)。
@@ -12,6 +12,7 @@ the site's own settings window, stay on the device, and no data is collected.
 
 - [发布与仓库规范（开发者总纲，四分支镜像）](https://github.com/ElioXBlaze/Ibili/blob/main/docs/release-spec.md)
 - [版本规则](https://github.com/ElioXBlaze/Ibili/blob/main/docs/versioning.md)
+- [preview 旧址过渡登记](https://github.com/ElioXBlaze/Ibili/blob/main/docs/preview-transition.md)
 - [命名规范](https://github.com/ElioXBlaze/Ibili/blob/main/docs/naming.md)
 - [辅助扩展接入标准（按钮 / 开关 / 滑块 / 文本）](https://github.com/ElioXBlaze/Ibili/blob/main/docs/addon-standard.md)
 - [可加载示例插件](https://github.com/ElioXBlaze/Ibili/blob/main/docs/examples/hello-addon.js)
@@ -40,6 +41,6 @@ the site's own settings window, stay on the device, and no data is collected.
 
 ## 目录分工
 
-根 `assets/` 只放运行时资源（11 语包、`manifest.json`、`version.json`、壁纸与角色图），由脚本按 `docs/asset-layer.md` 拉取；文档用的按钮徽章在 `docs/assets/badges/`，由 11 语 README 引用，不进资源层。文档站首页为 Pages 的 `docs/index.md`。
+运行时资源（11 语包、`manifest.json`、64 模块块、壁纸与角色图）全部放在 `stable-version-source` / `pre-version-source` 两条源分支，由脚本按 `docs/asset-layer.md` 拉取；`main` 门面只放文档、证书与两个启动器，门面指针在 `docs/`。文档用的按钮徽章在 `docs/assets/badges/`。文档站首页为 Pages 的 `docs/index.md`。
 
 11 语自述文件、脚本与各分支产物在同一仓库内。与哔哩哔哩官方无关；代码按 GPL-3.0。

@@ -96,7 +96,7 @@ Ada tiga jenis kontrol: `SOURCE` membuka teks skrip (beberapa ekstensi browser b
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.4.0.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.9.1/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -301,4 +301,5 @@ Dan semua ini tetap ada: **35 tingkat kecepatan** (0,0312×–32×, satu sumber 
 Jika CSP situs tujuan diperketat di masa depan sehingga eksekusi string tidak diizinkan, versi userscript mungkin gagal merakit; dalam hal itu bentuk berkas statis versi ekstensi dapat dipilih.
 
 <!-- IB_M4_MIGRATION -->
+> Jika memperbarui dari skrip lama, pasang ulang peluncur sekali secara manual; di iOS, setelah sekitar 7 hari tanpa interaksi penyimpanan dapat dibersihkan dan cache akan diambil ulang.
 Migrasi turun versi: pasang ulang peluncur sekali secara manual di alamat baru; iOS / iPadOS dapat mengambil ulang cache setelah sekitar 7 hari.
