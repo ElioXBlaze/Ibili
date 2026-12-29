@@ -16,7 +16,7 @@
 
 ## Наш маскот · Айэрлис（Iris）
 
-<p align="center"><img src="assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/ElioXBlaze/Ibili/stable-version-source/assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
 
 > Айэрлис · Лунная вода (также фон по умолчанию на странице поиска)
 
@@ -96,7 +96,7 @@ Ibili поставляется как один файл `.user.js` или как
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.4.0.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -294,3 +294,11 @@ URL подписки теперь рядом с кнопками userscript; з�
 > Полная история релизов — [Releases](https://github.com/ElioXBlaze/Ibili/releases); правило версий — [docs/versioning.md](docs/versioning.md).
 
 > Исторические итоги релиза (4.1.10). Текущая стабильная версия: `@version` скрипта и Releases. Полная история: Releases. Правила версий: docs/versioning.md.
+
+## Границы платформы и миграция
+
+<!-- IB_M4_CSP -->
+Если CSP целевого сайта в будущем ужесточится и не разрешит выполнение строк, версия userscript может не собраться; в этом случае можно выбрать статические файлы версии-расширения.
+
+<!-- IB_M4_MIGRATION -->
+Миграция с понижением номера: launcher нужно один раз переустановить вручную по новому адресу; iOS / iPadOS может повторно загрузить кэш примерно через 7 дней.

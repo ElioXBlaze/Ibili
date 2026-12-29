@@ -16,7 +16,7 @@
 
 ## Our mascot · Iris
 
-<p align="center"><img src="assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/ElioXBlaze/Ibili/stable-version-source/assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
 
 > Iris · Moonlit water (also the search page's default wallpaper)
 
@@ -96,7 +96,7 @@ Three kinds of control: `SOURCE` opens the script text (some browser extensions 
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.4.0.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -386,3 +386,11 @@ Full history: [Releases](https://github.com/ElioXBlaze/Ibili/releases). 3.x cove
 Still there, all of it: **35 speed steps** (1/180×–32×, one source of truth across the native menu, shortcuts, long-press and packaged controls), background PiP, zero-navigation search, one-tap triple, watermark-free MP4 links and `j` frame capture, full-site redesign with dark mode, app-grade touch gestures, 30 shortcuts, 11 UI languages, **0 telemetry**, settings stored on-device only.
 
 > Historical release highlights (4.1.10). Current stable build: see the script `@version` and Releases. Full record: Releases. Version rules: docs/versioning.md.
+
+## Platform boundaries and migration
+
+<!-- IB_M4_CSP -->
+If a target site's CSP is tightened in the future so that string execution is not allowed, the userscript build may fail to assemble; the extension build's static files are an option in that case.
+
+<!-- IB_M4_MIGRATION -->
+Downgrade migration: install the launcher manually once at the new address; iOS / iPadOS may refetch cached assets after about 7 days.

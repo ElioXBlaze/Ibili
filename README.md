@@ -16,7 +16,7 @@
 
 ## 我们的虚拟形象 · 艾尔丽丝（Iris）
 
-<p align="center"><img src="assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/ElioXBlaze/Ibili/stable-version-source/assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
 
 > 艾尔丽丝 · 月夜水面（也是搜索页的默认壁纸）
 
@@ -96,7 +96,7 @@ Ibili 分两条安装路线，是因为两种载体的安装方式完全不同�
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.4.0.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -367,3 +367,11 @@ QQ 搜索 **1134860332** 即可加入（插件反馈），不提供跳转链接�
 - **运行期修复与整理** — 布局巡检去轮询、Dock 显隐只读一次路径、页面级 pageerror 归零；11 语语言包 / 字典键与命名统一；`preview` 分支收敛为主脚本与开发者总纲镜像的白名单树。
 - **设置与兼容** — 设置三级 IA 重做、界面语言独立、搜索按 Enter 才检索；兼容性加入原版首页前进后退、搜索去个性化、广告拦截、链接净化；收藏夹整理、评论增强、环境光、响度平衡等分组逐项开关。
 - **更早版本** — 4.2.x 完成命名统一、资源归位到 `main`、翻译表纯血化（常驻简中 + 英文，其余 9 语按需拉取）与设置现场保护；4.1.10 完成伽马计划性能收敛（764 单元二分 A 5 · D 759、B/C 清零、15 组回归 996 PASS）、专注模式与 IP 属地；4.0 起统一为单文件架构，3.x 完成设置并入、多语言、触控与真机结构修复。
+
+## 平台边界与迁移
+
+<!-- IB_M4_CSP -->
+若目标站点的 CSP 策略在未来收紧到不允许字符串执行，脚本版可能无法完成装配；出现这种情况时可改用扩展版的静态文件形态。
+
+<!-- IB_M4_MIGRATION -->
+降号迁移：启动器需手动重装一次新址；iOS / iPadOS 可能在约 7 天后重拉缓存。

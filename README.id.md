@@ -16,7 +16,7 @@
 
 ## Maskot kami · Aierlisi（Iris）
 
-<p align="center"><img src="assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/ElioXBlaze/Ibili/stable-version-source/assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
 
 > Aierlisi · Air di bawah rembulan (juga wallpaper bawaan halaman pencarian)
 
@@ -96,7 +96,7 @@ Ada tiga jenis kontrol: `SOURCE` membuka teks skrip (beberapa ekstensi browser b
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.4.0.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -294,3 +294,11 @@ Dan semua ini tetap ada: **35 tingkat kecepatan** (0,0312×–32×, satu sumber 
 > Riwayat rilis lengkap ada di [Releases](https://github.com/ElioXBlaze/Ibili/releases); aturan versi di [docs/versioning.md](docs/versioning.md).
 
 > Ringkasan rilis lama (4.1.10). Versi stabil saat ini: `@version` skrip dan Releases. Riwayat lengkap: Releases. Aturan versi: docs/versioning.md.
+
+## Batas platform dan migrasi
+
+<!-- IB_M4_CSP -->
+Jika CSP situs tujuan diperketat di masa depan sehingga eksekusi string tidak diizinkan, versi userscript mungkin gagal merakit; dalam hal itu bentuk berkas statis versi ekstensi dapat dipilih.
+
+<!-- IB_M4_MIGRATION -->
+Migrasi turun versi: pasang ulang peluncur sekali secara manual di alamat baru; iOS / iPadOS dapat mengambil ulang cache setelah sekitar 7 hari.

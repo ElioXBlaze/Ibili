@@ -321,6 +321,42 @@ def release(tag: str, title: str, body: str, target: str, asset_name: str,
         raise
 
 
+def check_release_target(tag: str, commit: str, source_branch: str) -> None:
+    """M5 / K94：immutable 锁 tag 前先复核 tag→commit ID 指向源分支 HEAD，打错只能发新版号。"""
+    st, d = req("GET", "%s/repos/%s/git/ref/tags/%s" % (API, REPO, tag))
+    if st == 200:
+        sys.exit("tag %s 已存在，不可复用（immutable）" % tag)
+    st, h = req("GET", "%s/repos/%s/git/ref/heads/%s" % (API, REPO, source_branch))
+    if st != 200 or h.get("object", {}).get("sha") != commit:
+        sys.exit("发行 tag 必须打在 %s HEAD（%s），实际 %s"
+                 % (source_branch, commit[:12], h.get("object", {}).get("sha", "?")[:12]))
+
+def release_source(tag: str, title: str, body: str, source_branch: str,
+                   commit: str, make_latest: bool) -> None:
+    """M5 发行版：只发源分支所有文件 = 分支树即产物 + tag + 0 附件 + 自动 Source code 归档。"""
+    reject_bare_mentions(body)
+    check_tag_free(tag)
+    check_release_target(tag, commit, source_branch)
+    st, rel = req("POST", "%s/repos/%s/releases" % (API, REPO), {
+        "tag_name": tag, "target_commitish": commit, "name": title, "body": body,
+        "draft": True, "prerelease": False,
+    })
+    if st not in (200, 201):
+        die(st, rel, "建发行 draft")
+    rid = rel["id"]
+    try:
+        # 0 附件：不上传任何 asset；GitHub 按 tag 快照自动提供 Source code (zip/tar.gz)
+        st, pub = req("PATCH", "%s/repos/%s/releases/%d" % (API, REPO, rid),
+                      {"draft": False, "make_latest": "true" if make_latest else "false"})
+        if st != 200:
+            die(st, pub, "发布发行版")
+        print("%s: 已发布（0 附件，自动归档 = %s tree @ %s）"
+              % (tag, source_branch, commit[:12]))
+    except SystemExit:
+        req("DELETE", "%s/repos/%s/releases/%d" % (API, REPO, rid))
+        raise
+
+
 def common_body(version: str, beta: int, extra: str = "") -> str:
     kind = "正式版" if beta == 0 else "奔向下一个正式版的第 %d 个测试版（先行版）" % beta
     # 描述正文不与具体版本号挂钩：版本真值只在 @version / tag / Release name
@@ -356,7 +392,7 @@ def publish_preview(version: str, path: str, title: str, notes: str) -> None:
     print("preview 订阅地址 %s（main 上的先行启动器）" % PREVIEW_LAUNCHER)
 
 
-def publish_stable(version: str, path: str, title: str, notes: str) -> None:
+def publish_stable(version: str, path: str, title: str, notes: str) -> None:  # 旧通道，M5 起退役登记
     base, beta = version_info(version)
     if beta != 0:
         sys.exit("stable 通道只接受正式版 X.Y.Z.0；测试版（末位非 0）请用 preview 通道")
@@ -375,6 +411,38 @@ def publish_stable(version: str, path: str, title: str, notes: str) -> None:
     release("preview-v%s" % version, "[先行版·正式] Ibili %s" % version, body,
             "preview", "Ibili.user.js", preview_js, False, False)
 
+
+def publish_source(version: str, source_branch: str, notes: str) -> None:
+    base, beta = version_info(version)
+    if beta != 0: sys.exit("发行版只接受 X.Y.Z.0")
+    if source_branch not in ("stable-version-source", "pre-version-source"):
+        sys.exit("发行 tag 必须打在两条资源源分支之一")
+    commit = sha_of(source_branch)
+    tag = "v%s" % version if source_branch == "stable-version-source" else "preview-v%s" % version
+    name = "Ibili %s · 正式版" % version
+    body = notes or ("Ibili · %s 发行版\n\n只发源分支所有文件：分支树即产物 + tag + 0 附件，"
+                     "GitHub 自动源码归档按 tag 快照提供。\n"
+                     "启动器 1.0.0.0 谱系独立更新，互不触发；版本规则见 docs/versioning.md。\n"
+                     "反馈：QQ 群 1134860332（附截图与自检输出）。" % version)
+    release_source(tag, name, body, source_branch, commit, source_branch == "stable-version-source")
+
+
+
+def publish_preview_source(version: str, source_branch: str, notes: str) -> None:
+    """M7：发 preview（测试版）落在 M5 的 source 通道上：tag 打先行源 HEAD + 0 附件 +
+    immutable + 发布证明；不走旧 publish_preview（推脚本 + 1 附件，M5 起退役登记）。"""
+    base, beta = version_info(version)
+    if beta == 0: sys.exit("preview-source 只接受测试版 X.Y.Z.N（N>0）")
+    if source_branch != "pre-version-source": sys.exit("先行测试版 tag 必须打在 pre-version-source")
+    commit = sha_of(source_branch)
+    tag = "preview-v%s" % version
+    name = "[先行版·测试] Ibili %s（%s beta%d）" % (version, next_stable(base), beta)
+    body = notes or ("Ibili · %s 先行测试版\n\n只发先行源分支所有文件：分支树即产物 + tag + 0 附件，"
+                     "GitHub 自动源码归档按 tag 快照提供。\n启动器 %s 谱系独立更新，互不触发；"
+                     "版本规则见 docs/versioning.md。\n反馈：QQ 群 1134860332（附截图与自检输出）。"
+                     % (version, "1.0.0.1"))
+    release_source(tag, name, body, source_branch, commit, False)
+    print("preview-source 发行 %s → %s @ %s（0 附件 / immutable）" % (tag, source_branch, commit[:12]))
 
 def publish_sync_main(root: str, message: str) -> None:
     names = ["Ibili.user.js", "Ibili.preview.user.js", "LICENSE", ".gitignore", ".gitattributes", ".mailmap",
@@ -406,18 +474,26 @@ def publish_extension(version: str, path: str, title: str, notes: str) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ["preview", "stable", "extension"]:
+    for name in ["preview", "stable", "extension", "source", "preview-source"]:
         p = sub.add_parser(name)
         p.add_argument("--version", required=True,
                        help="X.Y.Z.N（N=0 正式 / N>0 下一位正式版的第 N 个测试版；见 docs/versioning.md）")
         p.add_argument("--file", required=True)
         p.add_argument("--title", default="功能与兼容更新")
         p.add_argument("--notes", default="")
+    psrc = sub.choices.get("source") or sub.add_parser("source")
+    psrc.add_argument("--version", required=True)
+    psrc.add_argument("--source-branch", default="stable-version-source")
+    psrc.add_argument("--notes", default="")
     ps = sub.add_parser("sync-main")
     ps.add_argument("--root", default=".")
     ps.add_argument("--message", default=MSG)
     a = ap.parse_args()
-    if a.cmd == "preview":
+    if a.cmd == "source":
+        publish_source(a.version, a.source_branch, a.notes)
+    elif a.cmd == "preview-source":
+        publish_preview_source(a.version, getattr(a, "source_branch", "pre-version-source"), a.notes)
+    elif a.cmd == "preview":
         publish_preview(a.version, a.file, a.title, a.notes)
     elif a.cmd == "stable":
         publish_stable(a.version, a.file, a.title, a.notes)

@@ -1,11 +1,8 @@
 # Ibili 资源层（直连仓库 / 容器级缓存 / ETag 校验）
 
-> 本文件是**资源层当期口径**（`docs/release-spec.md` §1 指定的唯一权威）。
-> 发布 / tag / 标题 / 描述 / 分支树规则以 [release-spec.md](release-spec.md) 为准。
-
 ## 一句话
-脚本里 **`cdn.jsdelivr.net` 0 处**。资源全部直连 GitHub 仓库 `main` 分支，拉一次缓存到
-**页面 origin 容器**（localStorage + IndexedDB），之后按 24h 节流静默校验一次 ETag（清单驱动）。
+脚本里 **`cdn.jsdelivr.net` 0 处**。资源全部直连 GitHub 仓库**两条资源源分支**（`stable-version-source` / `pre-version-source`），拉一次缓存到
+**页面 origin 容器**（localStorage + IndexedDB），之后每次启动静默校验一次 ETag。
 
 ## 为什么改（历史诊断）
 改用直连前的四根全挂在第三方 CDN 上，实测：
@@ -18,10 +15,11 @@
 ## 三个根
 | 顺序 | 根 | 用途 |
 |---|---|---|
-| 主 | `https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/<path>` | 全部文本 + 图片，实测返回最新、`ACAO:*`、强 ETag |
-| 备 | `https://github.com/ElioXBlaze/Ibili/raw/main/<path>` | 302 到 raw，同源同内容 |
-| 末 | `https://api.github.com/repos/ElioXBlaze/Ibili/contents/<path>?ref=main` | **仅文本**末位兜底；限流 60/h/IP，绝不承载图片 |
+| 主 | `https://raw.githubusercontent.com/ElioXBlaze/Ibili/<SOURCE>/<path>` | 全部文本 + 图片，实测返回最新、`ACAO:*`、强 ETag |
+| 备 | `https://github.com/ElioXBlaze/Ibili/raw/<SOURCE>/<path>` | 302 到 raw，同源同内容 |
+| 末 | `https://api.github.com/repos/ElioXBlaze/Ibili/contents/<path>?ref=<SOURCE>` | **仅文本**末位兜底；限流 60/h/IP，绝不承载图片 |
 
+`<SOURCE>` 由启动器 `SOURCE` 通道承重；`pathOf` 与预取正则覆盖 `(?:stable|pre)-version-source`。
 `@connect` 删 `cdn.jsdelivr.net`、加 `github.com`（仍 12 条）。
 
 ## 缓存（按用户口径）
@@ -38,25 +36,6 @@
 - 控制台 `__IB_ASSETS__.snapshot()` 看驻留量与校验统计
 
 残留量级：单语包 ~270 KB；图片若全预取最多 ~15 MB。
-
-## 缓存策略调优（4.3.5.2）
-
-用户口径：「不会频繁扫描占用性能，也不会一更新或者卸载重装就得重新缓存，更不要动不动就没了」。
-
-| 项 | 做法 |
-|---|---|
-| 扫描 | `ASSET_LIST` 固定清单驱动，不再启动时扫 localStorage 全表逐键发请求；语包等清单外已缓存文本并入同一批 |
-| 频率 | `ib.asset.v1.checkedAt` 记上次成功校验时间，24h 内跳过；失败不记时间（下次继续试）；后台并发 3 |
-| 生命周期 | 键 `ib.asset.v1.*` / `ib-assets-v1` **不带脚本版本号**：更新 / 卸载重装都不重拉 |
-| 不误删 | `clearCache()` 与 `syncAll()` 默认跳过容器级资源缓存；只有显式 `purge()` / `syncAll(true)` 才清 |
-| 缺失补拉 | `ensureAssets()` 并发 2 后台补，未命中缓存时用仓库直连 URL 兜底（首屏不空白），拉到后 `IB_ASSETS_UPDATED` 事件把 `img[data-ib-asset-path]` 换成本地 blob |
-
-`__IB_ASSETS__.snapshot()` 增 `assetList` / `checkedAt` 真值；出口增 `assetSrc` /
-`ensureAsset` / `ensureAssets` / `bindAssetImgs` / `list`。
-
-**外置口径**：品牌字标 `assets/brand.svg`、徽标 `assets/big-vip.svg`、两张收款码
-`assets/donate/*.jpg` 一律从仓库拉取并缓存；**按钮与菜单图标仍内嵌**（用户点名例外）。
-IB_MEDIA 的 20 张插画 / 壁纸本来就是仓库直连，由 `prefetchMedia()` 持久化缓存。
 
 ## 每次启动静默校验一次 ETag
 实测 `raw.githubusercontent.com` 返回强 ETag（内容 hash），带 `If-None-Match` 正确回 **304 / 0 字节**，
@@ -80,8 +59,10 @@ textHit / blobHit / prefetched`。
   期间 CSS fallback 直连 URL 仍能显示；拉到后即变本地。弱网可重试，或在工程面板点 `assetSync`
 
 ## 配置文件
-`assets/manifest.json` 的 `assets_tag` 保留为 `main`（与脚本 `ASSETS_TAG` 对齐，仅作兼容键）；
-`assets_root` 指向仓库直连根，不再有不可变素材 tag。
+`assets/manifest.json` 的四字段于 **M3 根统一** 改指两源：`assets_tag` / `assets_root` 用 `<SOURCE>`
+占位（`stable-version-source` / `pre-version-source`），`channels.stable` / `channels.preview` 分别
+映射到两源；两源公用同一套 106 条文件，门面只留两个指针文件（`assets/manifest.json`、`assets/version.json`）。
+`locales_root` 仍为仓库相对路径；不再有不可变素材 tag。
 
 ## 升级兼容
 - `validPack` 去掉 `assetsTag` strict 判废 → 旧缓存不被 tag 变更整体作废

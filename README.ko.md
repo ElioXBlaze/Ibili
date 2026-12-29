@@ -16,7 +16,7 @@
 
 ## 우리의 마스코트 · 아이얼리스（Iris）
 
-<p align="center"><img src="assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/ElioXBlaze/Ibili/stable-version-source/assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
 
 > 아이얼리스 · 달빛 수면（검색 페이지 기본 배경화면이기도）
 
@@ -96,7 +96,7 @@ Ibili 설치 경로가 두 가지인 것은 두 패키지의 설치 방식이 �
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.4.0.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -294,3 +294,11 @@ QQ에서 **1134860332** 를 검색해 참여하세요(점프 링크는 제공하
 > 전체 릴리스 기록은 [Releases](https://github.com/ElioXBlaze/Ibili/releases), 버전 규칙은 [docs/versioning.md](docs/versioning.md) 참조.
 
 > 이전 릴리스 요점(4.1.10). 현재 정식 버전은 스크립트 `@version` 과 Releases 참조. 전체 기록은 Releases, 버전 규칙은 docs/versioning.md.
+
+## 플랫폼 경계와 마이그레이션
+
+<!-- IB_M4_CSP -->
+대상 사이트의 CSP가 앞으로 강화되어 문자열 실행이 허용되지 않게 되면 사용자 스크립트版 조립이 실패할 수 있습니다. 그 경우 확장판의 정적 파일 형태를 선택할 수 있습니다.
+
+<!-- IB_M4_MIGRATION -->
+다운그레이드 마이그레이션: 새 주소에서 런처를 한 번 수동 재설치해야 합니다. iOS / iPadOS는 약 7일 뒤 캐시를 다시 가져올 수 있습니다.

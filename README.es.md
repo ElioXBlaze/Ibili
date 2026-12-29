@@ -16,7 +16,7 @@
 
 ## Nuestra mascota · Aierlisi（Iris）
 
-<p align="center"><img src="assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/ElioXBlaze/Ibili/stable-version-source/assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
 
 > Aierlisi · Agua bajo la luna (también el fondo predeterminado de la búsqueda)
 
@@ -96,7 +96,7 @@ Tres tipos de control: `SOURCE` abre el texto del script (algunas extensiones de
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.4.0.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -294,3 +294,11 @@ Y sigue estando todo lo demás: **35 niveles de velocidad** (0,0312×–32×, un
 > El registro completo de versiones está en [Releases](https://github.com/ElioXBlaze/Ibili/releases); la regla de versiones en [docs/versioning.md](docs/versioning.md).
 
 > Resumen histórico (4.1.10). La versión estable actual: `@version` del script y Releases. Registro completo: Releases. Reglas de versión: docs/versioning.md.
+
+## Límites de plataforma y migración
+
+<!-- IB_M4_CSP -->
+Si en el futuro la CSP de un sitio se endurece y no permite ejecutar cadenas, la versión userscript podría no completar el ensamblado; en ese caso los archivos estáticos de la extensión son una opción.
+
+<!-- IB_M4_MIGRATION -->
+Migración por descenso de versión: hay que reinstalar el lanzador manualmente una vez en la nueva dirección; iOS / iPadOS puede volver a descargar la caché al cabo de unos 7 días.

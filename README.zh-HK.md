@@ -16,7 +16,7 @@
 
 ## 我哋嘅虛擬形象 · 艾爾麗絲（Iris）
 
-<p align="center"><img src="assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/ElioXBlaze/Ibili/stable-version-source/assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
 
 > 艾爾麗絲 · 月夜水面（亦係搜尋頁嘅預設壁紙）
 
@@ -96,7 +96,7 @@ Ibili 分兩條安裝路線，係因為兩種載體嘅裝法完全唔同：**使
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.4.0.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -294,3 +294,11 @@ QQ 搜尋 **1134860332** 即可加入，唔提供跳轉連結。報 bug 時貼�
 > 完整發佈記錄見 [Releases](https://github.com/ElioXBlaze/Ibili/releases)；版本規則見 [docs/versioning.md](docs/versioning.md)。
 
 > 歷史版本要點（4.1.10）。目前正式版以腳本 `@version` 同 Releases 為準；完整記錄見 Releases；版本規則見 docs/versioning.md。
+
+## 平台邊界同遷移
+
+<!-- IB_M4_CSP -->
+若目標站點嘅 CSP 策略日後收緊到唔容許字串執行，腳本版可能無法完成裝配；出現呢種情況時可改用擴充版嘅靜態檔案形態。
+
+<!-- IB_M4_MIGRATION -->
+降號遷移：啟動器需手動重裝一次新址；iOS / iPadOS 可能喺約 7 日後重拉快取。

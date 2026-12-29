@@ -16,7 +16,7 @@
 
 ## 私たちのマスコット · アイルリース（Iris）
 
-<p align="center"><img src="assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/ElioXBlaze/Ibili/stable-version-source/assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
 
 > アイルリース · 月夜の水面（検索ページの既定壁紙にも）
 
@@ -96,7 +96,7 @@ Ibili の導入手順が 2 系統あるのは、パッケージの導入方法�
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.4.0.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -294,3 +294,11 @@ QQ で **1134860332** を検索して参加してください（ジャンプリ�
 > 完全なリリース履歴は [Releases](https://github.com/ElioXBlaze/Ibili/releases)、版規則は [docs/versioning.md](docs/versioning.md) にあります。
 
 > 過去のリリース要点（4.1.10）。現行の正式版はスクリプトの `@version` と Releases を参照。完全な記録は Releases、バージョン規則は docs/versioning.md。
+
+## プラットフォーム境界と移行
+
+<!-- IB_M4_CSP -->
+対象サイトの CSP が将来厳しくなり文字列実行が許可されなくなった場合、ユーザースクリプト版は組み立てられないことがあります。その場合は拡張版の静的ファイル形態を選べます。
+
+<!-- IB_M4_MIGRATION -->
+ダウングレード移行：ランチャーは新アドレスで一度手動再インストールが必要です。iOS / iPadOS では約 7 日後にキャッシュを再取得する場合があります。

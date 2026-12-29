@@ -16,7 +16,7 @@
 
 ## มาสคอตของเรา · ไอเออร์ลิส（Iris）
 
-<p align="center"><img src="assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/ElioXBlaze/Ibili/stable-version-source/assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
 
 > ไอเออร์ลิส · ผิวน้ำใต้แสงจันทร์ (และเป็นวอลเปเปอร์เริ่มต้นของหน้าค้นหา)
 
@@ -96,7 +96,7 @@ Ibili มีวิธีติดตั้ง 2 ทางเพราะแพ�
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.4.0.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -294,3 +294,11 @@ URL ติดตามอยู่ข้างปุ่ม userscript แล้�
 > ประวัติรุ่นทั้งหมดดูที่ [Releases](https://github.com/ElioXBlaze/Ibili/releases) กฎเลขเวอร์ชันดูที่ [docs/versioning.md](docs/versioning.md)
 
 > สรุปเวอร์ชันในอดีต (4.1.10) เวอร์ชันเสถียรปัจจุบันดูที่ `@version` ของสคริปต์และ Releases บันทึกเต็มดูที่ Releases กฎเวอร์ชันดูที่ docs/versioning.md
+
+## ขอบเขตแพลตฟอร์มและการย้าย
+
+<!-- IB_M4_CSP -->
+หาก CSP ของไซต์เป้าหมายเข้มงวดขึ้นในอนาคตจนไม่อนุญาตให้รันสตริง เวอร์ชันuserscript อาจประกอบไม่สำเร็จ กรณีนั้นสามารถใช้รูปแบบไฟล์คงที่ของส่วนขยายได้
+
+<!-- IB_M4_MIGRATION -->
+การย้ายเมื่อหมายเลขลดลง: ต้องติดตั้งตัวเรียกใช้ใหม่ด้วยตนเองหนึ่งครั้งที่อยู่ใหม่; iOS / iPadOS อาจดึงแคชใหม่หลังประมาณ 7 วัน

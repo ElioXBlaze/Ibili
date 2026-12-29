@@ -16,7 +16,7 @@
 
 ## Linh vật của chúng tôi · Aierlisi（Iris）
 
-<p align="center"><img src="assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/ElioXBlaze/Ibili/stable-version-source/assets/scenes/full/moonlight.jpg" alt="Iris" width="720"></p>
 
 > Aierlisi · Mặt nước đêm trăng (cũng là hình nền mặc định của trang tìm kiếm)
 
@@ -96,7 +96,7 @@ Ba loại điều khiển: `SOURCE` mở văn bản script (một số tiện í
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js"><img src="docs/assets/badges/btn-preview-source.svg" alt="btn-preview-source.svg" height="52"></a>
-  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.3.8.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
+  <a href="https://github.com/ElioXBlaze/Ibili/releases/download/preview-v4.4.0.0/Ibili.user.js"><img src="docs/assets/badges/btn-preview-download.svg" alt="btn-preview-download.svg" height="52"></a>
 </p>
 
 <p align="center">
@@ -294,3 +294,11 @@ Và vẫn còn đầy đủ: **35 mức tốc độ** (0,0312×–32×, một ng
 > Lịch sử phát hành đầy đủ xem [Releases](https://github.com/ElioXBlaze/Ibili/releases); quy tắc phiên bản xem [docs/versioning.md](docs/versioning.md).
 
 > Tóm tắt phiên bản cũ (4.1.10). Bản ổn định hiện tại: `@version` của script và Releases. Lịch sử đầy đủ: Releases. Quy tắc phiên bản: docs/versioning.md.
+
+## Giới hạn nền tảng và di cư
+
+<!-- IB_M4_CSP -->
+Nếu CSP của trang đích siết chặt trong tương lai đến mức không cho thực thi chuỗi, bản userscript có thể không lắp ráp được; khi đó dạng tệp tĩnh của bản mở rộng là một lựa chọn.
+
+<!-- IB_M4_MIGRATION -->
+Di cư hạ số: cần cài lại launcher thủ công một lần tại địa chỉ mới; iOS / iPadOS có thể tải lại bộ nhớ đệm sau khoảng 7 ngày.

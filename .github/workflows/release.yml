@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: 'preview / stable / sync-main / extension'
+        description: 'preview / stable / sync-main / extension / source'
         required: true
         type: choice
-        options: [preview, stable, sync-main, extension]
+        options: [preview, stable, sync-main, extension, source]
       version:
         description: 'X.Y.Z.N（N=0 正式 / N>0 下一位正式版的第 N 个测试版）；sync-main 可留空'
         required: false
@@ -28,7 +28,7 @@ on:
       message:
         description: 'sync-main 的 commit message'
         required: false
-        default: 'release(policy): six branches, V2 launchers, 11-lang test onboarding'
+        default: 'release(policy): five branches, M4 facade and privacy wording'
         type: string
 
 permissions:
@@ -59,6 +59,8 @@ jobs:
         run: |
           if [ "$IB_CHANNEL" = "sync-main" ]; then
             python3 scripts/publish.py sync-main --root . --message "$IB_MESSAGE"
+          elif [ "$IB_CHANNEL" = "source" ]; then
+            python3 scripts/publish.py source --version "$IB_VERSION" --notes "$IB_NOTES"
           else
             python3 scripts/publish.py "$IB_CHANNEL" \
               --version "$IB_VERSION" \
