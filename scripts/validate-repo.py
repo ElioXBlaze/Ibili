@@ -38,7 +38,7 @@ SPEC_PATH = "docs/release-spec.md"
 PREVIEW_TREE = ["Ibili.user.js", SPEC_PATH]
 BRANCHES = ["main", "extension", "dist", "stable-version-source", "pre-version-source"]
 SOURCE_BRANCHES = ["stable-version-source", "pre-version-source"]
-SOURCE_TREE = ["assets/big-vip.svg", "assets/brand.svg", "assets/characters/figures/a.png", "assets/characters/figures/b.png", "assets/characters/figures/c.png", "assets/characters/figures/d.png", "assets/characters/iris/cross.png", "assets/characters/iris/surprise.png", "assets/donate/alipay.jpg", "assets/donate/wechat.jpg", "assets/locales/en.json", "assets/locales/es.json", "assets/locales/id.json", "assets/locales/ja.json", "assets/locales/ko.json", "assets/locales/ru.json", "assets/locales/th.json", "assets/locales/vi.json", "assets/locales/zh-CN.json", "assets/locales/zh-HK.json", "assets/locales/zh-TW.json", "assets/manifest.json", "assets/scenes/full/clouds.jpg", "assets/scenes/full/gala.jpg", "assets/scenes/full/harbor.jpg", "assets/scenes/full/moonlight.jpg", "assets/scenes/full/orbit.jpg", "assets/scenes/full/ridge.jpg", "assets/scenes/full/spring.jpg", "assets/scenes/full/stage.jpg", "assets/scenes/full/stars.jpg", "assets/scenes/thumbs/clouds.jpg", "assets/scenes/thumbs/gala.jpg", "assets/scenes/thumbs/harbor.jpg", "assets/scenes/thumbs/moonlight.jpg", "assets/scenes/thumbs/orbit.jpg", "assets/scenes/thumbs/ridge.jpg", "assets/scenes/thumbs/spring.jpg", "assets/scenes/thumbs/stage.jpg", "assets/scenes/thumbs/stars.jpg", "assets/version.json", "docs/release-spec.md", "modules/c001.js", "modules/c002.js", "modules/c003.js", "modules/c004.js", "modules/c005.js", "modules/c006.js", "modules/c007.js", "modules/c008.js", "modules/c009.js", "modules/c010.js", "modules/c011.js", "modules/c012.js", "modules/c013.js", "modules/c014.js", "modules/c015.js", "modules/c016.js", "modules/c017.js", "modules/c018.js", "modules/c019.js", "modules/manifest.json", "probe.json"]
+SOURCE_TREE = ["assets/big-vip.svg", "assets/brand.svg", "assets/characters/figures/a.png", "assets/characters/figures/b.png", "assets/characters/figures/c.png", "assets/characters/figures/d.png", "assets/characters/iris/cross.png", "assets/characters/iris/surprise.png", "assets/donate/alipay.jpg", "assets/donate/wechat.jpg", "assets/locales/en.json", "assets/locales/es.json", "assets/locales/id.json", "assets/locales/ja.json", "assets/locales/ko.json", "assets/locales/ru.json", "assets/locales/th.json", "assets/locales/vi.json", "assets/locales/zh-CN.json", "assets/locales/zh-HK.json", "assets/locales/zh-TW.json", "assets/manifest.json", "assets/scenes/full/clouds.jpg", "assets/scenes/full/gala.jpg", "assets/scenes/full/harbor.jpg", "assets/scenes/full/moonlight.jpg", "assets/scenes/full/orbit.jpg", "assets/scenes/full/ridge.jpg", "assets/scenes/full/spring.jpg", "assets/scenes/full/stage.jpg", "assets/scenes/full/stars.jpg", "assets/scenes/thumbs/clouds.jpg", "assets/scenes/thumbs/gala.jpg", "assets/scenes/thumbs/harbor.jpg", "assets/scenes/thumbs/moonlight.jpg", "assets/scenes/thumbs/orbit.jpg", "assets/scenes/thumbs/ridge.jpg", "assets/scenes/thumbs/spring.jpg", "assets/scenes/thumbs/stage.jpg", "assets/scenes/thumbs/stars.jpg", "assets/version.json", "bundle.js", "docs/release-spec.md", "modules/c001.js", "modules/c002.js", "modules/c003.js", "modules/c004.js", "modules/c005.js", "modules/c006.js", "modules/c007.js", "modules/c008.js", "modules/c009.js", "modules/c010.js", "modules/c011.js", "modules/c012.js", "modules/c013.js", "modules/c014.js", "modules/c015.js", "modules/c016.js", "modules/c017.js", "modules/c018.js", "modules/c019.js", "modules/manifest.json", "probe.json"]
 # dist 白名单：5 条固定文件 + 2 条成品（版本无关模板，避免每次发版改护栏）
 DIST_FIXED = ["crx-info.json", "README.md", "publish.py", ".gitignore", SPEC_PATH]
 DIST_ASSET_RE = re.compile(r"^Ibili-(\d+\.\d+\.\d+\.\d+)(-Extension-Store\.zip|\.crx)$")
@@ -865,12 +865,14 @@ def check_m2_launcher(root: str, source_root: str | None, ext_root: str | None) 
         ck(fn+" updateURL",gv("// @updateURL",head)==upd,str(gv("// @updateURL",head)))
         ck(fn+" downloadURL",gv("// @downloadURL",head)==dl,str(gv("// @downloadURL",head)))
         ck(fn+" SOURCE","var SOURCE = '"+src+"'" in s)
-        ck(fn+" 一次 eval",len(re.findall(r"\(0,\s*eval\)",s))==1,
-           "%d 次"%len(re.findall(r"\(0,\s*eval\)",s)))
-        for need in ["GM_xmlhttpRequest","indexedDB.open","CONC = 3","mapLimit(d.mods, CONC",
-                     "texts.join('')","__IB_MOD_PURGE__","ib.probe.lease","If-None-Match",
-                     "warm-304","marker-only","无条件装配","probeLayer","applyDecision","leaseMs"]:
-            ck(fn+" "+need,need in s,need)
+        ck(fn+" @require 整包","// @require      https://raw.githubusercontent.com/%s/%s/bundle.js"%(REPO,src) in head)
+        ck(fn+" Q 形态标记","mode: 'require-bundle'" in s)
+        ck(fn+" 无字符串 eval",len(re.findall(r"\(0,\s*eval\)",s))==0 and "new Function" not in s)
+        for bad in ["indexedDB.open","CONC = 3","mapLimit(d.mods, CONC","texts.join('')",
+                    "__IB_MOD_PURGE__","ib.probe.lease","If-None-Match","warm-304","marker-only",
+                    "probeLayer","applyDecision","leaseMs"]:
+            ck(fn+" 退役 "+bad,bad not in s,bad)
+        ck(fn+" 失败可见不静默","console.warn" in s and "require:missing" in s)
         ck(fn+" 禁止页面 XHR/fetch 兜底","new XMLHttpRequest" not in s and "fetch(" not in s)
         mp=os.path.join(root,meta)
         ck(meta+" 已退役",not os.path.isfile(mp),"main 只留两个启动器")
@@ -890,7 +892,7 @@ def check_m2_launcher(root: str, source_root: str | None, ext_root: str | None) 
         mf=os.path.join(source_root,"modules","manifest.json")
         ck("probe 三层门控",pr.get("schema")=="ib.probe.v1" and
            pr.get("manifestSha256")==hashlib.sha256(io.open(mf,"rb").read()).hexdigest())
-    ck("源树白名单自洽",len(SOURCE_TREE)==63 and len(set(SOURCE_TREE))==63,str(len(SOURCE_TREE)))
+    ck("源树白名单自洽",len(SOURCE_TREE)==64 and len(set(SOURCE_TREE))==64,str(len(SOURCE_TREE)))
 MAN_SHA = "b035cd2ad0d7c7732e8920106313f2d44426251b2a2000971ffc4d3c7c821d7d"
 
 def check_m5_release(root: str, source_root: str | None) -> None:
@@ -999,8 +1001,8 @@ def check_m6_probe(root: str) -> None:
            "async function probeLayer(db)" in t and "async function applyDecision(db, d)" in t)
         ck(fn+" probe 只决定拉什么（不决定装配）","probe 层只决定「拉什么」，绝不决定是否装配" in t)
         ck(fn+" 装配无条件调用","await assemble(db);   /* 无条件装配" in t)
-        ck(fn+" 租约抖动 + 单调","0.8 + 0.4 * Math.random()" in t and "probeCount" in t and "写前重读" in t)
-        ck(fn+" 一次 eval",len(re.findall(r"\(0,\s*eval\)",t))==1)
+        ck(fn+" 整包由管理器缓存","@require" in t and "mode: 'require-bundle'" in t)
+        ck(fn+" Q 无字符串 eval",len(re.findall(r"\(0,\s*eval\)",t))==0 and "@require" in t)
         ck(fn+" @version "+SPEC_L,"// @version      "+SPEC_L in t)
 
 def check_m4_facade(root: str) -> None:
@@ -1117,22 +1119,21 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
     V,L=spectrum(root)
     ck("谱系真值可读",bool(re.match(r"^\d+\.\d+\.\d+\.\d+$",V)) and bool(re.match(r"^\d+\.\d+\.\d+\.\d+$",L)),V+"/"+L)
     ck("双谱系互不触发",V!=L,V+"/"+L)
-    # 启动器静态契约（P3 八类 + 装配三契约）
+    # 启动器静态契约（Q 形态：@require 整包，管理器按文件注入，无字符串 eval）
     for fn,src in [("Ibili.user.js","stable-version-source"),("Ibili.preview.user.js","pre-version-source")]:
         p=os.path.join(root,fn)
         if not os.path.isfile(p):ck("存在 "+fn,False);continue
         s=read(p);h="\n".join(s.split("\n")[:80])
         ck(fn+" @version == L","// @version      "+L in h)
         ck(fn+" @updateURL 指自身","// @updateURL    https://raw.githubusercontent.com/%s/main/%s"%(REPO,fn) in h)
+        ck(fn+" @require 各指各源 bundle","// @require      https://raw.githubusercontent.com/%s/%s/bundle.js"%(REPO,src) in h)
         ck(fn+" SOURCE 各指各源","var SOURCE = '"+src+"'" in s)
-        ck(fn+" 一次 eval",len(re.findall(r"\(0,\s*eval\)",s))==1)
-        ck(fn+" CONC=3","CONC = 3" in s)
-        ck(fn+" 无条件装配","await assemble(db);" in s and "无条件装配" in s)
-        ck(fn+" 禁页面 XHR/fetch 兜底","new XMLHttpRequest" not in s and "fetch(" not in s)
-        for need in ["dropLease","getAllKeys","R.partial","R.incomplete",
-                     "if (!R.partial) await iput","idel(db, CACHE + 'probe')","ikeys(db)"]:
-            ck(fn+" "+need,need in s,need)
-        ck(fn+" 释放租约覆盖三条失败路径",s.count("dropLease();")>=5,str(s.count("dropLease();")))
+        ck(fn+" Q 形态标记","mode: 'require-bundle'" in s and "1.0.0.6" in s)
+        ck(fn+" 无字符串 eval","(0, eval)" not in s and "new Function" not in s)
+        ck(fn+" 无自拉模块 / IDB / 缓存层",all(x not in s for x in
+            ["indexedDB","CACHE","GM_xmlhttpRequest({","manifest.json","CONC"]))
+        ck(fn+" 失败可见不静默","console.warn" in s and "require:missing" in s)
+        ck(fn+" DOM 未就绪守卫","readystatechange" in s or "DOMContentLoaded" in s)
     # main 只留两个 js
     js=sorted(x for x in os.listdir(root) if x.endswith(".js"))
     ck("main 恰好两个 js",js==["Ibili.preview.user.js","Ibili.user.js"],str(js))
@@ -1155,12 +1156,12 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
     if os.path.isfile(pv):
         t=read(pv)
         ck("隐私无远程代码旧口径清零","**无远程代码。**" not in t and "不加载远程 JS" not in t)
-        ck("隐私含一次 (0,eval)","一次 `(0,eval)`" in t and "third-party remote code" in t)
+        ck("隐私含 @require 整包","`@require` 整包" in t and "third-party remote code" in t and "无 `(0,eval)`" in t)
         ck("隐私含站点策略变化条件句","站点策略变化" in t)
         ck("隐私当期资源层词齐",all(w in t for w in ["raw.githubusercontent.com","IndexedDB","ETag","docs/asset-layer.md"]))
     al=os.path.join(root,"docs","asset-layer.md")
     if os.path.isfile(al):
-        t=read(al);ck("资源层含启动器模块层","启动器模块层（F1 补齐）" in t and "ib.mod.v3" in t)
+        t=read(al);ck("资源层含整包缓存层","整包缓存层（Q 形态）" in t and "@require" in t)
         ck("三根表 <SOURCE> 占位",t.count("<SOURCE>")>=3 and "<path>?ref=main" not in t)
     vg=os.path.join(root,"docs","versioning.md")
     if os.path.isfile(vg):ck("版本规则含双谱系","## 双谱系" in read(vg) and "launcher-v" in read(vg))
@@ -1171,7 +1172,7 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
         t=read(sp)
         ck("规范四分支镜像","四分支镜像" in t and "五分支镜像" not in t)
         ck("规范 §9.5 第 9 条","9. **P1 定案" in t and "order_path_binding" in t)
-        ck("规范 63 条白名单","**恰好 63 条**" in t and "**19 块" in t)
+        ck("规范 64 条白名单","**恰好 64 条**" in t and "**19 块" in t and "@require" in t)
         ck("规范不写 .meta.js 指更新链","指 `.meta.js`" not in t)
     # CI 三参数能力
     wv=os.path.join(root,".github","workflows","validate.yml")
@@ -1188,13 +1189,22 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
     if os.path.isfile(pb):
         t=read(pb);ck("发布器通道齐",all(x in t for x in ["def publish_launcher(","def publish_preview_source("]))
         ck("argparse 无重复 --version",len(re.findall(r'add_argument\("--version"',t))==3)
-    ck("SOURCE_TREE 63 项自洽",len(SOURCE_TREE)==63 and len(set(SOURCE_TREE))==63)
+    ck("SOURCE_TREE 64 项自洽",len(SOURCE_TREE)==64 and len(set(SOURCE_TREE))==64)
+    # Q 形态：源分支规范镜像须与 main 逐字相同（不依赖 --check-branches 的远端调用）
+    if source_root and os.path.isfile(os.path.join(source_root,"docs","release-spec.md")):
+        ck("源规范镜像逐字",read(os.path.join(source_root,"docs","release-spec.md"))==
+           read(os.path.join(root,"docs","release-spec.md")))
     # 源树层（传了参数才判，避免无源树时假绿）
     if source_root and os.path.isfile(os.path.join(source_root,"modules","manifest.json")):
         m=json.loads(read(os.path.join(source_root,"modules","manifest.json")))
         mods=m["modules"];N=len(mods)
         ck("order_path_binding",[x["order"] for x in mods]==list(range(1,N+1)) and
            all(x["path"]=="modules/c%03d.js"%x["order"] for x in mods))
+        bp=os.path.join(source_root,"bundle.js")
+        if os.path.isfile(bp):
+            ck("bundle 与清单逐字节一致",hashlib.sha256(io.open(bp,"rb").read()).hexdigest()==m.get("sha256"),
+               hashlib.sha256(io.open(bp,"rb").read()).hexdigest()[:16]+" vs "+str(m.get("sha256"))[:16])
+        else: ck("bundle.js 存在",False)
         ck("清单 sha 自洽",m.get("sha256")==m.get("sourceSha256") and
            bool(re.match(r"^[0-9a-f]{64}$",m.get("sha256",""))))
         ck("源版本 == probe.release",m.get("sourceVersion")==json.loads(read(os.path.join(source_root,"probe.json"))).get("release"),str(m.get("sourceVersion")))
@@ -1295,7 +1305,7 @@ def check_f1_contracts(root: str, source_root: str | None) -> None:
     pv=read(os.path.join(root,"docs","privacy.md"))
     ck("隐私与实现一致","**无远程代码。**" not in pv and "一次 `(0,eval)`" in pv and "third-party remote code" in pv)
     al=read(os.path.join(root,"docs","asset-layer.md"))
-    ck("资源层补模块缓存层","启动器模块层（F1 补齐）" in al and "ib.mod.v3" in al)
+    ck("资源层含整包缓存层","整包缓存层（Q 形态）" in al and "@require" in al)
     vg=read(os.path.join(root,"docs","versioning.md"))
     ck("版本规则含双谱系","## 双谱系" in vg and "launcher-v" in vg)
     if source_root:

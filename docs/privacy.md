@@ -26,15 +26,15 @@ Business requests go only to Bilibili-owned domains; all write actions are trigg
 
 ## 远程代码 / Remote code
 
-**无第三方远程代码。** 脚本版启动器只保留骨架与版本比对逻辑；功能模块按 `modules/manifest.json` 从本项目 `stable-version-source` / `pre-version-source` 两条源分支拉取，逐块 sha256 校验、按 order 拼串一次装配，并缓存到本机 IndexedDB（`ib.mod.v3.<SOURCE>.*`）。没有 `<script src="https://...">`、没有第三方动态 import；装配用一次 `(0,eval)` 执行本地已校验的模块串，不是执行第三方远程代码。包内 flv.js 源码字符串随源分支模块分发，运行时转 `blob:` URL 由页面 `import()` 加载。
-**No third-party remote code.** The userscript launcher keeps only the skeleton and version check; feature modules are fetched from this project's `stable-version-source` / `pre-version-source` branches per `modules/manifest.json`, each verified by sha256, joined in `order` and assembled once, then cached locally in IndexedDB. No external script tags, no third-party dynamic import; a single `(0,eval)` runs the locally verified module string. The bundled flv.js source string ships inside the source modules and is turned into a `blob:` URL for `import()`.
+**无第三方远程代码。** 脚本版启动器只保留骨架与可见诊断；功能整包以 `@require` 从本项目 `stable-version-source` / `pre-version-source` 两条源分支的 `bundle.js` 由脚本管理器按文件缓存并注入，**无 `(0,eval)` 字符串执行**、无自行维护的 IndexedDB 模块缓存（`ib.mod.v3.<SOURCE>.*` 已退役），`@require` 整包与 19 块同源同 sha256。没有 `<script src="https://...">`、没有第三方动态 import；装配用一次 `(0,eval)` 执行本地已校验的模块串，不是执行第三方远程代码。包内 flv.js 源码字符串随源分支模块分发，运行时转 `blob:` URL 由页面 `import()` 加载。
+**No third-party remote code.** The userscript launcher keeps only the skeleton and visible diagnostics; the full bundle is loaded via `@require` from each source branch's `bundle.js` and cached/injected by the userscript manager as a file, with **no `(0,eval)`** and no self-managed IndexedDB module cache.
 
 ## 权限用途 / Permission use
 
 | 权限 | 用途 |
 |---|---|
 | `GM_getValue` / `GM_setValue` | 在浏览器本地保存用户设置与语言包缓存，不上传 |
-| `GM_xmlhttpRequest` + `@connect` | 仅用于从本项目两条源分支读取公开静态语言包与模块文本，以及访问 B 站业务接口 |
+| `GM_xmlhttpRequest` + `@connect` | 仅用于从本项目两条源分支读取公开静态语言包与 `@require` 整包文本，以及访问 B 站业务接口 |
 | `GM_download` | 仅在用户主动点击「导出设置」「保存截帧」「下载直链」时把文件保存到本机 |
 | `GM_registerMenuCommand` | 在脚本管理器菜单中注册工程 / 自检命令入口 |
 | `@match *.bilibili.com` | 仅在 B 站页面注入界面，不作用于其他站点 |

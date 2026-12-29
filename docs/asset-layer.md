@@ -1,6 +1,6 @@
 # Ibili 资源层（直连仓库 / 容器级缓存 / ETag 校验）
 
-> 两层缓存分工：启动器模块层（`ib.mod.v3.<SOURCE>.*`，IndexedDB，清单 sha256 门控 + GM 租约低频比对）见本文末「启动器模块层」；血肉资源层（`ib.asset.v1.*`）见下文。
+> 两层缓存分工：**整包缓存层（Q 形态）**（`@require` 引 `bundle.js`，由脚本管理器按文件缓存，退役 `ib.mod.v3.<SOURCE>.*` IndexedDB 层）见本文末「整包缓存层（Q 形态）」；血肉资源层（`ib.asset.v1.*`）见下文。
 
 ## 一句话
 脚本里 **`cdn.jsdelivr.net` 0 处**。资源全部直连 GitHub 仓库**两条资源源分支**（`stable-version-source` / `pre-version-source`），拉一次缓存到
@@ -78,8 +78,8 @@ textHit / blobHit / prefetched`。
 91 条译文生效、壁纸能显示、ETag 校验 304 命中、reload 后缓存仍在容器、
 二次读取零阻塞、`purge()` 一次删净、pageerror 0。
 
-## 启动器模块层（F1 补齐）
+## 整包缓存层（Q 形态）
 
-脚本版启动器按 `modules/manifest.json` 从对应源分支拉 64 块模块文本，逐块 sha256 校验、并发限流 3 拉齐、按 `order` 拼单串一次 `(0,eval)` 装配；缓存键 `ib.mod.v3.<SOURCE>.<id>` 落在 IndexedDB（键带源前缀，切通道 0 抖动）。低频比对走 `ib.probe.v1`：GM 值租约 24h±20% 抖动 + ETag `If-None-Match`，304 零下行即不动作，**但每个启动分支都无条件重新装配**；清单变化按 sha 差集只覆盖变化块。清理用 `__IB_MOD_PURGE__()`（只清 64 个模块键，不误伤 `ib.asset.v1.*`），清完下次启动重拉 64 块。
+脚本版启动器以 `@require` 引对应源分支 `bundle.js`（19 块按 `order` 拼回，sha256 == 清单 `sha256` == `sourceSha256`），由脚本管理器按文件缓存、在 document-start 与启动器同一 realm 注入，**零字符串 eval、零 IDB 模块缓存、零 19 次模块拉取**；这在强制内容世界、扩展自身 CSP 禁 `(0,eval)` 的 iPad Safari 上是唯一可行形态。
 
 门面指针为 `docs/version.json`（`docs/manifest.json` 记资源根），两源 `probe.json` 的 `manifestSha256` 是清单文件字节 sha256；源分支元数据或任何块字节变化都必须联动重算，否则比对层判空。
