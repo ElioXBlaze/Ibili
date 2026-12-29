@@ -714,8 +714,21 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 
 ### 13.3 升版与全链重算
 
-启动器代码体新增 `__IB_SOURCE__` 发布 → 第 8 轮契约判定表首次真实触发 **`1.0.0.1 → 1.0.0.2`**（两启动器 + 两 meta + probe 标记位同批）。4 块字节变化触发清单 `sha256` / `sourceSha256` / `total` / 4 条模块 sha、`probe.manifestSha256`、`tag v4.4.0.0 → commit` 归档逐条 sha1 **106/106** 全链重算。
+启动器代码体新增 `__IB_SOURCE__` 发布 → 第 8 轮契约判定表首次真实触发 **`1.0.0.1 → 1.0.0.2`**；真实远端真机暴露网络偶发失败后再次触发 **`1.0.0.2 → 1.0.0.3`**（两启动器 + 两 meta + probe 标记位同批）。4 块字节变化触发清单 `sha256` / `sourceSha256` / `total` / 4 条模块 sha、`probe.manifestSha256`、`tag v4.4.0.0 → commit` 归档逐条 sha1 **106/106** 全链重算。
 
 护栏改 **V12**：判据围绕五分支实体树、三协作真机与归档登记；V11 的门面登记判据随登记从 `main` 清出而归入落实沙盒，不再套在仓库门面上。
 
 - 结构落实：`five_branch_trees.json`（五分支逐条 sha256）、`realrun.json`（三协作真机）、`archive_readback.json`（106/106）；规范 sha256 `e98f045245fdf3f0` → 见 `structure_report.json`；commit message 用 `release(policy):`。
+
+
+### 13.4 网络韧性（真实远端真机驱动）
+
+真实 `raw.githubusercontent.com` 端到端真机中，稳定版首轮 66 跳 / 6,377,398 B / 装配 6,361,434 / 4CSS 4/4 / 0 pageerror 全绿，但后续轮次出现 `GM_xhr` 偶发失败：原 `applyDecision` 一处 reject 即整批抛错、`boot()` 不再装配 → **装配 0、UI 全无**（用户所述「半天出不来 UI」的网络层翻版）。
+
+定案（L 谱系 `1.0.0.3`，代码体改动按契约判定表升版）：
+
+- `gm()` 拆 `gmOnce` + 最多 2 次短退避重试（120/240 ms），覆盖 `onerror` / `ontimeout` / 5xx；`R.req` 仍逐跳记录真实请求。
+- 块拉取彻底失败且**有旧缓存** → `R.degraded` 登记并保留旧块，不毁 UI；cold 无缓存且彻底失败才诚实抛错。
+- probe / 清单彻底失败 → 退化 `warm-304` 决策，仍走无条件装配。
+- **SRI 不符仍精确拦**（装配 0），安全契约不放松；404 精确降级口径不变。
+- 无条件装配契约（probe 层只决定拉什么）不变，`CONC=3` 与 24h±20% 租约不变。
