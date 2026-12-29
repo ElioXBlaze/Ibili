@@ -4888,7 +4888,7 @@ if (id === 'danmaku') {  (function () { var T = window.IB_DANMAKU_T || function 
     return d;
   }
 
-  const ENG_VERSION = globalThis.__IB_VER__ || '4.3.9.2';
+  const ENG_VERSION = globalThis.__IB_VER__ || '4.4.0.0';
 
   const IB_DEFAULTS = { config: JSON.parse(JSON.stringify(window.__IB_DEFAULT_CFG__)), hostSettings: JSON.parse(JSON.stringify(window.__IB_DEFAULT_HOST__)), localStorage: {"bili_lang":"zh-hans","bilibili_lang":"zh-hans"}, cookies: {"always_translate":"0","bili_lang":"zh-hans","lang":"zh-hans","intl_locale":"zh-hans","bilibili_lang":"zh-hans","i18n_locale":"zh-hans"} };
 /* 默认值展开为完整配置。 */
@@ -6370,7 +6370,7 @@ if (id === 'danmaku') {  (function () { var T = window.IB_DANMAKU_T || function 
   try {
     window.__IB_MENU_TREE_INFO__ = {
       tops: IB_NAV_TOPS, l2: IB_NAV_L2S, cloudSyncRemoved: true,
-      expanded: true, cloned: true, build: '4.3.9.2',
+      expanded: true, cloned: true, build: '4.4.0.0',
       stageA: true, stageB: true, stageC: true, selfBuilt: true, nativeUiHidden: true,
       l3: 30, searchTop: true, l2Sidebar: true, reorganized: true,
       aboutRemoved: false, ownAboutRestored: true, languageSplit: true,

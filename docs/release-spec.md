@@ -62,7 +62,7 @@
 4. 收敛正式版时，确认它正是前序 beta 声明的"下一个正式版"，不得跳号。
 5. `latest` 只能由 `vX.Y.Z.0` 的正式 Release 以 `make_latest=true` 推进。
 
-**双谱系（M0 定案，见 §12）**：发行版 `X.Y.Z.N`（当前目标 `4.3.9.1`）与启动器
+**双谱系（M0 定案，见 §12）**：发行版 `X.Y.Z.N`（当前目标 `4.4.0.0`）与启动器
 `L` 谱系（`1.0.0.0` 起）**互不触发**。启动器 `@version` 是启动器唯一真值，`@updateURL`
 指启动器自身；发行版真值由两源分支树、发行 tag、清单 `sourceVersion` 三者承重。
 降号（`1.0.0.0 < 4.3.8.0`）不触发管理器自动更新，须一次性手动覆盖安装。
@@ -766,3 +766,4 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 - probe / 清单彻底失败 → 退化 `warm-304` 决策，仍走无条件装配。
 - **SRI 不符仍精确拦**（装配 0），安全契约不放松；404 精确降级口径不变。
 - 无条件装配契约（probe 层只决定拉什么）不变，`CONC=3` 与 24h±20% 租约不变。
+- **埃利奥 1.9 落实（2026-12-29）**：三启动器升 `2.0.0.0`、两源目标 `4.4.0.0`；运行时装配由 `probe.json` 的 `base`（`jsdelivr@<40 位 commit SHA>`，由 `scripts/derive-base.py` 生成并 GET 回读）协商，源更新只动源；`docs/version.json` 双真值同批；11 语按钮 href 同批前移；`docs/asset-layer.md` 与 `docs/flow.md` 补运行时装配层与发布顺序；`docs/versioning.md` 补兼容矩阵。伪标识 `@c0ffee…` 经真站 GET 证伪，不作为可交付 URL。历史 beta 记录按 §11 不追溯改写；本条只作追加。

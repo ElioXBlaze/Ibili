@@ -2011,7 +2011,7 @@ html.dark .ib-welcome.ib-scope, html.dark .ib-firstdonate.ib-scope {
 (function () {
   'use strict';
   var W = window, D = document;
-  var TAG = '4.3.9.2';  /* 布局微调 */
+  var TAG = '4.4.0.0';  /* 布局微调 */
   var diag = { rev: TAG, css: 0, engineerKilled: 0, glass: 0, collapse: 0,
     searchLi: 0, searchPage: 0, hiddenHeader: 0, fullIndex: 0, fullPages: 0,
     searchProxy: 0, dockShift: 0 };
@@ -3124,7 +3124,7 @@ html.dark .ib-welcome.ib-scope, html.dark .ib-firstdonate.ib-scope {
   try {
     W.__IB_DOCK_HALF__ = {
       apply: apply, schedule: schedule, probe: probe, presets: PRESETS,
-      isHome: isHome, state: state, css: CSS_TEXT, version: '4.3.9.2'
+      isHome: isHome, state: state, css: CSS_TEXT, version: '4.4.0.0'
     };
     
   } catch (e) {}

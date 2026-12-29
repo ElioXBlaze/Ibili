@@ -1,7 +1,15 @@
 {
- "schema": "ib.probe.v1",
- "manifestSha256": "8395d94bdfd323f7c7e8099c42d64aa32b0a9ec830c583e1899c5399ca94bd39",
- "release": "4.3.9.2",
- "source": "pre-version-source",
- "note": "manifestSha256 由清单文件字节 sha256 承重；标记位不参与门控（启动器更新只动 main）"
+  "base": "https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@2cf6965a44c3c78fb2c825b8e58b7b94eefb9c6d/",
+  "baseCommit": "2cf6965a44c3c78fb2c825b8e58b7b94eefb9c6d",
+  "baseScheme": "jsdelivr@commit",
+  "baseStatus": "pending",
+  "compatibility": {
+    "launcher": ">=2.0.0.0 <3.0.0.0"
+  },
+  "immutable": true,
+  "manifestSha256": "587f778d9a1b64b49f1cd52eba5f8cab9ddfbf6d30e4384da0a5a37d4098907f",
+  "note": "1.10 交付第一步：base 暂指已发布可解析 commit；推源后将由 derive-base.py 用新源 HEAD 的 40 位 sha 重写",
+  "release": "4.4.0.0",
+  "schema": "ib.probe.v2",
+  "source": "pre-version-source"
 }
