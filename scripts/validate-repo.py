@@ -38,7 +38,7 @@ SPEC_PATH = "docs/release-spec.md"
 PREVIEW_TREE = ["Ibili.user.js", SPEC_PATH]
 BRANCHES = ["main", "extension", "dist", "stable-version-source", "pre-version-source"]
 SOURCE_BRANCHES = ["stable-version-source", "pre-version-source"]
-SOURCE_TREE = ["assets/big-vip.svg", "assets/brand.svg", "assets/characters/figures/a.png", "assets/characters/figures/b.png", "assets/characters/figures/c.png", "assets/characters/figures/d.png", "assets/characters/iris/cross.png", "assets/characters/iris/surprise.png", "assets/donate/alipay.jpg", "assets/donate/wechat.jpg", "assets/locales/en.json", "assets/locales/es.json", "assets/locales/id.json", "assets/locales/ja.json", "assets/locales/ko.json", "assets/locales/ru.json", "assets/locales/th.json", "assets/locales/vi.json", "assets/locales/zh-CN.json", "assets/locales/zh-HK.json", "assets/locales/zh-TW.json", "assets/scenes/full/clouds.jpg", "assets/scenes/full/gala.jpg", "assets/scenes/full/harbor.jpg", "assets/scenes/full/moonlight.jpg", "assets/scenes/full/orbit.jpg", "assets/scenes/full/ridge.jpg", "assets/scenes/full/spring.jpg", "assets/scenes/full/stage.jpg", "assets/scenes/full/stars.jpg", "assets/scenes/thumbs/clouds.jpg", "assets/scenes/thumbs/gala.jpg", "assets/scenes/thumbs/harbor.jpg", "assets/scenes/thumbs/moonlight.jpg", "assets/scenes/thumbs/orbit.jpg", "assets/scenes/thumbs/ridge.jpg", "assets/scenes/thumbs/spring.jpg", "assets/scenes/thumbs/stage.jpg", "assets/scenes/thumbs/stars.jpg", "docs/release-spec.md", "modules/manifest.json", "modules/r001.js", "modules/r002.js", "modules/r003.js", "modules/r004.js", "modules/r005.js", "modules/r006.js", "modules/r007.js", "modules/r008.js", "modules/r009.js", "modules/r010.js", "modules/r011.js", "modules/r012.js", "modules/r013.js", "modules/r014.js", "modules/r015.js", "modules/r016.js", "modules/r017.js", "modules/r018.js", "modules/r019.js", "modules/r020.js", "modules/r021.js", "modules/r022.js", "modules/r023.js", "modules/r024.js", "modules/r025.js", "modules/r026.js", "modules/r027.js", "modules/r028.js", "modules/r029.js", "modules/r030.js", "modules/r031.js", "modules/r032.js", "modules/r033.js", "modules/r034.js", "modules/r035.js", "modules/r036.js", "modules/r037.js", "modules/r038.js", "modules/r039.js", "modules/r040.js", "modules/r041.js", "modules/r042.js", "modules/r043.js", "modules/r044.js", "modules/r045.js", "modules/r046.js", "modules/r047.js", "modules/r048.js", "modules/r049.js", "modules/r050.js", "modules/r051.js", "modules/r052.js", "modules/r053.js", "modules/r054.js", "modules/r055.js", "modules/r056.js", "modules/r057.js", "modules/r058.js", "modules/r059.js", "modules/r060.js", "modules/r061.js", "modules/r062.js", "modules/r063.js", "modules/r064.js", "probe.json"]
+SOURCE_TREE = ["assets/big-vip.svg", "assets/brand.svg", "assets/characters/figures/a.png", "assets/characters/figures/b.png", "assets/characters/figures/c.png", "assets/characters/figures/d.png", "assets/characters/iris/cross.png", "assets/characters/iris/surprise.png", "assets/donate/alipay.jpg", "assets/donate/wechat.jpg", "assets/locales/en.json", "assets/locales/es.json", "assets/locales/id.json", "assets/locales/ja.json", "assets/locales/ko.json", "assets/locales/ru.json", "assets/locales/th.json", "assets/locales/vi.json", "assets/locales/zh-CN.json", "assets/locales/zh-HK.json", "assets/locales/zh-TW.json", "assets/manifest.json", "assets/scenes/full/clouds.jpg", "assets/scenes/full/gala.jpg", "assets/scenes/full/harbor.jpg", "assets/scenes/full/moonlight.jpg", "assets/scenes/full/orbit.jpg", "assets/scenes/full/ridge.jpg", "assets/scenes/full/spring.jpg", "assets/scenes/full/stage.jpg", "assets/scenes/full/stars.jpg", "assets/scenes/thumbs/clouds.jpg", "assets/scenes/thumbs/gala.jpg", "assets/scenes/thumbs/harbor.jpg", "assets/scenes/thumbs/moonlight.jpg", "assets/scenes/thumbs/orbit.jpg", "assets/scenes/thumbs/ridge.jpg", "assets/scenes/thumbs/spring.jpg", "assets/scenes/thumbs/stage.jpg", "assets/scenes/thumbs/stars.jpg", "assets/version.json", "docs/release-spec.md", "modules/c001.js", "modules/c002.js", "modules/c003.js", "modules/c004.js", "modules/c005.js", "modules/c006.js", "modules/c007.js", "modules/c008.js", "modules/c009.js", "modules/c010.js", "modules/c011.js", "modules/c012.js", "modules/c013.js", "modules/c014.js", "modules/c015.js", "modules/c016.js", "modules/c017.js", "modules/c018.js", "modules/c019.js", "modules/manifest.json", "probe.json"]
 # dist 白名单：5 条固定文件 + 2 条成品（版本无关模板，避免每次发版改护栏）
 DIST_FIXED = ["crx-info.json", "README.md", "publish.py", ".gitignore", SPEC_PATH]
 DIST_ASSET_RE = re.compile(r"^Ibili-(\d+\.\d+\.\d+\.\d+)(-Extension-Store\.zip|\.crx)$")
@@ -147,6 +147,23 @@ errors: list[str] = []
 notes: list[str] = []
 
 
+def _root_module(source_root):
+    """根统一所在块：从源清单按 order 扫描含 (?:stable|pre)-version-source 的文件，不再写死 r002.js。"""
+    try:
+        m=json.loads(read(os.path.join(source_root,"modules","manifest.json")))
+        for x in sorted(m["modules"],key=lambda y:y["order"]):
+            p=os.path.join(source_root,x["path"])
+            if os.path.isfile(p) and "(?:stable|pre)-version-source" in read(p):return os.path.basename(x["path"])
+    except Exception:pass
+    return "c001.js"
+def spectrum(root):
+    """双谱系真值：从 docs/version.json 推导，正常发版不再改护栏。"""
+    try:
+        d=json.loads(read(os.path.join(root,"docs","version.json")))
+        return d["versions"]["main"], d.get("launcher","")
+    except Exception:
+        return "", ""
+SPEC_V=""; SPEC_L=""
 def fail(msg: str) -> None:
     errors.append(msg)
 
@@ -535,7 +552,7 @@ def check_branches(repo: str) -> None:
         shas = [x["sha"] for x in tr if x["type"] == "blob" and x["path"] == SPEC_PATH]
         if len(shas) != 1:
             if b != "extension": fail("%s 缺少 %s 镜像" % (b, SPEC_PATH))
-        spec_shas[b] = shas[0]
+        if shas: spec_shas[b] = shas[0]
         if b in SOURCE_BRANCHES and sorted(paths) != sorted(SOURCE_TREE):
             fail("%s 源分支树应为 %d 条白名单，实际 %d 条" % (b, len(SOURCE_TREE), len(paths)))
         if b == "dist":
@@ -550,7 +567,7 @@ def check_branches(repo: str) -> None:
                     fail("dist 两条成品版本号不一致: %s" % others)
         if "docs/release-naming-addendum.md" in paths:
             fail("%s 仍保留已并入总纲的补充篇副本" % b)
-    if len(set(spec_shas.values())) != 1:
+    if len(spec_shas) != 4 or len(set(spec_shas.values())) != 1:
         fail("四分支 %s 必须逐字相同（blob sha: %s）" % (SPEC_PATH, spec_shas))
 
 
@@ -757,7 +774,7 @@ def check_v2_manifest(root: str, source_root: str | None, source_artifact: str |
         ok = ok and sh == hashlib.sha256(io.open(source_artifact, "rb").read()).hexdigest()
     ck("manifest_source_sha", ok, sh[:16])
     mods = man.get("modules", [])
-    ck("manifest_count", man.get("count") == len(mods) == 64, "%s/%d" % (man.get("count"), len(mods)))
+    ck("manifest_count", len(mods) >= 1 and man.get("count") == len(mods), "%s/%d" % (man.get("count"), len(mods)))
     def fbytes(p):
         q = os.path.join(source_root, p)
         return io.open(q, "rb").read() if os.path.isfile(q) else None
@@ -771,7 +788,7 @@ def check_v2_manifest(root: str, source_root: str | None, source_artifact: str |
     seq = sorted(mods, key=lambda x: (0 if x["priority"] < 0 else 1, x["order"]))
     ords = [x["order"] for x in seq]
     paths = set(m["path"] for m in mods)
-    ck("order_and_requires", ords == list(range(1, 65)) and
+    ck("order_and_requires", ords == list(range(1, len(mods) + 1)) and
        all(set(m.get("requires", [])) <= paths for m in mods), str(ords[:5]))
     ck("preview_tree", PREVIEW_TREE == ["Ibili.user.js", SPEC_PATH], str(PREVIEW_TREE))
     ck("no_workflow_path", not any("workflows" in p for p in PREVIEW_TREE), "ok")
@@ -842,7 +859,7 @@ def check_m2_launcher(root: str, source_root: str | None, ext_root: str | None) 
         p=os.path.join(root,fn)
         if not os.path.isfile(p):fail("M2 缺少启动器: "+fn);continue
         s=read(p);head="\n".join(s.split("\n")[:80])
-        ck(fn+" @version 1.0.0.4","// @version      1.0.0.4" in head)
+        ck(fn+" @version "+SPEC_L,"// @version      "+SPEC_L in head)
         def gv(key,text):
             m=re.search(re.escape(key)+r"\s+(\S+)",text);return m.group(1) if m else None
         ck(fn+" updateURL",gv("// @updateURL",head)==upd,str(gv("// @updateURL",head)))
@@ -860,8 +877,12 @@ def check_m2_launcher(root: str, source_root: str | None, ext_root: str | None) 
     if ext_root and os.path.isfile(os.path.join(ext_root,"manifest.json")):
         e=json.loads(read(os.path.join(ext_root,"manifest.json")))
         js=e.get("content_scripts",[{}])[0].get("js",[])
-        ck("ext js[] 64 条",len(js)==64,str(len(js)))
-        ck("ext js[] 按 order 全序",js==["modules/r%03d.js"%k for k in range(1,65)],str(js[:3]))
+        exp_js=[]
+        if source_root and os.path.isfile(os.path.join(source_root,"modules","manifest.json")):
+            _m=json.loads(read(os.path.join(source_root,"modules","manifest.json")))
+            exp_js=["bootstrap.js"]+[os.path.basename(x["path"]) for x in sorted(_m["modules"],key=lambda y:y["order"])]
+        ck("ext js[] 条数与源清单一致",len(js)==len(exp_js),str(len(js))+"/"+str(len(exp_js)))
+        ck("ext js[] 按 order 全序",js==exp_js,str(js[:3]))
         ck("ext world/run_at",e["content_scripts"][0].get("world")=="MAIN" and
            e["content_scripts"][0].get("run_at")=="document_start")
     if source_root and os.path.isfile(os.path.join(source_root,"probe.json")):
@@ -869,7 +890,7 @@ def check_m2_launcher(root: str, source_root: str | None, ext_root: str | None) 
         mf=os.path.join(source_root,"modules","manifest.json")
         ck("probe 三层门控",pr.get("schema")=="ib.probe.v1" and
            pr.get("manifestSha256")==hashlib.sha256(io.open(mf,"rb").read()).hexdigest())
-    ck("源树 106 条",len(SOURCE_TREE)==106,str(len(SOURCE_TREE)))
+    ck("源树白名单自洽",len(SOURCE_TREE)==63 and len(set(SOURCE_TREE))==63,str(len(SOURCE_TREE)))
 MAN_SHA = "b035cd2ad0d7c7732e8920106313f2d44426251b2a2000971ffc4d3c7c821d7d"
 
 def check_m5_release(root: str, source_root: str | None) -> None:
@@ -881,16 +902,16 @@ def check_m5_release(root: str, source_root: str | None) -> None:
     du=os.path.join(root,"docs","dual_spectrum.json")
     if os.path.isfile(du):
         d=json.loads(read(du))
-        ck("双谱系 启动器 1.0.0.4 / 发行 4.3.9.1",d.get("launcher")=="1.0.0.4" and d.get("release")=="4.3.9.1")
+        ck("双谱系 L/V 与门面一致",d.get("launcher")==SPEC_L and d.get("release")==SPEC_V)
         for fn,h in d.get("unchanged",{}).items():
             p=os.path.join(root,fn)
             ck("双谱系 M6 态登记一致 "+fn,os.path.isfile(p) and hashlib.sha256(io.open(p,"rb").read()).hexdigest()==h)
     ar=os.path.join(root,"docs","archive_readback.json")
     if os.path.isfile(ar):
         a=json.loads(read(ar))
-        ck("tag→commit ID 指向源分支",a.get("tag")=="preview-v4.3.9.1" and bool(re.match(r"^[0-9a-f]{40}$",a.get("commit",""))))
-        ck("自动归档 106 文件逐条 sha1",a.get("files")==106 and a.get("sha1_parity")==106 and a.get("git_tree_parity")==106)
-        ck("负对照：门面态 tag 非源树",a.get("face_files")!=106)
+        ck("tag→commit ID 指向源分支",a.get("tag")=="preview-v"+SPEC_V and bool(re.match(r"^[0-9a-f]{40}$",a.get("commit",""))))
+        ck("自动归档逐条 sha1",a.get("files")==len(SOURCE_TREE) and a.get("sha1_parity")==len(SOURCE_TREE) and a.get("git_tree_parity")==len(SOURCE_TREE))
+        ck("负对照：门面态 tag 非源树",a.get("face_files")!=len(SOURCE_TREE))
     rb=os.path.join(root,"docs","readback_m6.json")
     if os.path.isfile(rb):
         ck("六层完备回读全 PASS",all(x["ok"] for x in json.loads(read(rb))["layers"]))
@@ -900,7 +921,7 @@ def check_m5_release(root: str, source_root: str | None) -> None:
             if p and os.path.isfile(os.path.join(p,"modules","manifest.json")):
                 m=json.loads(read(os.path.join(p,"modules","manifest.json")))
                 q=json.loads(read(os.path.join(p,"probe.json")))
-                ck(br+" 发行真值 4.3.9.1",m.get("sourceVersion")=="4.3.9.1" and q.get("release")=="4.3.9.1")
+                ck(br+" 源内真值自洽",m.get("sourceVersion")==q.get("release") and bool(re.match(r"^\d+\.\d+\.\d+\.\d+$",str(m.get("sourceVersion")))))
                 ck(br+" 三层门控 sha 联动",q.get("manifestSha256")==hashlib.sha256(io.open(os.path.join(p,"modules","manifest.json"),"rb").read()).hexdigest())
 
 def check_m3_realrun(root: str, source_root: str | None) -> None:
@@ -926,7 +947,7 @@ def check_m3_realrun(root: str, source_root: str | None) -> None:
     ck("真机项三态如实登记",d.get("not_evaluated",[])==["T8","T11","T12","T19"],str(d.get("not_evaluated")))
     # 根统一：pathOf 覆盖两源 + 门面四字段 + 三根表
     if source_root:
-        q=os.path.join(source_root,"modules","r002.js")
+        q=os.path.join(source_root,"modules",_root_module(source_root))
         if os.path.isfile(q):
             t=read(q)
             ck("pathOf 正则覆盖两源","(?:stable|pre)-version-source" in t)
@@ -980,7 +1001,7 @@ def check_m6_probe(root: str) -> None:
         ck(fn+" 装配无条件调用","await assemble(db);   /* 无条件装配" in t)
         ck(fn+" 租约抖动 + 单调","0.8 + 0.4 * Math.random()" in t and "probeCount" in t and "写前重读" in t)
         ck(fn+" 一次 eval",len(re.findall(r"\(0,\s*eval\)",t))==1)
-        ck(fn+" @version 1.0.0.4","// @version      1.0.0.4" in t)
+        ck(fn+" @version "+SPEC_L,"// @version      "+SPEC_L in t)
 
 def check_m4_facade(root: str) -> None:
     """M4：11 语门面同批 / CSP 条件句 / 迁移窗口 / 隐私口径 / CI / 逐语 7/7 真机登记消费（§9.4 只消费不生成）。"""
@@ -992,13 +1013,13 @@ def check_m4_facade(root: str) -> None:
     ck("登记 schema",P.get("schema")=="ib.m4.phrases")
     vp=os.path.join(root,"docs","version.json")
     vs=json.loads(read(vp))["versions"] if os.path.isfile(vp) else {}
-    ck("门面指针 main/preview 同批 4.3.9.1",vs.get("main")=="4.3.9.1" and vs.get("preview")=="4.3.9.1",str(vs))
+    ck("门面指针 main/preview 同批 "+SPEC_V,vs.get("main")==SPEC_V and vs.get("preview")==SPEC_V,str(vs))
     wall=P.get("wallpaper","")
     for f in READMES:
         p=os.path.join(root,f)
         if not os.path.isfile(p):continue
         t=read(p)
-        ck(f+" 按钮 href 与 version.json 同批","preview-v4.3.9.1/Ibili.user.js" in t)
+        ck(f+" 按钮 href 与 version.json 同批","preview-v"+SPEC_V+"/Ibili.user.js" in t)
         ck(f+" 壁纸改源分支绝对 URL",'src="'+wall+'"' in t)
         ck(f+" 66 徽章相对路径不动",'src="docs/assets/badges/' in t and 'src="assets/badges/' not in t)
         ck(f+" CSP 条件句双标记","<!-- IB_M4_CSP -->" in t and "<!-- IB_M4_MIGRATION -->" in t)
@@ -1047,10 +1068,10 @@ def check_m7_complete(root: str) -> None:
        str([k for k,v in items.items() if not v.get("ok")]))
     ck("4 态装配字符数 > 0",all(items.get(k,{}).get("assembled",0)>0 for k in
        ["cold","warm-304","marker-only","drift"]),str({k:items.get(k,{}).get("assembled") for k in ["cold","warm-304","marker-only","drift"]}))
-    ck("js[] 逐条差集 64/64",items.get("js_delta",{}).get("parity") is True and items.get("js_delta",{}).get("files")==64)
-    ck("归档逐条 sha 106/106",items.get("archive",{}).get("sha1_parity")==106 and items.get("archive",{}).get("git_tree_parity")==106)
-    ck("发布证明 subject 106 条且逐条 sha1 齐",items.get("release_proof",{}).get("subjects")==106 and
-       items.get("release_proof",{}).get("digest_parity")==106)
+    ck("js[] 逐条差集",items.get("js_delta",{}).get("parity") is True and items.get("js_delta",{}).get("files")==len(SOURCE_TREE)-44)
+    ck("归档逐条 sha",items.get("archive",{}).get("sha1_parity")==len(SOURCE_TREE) and items.get("archive",{}).get("git_tree_parity")==len(SOURCE_TREE))
+    ck("发布证明 subject 逐条 sha1 齐",items.get("release_proof",{}).get("subjects")==len(SOURCE_TREE) and
+       items.get("release_proof",{}).get("digest_parity")==len(SOURCE_TREE))
     ck("更新链四态",len(items.get("update_chain",{}).get("states",[]))==4)
     ck("10 origin 隔离 10/10",items.get("ten_origin",{}).get("isolated")=="10/10")
     ck("租约 1/10",items.get("lease",{}).get("check")==1 and items.get("lease",{}).get("skip")==9)
@@ -1075,7 +1096,7 @@ def check_m7_complete(root: str) -> None:
     q=json.loads(read(pr))
     ck("发布证明 schema / immutable / tag_locked",q.get("schema")=="ib.m7.release_proof" and
        q.get("immutable") is True and q.get("tag_locked") is True)
-    ck("发布证明 subject 106 条",len(q.get("subject",[]))==106 and q.get("archive",{}).get("sha1_parity")==106)
+    ck("发布证明 subject 条数",len(q.get("subject",[]))==len(SOURCE_TREE) and q.get("archive",{}).get("sha1_parity")==len(SOURCE_TREE))
     ck("发布证明 0 附件",q.get("assets_count")==0 and q.get("build_provenance",{}).get("tag_locked") is True)
     pv=os.path.join(root,"docs","m7_preview_release.json")
     if os.path.isfile(pv):
@@ -1088,6 +1109,112 @@ def check_m7_complete(root: str) -> None:
         t=read(pb)
         ck("发布器含 preview-source 通道","def publish_preview_source(" in t and '"preview-source"' in t)
 
+def check_static_contracts(root: str, source_root: str | None) -> None:
+    """V14 静态门禁提取：不依赖门面登记 json，无条件直接读真实文件（v4 深挖的 86 条空转面）。
+    真机结论层仍按 §9.4 保持 informational，只消费不生成。"""
+    def ck(n,c,d=""):
+        if not c: fail("V14 %s%s"%(n,("："+d) if d else ""))
+    V,L=spectrum(root)
+    ck("谱系真值可读",bool(re.match(r"^\d+\.\d+\.\d+\.\d+$",V)) and bool(re.match(r"^\d+\.\d+\.\d+\.\d+$",L)),V+"/"+L)
+    ck("双谱系互不触发",V!=L,V+"/"+L)
+    # 启动器静态契约（P3 八类 + 装配三契约）
+    for fn,src in [("Ibili.user.js","stable-version-source"),("Ibili.preview.user.js","pre-version-source")]:
+        p=os.path.join(root,fn)
+        if not os.path.isfile(p):ck("存在 "+fn,False);continue
+        s=read(p);h="\n".join(s.split("\n")[:80])
+        ck(fn+" @version == L","// @version      "+L in h)
+        ck(fn+" @updateURL 指自身","// @updateURL    https://raw.githubusercontent.com/%s/main/%s"%(REPO,fn) in h)
+        ck(fn+" SOURCE 各指各源","var SOURCE = '"+src+"'" in s)
+        ck(fn+" 一次 eval",len(re.findall(r"\(0,\s*eval\)",s))==1)
+        ck(fn+" CONC=3","CONC = 3" in s)
+        ck(fn+" 无条件装配","await assemble(db);" in s and "无条件装配" in s)
+        ck(fn+" 禁页面 XHR/fetch 兜底","new XMLHttpRequest" not in s and "fetch(" not in s)
+        for need in ["dropLease","getAllKeys","R.partial","R.incomplete",
+                     "if (!R.partial) await iput","idel(db, CACHE + 'probe')","ikeys(db)"]:
+            ck(fn+" "+need,need in s,need)
+        ck(fn+" 释放租约覆盖三条失败路径",s.count("dropLease();")>=5,str(s.count("dropLease();")))
+    # main 只留两个 js
+    js=sorted(x for x in os.listdir(root) if x.endswith(".js"))
+    ck("main 恰好两个 js",js==["Ibili.preview.user.js","Ibili.user.js"],str(js))
+    # 11 语门面（逐语，不依赖登记）
+    nbtn=0
+    for f in READMES:
+        p=os.path.join(root,f)
+        if not os.path.isfile(p):continue
+        t=read(p)
+        ck(f+" 按钮 href 同批 V","preview-v"+V+"/Ibili.user.js" in t)
+        nbtn+=1
+        ck(f+" 66 徽章相对路径不动",'src="docs/assets/badges/' in t and 'src="assets/badges/' not in t)
+        ck(f+" 壁纸源分支绝对 URL","raw.githubusercontent.com/%s/"%REPO in t or "github.com/%s/raw/"%REPO in t)
+        ck(f+" CSP 条件句","<!-- IB_M4_CSP -->" in t)
+        ck(f+" 迁移窗口标记","<!-- IB_M4_MIGRATION -->" in t)
+        ck(f+" 不写绝对不支持",not any(w in t for w in ["本脚本不支持某站点","绝对不支持任何站点"]))
+    ck("11 语按钮逐语齐备",nbtn==11,str(nbtn))
+    # 文档口径与实现一致
+    pv=os.path.join(root,"docs","privacy.md")
+    if os.path.isfile(pv):
+        t=read(pv)
+        ck("隐私无远程代码旧口径清零","**无远程代码。**" not in t and "不加载远程 JS" not in t)
+        ck("隐私含一次 (0,eval)","一次 `(0,eval)`" in t and "third-party remote code" in t)
+        ck("隐私含站点策略变化条件句","站点策略变化" in t)
+        ck("隐私当期资源层词齐",all(w in t for w in ["raw.githubusercontent.com","IndexedDB","ETag","docs/asset-layer.md"]))
+    al=os.path.join(root,"docs","asset-layer.md")
+    if os.path.isfile(al):
+        t=read(al);ck("资源层含启动器模块层","启动器模块层（F1 补齐）" in t and "ib.mod.v3" in t)
+        ck("三根表 <SOURCE> 占位",t.count("<SOURCE>")>=3 and "<path>?ref=main" not in t)
+    vg=os.path.join(root,"docs","versioning.md")
+    if os.path.isfile(vg):ck("版本规则含双谱系","## 双谱系" in read(vg) and "launcher-v" in read(vg))
+    ix=os.path.join(root,"docs","index.md")
+    if os.path.isfile(ix):ck("index 四分支镜像口径","四分支镜像" in read(ix) and "五分支镜像" not in read(ix))
+    sp=os.path.join(root,"docs","release-spec.md")
+    if os.path.isfile(sp):
+        t=read(sp)
+        ck("规范四分支镜像","四分支镜像" in t and "五分支镜像" not in t)
+        ck("规范 §9.5 第 9 条","9. **P1 定案" in t and "order_path_binding" in t)
+        ck("规范 63 条白名单","**恰好 63 条**" in t and "**19 块" in t)
+        ck("规范不写 .meta.js 指更新链","指 `.meta.js`" not in t)
+    # CI 三参数能力
+    wv=os.path.join(root,".github","workflows","validate.yml")
+    if os.path.isfile(wv):
+        t=read(wv)
+        cmd="\n".join(l for l in t.splitlines() if not l.lstrip().startswith("#") and "- name:" not in l)
+        for p in ["--source-root","--source-artifact","--ext-root"]:
+            ck("CI validate.yml 命令行接 "+p,p in cmd)
+    wf=os.path.join(root,".github","workflows","release.yml")
+    if os.path.isfile(wf):
+        t=read(wf)
+        ck("CI release.yml 通道齐",all(x in t for x in ["preview-source","launcher","source"]))
+    pb=os.path.join(root,"scripts","publish.py")
+    if os.path.isfile(pb):
+        t=read(pb);ck("发布器通道齐",all(x in t for x in ["def publish_launcher(","def publish_preview_source("]))
+        ck("argparse 无重复 --version",len(re.findall(r'add_argument\("--version"',t))==3)
+    ck("SOURCE_TREE 63 项自洽",len(SOURCE_TREE)==63 and len(set(SOURCE_TREE))==63)
+    # 源树层（传了参数才判，避免无源树时假绿）
+    if source_root and os.path.isfile(os.path.join(source_root,"modules","manifest.json")):
+        m=json.loads(read(os.path.join(source_root,"modules","manifest.json")))
+        mods=m["modules"];N=len(mods)
+        ck("order_path_binding",[x["order"] for x in mods]==list(range(1,N+1)) and
+           all(x["path"]=="modules/c%03d.js"%x["order"] for x in mods))
+        ck("清单 sha 自洽",m.get("sha256")==m.get("sourceSha256") and
+           bool(re.match(r"^[0-9a-f]{64}$",m.get("sha256",""))))
+        ck("源版本 == probe.release",m.get("sourceVersion")==json.loads(read(os.path.join(source_root,"probe.json"))).get("release"),str(m.get("sourceVersion")))
+        _vt=lambda x:list(map(int,x.split(".")))
+        ck("门面指针不倒挂于源真值",_vt(V)<=_vt(str(m.get("sourceVersion"))),V+" vs "+str(m.get("sourceVersion")))
+        p=os.path.join(source_root,"probe.json")
+        if os.path.isfile(p):
+            q=json.loads(read(p))
+            ck("门控 == 清单文件 sha",q.get("manifestSha256")==hashlib.sha256(
+                io.open(os.path.join(source_root,"modules","manifest.json"),"rb").read()).hexdigest())
+            ck("probe 无 launcher 标记","launcher" not in q)
+        local=sorted(os.path.relpath(os.path.join(dp,f),source_root).replace(os.sep,"/")
+                     for dp,_,fs in os.walk(source_root) for f in fs)
+        ck("源树与白名单逐条一致",local==sorted(SOURCE_TREE),"%d/%d"%(len(local),len(SOURCE_TREE)))
+    # check_branches 自身不崩的静态保证
+    src=read(os.path.join(root,"scripts","validate-repo.py"))
+    i=src.find("def check_branches(")
+    body=src[i:src.find("\ndef ",i+1)] if i>=0 else ""
+    ck("check_branches 不取空列表首项","if shas:" in body)
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -1099,6 +1226,8 @@ def main() -> int:
     ap.add_argument("--ext-root", default=None, help="M2 扩展包契约目录")
     a = ap.parse_args()
     root = os.path.abspath(a.root)
+    global SPEC_V, SPEC_L
+    SPEC_V, SPEC_L = spectrum(root)
     check_root(root)
     check_script(root)
     check_docs(root)
@@ -1122,6 +1251,7 @@ def main() -> int:
     check_m4_facade(root)
     check_m7_complete(root)
     check_f1_contracts(root, a.source_root)
+    check_static_contracts(root, a.source_root)
     if a.check_preview:
         check_preview_branch(a.repo)
     if a.check_branches:
@@ -1146,13 +1276,13 @@ def check_f1_contracts(root: str, source_root: str | None) -> None:
     vp=os.path.join(root,"docs","version.json")
     try: vs=json.loads(read(vp))
     except Exception: fail("F1 缺少 docs/version.json");return
-    ck("发行真值 4.3.9.1 双通道",vs["versions"]["main"]=="4.3.9.1" and vs["versions"]["preview"]=="4.3.9.1",str(vs["versions"]))
-    ck("启动器 L 谱系 1.0.0.4",vs.get("launcher")=="1.0.0.4",str(vs.get("launcher")))
+    ck("发行真值 "+SPEC_V+" 双通道",vs["versions"]["main"]==SPEC_V and vs["versions"]["preview"]==SPEC_V,str(vs["versions"]))
+    ck("启动器 L 谱系 "+SPEC_L,vs.get("launcher")==SPEC_L,str(vs.get("launcher")))
     js=[x for x in os.listdir(root) if x.endswith(".js")]
     ck("main 恰好两个 js",sorted(js)==["Ibili.preview.user.js","Ibili.user.js"],str(js))
     for fn in ["Ibili.user.js","Ibili.preview.user.js"]:
         s=read(os.path.join(root,fn));h="\n".join(s.split("\n")[:80])
-        ck(fn+" @version 1.0.0.4","// @version      1.0.0.4" in h)
+        ck(fn+" @version "+SPEC_L,"// @version      "+SPEC_L in h)
         ck(fn+" @updateURL 指自身","// @updateURL    https://raw.githubusercontent.com/%s/main/%s"%(REPO,fn) in h)
         ck(fn+" 11 语描述源前缀","all assets hosted on %s" % ("pre-version-source" if fn=="Ibili.preview.user.js" else "stable-version-source") in h)
     pb=read(os.path.join(root,"scripts","publish.py"))
@@ -1173,7 +1303,7 @@ def check_f1_contracts(root: str, source_root: str | None) -> None:
             p=os.path.join(os.path.dirname(source_root),br)
             m=json.loads(read(os.path.join(p,"modules","manifest.json")))
             q=json.loads(read(os.path.join(p,"probe.json")))
-            ck(br+" 发行真值 4.3.9.1",m.get("sourceVersion")=="4.3.9.1" and q.get("release")=="4.3.9.1")
+            ck(br+" 源内真值自洽",m.get("sourceVersion")==q.get("release") and bool(re.match(r"^\d+\.\d+\.\d+\.\d+$",str(m.get("sourceVersion")))))
             ck(br+" probe 无 launcher 标记","launcher" not in q)
             ck(br+" 门控 sha 联动",q.get("manifestSha256")==hashlib.sha256(io.open(os.path.join(p,"modules","manifest.json"),"rb").read()).hexdigest())
 

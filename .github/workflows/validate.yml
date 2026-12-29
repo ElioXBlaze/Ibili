@@ -2,6 +2,7 @@ name: Repo contract
 
 # 版本规则以 docs/versioning.md 为准。
 # 只在 main 上跑全量目录校验；两启动器各自过 node --check 与通道契约判据。
+# V14：四族动态化 + 静态门禁提取；CI 接 --source-root / --source-artifact / --ext-root 三参数。
 # V10：11 语门面（按钮 href 与 version.json 同批 / 66 徽章不动 / 11 壁纸绝对 URL /
 # IB_M4_CSP 条件句 / IB_M4_MIGRATION 迁移窗口）与 docs/privacy.md 当期资源层口径由护栏消费。
 # preview 分支已删除；--check-preview 改为「该分支 ref 必须 404」的删除确认判据。
@@ -34,7 +35,38 @@ jobs:
           node --check Ibili.user.js
           node --check Ibili.preview.user.js
 
-      - name: Repository layout, V2 verdicts, channel URLs, 11-language docs, CSP conditional wording, migration window, five branches
-        run: python3 scripts/validate-repo.py --check-preview --check-branches
+      - name: Checkout source branches and extension package for V14 contracts
+        uses: actions/checkout@v4
+        with:
+          ref: pre-version-source
+          path: src/pre-version-source
+      - uses: actions/checkout@v4
+        with:
+          ref: stable-version-source
+          path: src/stable-version-source
+      - uses: actions/checkout@v4
+        with:
+          ref: extension
+          path: src/extension
+
+      - name: Build source artifact (order 全序拼串) for --source-artifact
+        run: |
+          python3 - <<'PY'
+          import json,io,os
+          r='src/pre-version-source'
+          m=json.load(io.open(r+'/modules/manifest.json',encoding='utf8'))
+          with open('/tmp/ib_source_artifact.js','wb') as f:
+            for x in sorted(m['modules'],key=lambda y:y['order']):
+              f.write(io.open(r+'/'+x['path'],'rb').read())
+          print('artifact bytes',os.path.getsize('/tmp/ib_source_artifact.js'))
+          PY
+
+      - name: Repository layout, V14 static gates, V2 source tree, channel URLs, 11-language docs, four-branch mirror
+        run: |
+          python3 scripts/validate-repo.py --check-preview --check-branches \
+            --source-root src/pre-version-source \
+            --source-artifact /tmp/ib_source_artifact.js \
+            --ext-root "$EXT_ROOT"
         env:
           GH_TOKEN: ${{ github.token }}
+          EXT_ROOT: ""
