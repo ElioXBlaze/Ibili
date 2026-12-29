@@ -141,7 +141,7 @@ Release **0 附件**，回读记 `tag→commit ID` 并对归档提取逐条比�
   不写"本版重点"、不写日期、不写功能清单。功能一律进正文。
 
 ### 3.6 附件
-- 发行版 Release：**0 个附件**，`tag_name` 打在源分支 HEAD，GitHub 自动源码归档即「源分支所有文件」；
+- 正式发行版 Release：**0 个附件**，`tag_name` 打在源分支 HEAD，GitHub 自动源码归档即「源分支所有文件」；**测试版例外**：`preview-vX.Y.Z.N` 为保 11 语「先行版下载」按钮活链，可挂 **恰好 1 个** `Ibili.user.js`（内容 = `main` 上先行启动器字节，digest 与本地 sha256 一致），正文写明例外；
 - 启动器 Release：**0 个附件**，`launcher-v<L>` 打在 `main` HEAD，两个启动器本体由 `@downloadURL` 分发。
 - 扩展版源码 Release：**恰好 1 个** `.zip`，名为 `Ibili-<V>-Extension-Store.zip`。
 - 分发产物 Release：**恰好 2 个**：`Ibili-<V>-Extension-Store.zip` 与 `Ibili-<V>.crx`；
@@ -663,6 +663,8 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 - M0 模块化门面与双谱系定案：20 条裁决收敛、新增 §12、§3.2/§3.3 五分支与门面口径、§9.5 装配/比对检查项、§3.4 双谱系 tag 与 0 附件；规范 sha256 `8014100f15ee2202` → 见 `evidence_m0.json`；六分支镜像同步、护栏本轮不动（M1 同步），commit message 用 `release(policy):`。
 
 - F1 逐步落实：启动器 L 谱系 `1.0.0.3 → 1.0.0.4`（@updateURL 指自身、删两 `.meta.js`）；发行真值 `4.4.0.0 → 4.3.9.1`（按 versioning 归位到奔向 4.4.0.0 的 beta1）；发布器 argparse 修复 + `launcher` 通道、workflow 通道对齐、四分支镜像判据、隐私/资源层/版本规则/索引/命名文档与实现对齐、11 语按钮 `<V>` 前移与 5 语迁移句补齐、两源 probe 去 `launcher` 标记位。commit message 用 `release(policy):`。
+
+- F1 双谱系发版实证（2026-12-29）：`launcher-v1.0.0.4` 打 `main` HEAD、0 附件；`preview-v4.3.9.1` 打先行源 HEAD、prerelease、1 个启动器附件（11 语按钮活链）、`make_latest=false`，`latest` 仍 `v4.3.8.0`；远端从未发 `v4.4.0.0` tag / Release，撤回的是分支上的 4.4.0.0 真值态，不是已发布条目。修正上轮口径：远端 `dist` 是 `Ibili-4.3.4.0` 的 19MB 真实成品，本地副本为裁剪占位。
 
 ### 12.5 preview 旧址过渡登记（M1 定案）
 
