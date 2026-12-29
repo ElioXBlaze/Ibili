@@ -96,7 +96,7 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 | ~~`preview`~~ | **M1 已删除**，不再计入树白名单校验；`--check-preview` 改判「分支必须不存在」 |
 | `extension` | 瘦身后保留启动器装配契约（`manifest.json` 的 `js[]` 序列）与分支自有文件；扩展包由 main 门面一部分 + 扩展启动器 + 两源模块装配（§12） |
 | `dist` | **暂不管**：仍 **恰好 7 条**，`Ibili-<V>-Extension-Store.zip`、`Ibili-<V>.crx` 等 |
-| `stable-version-source` / `pre-version-source` | **恰好 63 条**：19 条重切模块块 + `modules/manifest.json` + `probe.json` + 39 条 `assets/` + 2 个 `assets/` 配置（`manifest.json` / `version.json`）+ `docs/release-spec.md` 镜像；两源公用同一套（逐字同套），允许后续轮次让先行源领先（§12） |
+| `stable-version-source` / `pre-version-source` | **恰好 64 条**：19 条重切模块块 + `bundle.js`（19 块按 order 拼回的整包，供启动器 `@require`）+ `modules/manifest.json` + `probe.json` + 39 条 `assets/` + 2 个 `assets/` 配置（`manifest.json` / `version.json`）+ `docs/release-spec.md` 镜像；两源公用同一套（逐字同套），允许后续轮次让先行源领先（§12） |
 
 - **四分支镜像**：`docs/release-spec.md` 在 `main` / `dist` / 两条源分支**四条分支**上必须**逐字相同**（`extension` 只有 `Ibili.extension.zip`，无规范镜像）（sha256 相等），由 `scripts/validate-repo.py --check-branches` 的 recursive tree 比对强制；`--check-preview` 于 M1 改为「preview 分支必须不存在」的删除确认判据。
   五条分支的校验一律读 **recursive tree**（`?recursive=1`）并只筛 `type=blob`：非 recursive 时
@@ -482,7 +482,7 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 ### 9.2 发布后
 - [ ] 远端回读：分支 blob / tag→commit ID / Release / **0 附件 + 自动归档逐条 sha1** / `latest` / `version.json` / 发布证明
 - [ ] 两通道脚本归一化逐字相同（仅差两条 URL）
-- [ ] `dist` 恰好 7 条；`main` 门面 47 条、两源恰好 63 条；preview 分支不存在（§12.5 旧址过渡登记齐备）
+- [ ] `dist` 恰好 7 条；`main` 门面 47 条、两源恰好 64 条；preview 分支不存在（§12.5 旧址过渡登记齐备）
 - [ ] 订阅地址 HEAD 可达，`@version` 与预期一致
 - [ ] 核验结果落档（PASS/FAIL 项数写清口径）
 
@@ -558,6 +558,8 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
    - **护栏两层**：静态判据抽为 `check_static_contracts()` **无条件执行**（直接读真实文件，不依赖门面登记 json）；真机结论层保留 `§9.4` informational。V14 四族动态化：切割面硬编码、`SOURCE_TREE` 63 项白名单、3 处旧路径模板、12 行版本号硬编码 → 以 `docs/version.json` 的 `V=versions.main` / `L=launcher` 推导交叉一致性判据。**正常发版只动两源分支 + tag/Release**，不再改 main 护栏。
    - **启动器韧性**：失败释放 GM 租约、单块降级、`partial` 不装配、`assemble` 完整性检查（缺块绝不 eval 半串）且 `incomplete` 时清 IDB probe 状态使下次导航必补齐；`ikeys(getAllKeys)` 一次性迁移清理 `CACHE+'modules/r'` 前缀孤儿键，旧 `ib.mod.v2.*` / `ib.asset.v1.*` 一条不动。
    - **同源多用**：两源 63 条同套字节（仅 `probe.json.source` 1 条差异），脚本版拉取拼串、扩展版 `js[]` 20 条静态装配；`D20` 小块合并仍不采用。
+
+10. **Q 装配形态（诊断轮定案）**：脚本版启动器以 `@require` 引各自源分支的 `bundle.js`，由脚本管理器**按文件缓存并注入**，装配不再使用 `(0,eval)` / IndexedDB / 19 次模块拉取 / GM 租约；这在强制内容世界（扩展自身 CSP 禁字符串 eval）的 iPad Safari 上是唯一可行形态。两源 19 块与清单/门控/probe 逐字不动，`bundle.js` 是同一套字节的按序拼回（sha256 == 清单 `sha256` == `sourceSha256`）；扩展版仍用 `js[]` 静态装配，同源多用守恒。启动器谱系因代码体改动升 `1.0.0.6`，发行版真值不动。
 
 ## 10 失败、补档与回滚
 
