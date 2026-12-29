@@ -96,9 +96,9 @@ BCP47 语言代码与 N6 白名单 19 条是有意例外，不得"顺手统一"�
 | ~~`preview`~~ | **M1 已删除**，不再计入树白名单校验；`--check-preview` 改判「分支必须不存在」 |
 | `extension` | 瘦身后保留启动器装配契约（`manifest.json` 的 `js[]` 序列）与分支自有文件；扩展包由 main 门面一部分 + 扩展启动器 + 两源模块装配（§12） |
 | `dist` | **暂不管**：仍 **恰好 7 条**，`Ibili-<V>-Extension-Store.zip`、`Ibili-<V>.crx` 等 |
-| `stable-version-source` / `pre-version-source` | **恰好 106 条**：64 条重切模块块 + `modules/manifest.json` + `probe.json` + 39 条 `assets/` + `docs/release-spec.md` 镜像；两源公用同一套（逐字同套），允许后续轮次让先行源领先（§12） |
+| `stable-version-source` / `pre-version-source` | **恰好 63 条**：19 条重切模块块 + `modules/manifest.json` + `probe.json` + 39 条 `assets/` + 2 个 `assets/` 配置（`manifest.json` / `version.json`）+ `docs/release-spec.md` 镜像；两源公用同一套（逐字同套），允许后续轮次让先行源领先（§12） |
 
-- **四分支镜像**：`docs/release-spec.md` 在 `main` / `extension` / `dist` / 两条源分支上必须**逐字相同**（sha256 相等），由 `scripts/validate-repo.py --check-branches` 的 recursive tree 比对强制；`--check-preview` 于 M1 改为「preview 分支必须不存在」的删除确认判据。
+- **四分支镜像**：`docs/release-spec.md` 在 `main` / `dist` / 两条源分支**四条分支**上必须**逐字相同**（`extension` 只有 `Ibili.extension.zip`，无规范镜像）（sha256 相等），由 `scripts/validate-repo.py --check-branches` 的 recursive tree 比对强制；`--check-preview` 于 M1 改为「preview 分支必须不存在」的删除确认判据。
   五条分支的校验一律读 **recursive tree**（`?recursive=1`）并只筛 `type=blob`：非 recursive 时
   `docs/` 只显示为一条 `tree` 条目，会误判成"缺文件"或"多文件"。
 - 门面 `main` 不放置 39 条运行时资源；所有图片、资源、模块一律归两条资源源分支，拉取与打包都从那里读（§12）。
@@ -482,7 +482,7 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 ### 9.2 发布后
 - [ ] 远端回读：分支 blob / tag→commit ID / Release / **0 附件 + 自动归档逐条 sha1** / `latest` / `version.json` / 发布证明
 - [ ] 两通道脚本归一化逐字相同（仅差两条 URL）
-- [ ] `dist` 恰好 7 条；`main` 门面 48 条、两源恰好 106 条；preview 分支不存在（§12.5 旧址过渡登记齐备）
+- [ ] `dist` 恰好 7 条；`main` 门面 47 条、两源恰好 63 条；preview 分支不存在（§12.5 旧址过渡登记齐备）
 - [ ] 订阅地址 HEAD 可达，`@version` 与预期一致
 - [ ] 核验结果落档（PASS/FAIL 项数写清口径）
 
@@ -554,6 +554,10 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
    （启动器手动重装一次 / iOS 约 7 天可能重拉缓存）；由 `docs/m4_realrun.json` 逐语 7/7 渲染与 `check_m4_facade` 消费。
 7. 同源多用：同一套源分支文件，脚本版拉取拼串、扩展版 `js[]` 序列静态装配；`D20` 49 小块合并**不采用**（守按需口径）。
 8. 真机项 T8/T11/T12/T19 仍 `not_evaluated`，按 §9.4 如实登记，不以自证 evidence 顶替。
+9. **P1 定案（v1–v4 十五轮深挖）**：切割面由 64 块 `rXXX` 整体重切为 **19 块 `cXXX`**（AST 语句边界优先 + ≤393,216 字符），重组逐字节相同、单跳上限 482,159 B；拼单串一次 eval 的装配三契约不变。清单须满足 `count=19` / `order` 全序 / `order_path_binding`（数组本身按 order 排列且路径与 order 绑定）/ `sourceSha256 == sha256 == 重组串 sha` / 19 块逐条 sha，`probe.manifestSha256` 恒等于**清单文件字节** sha。
+   - **护栏两层**：静态判据抽为 `check_static_contracts()` **无条件执行**（直接读真实文件，不依赖门面登记 json）；真机结论层保留 `§9.4` informational。V14 四族动态化：切割面硬编码、`SOURCE_TREE` 63 项白名单、3 处旧路径模板、12 行版本号硬编码 → 以 `docs/version.json` 的 `V=versions.main` / `L=launcher` 推导交叉一致性判据。**正常发版只动两源分支 + tag/Release**，不再改 main 护栏。
+   - **启动器韧性**：失败释放 GM 租约、单块降级、`partial` 不装配、`assemble` 完整性检查（缺块绝不 eval 半串）且 `incomplete` 时清 IDB probe 状态使下次导航必补齐；`ikeys(getAllKeys)` 一次性迁移清理 `CACHE+'modules/r'` 前缀孤儿键，旧 `ib.mod.v2.*` / `ib.asset.v1.*` 一条不动。
+   - **同源多用**：两源 63 条同套字节（仅 `probe.json.source` 1 条差异），脚本版拉取拼串、扩展版 `js[]` 20 条静态装配；`D20` 小块合并仍不采用。
 
 ## 10 失败、补档与回滚
 
@@ -622,6 +626,8 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
   §11 变更记录；规范 sha256 `2cfd22b4ed7feb61…` → `c277f8fdef994497…`（全 64 位见核验报告）；六分支同步、护栏 `--check-branches` 扩为六分支、重跑 §9.1，commit message 用 `release(policy):`。
 
 ---
+
+- **P1 规范先行（2026-12-29）**：v1–v4 十五轮深挖结论落规范，§3.3 白名单 106→**63 条**、64 块→**19 块**，§3.3 镜像口径修准为实际四分支，§9.2 条目数同步，§9.5 追加第 9 条（静态门禁 / 四族动态化 / 韧性与孤儿迁移 / 同源多用），§12.6 追加 P0–P7 决策记录；`release(policy):` **先于**护栏 V14 与两源树同步。规范 sha256 `bbae7b68b1e42d2b…` → `新值见 `p0_p1_evidence.json``（四分支镜像同 sha）。
 
 ## 12 模块化门面、双谱系与同源多用（M0 定案）
 
@@ -693,6 +699,26 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 
 - M7 完备回读 + 发 preview：`docs/m7_readback.json` 汇总 18 组证据（覆盖 §9.2 的 15 类清单）（研究期真机证据登记 `docs/m7_research_evidence.json` + 本轮真机 `docs/m7_realrun.json`）、发布器新增 `preview-source` 通道、本地 mock 发 `preview-v4.4.0.1`（0 附件 / immutable / tag_locked / 发布证明 subject 106 条逐条 sha1）、归档逐条 sha1 106/106；规范 sha256 `706924f58c441eac` → 见 `evidence_m7.json`；四分支镜像同步、护栏 V11 同步，commit message 用 `release(policy):`。
 
+
+### 12.6 P0–P7 落实定案（v1–v4 深挖收官）
+
+**裁决**：十五轮深挖的 20 条裁决按推荐收敛——门面只留文档/证书/两启动器/维护配套；`preview` 分支已删；两源公用同套源；启动器 L 谱系 `1.0.0.5` 独立发 `launcher-v<L>`（0 附件），发行版 `4.3.9.2` 发 `preview-v4.3.9.2`（测试版 1 附件例外）；正式版 `v4.4.0.0` 位置继续空着，先测出完美正式版。
+
+**落实顺序（拓扑合法序，前驱违例 0）**：
+| 轮 | 内容 |
+|---|---|
+| P0 | 权威产物 `rebuild_v3`：19 块、`sourceSha256=sha256=5f38dbee2aef6407`、门控 `8395d94bdfd323f7`、`sourceVersion=release=4.3.9.2`；`deep_v2_full.js` 作 `--source-artifact` |
+| P1 | `release(policy):` 规范先行，四分支镜像同 sha；不动护栏 / 两源树 / 启动器 / 发版 |
+| P2 | 两源实施 v3 产物 + 2 个 assets 配置，删 64 旧块；门控 / 重组 / 归档 **63 条**全链重算，两源 `probe.json.source` 分别写 |
+| P3 | 启动器 `1.0.0.5`（8 处：韧性 5 + `ikeys` 孤儿迁移 + 完整性检查 + incomplete 清 probe 状态）+ `launcher-v1.0.0.5` 独立 Release、0 附件 |
+| P4 | 护栏 V14 四族动态化 + `check_static_contracts` 静态门禁 + CI 接三参数（先修 `r002.js` 硬编码）+ 全量负对照 |
+| P5 | 扩展包重打包（`js[]` 20 条、真站域、本地根、WAR、版本常量同步），真站伪装复跑 |
+| P6 | 发 `preview-v4.3.9.2` + 11 语按钮 11 处重指向；归档 63 条逐条 sha1 + 发布证明 subject 63 条 |
+| P7 | 完备回读、T1–T19 登记更新、10 origin 孤儿残留 0、`latest` 守恒 |
+
+**保守默认（未拍板项）**：血肉里 `IB_RUNTIME_ORIGIN` / CSS url 写死稳定源字面**不搭车改动**（守逐字节契约，登记为后续可选项）；扩展包保持**稳定源**口径。§13 的 64/106 为结构落实当时历史真值，自 P2 起由 19/63 取代，按 §11 不追溯改写。
+
+**守恒面**：装配三契约、重组 sha、两源 105/106 同套 + 1 条 probe 差异、probe 三层门控 sha 联动、GM 租约 24h±20%、CONC=3、订阅地址与 11 语按钮结构、66 处徽章相对路径、extension 单包与 dist 7 条、旧缓存域。
 
 ## 13 仓库实体结构（结构落实定案）
 
