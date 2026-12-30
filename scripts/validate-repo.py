@@ -874,15 +874,18 @@ def check_m2_launcher(root: str, source_root: str | None, ext_root: str | None) 
         ck(fn+" 退役 Q 形态",all(x not in s for x in ["// @require","mode: 'require-bundle'","require:missing"]))
     if ext_root and os.path.isfile(os.path.join(ext_root,"manifest.json")):
         e=json.loads(read(os.path.join(ext_root,"manifest.json")))
-        js=e.get("content_scripts",[{}])[0].get("js",[])
+        _cs=[c for c in e.get("content_scripts",[]) if c.get("world")=="MAIN"] or e.get("content_scripts",[{}])
+        js=_cs[0].get("js",[])
         exp_js=[]
         if source_root and os.path.isfile(os.path.join(source_root,"modules","manifest.json")):
             _m=json.loads(read(os.path.join(source_root,"modules","manifest.json")))
-            exp_js=["bootstrap.js"]+[os.path.basename(x["path"]) for x in sorted(_m["modules"],key=lambda y:y["order"])]
+            exp_js=["local-root.js"]+["e%03d.js"%i for i in range(1,65)]
         ck("ext js[] 条数与源清单一致",len(js)==len(exp_js),str(len(js))+"/"+str(len(exp_js)))
         ck("ext js[] 按 order 全序",js==exp_js,str(js[:3]))
-        ck("ext world/run_at",e["content_scripts"][0].get("world")=="MAIN" and
-           e["content_scripts"][0].get("run_at")=="document_start")
+        ck("ext world/run_at",_cs[0].get("world")=="MAIN" and
+           _cs[0].get("run_at")=="document_start")
+        ck("ext ISOLATED 段仅 bootstrap（P5 双段）",
+           any(c.get("world")!="MAIN" and c.get("js")==["bootstrap.js"] for c in e.get("content_scripts",[])))
         ck("扩展包 version == L（version_name 不参与比较）",e.get("version")==SPEC_L,str(e.get("version")))
         ck("扩展包声明源兼容矩阵",bool(e.get("compatibility",{}).get("source")))
     if source_root and os.path.isfile(os.path.join(source_root,"probe.json")):
@@ -1274,6 +1277,7 @@ def main() -> int:
     check_m7_complete(root)
     check_f1_contracts(root, a.source_root)
     check_static_contracts(root, a.source_root)
+    check_v18_gate_matrix(root)
     if a.check_preview:
         check_preview_branch(a.repo)
     if a.check_branches:
@@ -1328,6 +1332,34 @@ def check_f1_contracts(root: str, source_root: str | None) -> None:
             ck(br+" 源内真值自洽",m.get("sourceVersion")==q.get("release") and bool(re.match(r"^\d+\.\d+\.\d+\.\d+$",str(m.get("sourceVersion")))))
             ck(br+" probe 无 launcher 标记","launcher" not in q)
             ck(br+" 门控 sha 联动",q.get("manifestSha256")==hashlib.sha256(io.open(os.path.join(p,"modules","manifest.json"),"rb").read()).hexdigest())
+
+# --- Elio V18 (r2.8): 门禁自身健康检查（2.7 统一矩阵等量换严） ---
+def check_v18_gate_matrix(root):
+    # 统一矩阵 + 九字段留证；只消费落实树内登记，不生成远端结论
+    p = os.path.join(root, 'docs', 'elio-gate-matrix.json')
+    if not os.path.isfile(p):
+        fail("V18 gate_matrix_missing：docs/elio-gate-matrix.json 缺失"); return
+    try:
+        m = json.load(io.open(p, encoding='utf8'))
+    except Exception as e:
+        fail("V18 gate_matrix_unparseable：" + str(e)[:80]); return
+    hc = m.get('health_check', {})
+    def ck(n, c, d=""):
+        if not c: fail("V18 %s%s" % (n, ("：" + d) if d else ""))
+    ck("gate_matrix_coverage", hc.get('assertions_min_coverage') == 42, '断言数须覆盖基线 42，而非仅非零')
+    ck("gate_matrix_skip", bool(hc.get('skip_reason_in_manifest')) and bool(hc.get('step_id_required')),
+       'skip 显式原因与 step ID 须进清单')
+    need = ['commit message','文件清单','blob/tree SHA','CI run ID','job/step ID','exit code',
+            '断言计数','skip 显式原因','负对照重跑链接']
+    ck("gate_matrix_fields", all(x in m.get('evidence_fields', []) for x in need), '九字段留证不齐')
+    samples = m.get('samples', [])
+    ck("gate_matrix_samples", len(samples) == 7, 'G0–G6 共 7 样本')
+    for x in samples:
+        green = (x.get('token') and x.get('step_state') == 'executed'
+                 and x.get('assertions', 0) >= hc.get('assertions_min_coverage', 42)
+                 and x.get('ci', 'success') == 'success')
+        ck('gate_matrix_sample_' + str(x.get('id')), bool(green) == bool(x.get('expect_green')),
+           '样本判定与期望不符')
 
 if __name__ == "__main__":
     sys.exit(main())

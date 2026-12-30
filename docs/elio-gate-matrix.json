@@ -1,0 +1,90 @@
+{
+ "schema": "ib.elio.gate-matrix",
+ "version": "r2.8",
+ "derived_from": "r2_7_unified_gate_matrix.md",
+ "contract": "v2.1（proposed 收口稿，非生效合同变更）",
+ "health_check": {
+  "must_execute": true,
+  "ci_conclusion": "success",
+  "assertions_min_coverage": 42,
+  "skip_reason_in_manifest": true,
+  "step_id_required": true,
+  "note": "2.7 首跑 G1 假绿暴露「断言数非零但覆盖不足」；等量换严为覆盖基线而非非零"
+ },
+ "evidence_fields": [
+  "commit message",
+  "文件清单",
+  "blob/tree SHA",
+  "CI run ID",
+  "job/step ID",
+  "exit code",
+  "断言计数",
+  "skip 显式原因",
+  "负对照重跑链接"
+ ],
+ "samples": [
+  {
+   "id": "G0",
+   "blindspot": "正例",
+   "assertions": 42,
+   "step_state": "executed",
+   "token": true,
+   "expect_green": true
+  },
+  {
+   "id": "G1",
+   "blindspot": "2.1 索引错/差集掩盖",
+   "assertions": 3,
+   "step_state": "executed",
+   "token": true,
+   "expect_green": false
+  },
+  {
+   "id": "G2",
+   "blindspot": "2.3 token 缺失静默 skip",
+   "assertions": 0,
+   "step_state": "skipped",
+   "token": false,
+   "expect_green": false
+  },
+  {
+   "id": "G3",
+   "blindspot": "2.6 判据自身被 skip 传递",
+   "assertions": 0,
+   "step_state": "skipped",
+   "token": true,
+   "expect_green": false
+  },
+  {
+   "id": "G4",
+   "blindspot": "探针 403 当 neutral 成功",
+   "assertions": 0,
+   "step_state": "neutral",
+   "token": true,
+   "expect_green": false
+  },
+  {
+   "id": "G5",
+   "blindspot": "断言数 0",
+   "assertions": 0,
+   "step_state": "executed",
+   "token": true,
+   "expect_green": false
+  },
+  {
+   "id": "G6",
+   "blindspot": "带 token 精确 1 红",
+   "assertions": 42,
+   "step_state": "executed",
+   "token": true,
+   "expect_green": false,
+   "ci": "failure"
+  }
+ ],
+ "matrix_selfcheck": {
+  "naive_present_only": "7/7 假绿",
+  "strict": "1 绿 / 6 负对照精确红"
+ },
+ "official_semantics": "GitHub 必需检查绑定最新提交 SHA；success/skipped/neutral 均属成功状态[1]",
+ "scope": "本地落实树产物；远端零写，交付留 2.10 评定轮"
+}

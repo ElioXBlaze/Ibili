@@ -45,3 +45,5 @@ the site's own settings window, stay on the device, and no data is collected.
 运行时资源（11 语包、`manifest.json`、19 传输切片块、壁纸与角色图）全部放在 `stable-version-source` / `pre-version-source` 两条源分支，由脚本按 `docs/asset-layer.md` 拉取；`main` 门面只放文档、证书与两个启动器，门面指针在 `docs/`。文档用的按钮徽章在 `docs/assets/badges/`。文档站首页为 Pages 的 `docs/index.md`。
 
 11 语自述文件、脚本与各分支产物在同一仓库内。与哔哩哔哩官方无关；代码按 GPL-3.0。
+
+- `docs/elio-ab-evidence.md`：埃利奥 A/B 级取证路径登记（r2.8，本地落实树产物）。
