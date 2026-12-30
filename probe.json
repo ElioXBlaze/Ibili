@@ -6,6 +6,15 @@
   "compatibility": {
     "launcher": ">=2.0.0.0 <3.0.0.0"
   },
+  "elioSynctest": {
+    "channel": "pre-version-source",
+    "marker": "ELIO-5.3-PREVIEW-SYNCTEST",
+    "note": "用户具名授权的范围限定写入；不动版本号/启动器版本/稳定版/扩展版/dist/tag/Release",
+    "round": "5.3",
+    "scope": "preview-only",
+    "test": "先行通道替换测试：可经 raw 与 jsdelivr@commit 逐字回读",
+    "ts": "2026-12-30T14:49:52.163700+08:00"
+  },
   "immutable": true,
   "manifestSha256": "587f778d9a1b64b49f1cd52eba5f8cab9ddfbf6d30e4384da0a5a37d4098907f",
   "note": "base 由 scripts/derive-base.py 从源分支 HEAD 的真实 40 位 commit SHA 生成；推源后再写 probe，避免空 URL",
