@@ -1,6 +1,6 @@
 {
-  "base": "https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@7799988a9c35c4f56c6dd49c15982220d9c15acc/",
-  "baseCommit": "7799988a9c35c4f56c6dd49c15982220d9c15acc",
+  "base": "https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@faf511790533563d6b6473fed69674e022fd90e3/",
+  "baseCommit": "faf511790533563d6b6473fed69674e022fd90e3",
   "baseScheme": "jsdelivr@commit",
   "baseStatus": "candidate",
   "compatibility": {
