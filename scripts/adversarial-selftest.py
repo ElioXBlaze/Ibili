@@ -26,6 +26,11 @@ MUT=[
  {'id':'M8_source_tree_drop','file':'pre-version-source/modules/dock.a.js','delete':True,
   'expect':'源树与白名单逐条一致'},
  {'id':'M9_git_metadata_noise','git_noise':True,'expect':'clean'},
+ {'id':'M10_workflow_drop_mutation','file':'main/.github/workflows/validate.yml',
+  'old':'      mutation_proof:','new':'      mutation_disabled:','expect':'护栏植入缺陷真 CI 入口'},
+ {'id':'M11_verifier_drop_sha','file':'main/scripts/verify-extension.py',
+  'old':"if h != m['sha256']:bad.append((fn,h[:16]+' != '+m['sha256'][:16]))",
+  'new':"if False:bad.append(('skip','sha check removed'))",'expect':'埃利奥 10.6 扩展验包工具'},
 ]
 def clone(src,dst):
     # 沙盒禁止 copystat/chmod：只复制字节，不复制元数据
@@ -38,7 +43,7 @@ def clone(src,dst):
 def run(layout,out,only=None):
  res=[]
  muts=[m for m in MUT if only is None or m['id'] in only]
- tmp=tempfile.mkdtemp(prefix='elio_mut_',dir='/data/workspace/elio/r10_5')
+ tmp=tempfile.mkdtemp(prefix='elio_mut_',dir=os.environ.get('ELIO_MUT_TMP') or tempfile.gettempdir())
  for m in muts:
   root=os.path.join(tmp,m['id']);clone(layout,root)
   applied=False

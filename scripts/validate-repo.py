@@ -1237,6 +1237,15 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
     ck("埃利奥 10.5 对抗自证工具",os.path.isfile(adv) and os.path.isfile(rt)
        and "MUT=" in read(adv) and "PASS(killed)" in read(adv)
        and "adversarial_runtime" in read(rt))
+    # 10.6：两条新增判据同样带植入缺陷证明（M10 / M11），不放宽任何门禁
+    ck("护栏植入缺陷真 CI 入口",bool(re.search(r"(?m)^\s+mutation_proof:\s*$",wf))
+       and "inputs.mutation_proof" in wf and "adversarial-selftest.py" in wf
+       and "[MUTATION]" in wf and "ELIO_MUT_TMP" in wf)
+    ve=os.path.join(root,"scripts","verify-extension.py")
+    ck("埃利奥 10.6 扩展验包工具",os.path.isfile(ve)
+       and "if h != m['sha256']:" in read(ve)
+       and "sha(joined)==man['sha256']" in read(ve)
+       and "'var TARGETS = '+tg+';'" in read(ve))
     # Q 形态：源分支规范镜像须与 main 逐字相同（不依赖 --check-branches 的远端调用）
     if source_root and os.path.isfile(os.path.join(source_root,"docs","release-spec.md")):
         ck("源规范镜像逐字",read(os.path.join(source_root,"docs","release-spec.md"))==
