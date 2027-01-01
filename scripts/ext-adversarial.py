@@ -6,6 +6,13 @@ import json,time,io,shutil,os
 from playwright.sync_api import sync_playwright
 from PIL import Image,ImageChops
 SRC='/data/workspace/elio/r10_3/ext_final';R='/data/workspace/elio/r10_6'
+def clone(src,dst):
+    # 沙盒禁止 copystat/chmod：只复制字节，不复制元数据
+    os.makedirs(dst,exist_ok=True)
+    for e in os.scandir(src):
+        d=os.path.join(dst,e.name)
+        if e.is_dir(follow_symlinks=False):clone(e.path,d)
+        elif e.is_file(follow_symlinks=False):shutil.copyfile(e.path,d)
 E={'E0_clean':None,'E1_block_tamper':('e001.js',"append","\n/*elio-10.6-tamper*/\n"),
    'E2_glass_tamper':('glass-scope.js',"replace",None)}
 PROBE="""(()=>{var de=document.documentElement,g=window.__IB_GLASS__?JSON.parse(JSON.stringify(window.__IB_GLASS__)):null;
@@ -21,7 +28,7 @@ PROBE="""(()=>{var de=document.documentElement,g=window.__IB_GLASS__?JSON.parse(
 out={'t0':time.time(),'cases':[],'console':[]}
 for tag,cfg in E.items():
  ext=R+'/ext_'+tag;ud='/tmp/ib_ext_106_'+tag
- shutil.rmtree(ext,ignore_errors=True);shutil.copytree(SRC,ext)
+ shutil.rmtree(ext,ignore_errors=True);clone(SRC,ext)
  shutil.rmtree(ud,ignore_errors=True)
  if cfg:
   fn,act,val=cfg;p=ext+'/'+fn;s=io.open(p,encoding='utf8').read()
