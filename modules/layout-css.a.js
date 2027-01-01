@@ -7,3 +7,930 @@ window.IB_SITE_PHRASE_KEYS = ["没有可复制的内容", "已复制到剪贴板
 /* Ibili 自有视觉资产：4 枚分类线性图标（透明 mask，可随主题色染色）、
      品牌标志、两张打赏码。全部内嵌，单文件脚本不依赖外部图床。 */
   const IB_ASSETS = {"icon_play":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iOSIvPjxwYXRoIGQ9Ik0xMCA4bDYgNC02IDR6Ii8+PC9zdmc+","icon_keys":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMiIgeT0iNiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjEyIiByeD0iMiIvPjxwYXRoIGQ9Ik02IDEwaC4wMU0xMCAxMGguMDFNMTQgMTBoLjAxTTE4IDEwaC4wMU03IDE0aDEwIi8+PC9zdmc+","icon_gesture":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTggMTNWNmExLjUgMS41IDAgMCAxIDMgMHY1TTExIDExVjQuNWExLjUgMS41IDAgMCAxIDMgMFYxMU0xNCAxMVY2YTEuNSAxLjUgMCAwIDEgMyAwdjdNOCAxM2wtMi0yYTEuNiAxLjYgMCAwIDAtMi4zIDIuMmw0LjUgNS4zQTUgNSAwIDAgMCAxMiAyMWE1IDUgMCAwIDAgNS01di00Ii8+PC9zdmc+","icon_tools":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE0LjcgNi4zYTQgNCAwIDAgMC01LjQgNS40TDMgMThhMiAyIDAgMCAwIDMgM2w2LjMtNi4zYTQgNCAwIDAgMCA1LjQtNS40bC0zIDMtMy0zeiIvPjwvc3ZnPg==","brand":window.__IB_BRAND_URI__,"icon_play_on":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIj48cGF0aCBmaWxsPSIjZmZmIiBzdHJva2U9Im5vbmUiIGQ9Ik03IDRsMTMgOC0xMyA4eiIvPjwvc3ZnPg==","icon_keys_on":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIj48cmVjdCB4PSIyIiB5PSI2IiB3aWR0aD0iMjAiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9Im5vbmUiLz48L3N2Zz4=","icon_gesture_on":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIj48cGF0aCBmaWxsPSIjZmZmIiBzdHJva2U9Im5vbmUiIGQ9Ik05IDNhMiAyIDAgMCAxIDQgMHY3bDEtMWEyIDIgMCAwIDEgMyAxdjJsMS0xYTIgMiAwIDAgMSAzIDF2NWE2IDYgMCAwIDEtNiA2aC0yYTYgNiAwIDAgMS00LjUtMmwtNC01YTIgMiAwIDAgMSAzLTIuNUw5IDE1eiIvPjwvc3ZnPg==","icon_tools_on":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIj48cGF0aCBmaWxsPSIjZmZmIiBzdHJva2U9Im5vbmUiIGQ9Ik0xNiAzYTUgNSAwIDAgMC02LjMgNi4zTDIuNSAxNi41YTIuNSAyLjUgMCAwIDAgMy41IDMuNWw3LjItNy4yQTUgNSAwIDAgMCAxOSA4bC0zLjUgMy41TDEyIDggMTUuNSA0LjVBNSA1IDAgMCAwIDE2IDN6Ii8+PC9zdmc+"};
+try {
+(function () {
+  'use strict';
+
+  const NS = '__IB_UI__';
+  if (window[NS]) return;
+  window[NS] = true;
+
+
+  const FETCH_BRIDGE = { patched: false, rewrites: 0, csrfFixed: 0,
+    headersCleaned: 0, keepOrigin: 0, wwwRetry: 0, last: [], errors: [] };
+  window.__IB_FETCH_BRIDGE__ = FETCH_BRIDGE;
+  
+
+  const XHR_BRIDGE = { installed: false, viaFetch: 0, viaFallback: 0, sameSiteOk: 0,
+    rewrites: 0, installTargets: [], origWasFunction: false, globalEval: false,
+    forcedFetch: true, bridgeMode: false, last: null, errors: [], notes: [] };
+  window.__IB_XHR_BRIDGE__ = XHR_BRIDGE;
+  (function installBiliXhrBridge() {
+    const orig = window.GM_xmlhttpRequest;
+    XHR_BRIDGE.origWasFunction = (typeof orig === 'function');
+    if (typeof orig !== 'function' || orig.__ibiliBridged) return;
+    const BILI_HOST = /^https?:\/\/(?:[a-z0-9-]+\.)?bilibili\.com\//i;
+    function readCsrf() {
+      try {
+        const m = document.cookie.match(/(?:^|;\s*)bili_jct=([^;]*)/);
+        return m ? decodeURIComponent(m[1]) : '';
+      } catch (e) { return ''; }
+    }
+    function bridged(d) {
+      let url = '';
+      try { url = String((d && d.url) || ''); } catch (e) {}
+      if (!d || d.__ibiliDirect || !BILI_HOST.test(url)) return orig.apply(this, arguments);
+      if ((window.__IB_BRIDGE_INSTALLED__ || (typeof globalThis !== 'undefined' && globalThis.__IB_BRIDGE_INSTALLED__)) &&
+          /^https?:\/\/(app|grpc|api\.live|api\.vc|passport)\.bilibili\.com\//i.test(url)) {
+        return orig.apply(this, arguments);
+      }
+      const method = String(d.method || 'GET').toUpperCase();
+      const headers = {};
+      try {
+        const h = d.headers || {};
+        if (h && typeof h.forEach === 'function' && !Array.isArray(h)) h.forEach((v, k) => { headers[k] = String(v); });
+        else Object.keys(h || {}).forEach(k => { headers[k] = String(h[k]); });
+      } catch (e) {}
+/* Origin / Referer / Cookie 是保留头，fetch 不允许手动设置，删掉交给浏览器 */
+      ['Origin', 'origin', 'Referer', 'referer', 'Cookie', 'cookie'].forEach(k => { delete headers[k]; });
+      let body = d.data;
+/* 调用点漏传或传空 csrf 时，B 站会直接判 -101 */
+      if (method !== 'GET' && method !== 'HEAD' && typeof body === 'string' && /(?:^|&)csrf=(?:&|$)/.test(body)) {
+        const csrf = readCsrf();
+        if (csrf) body = body.replace(/(^|&)csrf=(?=&|$)/, '$1csrf=' + encodeURIComponent(csrf));
+      }
+      const opt = { method: method, credentials: 'include', headers: headers };
+      if (method !== 'GET' && method !== 'HEAD' && body !== undefined && body !== null) opt.body = body;
+      let done = false, ctl = null, timer = null;
+      try { if (typeof AbortController !== 'undefined') { ctl = new AbortController(); opt.signal = ctl.signal; } } catch (e) {}
+      XHR_BRIDGE.last = { url: url, method: method, at: Date.now() };
+      const isWrite = method !== 'GET' && method !== 'HEAD';
+      let sameSiteUrl = null;
+      const bridgeMode = !!(window.__IB_BRIDGE_INSTALLED__ || (typeof globalThis !== 'undefined' && globalThis.__IB_BRIDGE_INSTALLED__));
+      XHR_BRIDGE.bridgeMode = bridgeMode;
+      if (!bridgeMode && isWrite && /^https:\/\/api\.bilibili\.com\/x\//i.test(url)) {
+        sameSiteUrl = url.replace(/^https:\/\/api\.bilibili\.com/i, 'https://www.bilibili.com');
+        XHR_BRIDGE.rewrites++;
+      }
+      function fallback(err) {
+        if (done) return;
+        done = true; XHR_BRIDGE.viaFallback++;
+        if (XHR_BRIDGE.errors.length < 8) XHR_BRIDGE.errors.push(String((err && err.message) || err));
+        try {
+          const dd = Object.assign({}, d, { __ibiliDirect: true });
+          dd.headers = Object.assign({}, headers, {
+            'Cookie': document.cookie || '', 'Referer': 'https://www.bilibili.com/',
+            'Origin': 'https://www.bilibili.com'
+          });
+          return orig.call(window, dd);
+        } catch (e) {
+          if (typeof d.onerror === 'function') d.onerror(err);
+        }
+      }
+      function deliver(resp, txt, target) {
+        if (done) return;
+        done = true; XHR_BRIDGE.viaFetch++;
+        if (timer) { try { clearTimeout(timer); } catch (e) {} }
+        if (target) XHR_BRIDGE.sameSiteOk++;
+        let rh = '';
+        try { resp.headers.forEach(function (v, k) { rh += k + ': ' + v + '\r\n'; }); } catch (e) {}
+        if (typeof d.onload === 'function') {
+          d.onload({ responseText: txt, status: resp.status, statusText: resp.statusText,
+            responseHeaders: rh, finalUrl: resp.url || url, readyState: 4 });
+        }
+      }
+      function isOk(txt) {
+        try { const j = JSON.parse(txt); return j && (j.code === 0 || j.code === '0'); }
+        catch (e) { return txt && txt.indexOf('"code":0') >= 0; }
+      }
+      function runFetch(target, isSame) {
+        return (window.__IB_NATIVE_FETCH__ || (typeof globalThis !== 'undefined' && globalThis.__IB_NATIVE_FETCH__) || window.fetch)(target, opt).then(function (resp) {
+          return resp.text().then(function (txt) {
+            if (isOk(txt)) { deliver(resp, txt, isSame); return true; }
+            if (done) return true;
+            XHR_BRIDGE.notes.push((isSame ? 'sameSite' : 'origin') + ' code!=0 ' + String(txt).slice(0, 90));
+            return false;
+          });
+        });
+      }
+      (sameSiteUrl
+        ? runFetch(sameSiteUrl, true).then(function (ok) {
+            if (ok || done) return true;
+            return runFetch(url, false);
+          })
+        : runFetch(url, false)
+      ).then(function (ok) {
+        if (!ok && !done) fallback(new Error('B 站接口未返回 code=0（已试主站同站与原域）'));
+      }).catch(fallback);
+      if (ctl) {
+        timer = setTimeout(function () {
+          if (!done) { try { ctl.abort(); } catch (e) {} fallback(new Error('timeout')); }
+        }, 30000);
+      }
+      return { abort: function () { done = true; try { if (ctl) ctl.abort(); } catch (e) {} } };
+    }
+    bridged.__ibiliBridged = true;
+    try {
+      const targets = [window];
+      try { if (typeof unsafeWindow !== 'undefined' && unsafeWindow !== window) targets.push(unsafeWindow); } catch (e) {}
+      try { if (typeof globalThis !== 'undefined' && globalThis !== window && targets.indexOf(globalThis) < 0) targets.push(globalThis); } catch (e) {}
+      targets.forEach(function (w) {
+        try {
+          Object.defineProperty(w, 'GM_xmlhttpRequest',
+            { value: bridged, writable: true, configurable: true, enumerable: true });
+          XHR_BRIDGE.installTargets.push(w === window ? 'window' : 'other');
+          XHR_BRIDGE.installed = true;
+        } catch (e2) {
+          try { w.GM_xmlhttpRequest = bridged; XHR_BRIDGE.installTargets.push('assign');
+            XHR_BRIDGE.installed = XHR_BRIDGE.installed || (w.GM_xmlhttpRequest === bridged); } catch (e3) {}
+        }
+      });
+      try {
+        window.__IB_BRIDGED_FN__ = bridged;
+        (0, eval)('if (typeof GM_xmlhttpRequest === "function") { GM_xmlhttpRequest = window.__IB_BRIDGED_FN__; }');
+        XHR_BRIDGE.globalEval = true;
+      } catch (e) { XHR_BRIDGE.errors.push('globalEval: ' + e.message); }
+      if (!XHR_BRIDGE.installed) XHR_BRIDGE.errors.push('install: all targets failed');
+    } catch (e) { XHR_BRIDGE.errors.push('install: ' + e.message); }
+  })();
+
+   const VP_CSS = `
+ html, body, #ib {
+   background-color: var(--ib-homepage-bg, #fff) !important;
+ }
+ html.ib-dark,.ib-dark {
+   --ib-homepage-bg: hsl(230 12% 4%);
+   --ib-bg: hsl(230 12% 4%);
+   --ib-text-1: hsl(215 19% 98%);
+   --ib-text-2: hsl(215 19% 90% / 80%);
+   --ib-text-3: hsl(215 19% 82% / 60%);
+   --ib-text-4: hsl(215 19% 74% / 40%);
+   --ib-elevated: hsl(230 12% 10% / 68%);
+   --ib-content: hsl(230 12% 10% / 68%);
+   --ib-content-alt: hsl(240 14% 13% / 68%);
+   --ib-fill-1: hsl(230 12% 18% / 60%);
+   --ib-border-color: hsl(215 19% 90% / 14%);
+ }
+ :root { color-scheme: light; }
+ :root.dark, html.dark, html.bili_dark, html.ib-dark { color-scheme: dark; }
+ [data-ib-hidden-switch="1"] { display: none !important; }
+ /* 无痕重绘钩子：切换它只触发 style recalc + repaint，视觉零变化，
+    也不创建合成层（transform / will-change 反而是残影的元凶）。 */
+ .ib-repaint,.ib-repaint { outline: 1px solid transparent !important; }
+
+ [data-ib-wallpaper="1"] {
+   position: absolute !important;
+   top: 0 !important; left: 0 !important; right: 0 !important;
+   bottom: auto !important;
+   width: 100% !important;
+   height: var(--ib-vh, 100dvh) !important;
+   min-height: var(--ib-vh, 100dvh) !important;
+   max-height: none !important;
+   margin: 0 !important;
+   transform: none !important;
+   -webkit-transform: none !important;
+   will-change: auto !important;
+   background-position: center bottom !important;
+   background-size: cover !important;
+   background-repeat: no-repeat !important;
+   pointer-events: none !important;
+   overflow: visible !important;
+ }
+ [data-ib-wallpaper="1"]::before,
+ [data-ib-wallpaper="1"]::after {
+   content: '' !important;
+   position: absolute !important;
+   left: 0 !important; right: 0 !important;
+   height: var(--ib-vh, 100dvh) !important;
+   min-height: var(--ib-vh, 100dvh) !important;
+   background-image: var(--ib-wall-src, none) !important;
+   background-position: center bottom !important;
+   background-size: cover !important;
+   background-repeat: no-repeat !important;
+   pointer-events: none !important;
+   transform: none !important;
+   -webkit-transform: none !important;
+   will-change: auto !important;
+ }
+ [data-ib-wallpaper="1"]::before { top: auto !important; bottom: 100% !important; }
+ [data-ib-wallpaper="1"]::after  { top: 100% !important; bottom: auto !important; }
+
+ [data-ib-wallwrap="1"] {
+   top: 0 !important; left: 0 !important;
+   transform: none !important;
+   -webkit-transform: none !important;
+   will-change: auto !important;
+ }
+ [data-ib-wallwrap-top="1"] { overflow: visible !important; }
+
+ [data-ib-content="1"] {
+   min-height: var(--ib-vh, 100dvh) !important;
+   overflow: visible !important;
+ }
+ [data-ib-content="1"]::after {
+   content: '' !important;
+   position: absolute !important;
+   top: 100% !important; left: 0 !important; right: 0 !important;
+   height: var(--ib-vh, 100dvh) !important;
+   background-color: var(--ib-homepage-bg-mask, var(--ib-homepage-bg, #fff)) !important;
+   backdrop-filter: var(--ib-filter-glass-1, blur(6px));
+   -webkit-backdrop-filter: var(--ib-filter-glass-1, blur(6px));
+   pointer-events: none !important;
+   z-index: 0 !important;
+ }
+ [data-ib-topsearch="1"] {
+   display: flex !important;
+   opacity: 1 !important;
+   clip-path: inset(0 0 calc((1 - var(--ib-gear-p, 0)) * 100%) 0) !important;
+   -webkit-clip-path: inset(0 0 calc((1 - var(--ib-gear-p, 0)) * 100%) 0) !important;
+   transform: none !important;
+   -webkit-transform: none !important;
+   transition: none !important;
+   pointer-events: auto !important;
+   will-change: auto !important;
+ }
+ [data-ib-topsearch="1"] input { pointer-events: auto !important; }
+ [data-ib-topsearch-wrap="1"] { overflow: visible !important; }
+
+ :root[data-ib-rootwall] { background-image: none !important;
+   background-color: transparent !important; }
+ #ib.ib-viewport-host,
+ :host(.ib-viewport-host) {
+   overflow: visible !important;
+   height: var(--ib-vh, 100dvh) !important;
+   min-height: var(--ib-vh, 100dvh) !important;
+   max-height: none !important;
+   will-change: auto !important;
+ }
+ `
+  function injectViewportPatch() {
+    try {
+      let a = document.getElementById('ib-viewport-css');
+      if (!a || !a.isConnected) {
+        a = document.createElement('style');
+        a.id = 'ib-viewport-css';
+        a.textContent = VP_CSS;
+        (document.head || document.documentElement).appendChild(a);
+      }
+      const r = ibRoot();
+      if (r) {
+        let b = r.getElementById ? r.getElementById('ib-viewport-css') : r.querySelector('#ib-viewport-css');
+        if (!b || !b.isConnected) {
+          b = document.createElement('style');
+          b.id = 'ib-viewport-css';
+          b.textContent = VP_CSS;
+          r.appendChild(b);
+        }
+      }
+      try { syncViewport(); } catch (e) {}
+      try { pinWallpaperLayers(); } catch (e) {}
+      try { installLogoZone(); } catch (e) {}
+    } catch (e) {}
+  }
+  let vpRaf = 0, lastVh = 0;
+  function syncViewport() {
+    let h = 0;
+    try {
+      const vv = window.visualViewport;
+      const vvh = Math.round((vv && vv.height) ? vv.height : 0);
+      const lih = Math.round(window.innerHeight || 0);
+      h = Math.max(lih, vvh + Math.round((vv && vv.offsetTop) ? vv.offsetTop : 0));
+    } catch (e) { h = Math.round(window.innerHeight || 0); }
+    if (!h || h < 200) return { vh: lastVh, changed: false };
+    const changed = h !== lastVh;
+    lastVh = h;
+    const px = h + 'px';
+    try { document.documentElement.style.setProperty('--ib-vh', px); } catch (e) {}
+    try {
+      const host = document.getElementById('ib') || (ibRoot() && ibRoot().host);
+      if (host && host.style) host.style.setProperty('--ib-vh', px);
+    } catch (e) {}
+    WALL_STATE.vh = h;
+    if (changed) forceRepaint();
+    return { vh: h, changed: changed };
+  }
+  function forceRepaint() {
+    try {
+      const hosts = [document.documentElement];
+      try {
+        const host = document.getElementById('ib') || (ibRoot() && ibRoot().host);
+        if (host && hosts.indexOf(host) < 0) hosts.push(host);
+      } catch (e) {}
+      hosts.forEach(function (el) {
+        try {
+          el.classList.add('ib-repaint');
+          void el.offsetHeight;
+          el.classList.remove('ib-repaint');
+        } catch (e) {}
+      });
+    } catch (e) {}
+  }
+  function viewportState() {
+    syncViewport();
+    const out = { vhVar: lastVh, innerHeight: window.innerHeight || 0,
+      vvHeight: (window.visualViewport && window.visualViewport.height) || 0,
+      tiles: WALL_STATE.tiles, content: WALL_STATE.content,
+      srcSyncs: WALL_STATE.srcSyncs, polls: WALL_STATE.polls,
+      pollTriggers: WALL_STATE.pollTriggers,
+      vvOffsetTop: WALL_STATE.vvOffsetTop,
+      gearP: GEAR_STATE.p, gearHits: GEAR_STATE.hits,
+      topSearch: GEAR_STATE.topSearch, dockFocus: GEAR_STATE.dockFocus,
+      darkMirror: document.documentElement.classList.contains('ib-dark'),
+      logoNodes: GEAR_STATE.logoNodes, theme: GEAR_STATE.theme,
+      themeSyncs: GEAR_STATE.themeSyncs,
+      switchesHidden: GEAR_STATE.switchesHidden,
+      frameSyncs: GEAR_STATE.frameSyncs, layers: [] };
+    try {
+      wallRoots(true).forEach(function (root) {
+        let list = [];
+        try { list = Array.prototype.slice.call(root.querySelectorAll(
+          '[data-ib-wallpaper="1"], [data-ib-content="1"], [style*="100dvh"], [style*="100lvh"]')); } catch (e) { return; }
+        list.slice(0, 12).forEach(function (el) {
+          try {
+            const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+            out.layers.push({ tag: el.tagName, cls: String(el.className || '').slice(0, 50),
+              h: Math.round(r.height), cssH: cs.height, minH: cs.minHeight,
+              pos: cs.position, wall: el.getAttribute('data-ib-wallpaper') === '1',
+              content: el.getAttribute('data-ib-content') === '1',
+              tiles: el.getAttribute('data-ib-wallpaper') === '1' ? 3 : 0,
+              src: (el.style.getPropertyValue('--ib-wall-src') || '').slice(0, 60) });
+          } catch (e) {}
+        });
+      });
+    } catch (e) {}
+    out.maxDelta = out.layers.reduce(function (m, x) {
+      return Math.max(m, Math.abs(x.h - out.vhVar)); }, 0);
+    return out;
+  }
+
+  const WALL_STATE = { pinned: 0, wraps: 0, scans: 0, resizes: 0,
+    observed: false, last: null, content: 0, srcSyncs: 0,
+    polls: 0, pollTriggers: 0, vvOffsetTop: 0, tiles: 3 };
+  try { window.__IB_WALL_STATE__ = WALL_STATE; } catch (e) {}
+  const WALL_SEL = [
+    '[style*="background-image"][h-full]',
+    '[style*="backgroundImage"][h-full]',
+    '[style*="background-image"][class*="h-full"]',
+    '[style*="backgroundImage"][class*="h-full"]'
+  ].join(',');
+  let wallRootsCache = null, wallRootsAt = 0;
+  function wallRoots(force) {
+    const now = Date.now();
+    if (!force && wallRootsCache && now - wallRootsAt < 1500) return wallRootsCache;
+    const roots = [document];
+    try {
+      const r = ibRoot();
+      if (r && roots.indexOf(r) < 0) {
+        roots.push(r);
+        try {
+          r.querySelectorAll('*').forEach(function (el) {
+            if (el.shadowRoot && roots.indexOf(el.shadowRoot) < 0) roots.push(el.shadowRoot);
+          });
+        } catch (e) {}
+      }
+    } catch (e) {}
+    wallRootsCache = roots; wallRootsAt = now;
+    return roots;
+  }
+  function isFullWallpaper(el) {
+    try {
+      const st = el.getAttribute('style') || '';
+      if (!/background-image\s*:/i.test(st) && !/backgroundImage\s*:/i.test(st)) return false;
+      if (!/url\(/i.test(st)) return false;
+/* 只认全屏层：h-inherit（搜索页模式顶部 580px）那张不动 */
+      if (!el.hasAttribute('h-full') && !/h-full/.test(String(el.className || ''))) return false;
+      const cs = window.getComputedStyle ? window.getComputedStyle(el) : null;
+      if (cs && !/absolute|fixed/.test(cs.position)) return false;
+      const r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+      if (r && r.width < (window.innerWidth || 1200) * 0.7) return false;
+      return true;
+    } catch (e) { return false; }
+  }
+  function pinWallpaperLayers(force) {
+    WALL_STATE.scans++;
+    let pinned = 0, wraps = 0;
+    wallRoots(!!force).forEach(function (root) {
+      let list = [];
+      try { list = Array.prototype.slice.call(root.querySelectorAll(WALL_SEL)); } catch (e) { return; }
+      for (let i = 0; i < list.length; i++) {
+        const el = list[i];
+        if (!isFullWallpaper(el)) continue;
+        if (el.getAttribute('data-ib-wallpaper') !== '1') {
+          try { el.setAttribute('data-ib-wallpaper', '1'); } catch (e) {}
+        }
+        try {
+          const src = el.style.backgroundImage || '';
+          if (src && src.indexOf('url(') >= 0 &&
+              el.style.getPropertyValue('--ib-wall-src') !== src) {
+            el.style.setProperty('--ib-wall-src', src);
+            WALL_STATE.srcSyncs++;
+          }
+        } catch (e) {}
+        pinned++;
+        let cur = el.parentElement;
+        for (let k = 0; k < 3 && cur; k++) {
+          try {
+            if (cur.getAttribute('data-ib-wallwrap') !== '1') {
+              cur.setAttribute('data-ib-wallwrap', '1');
+            }
+            if (k === 0 && cur.getAttribute('data-ib-wallwrap-top') !== '1') {
+              cur.setAttribute('data-ib-wallwrap-top', '1');
+            }
+            wraps++;
+          } catch (e) {}
+          cur = cur.parentElement;
+        }
+      }
+    });
+    let contentMarked = 0;
+    try {
+      wallRoots(false).forEach(function (root) {
+        let list = [];
+        try { list = Array.prototype.slice.call(root.querySelectorAll(
+          '[style*="100dvh"][h-full], [style*="100dvh"][class*="h-full"], ' +
+          '[bg*="homepage-bg-mask"], [class*="homepage-bg-mask"]')); } catch (e) { return; }
+        for (let i = 0; i < list.length; i++) {
+          const el = list[i];
+          try {
+            const cs = getComputedStyle(el);
+            if (!/absolute|fixed/.test(cs.position)) continue;
+            if (el.getBoundingClientRect().width < (window.innerWidth || 1200) * 0.7) continue;
+            if ((el.getAttribute('style') || '').indexOf('background-image') >= 0) continue;
+            if (el.getAttribute('data-ib-content') !== '1') {
+              el.setAttribute('data-ib-content', '1');
+            }
+            contentMarked++;
+          } catch (e) {}
+        }
+      });
+    } catch (e) {}
+    WALL_STATE.content = contentMarked;
+    WALL_STATE.pinned = pinned;
+    WALL_STATE.wraps = wraps;
+    WALL_STATE.last = { at: Date.now(), pinned: pinned, wraps: wraps,
+      vh: window.innerHeight || 0 };
+    return { pinned: pinned, wraps: wraps, content: contentMarked };
+  }
+  function onViewportChange() {
+    WALL_STATE.resizes++;
+    if (vpRaf) return;
+    vpRaf = 1;
+    const run = function () {
+      vpRaf = 0;
+      try { syncViewport(); } catch (e) {}
+      try { pinWallpaperLayers(); } catch (e) {}
+      try { syncScrollGear(); } catch (e) {}
+      try { markTopSearch(); } catch (e) {}
+      try { scheduleLogoPos(); } catch (e) {}
+    };
+    try {
+      if (window.requestAnimationFrame) window.requestAnimationFrame(run);
+      else setTimeout(run, 32);
+    } catch (e) { vpRaf = 0; }
+  }
+  try {
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', onViewportChange, { passive: true });
+      window.visualViewport.addEventListener('scroll', onViewportChange, { passive: true });
+    }
+/* 工具栏大小设置变化 / 分屏 / 旋屏 / bfcache 回来 / 回到前台 */
+    window.addEventListener('resize', onViewportChange, { passive: true });
+    window.addEventListener('orientationchange', onViewportChange, { passive: true });
+    window.addEventListener('pageshow', onViewportChange, { passive: true });
+    window.addEventListener('focus', onViewportChange, { passive: true });
+    document.addEventListener('visibilitychange', onViewportChange, { passive: true });
+  } catch (e) {}
+  try {
+    setInterval(function () {
+      if (document.hidden) return; 
+      WALL_STATE.polls++;
+      let h = 0, off = 0;
+      try {
+        const vv = window.visualViewport;
+        h = Math.max(Math.round(window.innerHeight || 0),
+            Math.round((vv && vv.height) ? vv.height : 0) + Math.round((vv && vv.offsetTop) ? vv.offsetTop : 0));
+        off = Math.round((vv && vv.offsetTop) ? vv.offsetTop : 0);
+      } catch (e) { h = Math.round(window.innerHeight || 0); }
+      let darkChanged = false;
+      try { darkChanged = syncThemeGuard() || syncDarkMirror(); } catch (e) {}
+      try { enforceDisabledSwitches(); } catch (e) {}
+      try { syncScrollGear(); } catch (e) {}
+      if ((h && h !== lastVh) || off !== WALL_STATE.vvOffsetTop || darkChanged) {
+        WALL_STATE.vvOffsetTop = off;
+        WALL_STATE.pollTriggers++;
+        onViewportChange();
+      }
+    }, 200);
+  } catch (e) {}
+/* 页面重建或晚挂载时用单个观察器补齐标记与变量。 */
+  let wallMo = null;
+  function watchWallRoots() {
+    try {
+      const r = ibRoot();
+      if (!r || WALL_STATE.observed) return;
+      if (typeof MutationObserver !== 'function') return;
+      wallMo = new MutationObserver(function () {
+        try { wallRootsCache = null; } catch (e) {}
+        onViewportChange();
+        try { scheduleLogoPos(); } catch (e) {}
+        try { bindGearScroll(); } catch (e) {}
+        try { enforceDisabledSwitches(); } catch (e) {}
+      });
+      wallMo.observe(r, { childList: true, subtree: true });
+      WALL_STATE.observed = true;
+      wallRootsCache = null;
+    } catch (e) {}
+  }
+  try {
+    syncViewport();
+    watchWallRoots();
+    installLogoZone();
+  } catch (e) {}
+
+  const IB_LOGO_PNG = window.__IB_BRAND_URI__;
+/* [名称, 图标, 频道地址] 与顶栏下拉项对应。 */
+  const LOGO_CHANNELS = [
+    ['番剧','', 'https://www.bilibili.com/anime'],
+    ['电影','', 'https://www.bilibili.com/movie'],
+    ['中国动画','', 'https://www.bilibili.com/guochuang'],
+    ['电视剧','', 'https://www.bilibili.com/tv'],
+    ['综艺','', 'https://www.bilibili.com/variety'],
+    ['纪录片','', 'https://www.bilibili.com/documentary'],
+    ['动画','', 'https://www.bilibili.com/v/douga'],
+    ['游戏','', 'https://www.bilibili.com/v/game'],
+    ['鬼畜','', 'https://www.bilibili.com/v/kichiku'],
+    ['音乐','', 'https://www.bilibili.com/v/music'],
+    ['舞蹈','', 'https://www.bilibili.com/v/dance'],
+    ['影视','', 'https://www.bilibili.com/v/cinephile'],
+    ['娱乐','', 'https://www.bilibili.com/v/ent'],
+    ['知识','', 'https://www.bilibili.com/v/knowledge'],
+    ['科技','', 'https://www.bilibili.com/v/tech'],
+    ['资讯','', 'https://www.bilibili.com/v/information'],
+    ['美食','', 'https://www.bilibili.com/v/food'],
+    ['生活','', 'https://www.bilibili.com/v/life'],
+    ['汽车','', 'https://www.bilibili.com/v/car'],
+    ['时尚','', 'https://www.bilibili.com/v/fashion'],
+    ['运动','', 'https://www.bilibili.com/v/sports'],
+    ['动物圈','', 'https://www.bilibili.com/v/animal'],
+    ['VLOG','', 'https://www.bilibili.com/v/life/daily/#/530003'],
+    ['搞笑','', 'https://www.bilibili.com/v/life/funny'],
+    ['单机游戏','', 'https://www.bilibili.com/v/game/stand_alone'],
+    ['虚拟主播','', 'https://www.bilibili.com/v/virtual'],
+    ['公益','', 'https://love.bilibili.com'],
+    ['课堂','', 'https://www.bilibili.com/mooc'],
+    ['专栏','', 'https://www.bilibili.com/read/home'],
+    ['直播','', 'https://live.bilibili.com'],
+    ['活动','', 'https://www.bilibili.com/blackboard/activity-list.html'],
+    ['新知','', 'https://www.bilibili.com/cheese'],
+    ['社区中心','', 'https://www.bilibili.com/blackboard/activity-5zJxM3spoS.html'],
+    ['新歌热榜','', 'https://www.bilibili.com/v/musicplus']
+  ];
+  const LOGO_CSS = `
+ /* 原生小电视节点在运行时直接移除，不再保留隐身壳 */
+
+/* 纯图标按钮：无底、无边、无圆角、无壳，透明 PNG 直接露出来 */
+#ib-logo-btn {
+  background: transparent !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  will-change: auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: visible !important;
+}
+#ib-logo-btn img { filter: drop-shadow(0 1px 3px rgba(0,0,0,.28)); }
+
+/* 分区面板沿用设置页设计变量。 */
+#ib-zone-panel {
+  border-radius: var(--ib-radius, 12px) !important;
+  border: 1px solid var(--ib-border-color, rgba(128,128,128,.18)) !important;
+  background: var(--ib-elevated, hsl(0 0% 100% / .68)) !important;
+  color: var(--ib-text-1, #18191c) !important;
+  box-shadow: var(--ib-shadow-4, 0 18px 54px rgba(0,0,0,.22)) !important;
+  backdrop-filter: var(--ib-filter-glass-2, blur(30px) saturate(180%)) !important;
+  -webkit-backdrop-filter: var(--ib-filter-glass-2, blur(30px) saturate(180%)) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+#ib-zone-panel[hidden] { display:none !important; }
+#ib-zone-panel .ibz-title { color: var(--ib-text-1, #18191c) !important; }
+#ib-zone-panel .ibz-close { color: var(--ib-text-3, #9499a0) !important; }
+#ib-zone-panel .ibz-item {
+  display: flex !important; align-items: center !important; gap: 8px !important;
+  padding: 8px 10px !important; text-decoration: none !important;
+  color: var(--ib-text-1, #18191c) !important;
+  font-size: 12.5px !important; font-weight: 500 !important;
+  border-radius: var(--ib-radius-half, 8px) !important; }
+#ib-zone-panel .ibz-item:hover {
+  background: var(--ib-fill-2, rgba(128,128,128,.14)) !important; }
+#ib-zone-panel .link-list { list-style: none !important; margin: 0 !important;
+  padding: 0 !important; min-width: 120px !important; }
+#ib-zone-panel .ibz-grid { display: flex !important; gap: 14px !important;
+  flex-wrap: wrap !important; }
+/* 线性小圆点代替 emoji，颜色跟随主题色 */
+/* 复用全局频道图标，尺寸保持一致。 */
+/* 图标自带配色，不用单色覆盖。 */
+#ib-zone-panel .svg-icon { width: 20px !important; height: 20px !important;
+  flex: 0 0 20px !important; }
+#ib-zone-panel .link-item a { display: flex !important; align-items: center !important;
+  gap: 8px !important; }
+#ib-zone-panel .ibz-title { display: none !important; }   /* 原生 pop 无标题 */
+#ib-zone-panel .ibz-grid { background: transparent !important; }
+#ib-zone-panel .ibz-item:hover,
+#ib-zone-panel .ibz-item:focus-visible {
+  border-color: var(--ib-theme-color, #00a1d6) !important;
+  color: var(--ib-theme-color, #00a1d6) !important;
+  background: var(--ib-fill-2, rgba(128,128,128,.20)) !important;
+  transform: translateY(-1px);
+}
+`;
+  const LOGO_ZONE = {
+    installed: false, enabled: true, ui: 'fallback', clicks: 0, dbls: 0,
+    panelOpen: false, positions: 0, removed: 0, lastClick: 0, clickTimer: 0,
+    lastGoHomeAt: 0, last: null,
+    nav: function (u) { try { location.href = u; } catch (e) {} },
+    reload: function () { try { location.reload(); } catch (e) {} }
+  };
+  try { window.__IB_LOGO_ZONE__ = LOGO_ZONE; } catch (e) {}
+  function logoZoneEnabled() {
+    try {
+      if (typeof GM_getValue === 'function') {
+        const v = GM_getValue('ib.logoZoneEntry', true);
+        return v !== false && v !== 'false' && v !== 0;
+      }
+    } catch (e) {}
+    try {
+      const v = window.localStorage.getItem('ib.logoZoneEntry');
+      if (v !== null) return v !== 'false' && v !== '0';
+    } catch (e) {}
+    return true;   /* 默认开 */
+  }
+  function logoSetEnabled(on) {
+    try { if (typeof GM_setValue === 'function') GM_setValue('ib.logoZoneEntry', !!on); } catch (e) {}
+    try { window.localStorage.setItem('ib.logoZoneEntry', on ? 'true' : 'false'); } catch (e) {}
+    try { installLogoZone(); } catch (e) {}
+    return logoZoneEnabled();
+  }
+  function addLogoCss() {
+    addLogoFrameCss();
+    try { watchLogoFrames(); } catch (e) {}
+    logoRoots().forEach(function (root) {
+      try {
+        const isDoc = (root === document);
+        let el = isDoc ? document.getElementById('ib-logo-css')
+          : (root.getElementById ? root.getElementById('ib-logo-css') : root.querySelector('#ib-logo-css'));
+        if (el && el.isConnected) return;
+        const st = document.createElement('style');
+        st.id = 'ib-logo-css';
+        st.textContent = LOGO_CSS;
+        (isDoc ? (document.head || document.documentElement) : root).appendChild(st);
+      } catch (e) {}
+    });
+  }
+  function logoRoots() {
+    const out = [];
+    try {
+      wallRoots().forEach(function (r) {
+        if (out.indexOf(r) < 0) out.push(r);
+        let frames = [];
+        try { frames = Array.prototype.slice.call(r.querySelectorAll('iframe')); } catch (e) { return; }
+        frames.forEach(function (f) {
+          let d = null;
+          try { d = f.contentDocument; } catch (e) { return; }   /* 跨域安静跳过 */
+          if (d && d.documentElement && out.indexOf(d) < 0) out.push(d);
+        });
+      });
+    } catch (e) {}
+    try { window.__IB_LOGO_FRAMES__ = out.filter(function (r) { return r !== document; }).length; } catch (e) {}
+    return out.length ? out : [document];
+  }
+/* iframe 晚挂载 / 内容懒加载：load 事件 + 低频幂等重扫双重保障 */
+  function watchLogoFrames() {
+    if (window.__bpLogoFrameWatch) return;
+    window.__bpLogoFrameWatch = true;
+    const rescan = function () {
+      try { addLogoFrameCss(); removeOtherLogos(); dedupeLogoNodes(); } catch (e) {}
+/* 只留一枚 ibili 栏 / 搜索栏齿轮联动重算 */
+      try { enforceSingleIbiliBar(); } catch (e) {}
+      try { if (typeof window.__IB_SEARCH_BIND_SYNC__ === 'function') window.__IB_SEARCH_BIND_SYNC__(); } catch (e) {}
+/* 换页后重新补齐图标。 */
+      try { if (typeof ensureChannelSprite === 'function') ensureChannelSprite(0); } catch (e) {}
+    };
+    try {
+      document.addEventListener('load', function (e) {
+        if (e.target && String(e.target.tagName).toLowerCase() === 'iframe')
+          setTimeout(rescan, 150);
+      }, true);
+    } catch (e) {}
+    /*rescan 里的 removeOtherLogos / dedupeLogoNodes /
+       enforceSingleIbiliBar 会 el.remove()，B 站 Vue 立刻补回 → 删/补抖动。
+       降频到 8s 且加 7s 冷却，避免视频播放时与站点重渲染高频对撞。 */
+    try {
+      var _lastRescan = 0;
+      setInterval(function () {
+        if (document.hidden) return;
+        var now = Date.now();
+        if (now - _lastRescan < 7000) return;
+        _lastRescan = now;
+        rescan();
+      }, 8000);
+    } catch (e) {}
+    try { setTimeout(rescan, 600); } catch (e) {}
+  }
+  const LOGO_FRAME_CSS =
+    '#ib-logo-btn,[data-ib-logo-instance],img[alt="Ibili"],' +
+    'button[id^="ib-logo"]{display:none!important;opacity:0!important;' +
+    'visibility:hidden!important;pointer-events:none!important}';
+  function addLogoFrameCss() {
+    try {
+      logoRoots().forEach(function (r) {
+        if (r === document || r.nodeType === 11) return;
+        if (r.nodeType === 9 && r.defaultView && r.defaultView === window) return;
+        try {
+/* 移除操作放在返回之前，覆盖各种挂载时机。 */
+          try {
+            Array.prototype.forEach.call(
+              r.querySelectorAll('#ib-logo-btn, [data-ib-logo-instance], img[alt="Ibili"]'),
+              function (el) { try { el.remove(); } catch (e) {} });
+          } catch (e) {}
+/* iframe 内的点击不会冒泡到父 document：每次都确保接口就绪 */
+          try {
+            if (r.__ibiliFrameClickBound !== true) {
+              r.__ibiliFrameClickBound = true;
+              r.addEventListener('click', function () {
+                try { if (window.__IB_CLOSE_ZONE__) window.__IB_CLOSE_ZONE__(); } catch (e) {}
+              }, true);
+            }
+          } catch (e) {}
+          if (r.getElementById && r.getElementById('ib-logo-frame-css')) {
+            try {
+              const old = r.getElementById('ib-logo-frame-css');
+              if (old && old.textContent && old.textContent.indexOf('#ib-logo-btn') >= 0) return;
+              if (old && old.textContent !== undefined) { old.textContent = LOGO_FRAME_CSS; return; }
+            } catch (e) { return; }
+          }
+          const st = r.createElement ? r.createElement('style') : document.createElement('style');
+          st.id = 'ib-logo-frame-css'; st.textContent = LOGO_FRAME_CSS;
+          (r.head || r.documentElement || r).appendChild(st);
+        } catch (e) {}
+      });
+    } catch (e) {}
+  }
+  const LOGO_SEL = '.left-entry .bili-logo, .bili-header__logo, .mini-header__logo, ' +
+    '.bili-logo, [class*="bili-logo"], [class*="header-logo"], ' +
+    '[class*="ib-logo"], [class*="logo-wrap"], ' +
+    '.top-bar-logo, [class*="top-bar-logo"], .ib-bili-logo-entry, ' +
+    '[class*="logo--brand"], [class*="logo__brand"], [class*="logo--white"], ' +
+    '.logo.activated, .logo[data-v-e08666a3], a.logo';
+  const LOGO_HIDE_SEL = [
+    'svg[viewBox="0 0 2299 1024"]',      /* Logo 组件标识 */
+    '.bili-logo', '.bili-header__logo', '.mini-header__logo',
+    '[class*="bili-logo"]', '[class*="header-logo"]',
+    '[class*="ib-logo"]', '[class*="logo-icon"]',
+    '.logo.activated', '.logo[data-v-e08666a3]', 'a.logo',
+    '.logo.activated svg', '.logo[data-v-e08666a3] svg',
+/* 顶栏 Logo 节点 */
+    '.top-bar-logo', '.top-bar-logo__fixed', '[class*="top-bar-logo"]',
+    '.ib-bili-logo-entry', '.logo--brand', '.logo--white', '.logo__brand'
+  ].join(',');
+  function removeLogoEl(el) {
+    if (!el || el.nodeType !== 1 || !el.isConnected) return 0;
+    try {
+      if ((el.getAttribute && el.getAttribute('data-ib-about-logo') === '1') ||
+          (el.closest && el.closest('[data-ib-about-logo]'))) return 0;
+    } catch (e) {}
+    try {
+      if (el.closest && el.closest('#ib-logo-btn, #ib-zone-panel')) return 0;
+    } catch (e) {}
+    try {
+      const par = el.parentElement;
+      const isSvg = el.tagName && String(el.tagName).toLowerCase() === 'svg';
+      let target = el;
+      if (isSvg && par && par.nodeType === 1 &&
+          !(par.querySelector && par.querySelector('input, button'))) {
+        const pr = par.getBoundingClientRect ? par.getBoundingClientRect() : null;
+        if (!pr || (pr.width <= 260 && pr.height <= 180)) target = par;
+      }
+      if (target.remove) { target.remove(); return 1; }
+      if (el.remove) { el.remove(); return 1; }
+    } catch (e) {}
+    return 0;
+  }
+  function removeOtherLogos() {
+    let removed = 0;
+    const roots = logoRoots();       /* 动态页 iframe 内的原生 LOGO 一并移除 */
+    try { addLogoFrameCss(); } catch (e) {}
+    roots.forEach(function (root) {
+      let list = [];
+      try { list = Array.prototype.slice.call(root.querySelectorAll(LOGO_HIDE_SEL)); } catch (e) { return; }
+      for (let i = 0; i < list.length; i++) {
+        const el = list[i];
+        try {
+          const rc = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+          if (rc && (rc.width > 480 || rc.height > 320)) continue;  /* 别把整条顶栏删了 */
+          if (el.querySelector && el.querySelector('input, button')) continue;
+        } catch (e) {}
+        removed += removeLogoEl(el);
+      }
+    });
+    LOGO_ZONE.removed += removed;
+    if (removed && LOGO_ZONE.installed) { try { scheduleLogoPos(); } catch (e) {} }
+    return removed;
+  }
+
+/* 只处理「静态大 logo / 第二套顶栏」，绝不碰我们自己的 #ib-logo-btn 分区入口。 */
+  const IB_BAR_SEL = 'img[alt="Ibili"], ' +
+    '.ib-bili-logo-entry, .top-bar-logo, [class*="ib-logo"], ' +
+    '.bili-header__logo, .mini-header__logo, [class*="bili-logo"]';
+  function ibiliBarRoots() {
+    const out = [document];
+    try {
+      const bw = document.getElementById('ib');
+      if (bw && bw.shadowRoot && out.indexOf(bw.shadowRoot) < 0) {
+        out.push(bw.shadowRoot);
+        bw.shadowRoot.querySelectorAll('*').forEach(function (el) {
+          if (el.shadowRoot && out.indexOf(el.shadowRoot) < 0) out.push(el.shadowRoot);
+        });
+      }
+    } catch (e) {}
+    try {
+      document.querySelectorAll('iframe').forEach(function (f) {
+        try { const d = f.contentDocument; if (d && out.indexOf(d) < 0) out.push(d); } catch (e) {}
+      });
+    } catch (e) {}
+    return out;
+  }
+  function enforceSingleIbiliBar() {
+    const found = [];
+    ibiliBarRoots().forEach(function (root) {
+      let list = [];
+      try { list = Array.prototype.slice.call(root.querySelectorAll(IB_BAR_SEL)); } catch (e) { return; }
+      list.forEach(function (el) {
+        try {
+          const r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+          if (!r || !r.width || !r.height) return;
+          if (r.width > 480 || r.height > 320) return;   /* 别把整条顶栏藏了 */
+          if (r.bottom < -40 || r.top > (window.innerHeight || 900)) return;
+          try {
+            if ((el.getAttribute && el.getAttribute('data-ib-about-logo') === '1') ||
+                (el.closest && el.closest('[data-ib-about-logo]'))) return;
+          } catch (e) {}
+          try {
+            if (el.closest && el.closest('#ib-logo-btn, #ib-zone-panel')) return;
+            if (el.id === 'ib-logo-btn') return;
+          } catch (e) {}
+          found.push({ el: el, top: r.top, left: r.left });
+        } catch (e) {}
+      });
+    });
+    if (found.length < 2) {
+      try { window.__IB_SINGLE_BAR__ = { total: found.length, kept: found.length ? 1 : 0, removed: 0 }; } catch (e) {}
+      return 0;
+    }
+    found.sort(function (a, c) { return a.top - c.top || a.left - c.left; });
+    let removed = 0;
+    for (let i = 1; i < found.length; i++) {
+      const el = found[i].el;
+      try { if (el.remove) { el.remove(); removed++; } } catch (e) {}
+    }
+    try { window.__IB_SINGLE_BAR__ = { total: found.length, kept: 1, removed: removed,
+      keptTop: Math.round(found[0].top) }; } catch (e) {}
+    return removed;
+  }
+  function findLogoEl() {
+    const vw = window.innerWidth || 1200;
+    const roots = wallRoots();   /* 走 1.5s 缓存：滚动时只 rAF 定位，不遍历整棵 DOM */
+    for (let i = 0; i < roots.length; i++) {
+      let list = [];
+      try { list = Array.prototype.slice.call(roots[i].querySelectorAll(LOGO_SEL)); } catch (e) { continue; }
+      for (let j = 0; j < list.length; j++) {
+        const el = list[j];
+        if (!el.getBoundingClientRect) continue;
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) continue;
+        if (r.width < 22 || r.width > 220 || r.height < 18 || r.height > 120) continue;
+/* 动态页第二枚 ibili 在 y≈500，旧值 190 把它漏掉了 */
+        if (r.left > vw * 0.48 || r.top > (window.innerHeight || 900) * 0.62 || r.bottom < 0) continue;
+        return { el: el, rect: r, root: i === 0 ? 'native' : 'ib' };
+      }
+    }
+    return null;
+  }
+  function logoBtn() { return document.getElementById('ib-logo-btn'); }
+  function logoPanel() { return document.getElementById('ib-zone-panel'); }
+  function placeLogoPanel(l, t) {
+    const panel = logoPanel(); if (!panel) return;
+    const vw = window.innerWidth || 1200, vh = window.innerHeight || 800;
+    const w = Math.min(620, vw - 16);
+    panel.style.width = w + 'px';
+    panel.style.left = Math.max(8, Math.min(vw - w - 8, l)) + 'px';
+    panel.style.top = Math.max(8, Math.min(vh - 140, t)) + 'px';
+    panel.style.maxHeight = Math.min(Math.round(vh * 0.7), 520) + 'px';
+  }
+  const LOGO_AR = 512 / 304;   /* 内嵌透明 PNG 的宽高比，纯图标不能被压扁 */
+  function positionLogoZone() {
+    const btn = logoBtn(); if (!btn || !LOGO_ZONE.installed) return;
+    LOGO_ZONE.positions++;
