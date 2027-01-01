@@ -98,7 +98,9 @@
     R.modules[m.path]={provides:pv.length,found:got.length,missing:miss,cssIds:m.cssIds||[],domain:m.domain||null};
     R.linkage.total++;R.linkage.segments.push(m.path);
     if(pv.length&&!miss.length)R.linkage.ok++;
-    if(miss.length){R.linkage.missing++;warn('模块 '+m.path+' 未提供：'+miss.slice(0,4).join(','))}
+    if(miss.length){R.linkage.missing++;
+     var wm='模块 '+m.path+' 未提供：'+miss.slice(0,4).join(',');
+     R.warn.push(wm);try{console.warn('[Ibili] '+wm)}catch(e2){}}
    });
    if(R.glassTargets&&R.glassTargets.length)R.linkage.glassTargets=R.glassTargets.length;
   }catch(e){R.linkageErr=String(e)}}
