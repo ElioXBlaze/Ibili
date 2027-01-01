@@ -77,4 +77,87 @@ BewlyBewly 归档页 / Bilibili-Evolved / 灵羊文化 / 支持反馈 QQ 群）�
 `[CONTRACTCI]` / `[EFFFOLLOW]` / `[EXTVERIFY]` / `[ASSESS]` / `[ASSESSREVIEW]`
 与新步骤结论，确认不改判据、不代签、不上调评级。
 
-（以下结论待实验回读后补写，不预判结果。）
+## 实验一结果：本地评定轮逐项核对（`assess_review_local.json`）
+
+以 10.9 的 `assess_local_full.json`（可评定 4/4 + 不能验层 5）为输入，
+`assess-review.py` 输出：
+
+```
+[已核验] 能验层 × 4（逐段同真值 / 旧字节停装 / 生效态一致 / 候选包重建）
+[风险接受] 运行时完整性防护 / 商店安装版签名承重 / Job Summary 面板正文回读
+[缺口未闭环] 真机渲染与人工验收（阻断）
+[缺口未闭环] 三启动器两源最终交付（阻断）
+评定结论：阻断（不放行）（已核验=4 风险接受=3 缺口=2 阻断=2）
+```
+
+`signoff='未签署（不代签）'`、`approver=None`、`exceptionApproval=None`，
+发布范围锁定 main + 双通道登记 / 2.0.0.0 / 源 4.4.0.0 / 27 段 / 清单 v4。
+风险接受三条都带齐理由、责任主体与复查时点；两条阻断项给出缺口原因与责任主体，
+但**复查时点仍是"待评定轮排期 / 待评定轮说可以"**，不构成已评估可接受风险。
+
+**外部材料分账**：9 类材料逐条登记 `supports / notSupports`。
+主站与 m 站快照能支撑文本形态与 AdBlock 屏蔽提示存在，
+README 能支撑功能口径与双通道地址，BewlyBewly 归档页能支撑竞品状态（v0.41.1 FAREWELL），
+QQ 群能支撑反馈渠道存在；但**页面文本快照不构成渲染验收**，
+也不支撑扩展包真机加载、商店签名与放行审批。材料入评定条目，但不冒充放行证据。
+
+## 实验二结果：真 CI 评定轮全链（`ci_1010b_result.json`）
+
+修复后 dispatch `53107736350`（sha `f16bd8cd`）**JOB success / FAILSTEPS 空**，
+11 个关键步骤全 success，新增 `Assessment review (evaluate round, dispatch only)`
+也在列：
+
+```
+[MUTATION] total=24 pass=24 survived=0 leak=0 invalid=0
+[CONTRACTCI] PASS 3/3
+[EFFFOLLOW] PASS stable=12 agree=12
+[EXTVERIFY] PASS 7/7
+[ASSESS] 可评定 能验层=4/4 证据缺失=0 不能验层=5
+[ASSESSREVIEW] 阻断（不放行） 能验层=4 风险接受=3 缺口=2 阻断=2 签署=未签署（不代签）
+[ASSESSREVIEW] 阻断项未闭环：真机渲染与人工验收
+[ASSESSREVIEW] 阻断项未闭环：三启动器两源最终交付
+```
+
+本地契约 0 FAIL；完整矩阵 `adversarial_selftest_1010_final.json`
+**27/27 PASS / 0 SURVIVED / 0 INVALID**，M24 / M25 / M26 三条新植入缺陷全被杀。
+CI 的 `[MUTATION] 24/24` 与本地 27/27 的差 3 是既有的固定口径差
+（CI `--only` 跑 24 条选定变异、本地全量 27 条），不强行对齐。
+
+## 一次基线自红（不是虚绿，如实登记）
+
+首包 `a045779f` 的 push `53107524151` 与 dispatch `53107549235` 双双红在
+step 11 `Repository layout, V14 static gates...`：
+`[FAIL] V14 埃利奥 10.10 评定轮逐项核对`，本地 `M0_baseline LEAK`。
+
+根因：新判据最后一项写了 `"评定结论 · 逐项核对" in wf`，但这段标题文本在
+`assess-review.py` 生成的 Markdown 里，**不在 workflow 文件里**，于是干净基线自己就挂。
+与 10.8 M16 / 10.9 M19 的"锚点稀释放过了植入缺陷（虚绿）"相反，
+这次是**判据锚点写错载体、严到把基线卡住**。修法：改指 workflow 里的
+`Assessment review (evaluate round, dispatch only)` 步骤名与
+`--summary "$GITHUB_STEP_SUMMARY" --ci` 写入行；修复后契约 0 FAIL、
+M24~M26 全 `PASS(killed)`。评定轮自身也过门禁，红了就修、不绕过去。
+
+## 评定结论
+
+**阻断（不放行）**：能验层 4 条全部已核验且证据可查，3 条不能验层按
+理由 / 责任主体 / 复查时点三要素完成风险接受登记；但
+**真机渲染与人工验收**、**三启动器两源最终交付**两条阻断级缺口未闭环，
+且无例外批准记录，按"任一阻断项未通过即不放行"的规则不给放行或有条件放行。[citation:18][citation:19]
+签署栏保持未签署，审批人未指定，例外批准记录为空 —— 不倒填、不伪造、不代签。[citation:14][citation:13]
+
+**评级与监测频次**：**A 维持 / NO-GO 维持 / 高频次维持**。
+评定轮给出的 `阻断（不放行）` 与既有 NO-GO 一致，不是新增恶化；
+闸门不动、频次不缩短、评级不上调。CI 全绿只说明预设门禁条件满足，
+**不等于质量结论**，条件之外的风险按不能验层条目另行管理。[citation:18]
+
+**边界不夸大**：Job Summary 的"评定结论"段是本轮独立追加的 Markdown，
+面板正文不通过 API 回读；`[ASSESSREVIEW]` 只取 runner 原生 annotation；
+外部材料是文本快照，不是真机验收；本表只做逐项核对与结论记录，不是放行签署。
+
+## 10.11 开局
+
+1. 补齐两条阻断级缺口（真机渲染与人工验收归档、三启动器两源最终交付），
+   或按例外通道申请：写批准人、理由、补偿措施、跟踪责任人与复查时间，再重新评定。
+2. 例外批准不得由提交方自行决定、不得事后补签；本工具维持 `approver=None`。
+3. 在评定轮真正说"可以"之前，不动 extension / dist / tag / Release、
+   不上调评级、不缩短监测频次、不代签。
