@@ -31,6 +31,14 @@ MUT=[
  {'id':'M11_verifier_drop_sha','file':'main/scripts/verify-extension.py',
   'old':"if h != m['sha256']:bad.append((fn,h[:16]+' != '+m['sha256'][:16]))",
   'new':"if False:bad.append(('skip','sha check removed'))",'expect':'埃利奥 10.6 扩展验包工具'},
+ {'id':'M12_linkage_drop_ticks','file':'main/Ibili.preview.user.js',
+  'old':'R.linkageTicks=(R.linkageTicks||0)+1;','new':'R.linkageTicks=1;',
+  'expect':'Ibili.preview.user.js linkage 动态跟随可观测'},
+ {'id':'M13_linkage_drop_follow','file':'main/Ibili.user.js',
+  'old':'setInterval(tick,60000)','new':'setInterval(tick,600000)',
+  'expect':'Ibili.user.js linkage 动态跟随可观测'},
+ {'id':'M14_drop_ext_gate','file':'main/.github/workflows/validate.yml',
+  'old':'      ext_verify:','new':'      ext_verify_disabled:','expect':'埃利奥 10.7 发布前验包门禁'},
 ]
 def clone(src,dst):
     # 沙盒禁止 copystat/chmod：只复制字节，不复制元数据

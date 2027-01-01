@@ -102,8 +102,11 @@
  function stage(s){R.stage=s;notice('Ibili · '+CH+'：'+s)}
 
  // 埃利奥：启动器对模块的调用与配合 —— 装配后逐段探测清单声明的 provides
+ // 埃利奥 10.7：linkage 由"装配瞬间一次性快照"升级为动态跟随。
+ // R.linkageTicks / R.linkage.ticks 逐次可查，warn 去重防重算刷屏。
  function linkage(){try{
-   R.modules={};R.linkage={total:0,ok:0,missing:0,segments:[]};
+   R.linkageTicks=(R.linkageTicks||0)+1;
+   R.modules={};R.linkage={total:0,ok:0,missing:0,segments:[],ticks:R.linkageTicks};
    var ms=(list||[]).slice();
    ms.forEach(function(m){if(!m||!m.path)return;
     var pv=m.provides||[],got=[],miss=[];
@@ -113,10 +116,19 @@
     if(pv.length&&!miss.length)R.linkage.ok++;
     if(miss.length){R.linkage.missing++;
      var wm='模块 '+m.path+' 未提供：'+miss.slice(0,4).join(',');
-     R.warn.push(wm);try{console.warn('[Ibili] '+wm)}catch(e2){}}
+     if(R.warn.indexOf(wm)<0){R.warn.push(wm);try{console.warn('[Ibili] '+wm)}catch(e2){}}}
    });
    if(R.glassTargets&&R.glassTargets.length)R.linkage.glassTargets=R.glassTargets.length;
   }catch(e){R.linkageErr=String(e)}}
+ // DOM 事件驱动 + 8s 节流 + 60s 兜底；只观察节点增减，mark() 改属性、linkage() 不增节点，故不自触发循环。
+ function followLinkage(){try{
+   if(R.linkageFollowing)return;R.linkageFollowing=true;
+   var last=Date.now(),WINDOW=8000;
+   function tick(){var n=Date.now();if(n-last<WINDOW)return;last=n;linkage();mark()}
+   try{var mo=new MutationObserver(tick);
+    mo.observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+   var iv=setInterval(tick,60000);setTimeout(function(){clearInterval(iv)},600000);
+  }catch(e){}}
  // 埃利奥：全域毛玻璃作用域补片（启动器与模块的装配后联动；不改血肉字节、不动三层 sha）
  function applyGlassScope(){function once(){try{
    var st=PW.__IB_SETTINGS__&&PW.__IB_SETTINGS__.value;
@@ -226,7 +238,7 @@
     for(var q=0;q<list.length;q++){var cv=await iget(db,list[q].path);if(!cv){ok=false;break}
      R.hit++;buf.push(cv.text)}
     if(ok){var btxt=buf.join('');R.assembled=btxt.length;R.checks.assembly=(await sha(btxt))===as;
-     if(R.checks.assembly){R.phase='done';R.mode='shared';if(PW!==window){PW.eval(btxt)}else{(0,eval)(btxt)}hideNotice();linkage();applyGlassScope();
+     if(R.checks.assembly){R.phase='done';R.mode='shared';if(PW!==window){PW.eval(btxt)}else{(0,eval)(btxt)}hideNotice();linkage();followLinkage();applyGlassScope();
       R.totalMs=Math.round(performance.now()-R.t0);mark();return}
      R.phase='integrity';warn('拼串摘要不符');dropLease();R.totalMs=Math.round(performance.now()-R.t0);mark();return}
    }
@@ -293,7 +305,7 @@
    if(R.mode!=='warm'){await iput(db,'list',list);await iput(db,'assemblySha',JSON.parse(mraw).sha256);
     localStorage.setItem('ib.msha/'+CH,pj.manifestSha256);localStorage.setItem('ib.base/'+CH,pj.base)}
    // ⑥ warm 也无条件装配（probe 门控 ≠ 装配跳过）
-   if(PW!==window){PW.eval(text)}else{(0,eval)(text)}R.phase='done';stage('已就绪');hideNotice();linkage();applyGlassScope();
+   if(PW!==window){PW.eval(text)}else{(0,eval)(text)}R.phase='done';stage('已就绪');hideNotice();linkage();followLinkage();applyGlassScope();
    if(R.role==='owner'){try{var c=new BroadcastChannel('ib.elio.'+CH);c.postMessage({t:'ready'})}catch(e){}}
   }else{R.phase='integrity';warn('缺块/摘要不符 '+bad.join(','));dropLease()}
  }catch(e){R.err=String(e);R.phase='error';warn('运行时失败：'+String(e));dropLease()}

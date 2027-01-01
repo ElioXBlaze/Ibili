@@ -1143,6 +1143,11 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
         ck(fn+" 三层 sha + 短窗口惊群 + DOM 降级",all(x in s for x in
             ["R.checks.manifest","R.checks.blocks","R.checks.assembly","BroadcastChannel",
              "ib.probe.lease","aria-live","data-ib-notice","compatibility"]))
+        ck(fn+" linkage 动态跟随可观测",all(x in s for x in
+            ["R.linkageTicks=(R.linkageTicks||0)+1","ticks:R.linkageTicks",
+             "function followLinkage","R.linkageFollowing","MutationObserver",
+             "R.warn.indexOf(wm)<0","setInterval(tick,60000)"])
+           and s.count("followLinkage();")==2)
         ck(fn+" 退役 Q 形态 @require", "// @require" not in h)
         ck(fn+" 失败可见不静默","console.warn" in s and "data-ib-notice" in s)
         ck(fn+" DOM 未就绪守卫","readystatechange" in s or "DOMContentLoaded" in s)
@@ -1246,6 +1251,9 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
        and "if h != m['sha256']:" in read(ve)
        and "sha(joined)==man['sha256']" in read(ve)
        and "'var TARGETS = '+tg+';'" in read(ve))
+    ck("埃利奥 10.7 发布前验包门禁",bool(re.search(r"(?m)^\s+ext_verify:\s*$",wf))
+       and "inputs.ext_verify" in wf and "build-extension.py" in wf
+       and "verify-extension.py --ext" in wf and "[EXTVERIFY]" in wf)
     # Q 形态：源分支规范镜像须与 main 逐字相同（不依赖 --check-branches 的远端调用）
     if source_root and os.path.isfile(os.path.join(source_root,"docs","release-spec.md")):
         ck("源规范镜像逐字",read(os.path.join(source_root,"docs","release-spec.md"))==
