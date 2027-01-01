@@ -1,6 +1,6 @@
 {
-  "base": "https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@eaf3b830f453777c1c2df025d22f828c26f1b20d/",
-  "baseCommit": "eaf3b830f453777c1c2df025d22f828c26f1b20d",
+  "base": "https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@938a016a04cf4f636b4aefe2348a413221a8400d/",
+  "baseCommit": "938a016a04cf4f636b4aefe2348a413221a8400d",
   "baseScheme": "jsdelivr@commit",
   "baseStatus": "candidate",
   "cachePolicy": {
@@ -12,17 +12,8 @@
   "compatibility": {
     "launcher": ">=2.0.0.0 <3.0.0.0"
   },
-  "elioSynctest": {
-    "channel": "pre-version-source",
-    "marker": "ELIO-5.3-PREVIEW-SYNCTEST",
-    "note": "用户具名授权的范围限定写入；不动版本号/启动器版本/稳定版/扩展版/dist/tag/Release",
-    "round": "5.3",
-    "scope": "preview-only",
-    "test": "先行通道替换测试：可经 raw 与 jsdelivr@commit 逐字回读",
-    "ts": "2026-12-30T14:49:52.163700+08:00"
-  },
   "immutable": true,
-  "manifestSha256": "d56510cb2978bf1e636656d056377b757afd462fefc8afb3d2ef61962f920077",
+  "manifestSha256": "bb209de7f4c95121754615002ae886f267798135c4ad781dbabd35b3507828bf",
   "note": "base 由 scripts/derive-base.py 从源分支 HEAD 的真实 40 位 commit SHA 生成；推源后再写 probe，避免空 URL",
   "release": "4.4.0.0",
   "schema": "ib.probe.v2",
