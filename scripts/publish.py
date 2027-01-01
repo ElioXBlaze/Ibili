@@ -439,7 +439,9 @@ def publish_source(version: str, source_branch: str, notes: str) -> None:
 
 def publish_preview_source(version: str, source_branch: str, notes: str) -> None:
     """M7：发 preview（测试版）落在 M5 的 source 通道上：tag 打先行源 HEAD + 0 附件 +
-    immutable + 发布证明；不走旧 publish_preview（推脚本 + 1 附件，M5 起退役登记）。"""
+    """M7：发 preview（测试版）落在 M5 的 source 通道上：tag 打先行源 HEAD + 0 附件 +
+    immutable + 发布证明；不走旧 publish_preview（推脚本 + 1 附件，M5 起退役登记）。
+    **本入口为 M7 历史归档通道，不得用于现行测试版发行**（现行走 §3.6.1(b) + §4.2 例外）。"""
     base, beta = version_info(version)
     if beta == 0: sys.exit("preview-source 只接受测试版 X.Y.Z.N（N>0）")
     if source_branch != "pre-version-source": sys.exit("先行测试版 tag 必须打在 pre-version-source")

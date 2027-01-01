@@ -53,6 +53,9 @@
 - `derive-base.py --branch` 必须与目标源一致；传错即把 A 源 commit 写进 B 源 probe，属跨通道污染，发布前用 `--verify` 逐字节回读拦下。
 - **扩展版**：`scripts/build-extension.py` 的 BOOTSTRAP / LOCALROOT 把包内资源根写死 `stable-version-source`，而发布前验包门禁（`inputs.ext_verify`）用 `pre-version-source` 的清单与 27 段现场重建候选包并逐段校验。两者口径不一致已登记为待决项；在结论产出前，**验包结论只覆盖"同真值逐段校验"，不代表扩展包运行时根已与候选源对齐**。
 
+
+**同页隔离边界**：同一页面同时注入两个启动器不受支持（共享 `window.__IB_*` 桥与 `data-ib-boot` 后写覆盖）；在同源同页下，唯一把两条通道分开的是 `CH` 字符串。
+
 ## 3 运行时协作链与缓存口径（回答"刷新就拉取"）
 
 启动器在 `document-start` 每次导航执行，四层分账：
@@ -155,3 +158,4 @@
 - 每次阶段复核回读：启动器 `CH/SRC` 与 `EXPECT_*`、`docs/contract.json`、两源 `probe.json`、清单 `paths`/`count`/`sha256`、`docs/manifest.json` 通道映射、`docs/version.json` 兼容边、CI 步骤清单；任一处与本文件不一致即为文档漂移，按 §0 修。
 - **公开仓库清理**：11 份阶段过程档案（含 `elio-ab-evidence.md`）与 15 个含本地绝对路径的一次性实验脚本 / 编译缓存已从公开仓库删除；`docs/elio-gate-matrix.json`、`docs/archive/omicron-baseline.md` 等被判据消费的契约文件保留。目录判据已反转为"内部过程档案不得列入公开目录"，M27 植入缺陷证明。
 - **变更登记（缓存协商优化 / 规范码收敛）**：L 谱系 `2.0.0.0 → 2.0.1.0`；两启动器同批改为缓存优先装配 + 后台节流复核 + `@commit` 强缓存；两源清单 `launcherVersion` 与 probe 摘要/前缀重算；`docs/contract.json` 新增为规范码唯一落点并加 `CONTRACT *` 判据与 M28 植入缺陷；阶段过程档案从公开目录清除（见 §6）。`launcher-v2.0.1.0` tag 待放行后补发。
+- **变更登记（R12 567 收官 / 89 落实）**：新增 `check_m29_channel_guard`结构判据（两启动器 `CH`/`SRC` 配对与互异）与 `adversarial-selftest.py` 的 `M29_channel_ch_drift`植入缺陷；行为证据为 12.5 E1 / 12.7 E1 真机实验，判据仅作防复发补充，不当行为验收。`CH/SRC` 绑定与缓存键本身未改、L 谱系号未升、两源清单与 probe 未动；沿用 §9 M28 先例同批登记，`launcher-v2.0.1.0` tag 仍待放行后补发。

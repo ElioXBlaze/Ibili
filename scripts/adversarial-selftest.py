@@ -82,7 +82,9 @@ MUT=[
   'old':'## 现行规则速查',
   'new':'[`docs/elio-r10-10.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-10.md)\n\n## 现行规则速查',
   'expect':'不应登记内部过程档案'}, {'id':'M28_contract_count_drift','file':'main/docs/contract.json',
-  'old':'"count": 27','new':'"count": 28','expect':'CONTRACT '},
+  'old':'"count": 27','new':'"count": 28','expect':'CONTRACT '}, {'id':'M29_channel_ch_drift','file':'main/Ibili.preview.user.js',
+  'old':"var CH='先行版',SRC='pre-version-source';",
+  'new':"var CH='稳定版',SRC='pre-version-source';",'expect':'M29 '},
 ]
 def clone(src,dst):
     # 沙盒禁止 copystat/chmod：只复制字节，不复制元数据

@@ -1367,6 +1367,24 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
     body=src[i:src.find("\ndef ",i+1)] if i>=0 else ""
     ck("check_branches 不取空列表首项","if shas:" in body)
 
+
+def check_m29_channel_guard(root: str) -> None:
+    """M29 结构判据：两启动器 CH/SRC 配对与互异守卫。
+    诚实标注：structural（正则匹配声明），不是 behavioral；行为证据在 12.5 E1 / 12.7 E1。"""
+    expect = {"Ibili.preview.user.js": ("先行版", "pre-version-source"),
+              "Ibili.user.js": ("稳定版", "stable-version-source")}
+    chs = {}
+    for fn, (ch, src) in expect.items():
+        p = os.path.join(root, fn)
+        if not os.path.isfile(p): fail("M29 缺少启动器: " + fn); continue
+        m = re.search(r"var CH='([^']+)',SRC='([^']+)';", read(p))
+        if not m: fail("M29 %s 未找到 CH/SRC 声明" % fn); continue
+        chs[fn] = m.group(1)
+        if (m.group(1), m.group(2)) != (ch, src):
+            fail("M29 %s CH/SRC 配对不符：期望 %s/%s，实得 %s/%s" % (fn, ch, src, m.group(1), m.group(2)))
+    if len(chs) == 2 and len(set(chs.values())) != 2:
+        fail("M29 两启动器 CH 必须互异（当前同为 %s）" % list(chs.values())[0])
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -1406,6 +1424,7 @@ def main() -> int:
     check_contract_truth(root, a.source_root)
     check_static_contracts(root, a.source_root)
     check_v18_gate_matrix(root)
+    check_m29_channel_guard(root)
     if a.check_preview:
         check_preview_branch(a.repo)
     if a.check_branches:
