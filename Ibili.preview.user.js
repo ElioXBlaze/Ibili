@@ -99,7 +99,7 @@
   }catch(e){}}
  function hideNotice(){try{var ns=document.querySelectorAll('[data-ib-notice]');
    for(var i=0;i<ns.length;i++){if(ns[i].parentNode)ns[i].parentNode.removeChild(ns[i])}}catch(e){}}
- function stage(s){R.stage=s;notice('Ibili · '+CH+'：'+s)}
+ function stage(s){R.stage=s;notice('Ibili · '+CH+'：'+s);mark()}
 
  // 埃利奥 10.8：清单结构真值门控 —— 旧 probe + 旧清单 + 旧块三层 sha 各自自洽，
  // 也必须因 schema / launcherVersion / count / paths 与启动器不匹配而停装（可见 incompatible）。
