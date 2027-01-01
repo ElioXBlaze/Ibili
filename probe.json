@@ -1,19 +1,19 @@
 {
-  "base": "https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@e4802f4ef6e6f9967b4a888f263c935c417bc6ce/",
-  "baseCommit": "e4802f4ef6e6f9967b4a888f263c935c417bc6ce",
+  "base": "https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@c4f0cdcd40363148df04e6a000f3ab5e679dd5c6/",
+  "baseCommit": "c4f0cdcd40363148df04e6a000f3ab5e679dd5c6",
   "baseScheme": "jsdelivr@commit",
   "baseStatus": "candidate",
   "cachePolicy": {
     "edgeBust": "bucket",
     "headChallenge": "api.github.com/branches/<src>",
     "key": "manifestSha256",
-    "note": "源更新只换清单 sha；缓存键随之失效；启动器读此字段自适应"
+    "purge": "scripts/purge-jsdelivr.py 主动消 12h 分支陈旧"
   },
   "compatibility": {
     "launcher": ">=2.0.0.0 <3.0.0.0"
   },
   "immutable": true,
-  "manifestSha256": "5c521c8784fa7a16b7cac5e2ffde504f1e5474f8a21c2a29d48ae20fa02567fb",
+  "manifestSha256": "7820da9fa498038bc73aaa344c295e929635d473af5d814bb1dc0476132ce62b",
   "note": "base 由 scripts/derive-base.py 从源分支 HEAD 的真实 40 位 commit SHA 生成；推源后再写 probe，避免空 URL",
   "release": "4.4.0.0",
   "schema": "ib.probe.v2",
