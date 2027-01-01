@@ -50,3 +50,4 @@ the site's own settings window, stay on the device, and no data is collected.
 
 - [`docs/elio-r10-1.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-1.md)：埃利奥 10.1 可执行边界重新模块化与 world 自适应。
 - [`docs/elio-r10-2.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-2.md)：埃利奥 10.2 毛玻璃视觉双盲与 CI 红灯取证。
+- [`docs/elio-r10-3.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-3.md)：埃利奥 10.3 扩展版玻璃补片、隔离世界桥双盲与 annotation 负对照。

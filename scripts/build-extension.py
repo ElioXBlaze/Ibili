@@ -46,6 +46,8 @@ def main():
  ap.add_argument('--manifest',required=True)
  ap.add_argument('--segments',required=True,help='含各模块文件的目录（按清单 path 取）')
  ap.add_argument('--assets-zip',required=True,help='历史扩展包，提供 stable-version-source/assets/* 逐字节资源')
+ ap.add_argument('--glass-template',default='scripts/glass-scope.template.js',
+                     help='玻璃补片模板，__GLASS_TARGETS__ 由清单 linkage.glassTargets 注入')
  ap.add_argument('--out',required=True)
  a=ap.parse_args()
  m=json.load(io.open(a.manifest,encoding='utf8'))
@@ -67,15 +69,21 @@ def main():
   if e.startswith('stable-version-source/assets/') and not e.endswith('/'):
    p=os.path.join(out,e);os.makedirs(os.path.dirname(p),exist_ok=True)
    io.open(p,'wb').write(z.read(e));assets+=1
- js=['local-root.js']+['e%03d.js'%i for i in range(1,n+1)]
+ # 埃利奥 10.3：清单驱动的玻璃补片，MAIN world js[] 末条静态注入（在血肉之后）
+ gt=m.get('linkage',{}).get('glassTargets',[])
+ tpl=io.open(a.glass_template,encoding='utf8').read()
+ glass_js=tpl.replace('__GLASS_TARGETS__',json.dumps(gt,ensure_ascii=False))
+ io.open(os.path.join(out,'glass-scope.js'),'w',encoding='utf8').write(glass_js)
+ js=['local-root.js']+['e%03d.js'%i for i in range(1,n+1)]+['glass-scope.js']
  man={'manifest_version':3,'name':'Ibili 扩展版','version':'2.0.0.0',
-  'description':'Ibili 扩展版 2.0.0.0：源 4.4.0.0 按功能锚点重切 %d 段整体本地打包，js[] 静态注入、0 仓库拉取、无 eval'%n,
+  'description':'Ibili 扩展版 2.0.0.0：源 4.4.0.0 按可执行边界重切 %d 段整体本地打包，MAIN world js[] 静态注入（含清单驱动玻璃补片）、0 仓库拉取、无 eval 装配'%n,
   'content_scripts':[
    {'matches':MATCHES,'js':['bootstrap.js'],'run_at':'document_start'},
    {'matches':MATCHES,'world':'MAIN','js':js,'run_at':'document_start'}],
   'web_accessible_resources':[{'resources':['stable-version-source/assets/*'],'matches':['<all_urls>']}],
   'compatibility':{'launcher':'2.0.0.0','source':'4.4.0.0','localRoot':'stable-version-source/',
-                   'modules':n,'scheme':m['naming']['scheme']}}
+                   'modules':n,'scheme':m['naming']['scheme'],
+                   'glassScope':'glass-scope.js（清单 linkage.glassTargets 驱动）','glassTargets':len(gt)}}
  io.open(os.path.join(out,'manifest.json'),'w',encoding='utf8').write(json.dumps(man,ensure_ascii=False,indent=2)+'\n')
  zp=out.rstrip('/')+'.zip'
  with zipfile.ZipFile(zp,'w',zipfile.ZIP_DEFLATED) as zz:
@@ -83,5 +91,6 @@ def main():
    for f in sorted(fs):
     p=os.path.join(dp,f);zz.write(p,os.path.relpath(p,out))
  print(json.dumps({'segments':n,'joinedBytes':len(total),'joinedSha':m['sha256'][:16],
-  'assets':assets,'jsCount':len(js),'zip':zp,'zipBytes':os.path.getsize(zp)},ensure_ascii=False))
+  'assets':assets,'jsCount':len(js),'glassTargets':len(gt),'glassLast':js[-1],
+  'zip':zp,'zipBytes':os.path.getsize(zp)},ensure_ascii=False))
 if __name__=='__main__':main()

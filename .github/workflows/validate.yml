@@ -14,6 +14,12 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      annotation_selftest:
+        description: '埃利奥 10.3：annotation 取证链路负对照（造一条假 FAIL，不改判据）'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -79,6 +85,13 @@ jobs:
 
       # 埃利奥 10.2：step 11 历史红灯形态取证。日志下载端点被出口策略 403 时，
       # 把完整 stdout 做成 artifact；不动任何判据、不放宽门禁。
+      # 埃利奥 10.3：annotation 取证链路负对照。仅 workflow_dispatch 带此输入时跑，
+      # 故意造一条 [SELFTEST] 假 FAIL，验证 check-run annotations API 确实读得到；
+      # 不进入 push / PR 路径，不改任何判据。
+      - name: Annotation channel selftest (negative control, dispatch only)
+        if: github.event_name == 'workflow_dispatch' && inputs.annotation_selftest
+        run: echo "::error::[SELFTEST] annotation 取证链路负对照：故意假 FAIL，不代表仓库不合规"
+
       - name: Archive validator log (observability, no gating change)
         if: always()
         uses: actions/upload-artifact@v4
