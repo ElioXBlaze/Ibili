@@ -1258,8 +1258,9 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
             ck("门控 == 清单文件 sha",q.get("manifestSha256")==hashlib.sha256(
                 io.open(os.path.join(source_root,"modules","manifest.json"),"rb").read()).hexdigest())
             ck("probe 无 launcher 标记","launcher" not in q)
+        # CI 用 actions/checkout 到子目录会带 .git 元数据；VCS 元数据不属于源树
         local=sorted(os.path.relpath(os.path.join(dp,f),source_root).replace(os.sep,"/")
-                     for dp,_,fs in os.walk(source_root) for f in fs)
+                     for dp,_,fs in os.walk(source_root) if ".git" not in dp.split(os.sep) for f in fs)
         ck("源树与白名单逐条一致",local==sorted(SOURCE_TREE),"%d/%d"%(len(local),len(SOURCE_TREE)))
     # check_branches 自身不崩的静态保证
     src=read(os.path.join(root,"scripts","validate-repo.py"))

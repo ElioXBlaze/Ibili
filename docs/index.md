@@ -47,3 +47,6 @@ the site's own settings window, stay on the device, and no data is collected.
 11 语自述文件、脚本与各分支产物在同一仓库内。与哔哩哔哩官方无关；代码按 GPL-3.0。
 
 - `docs/elio-ab-evidence.md`：埃利奥 A/B 级取证路径登记（r2.8，本地落实树产物）。
+
+- [`docs/elio-r10-1.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-1.md)：埃利奥 10.1 可执行边界重新模块化与 world 自适应。
+- [`docs/elio-r10-2.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-2.md)：埃利奥 10.2 毛玻璃视觉双盲与 CI 红灯取证。
