@@ -38,7 +38,7 @@ SPEC_PATH = "docs/release-spec.md"
 PREVIEW_TREE = ["Ibili.user.js", SPEC_PATH]
 BRANCHES = ["main", "extension", "dist", "stable-version-source", "pre-version-source"]
 SOURCE_BRANCHES = ["stable-version-source", "pre-version-source"]
-SOURCE_TREE = ["assets/big-vip.svg", "assets/brand.svg", "assets/characters/figures/a.png", "assets/characters/figures/b.png", "assets/characters/figures/c.png", "assets/characters/figures/d.png", "assets/characters/iris/cross.png", "assets/characters/iris/surprise.png", "assets/donate/alipay.jpg", "assets/donate/wechat.jpg", "assets/locales/en.json", "assets/locales/es.json", "assets/locales/id.json", "assets/locales/ja.json", "assets/locales/ko.json", "assets/locales/ru.json", "assets/locales/th.json", "assets/locales/vi.json", "assets/locales/zh-CN.json", "assets/locales/zh-HK.json", "assets/locales/zh-TW.json", "assets/manifest.json", "assets/scenes/full/clouds.jpg", "assets/scenes/full/gala.jpg", "assets/scenes/full/harbor.jpg", "assets/scenes/full/moonlight.jpg", "assets/scenes/full/orbit.jpg", "assets/scenes/full/ridge.jpg", "assets/scenes/full/spring.jpg", "assets/scenes/full/stage.jpg", "assets/scenes/full/stars.jpg", "assets/scenes/thumbs/clouds.jpg", "assets/scenes/thumbs/gala.jpg", "assets/scenes/thumbs/harbor.jpg", "assets/scenes/thumbs/moonlight.jpg", "assets/scenes/thumbs/orbit.jpg", "assets/scenes/thumbs/ridge.jpg", "assets/scenes/thumbs/spring.jpg", "assets/scenes/thumbs/stage.jpg", "assets/scenes/thumbs/stars.jpg", "assets/version.json", "bundle.js", "docs/release-spec.md", "modules/README.md", "modules/c001.js", "modules/c002.js", "modules/c003.js", "modules/c004.js", "modules/c005.js", "modules/c006.js", "modules/c007.js", "modules/c008.js", "modules/c009.js", "modules/c010.js", "modules/c011.js", "modules/c012.js", "modules/c013.js", "modules/c014.js", "modules/c015.js", "modules/c016.js", "modules/c017.js", "modules/c018.js", "modules/c019.js", "modules/manifest.json", "probe.json"]
+SOURCE_TREE = ["assets/big-vip.svg", "assets/brand.svg", "assets/characters/figures/a.png", "assets/characters/figures/b.png", "assets/characters/figures/c.png", "assets/characters/figures/d.png", "assets/characters/iris/cross.png", "assets/characters/iris/surprise.png", "assets/donate/alipay.jpg", "assets/donate/wechat.jpg", "assets/locales/en.json", "assets/locales/es.json", "assets/locales/id.json", "assets/locales/ja.json", "assets/locales/ko.json", "assets/locales/ru.json", "assets/locales/th.json", "assets/locales/vi.json", "assets/locales/zh-CN.json", "assets/locales/zh-HK.json", "assets/locales/zh-TW.json", "assets/manifest.json", "assets/scenes/full/clouds.jpg", "assets/scenes/full/gala.jpg", "assets/scenes/full/harbor.jpg", "assets/scenes/full/moonlight.jpg", "assets/scenes/full/orbit.jpg", "assets/scenes/full/ridge.jpg", "assets/scenes/full/spring.jpg", "assets/scenes/full/stage.jpg", "assets/scenes/full/stars.jpg", "assets/scenes/thumbs/clouds.jpg", "assets/scenes/thumbs/gala.jpg", "assets/scenes/thumbs/harbor.jpg", "assets/scenes/thumbs/moonlight.jpg", "assets/scenes/thumbs/orbit.jpg", "assets/scenes/thumbs/ridge.jpg", "assets/scenes/thumbs/spring.jpg", "assets/scenes/thumbs/stage.jpg", "assets/scenes/thumbs/stars.jpg", "assets/version.json", "bundle.js", "docs/release-spec.md", "modules/README.md", "modules/boot.a.js", "modules/assets.a.js", "modules/ui.a.js", "modules/media.a.js", "modules/settings.a.js", "modules/network.a.js", "modules/player.a.js", "modules/governance.a.js", "modules/misc.a.js", "modules/boot.b.js", "modules/assets.b.js", "modules/ui.b.js", "modules/media.b.js", "modules/settings.b.js", "modules/network.b.js", "modules/player.b.js", "modules/governance.b.js", "modules/misc.b.js", "modules/boot.c.js", "modules/manifest.json", "probe.json"]
 # dist 白名单：5 条固定文件 + 2 条成品（版本无关模板，避免每次发版改护栏）
 DIST_FIXED = ["crx-info.json", "README.md", "publish.py", ".gitignore", SPEC_PATH]
 DIST_ASSET_RE = re.compile(r"^Ibili-(\d+\.\d+\.\d+\.\d+)(-Extension-Store\.zip|\.crx)$")
@@ -1213,8 +1213,16 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
     if source_root and os.path.isfile(os.path.join(source_root,"modules","manifest.json")):
         m=json.loads(read(os.path.join(source_root,"modules","manifest.json")))
         mods=m["modules"];N=len(mods)
+        # 埃利奥：命名由清单驱动，契约脚本不再硬编码 cXXX
         ck("order_path_binding",[x["order"] for x in mods]==list(range(1,N+1)) and
-           all(x["path"]=="modules/c%03d.js"%x["order"] for x in mods))
+           all(x["path"].startswith("modules/") and x["path"].endswith(".js")
+               and x["path"]==m.get("paths",{}).get(str(x["order"]))
+               for x in mods))
+        ck("naming_scheme",m.get("naming",{}).get("scheme")=="domain.letter" and
+           all(re.match(r"^modules/[a-z]+\.[a-z]\.js$",x["path"]) for x in mods))
+        ck("assembly_contract",m.get("assembly",{}).get("join")=="texts.join('')" and
+           len(m.get("assembly",{}).get("gates",[]))==3)
+        ck("cache_policy",m.get("cachePolicy",{}).get("key")=="manifestSha256")
         bp=os.path.join(source_root,"bundle.js")
         if os.path.isfile(bp):
             ck("bundle 与清单逐字节一致",hashlib.sha256(io.open(bp,"rb").read()).hexdigest()==m.get("sha256"),

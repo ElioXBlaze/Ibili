@@ -64,16 +64,53 @@
   warn:[],checks:{},mode:null,base:null,role:null,event:null,leaseDrop:0,fallback:0,channel:CH};
  function mark(){try{if(document.documentElement)document.documentElement.setAttribute('data-ib-boot',JSON.stringify(R));
   else document.addEventListener('readystatechange',mark,{once:true})}catch(e){}}
- function warn(m){R.warn.push(m);try{console.warn('[Ibili] '+m)}catch(e){}}
+ function warn(m){R.warn.push(m);try{console.warn('[Ibili] '+m)}catch(e){};notice(m)}
  function notice(m){try{
-   var d=document.createElement('div');d.setAttribute('data-ib-notice','1');
-   d.setAttribute('role','status');d.setAttribute('aria-live','polite');
-   d.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483647;'+
-    'background:#20263a;color:#fff;padding:14px 20px;border-radius:12px;font:14px/1.6 sans-serif;'+
-    'box-shadow:0 8px 30px #0008;max-width:80vw;text-align:center';
+   var d=document.getElementById('ib-launcher-status');
+   if(!d){d=document.createElement('div');d.id='ib-launcher-status';
+    d.setAttribute('data-ib-notice','1');
+    d.setAttribute('role','status');d.setAttribute('aria-live','polite');
+    d.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483647;'+
+     'background:#20263a;color:#fff;padding:14px 20px;border-radius:12px;font:14px/1.6 sans-serif;'+
+     'box-shadow:0 8px 30px #0008;max-width:80vw;text-align:center;cursor:pointer';
+    d.title='点一下复制诊断信息';
+    d.addEventListener('click',function(){try{
+      var t=JSON.stringify(R);
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t);
+      d.textContent='已复制诊断（data-ib-boot 同值）';
+     }catch(e){}});
+    var mount=function(){(document.body||document.documentElement).appendChild(d)};
+    if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount,{once:true});}
    d.textContent=m;
-   var mount=function(){(document.body||document.documentElement).appendChild(d)};
-   if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount,{once:true});
+  }catch(e){}}
+ function hideNotice(){try{var d=document.getElementById('ib-launcher-status');
+   if(d&&d.parentNode)d.parentNode.removeChild(d)}catch(e){}}
+ function stage(s){R.stage=s;notice('Ibili · '+CH+'：'+s)}
+ // 埃利奥：全域毛玻璃作用域补片（启动器与模块的装配后联动；不改血肉字节、不动三层 sha）
+ function applyGlassScope(){try{
+   var st=window.__IB_SETTINGS__&&window.__IB_SETTINGS__.value;
+   var on=!!(st&&(typeof st.enableFrostedGlass==='boolean'?st.enableFrostedGlass:!st.disableFrostedGlass));
+   if(!on)return;
+   if(document.documentElement.classList.contains('disable-frosted-glass'))return;
+   var cs=getComputedStyle(document.documentElement);
+   var f=cs.getPropertyValue('--ib-filter-glass-1').trim()||'blur(18px)';
+   var bg=cs.getPropertyValue('--ib-content').trim()||'rgba(28,30,38,.52)';
+   var css=[
+    ':where(.bili-header__bar,.bili-header__banner,.bili-header__channel,',
+    ' [class*="ib-dock"],[class*="dock-item"],.ib-panel,.ib-card-actions,',
+    ' .bili-video-card,.bili-video-card__info,.ib-settings-surface,',
+    ' .settings-primary-navigation__surface,.ib-stage){',
+    '  background:'+bg+'!important;',
+    '  -webkit-backdrop-filter:'+f+'!important;backdrop-filter:'+f+'!important;',
+    ' }',
+    ':root.disable-frosted-glass .ib-elastic-glass{display:none!important}'
+   ].join('\n');
+   function put(r){try{if(!r.getElementById||r.getElementById('ib-elastic-glass-css'))return;
+    var n=document.createElement('style');n.id='ib-elastic-glass-css';n.className='ib-elastic-glass';
+    n.textContent=css;(r.head||r.documentElement||r).appendChild(n)}catch(e){}}
+   put(document);
+   try{document.querySelectorAll('*').forEach(function(el){
+    if(el.shadowRoot)put(el.shadowRoot)})}catch(e){}
   }catch(e){}}
  function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
  async function sha(s){var d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
@@ -85,16 +122,29 @@
     if(!r.ok)throw new Error('HTTP '+r.status);return r;
    }catch(e){R.fallback++;if(a===1)throw e;await sleep(40+Math.random()*70)}
   }throw new Error('RETRY_EXHAUSTED '+u)}
- function idb(){return new Promise(function(res,rej){var q=indexedDB.open('ib-mod-v3/'+CH,1);
-  q.onupgradeneeded=function(){q.result.createObjectStore('chunks')};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})}
- function iget(db,k){return new Promise(function(res,rej){var t=db.transaction('chunks','readonly').objectStore('chunks').get(k);t.onsuccess=function(){res(t.result)};t.onerror=function(){rej(t.error)}})}
- function iput(db,k,v){return new Promise(function(res,rej){var t=db.transaction('chunks','readwrite');t.objectStore('chunks').put(v,k);t.oncomplete=function(){res()};t.onerror=function(){rej(t.error)}})}
+ // 埃利奥：WebKit/Stay 下 IndexedDB 可能永不回调；超时降级到内存表，装配链不再静默挂死
+ var MEM={};
+ function idb(){return new Promise(function(res){var fin=false,q;
+  function done(v){if(fin)return;fin=true;clearTimeout(tm);res(v)}
+  var tm=setTimeout(function(){done(null)},1500);
+  try{q=indexedDB.open('ib-mod-v3/'+CH,1);
+   q.onupgradeneeded=function(){try{q.result.createObjectStore('chunks')}catch(e){}};
+   q.onsuccess=function(){done(q.result)};q.onerror=function(){done(null)};
+   q.onblocked=function(){done(null)}}catch(e){done(null)}})}
+ function iget(db,k){if(!db)return Promise.resolve(MEM[k]||null);
+  return new Promise(function(res){try{
+   var t=db.transaction('chunks','readonly').objectStore('chunks').get(k);
+   t.onsuccess=function(){res(t.result)};t.onerror=function(){res(MEM[k]||null)}}catch(e){res(MEM[k]||null)}})}
+ function iput(db,k,v){if(!db){MEM[k]=v;return Promise.resolve()}
+  return new Promise(function(res){try{var t=db.transaction('chunks','readwrite');
+   t.objectStore('chunks').put(v,k);t.oncomplete=function(){res()};t.onerror=function(){res()}}catch(e){res()}})}
  function dropLease(){R.leaseDrop++;try{localStorage.removeItem('ib.probe.lease/'+CH);localStorage.removeItem('ib.msha/'+CH)}catch(e){}}
  // 缓存完整性守卫（逐出/部分态恢复承重面）
  async function complete(db,list,as){if(!list||!as)return false;
   for(var i=0;i<list.length;i++){var v=await iget(db,list[i].path);if(!v||v.sha!==list[i].sha256)return false}
   return true}
  try{
+  stage('正在准备…');
   // ① 异步阶段 CSP 能力探测：异步锚点不依赖网络（strict 页 connect-src 会拦第一跳）
   await new Promise(function(r){setTimeout(r,0)});
   try{(0,eval)('void 0');R.cap='eval-ok'}catch(e){R.cap='eval-blocked'}
@@ -123,21 +173,23 @@
     for(var q=0;q<list.length;q++){var cv=await iget(db,list[q].path);if(!cv){ok=false;break}
      R.hit++;buf.push(cv.text)}
     if(ok){var btxt=buf.join('');R.assembled=btxt.length;R.checks.assembly=(await sha(btxt))===as;
-     if(R.checks.assembly){R.phase='done';R.mode='shared';(0,eval)(btxt);
+     if(R.checks.assembly){R.phase='done';R.mode='shared';(0,eval)(btxt);hideNotice();applyGlassScope();
       R.totalMs=Math.round(performance.now()-R.t0);mark();return}
      R.phase='integrity';warn('拼串摘要不符');dropLease();R.totalMs=Math.round(performance.now()-R.t0);mark();return}
    }
   }else{localStorage.setItem('ib.probe.lease/'+CH,String(now+12000*(.8+Math.random()*.4)));R.role='owner'}
+  stage('正在向仓库协商源…');
   // ③ probe 协商（只有 owner 与超时回退者走到这里）
   var p0=null;
   try{p0=await get(RAW)}catch(e){p0=null;R.fallback++}
   var pj;
-  try{pj=await p0.json()}catch(e){pj=await (await get(JSD)).json();R.fallback++}
+  try{pj=await p0.json()}catch(e){pj=await (await get(JSD+'?ib='+Math.floor(Date.now()/60000))).json();R.fallback++}
   R.base=pj.base||('https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@'+SRC+'/');
   // 兼容矩阵显式校验（SemVer 不描述双谱系）
   if(pj.compatibility&&pj.compatibility.launcher&&!/2\.0\.0\.0/.test(pj.compatibility.launcher)){
    R.phase='incompatible';warn('兼容矩阵不符 '+pj.compatibility.launcher);dropLease();
    R.totalMs=Math.round(performance.now()-R.t0);mark();return;}
+  R.cachePolicy=pj.cachePolicy||{'key':'manifestSha256','edgeBust':'bucket'};
   R.mode=(ok&&old===pj.manifestSha256&&cachedBase===pj.base)?'warm':'cold-or-drift';
   var mraw=null;
   if(R.mode!=='warm'){
@@ -148,6 +200,7 @@
     R.totalMs=Math.round(performance.now()-R.t0);mark();return}
    list=JSON.parse(mraw).modules.slice().sort(function(a,b){return a.order-b.order});
   }
+  stage('正在取模块（'+list.length+' 块）…');
   var texts=[],bad=[];
   for(var i=0;i<list.length;i++){
    var m=list[i],v=await iget(db,m.path),t;
@@ -176,8 +229,9 @@
    if(R.mode!=='warm'){await iput(db,'list',list);await iput(db,'assemblySha',JSON.parse(mraw).sha256);
     localStorage.setItem('ib.msha/'+CH,pj.manifestSha256);localStorage.setItem('ib.base/'+CH,pj.base)}
    // ⑥ warm 也无条件装配（probe 门控 ≠ 装配跳过）
-   (0,eval)(text);R.phase='done';
+   (0,eval)(text);R.phase='done';stage('已就绪');hideNotice();applyGlassScope();
    if(R.role==='owner'){try{var c=new BroadcastChannel('ib.elio.'+CH);c.postMessage({t:'ready'})}catch(e){}}
   }else{R.phase='integrity';warn('缺块/摘要不符 '+bad.join(','));dropLease()}
  }catch(e){R.err=String(e);R.phase='error';warn('运行时失败：'+String(e));dropLease()}
- R.totalMs=Math.round(performance.now()-R.t0);mark();})();
+ R.totalMs=Math.round(performance.now()-R.t0);mark();
+ if(R.phase!=='done')notice('Ibili · '+CH+'：'+(R.phase||'未就绪')+'（点此复制诊断）'+(R.err?' / '+R.err:''));})();
