@@ -131,7 +131,7 @@ jobs:
           cp -a src/stable-version-source /tmp/elio_layout/stable-version-source
           cp -a src/extension /tmp/elio_layout/extension
           python3 scripts/adversarial-selftest.py --layout /tmp/elio_layout \
-            --only M0_baseline,M1_index_old_wording,M5_build_drop_glass,M6_workflow_drop_selftest,M7_tpl_drop_targets,M8_source_tree_drop,M9_git_metadata_noise,M10_workflow_drop_mutation,M11_verifier_drop_sha,M12_linkage_drop_ticks,M13_linkage_drop_follow,M14_drop_ext_gate,M15_stalecheck_drop_schema \
+            --only M0_baseline,M1_index_old_wording,M5_build_drop_glass,M6_workflow_drop_selftest,M7_tpl_drop_targets,M8_source_tree_drop,M9_git_metadata_noise,M10_workflow_drop_mutation,M11_verifier_drop_sha,M12_linkage_drop_ticks,M13_linkage_drop_follow,M14_drop_ext_gate,M15_stalecheck_drop_schema,M16_contract_drop_schema,M17_glass_drop_effective,M18_tpl_drop_effective,M19_summary_drop_delivery \
             --out /tmp/elio_mutation.json | tee /tmp/elio_mutation.log
           python3 - <<'PY'
           import json,io
@@ -161,6 +161,30 @@ jobs:
             --ext /tmp/elio_ext_build \
             --manifest src/pre-version-source/modules/manifest.json \
             --out /tmp/elio_ext_verify.json --ci | tee /tmp/elio_ext_verify.log
+
+      # 埃利奥 10.8：把验包结论写进 Job Summary，作为交付清单与评定材料的可读入口。
+      # 写 Summary 只是文件追加，不影响 exit code、不改任何判据。
+      - name: Extension delivery manifest (evaluate material, dispatch only)
+        if: github.event_name == 'workflow_dispatch' && inputs.ext_verify
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json,io
+          d=json.load(io.open('/tmp/elio_ext_verify.json',encoding='utf8'))
+          try:b=json.loads(io.open('/tmp/elio_ext_build.log',encoding='utf8').read().strip().splitlines()[-1])
+          except Exception:b={}
+          print('### 埃利奥 10.8 扩展包交付清单与评定材料')
+          print('')
+          print('| 项 | 值 |')
+          print('| --- | --- |')
+          rows=[('验包结论',d.get('verdict')),('逐项',str(d.get('pass'))+'/'+str(d.get('total'))),
+                ('模块段数',b.get('segments')),('拼串字节',b.get('joinedBytes')),
+                ('资源数',b.get('assets')),('js[] 条数',b.get('jsCount')),
+                ('玻璃目标',b.get('glassTargets')),('zip 字节',b.get('zipBytes'))]
+          for k,v in rows:print('| %s | %s |'%(k,v))
+          print('')
+          print('**口径边界**：安装/交付前的离线同真值校验，不是运行时完整性防护；')
+          print('MV3 解包加载无 SRI，商店安装版由 Chrome 侧完整性哈希与 CRX3 签名承重。')
+          PY
 
       - name: Archive validator log (observability, no gating change)
         if: always()

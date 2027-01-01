@@ -55,3 +55,4 @@ the site's own settings window, stay on the device, and no data is collected.
 - [`docs/elio-r10-5.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-5.md)：埃利奥 10.5 对抗与沙盒测试（植入缺陷、三层门控反例、真假 FAIL 混杂）。
 - [`docs/elio-r10-6.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-6.md)：埃利奥 10.6 真 CI 植入缺陷、扩展版完整性对抗与 linkage 相位双盲。
 - [`docs/elio-r10-7.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-7.md)：埃利奥 10.7 动态跟随、发布前验包门禁与交叉态双盲。
+- [`docs/elio-r10-8.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-8.md)：埃利奥 10.8 清单结构门控、生效态可观测与验包结论进交付清单。

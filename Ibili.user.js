@@ -101,6 +101,40 @@
    for(var i=0;i<ns.length;i++){if(ns[i].parentNode)ns[i].parentNode.removeChild(ns[i])}}catch(e){}}
  function stage(s){R.stage=s;notice('Ibili · '+CH+'：'+s)}
 
+ // 埃利奥 10.8：清单结构真值门控 —— 旧 probe + 旧清单 + 旧块三层 sha 各自自洽，
+ // 也必须因 schema / launcherVersion / count / paths 与启动器不匹配而停装（可见 incompatible）。
+ var EXPECT_SCHEMA='ib.modules.elio.v4',EXPECT_LAUNCHER='2.0.0.0',
+     EXPECT_SOURCE='4.4.0.0',EXPECT_COUNT=27,EXPECT_FIRST='modules/asset-layer.a.js';
+ function contractCheck(m){
+  var r=[];
+  if(!m)return ['missing'];
+  if(m.schema!==EXPECT_SCHEMA)r.push('schema='+m.schema);
+  if(m.launcherVersion!==EXPECT_LAUNCHER)r.push('launcherVersion='+m.launcherVersion);
+  if(m.sourceVersion!==EXPECT_SOURCE)r.push('sourceVersion='+m.sourceVersion);
+  if(m.count!==EXPECT_COUNT)r.push('count='+m.count);
+  if(!m.paths||m.paths['1']!==EXPECT_FIRST)r.push('paths[1]='+(m.paths&&m.paths['1']));
+  if(!Array.isArray(m.modules)||m.modules.length!==EXPECT_COUNT)
+   r.push('modules='+(m.modules&&m.modules.length));
+  return r;
+ }
+ function listShapeCheck(list){
+  return Array.isArray(list)&&list.length===EXPECT_COUNT&&list[0]&&list[0].path===EXPECT_FIRST;
+ }
+ function refuseContract(why){
+  R.phase='incompatible';R.contract={ok:false,why:why};
+  warn('Ibili · '+CH+'：源清单与启动器不兼容（'+why.join(',')+'），已停止装配，请更新启动器或等待源侧收敛');
+  dropLease();R.totalMs=Math.round(performance.now()-R.t0);mark();
+ }
+ // 埃利奥 10.8：玻璃状态区分「声明 on / 打了补片」与「实际有目标命中」。
+ // 依据：三态 Desired / Observed / Effective 分层，effective 才是对外可见的生效态。
+ function glassHits(ts){
+  var n=0,sel=ts.length?ts.join(','):'';
+  try{if(sel)n=document.querySelectorAll(sel).length}catch(e){}
+  try{document.querySelectorAll('*').forEach(function(el){
+   if(el.shadowRoot&&el.shadowRoot.querySelectorAll&&sel)
+    try{n+=el.shadowRoot.querySelectorAll(sel).length}catch(e2){}})}catch(e){}
+  return n;
+ }
  // 埃利奥：启动器对模块的调用与配合 —— 装配后逐段探测清单声明的 provides
  // 埃利奥 10.7：linkage 由"装配瞬间一次性快照"升级为动态跟随。
  // R.linkageTicks / R.linkage.ticks 逐次可查，warn 去重防重算刷屏。
@@ -146,7 +180,8 @@
      var x=el.shadowRoot.getElementById('ib-elastic-glass-css');
      if(x&&x.parentNode){x.parentNode.removeChild(x);n++}})}catch(e){}
     return n;}
-   if(!on){R.glass={on:false,varOn:varOn,rootOff:rootOff,refOn:refOn,purged:purge(),roots:0};mark();return;}
+   if(!on){R.glass={on:false,varOn:varOn,rootOff:rootOff,refOn:refOn,
+    purged:purge(),roots:0,hits:0,effective:false};mark();return;}
    f=f||'blur(18px)';
    var bg=cs.getPropertyValue('--ib-content').trim()||'rgba(28,30,38,.52)';
    var ts=R.glassTargets||['.bili-header__bar','.bili-header__banner',
@@ -168,8 +203,10 @@
    put(document);
    try{document.querySelectorAll('*').forEach(function(el){
     if(el.shadowRoot)put(el.shadowRoot)})}catch(e){}
-   R.glass={on:true,varOn:varOn,rootOff:rootOff,refOn:refOn,
-    patched:document.querySelectorAll('#ib-elastic-glass-css').length,
+   var _patched=document.querySelectorAll('#ib-elastic-glass-css').length;
+   var _hits=glassHits(ts);
+   R.glass={on:true,varOn:varOn,rootOff:rootOff,refOn:refOn,patched:_patched,
+    hits:_hits,effective:!!(_hits>0&&_patched>0),
     roots:(function(){var k=0;try{document.querySelectorAll('*').forEach(function(el){
      if(el.shadowRoot&&el.shadowRoot.getElementById&&el.shadowRoot.getElementById('ib-elastic-glass-css'))k++})}catch(e){}return k})()};
    mark();  }catch(e){}}
@@ -233,6 +270,8 @@
    });
    list=await iget(db,'list');as=await iget(db,'assemblySha');ok=await complete(db,list,as);
    if(ok&&R.event){
+    // 共享缓存快路径同样吃清单形态门控（缓存里的 19 段旧 list 不许装配）
+    if(!listShapeCheck(list)){refuseContract(['cacheList='+(list&&list.length)]);return}
     // 共享缓存快路径：0 网络跳，仍做拼串 sha 第三层门控后无条件装配
     var buf=[];
     for(var q=0;q<list.length;q++){var cv=await iget(db,list[q].path);if(!cv){ok=false;break}
@@ -274,8 +313,15 @@
    R.checks.manifest=(await sha(mraw))===pj.manifestSha256;
    if(!R.checks.manifest){R.phase='integrity';warn('清单摘要门控不符');dropLease();
     R.totalMs=Math.round(performance.now()-R.t0);mark();return}
-   list=JSON.parse(mraw).modules.slice().sort(function(a,b){return a.order-b.order});
+   var _cm=null;try{_cm=JSON.parse(mraw)}catch(e){}
+   var _bad=contractCheck(_cm);
+   R.contract={ok:_bad.length===0,schema:_cm&&_cm.schema,
+    launcherVersion:_cm&&_cm.launcherVersion,count:_cm&&_cm.count,why:_bad};
+   if(_bad.length){refuseContract(_bad);return}
+   list=_cm.modules.slice().sort(function(a,b){return a.order-b.order});
   }
+  // warm（不读清单字节）也走同一形态门控，由缓存 list 承重
+  if(!listShapeCheck(list)){refuseContract(['cachedList='+(list&&list.length)]);return}
   stage('正在取模块（'+list.length+' 块）…');
   var texts=[],bad=[];
   for(var i=0;i<list.length;i++){

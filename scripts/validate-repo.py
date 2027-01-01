@@ -1148,6 +1148,12 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
              "function followLinkage","R.linkageFollowing","MutationObserver",
              "R.warn.indexOf(wm)<0","setInterval(tick,60000)"])
            and s.count("followLinkage();")==2)
+        ck(fn+" 清单结构门控与生效态可观测",all(x in s for x in
+            ["EXPECT_SCHEMA='ib.modules.elio.v4'","EXPECT_COUNT=27",
+             "function contractCheck","function listShapeCheck","function refuseContract",
+             "function glassHits","R.contract={ok:_bad.length===0",
+             "R.phase='incompatible'","effective:!!(_hits>0&&_patched>0)"])
+           and s.count("refuseContract(")>=3)
         ck(fn+" 退役 Q 形态 @require", "// @require" not in h)
         ck(fn+" 失败可见不静默","console.warn" in s and "data-ib-notice" in s)
         ck(fn+" DOM 未就绪守卫","readystatechange" in s or "DOMContentLoaded" in s)
@@ -1259,6 +1265,14 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
     ck("埃利奥 10.7 陈旧清单检出工具",os.path.isfile(st)
        and "ib.modules.elio.v4" in read(st) and "staleBoot" in read(st)
        and "[STALECHECK]" in read(st))
+    gt=os.path.join(root,"scripts","glass-scope.template.js")
+    ck("埃利奥 10.8 玻璃模板生效态",os.path.isfile(gt)
+       and "hits: 0, effective: false" in read(gt)
+       and "S.effective = !!(S.patched > 0 && S.hits > 0);" in read(gt)
+       and "S.hits = 0; S.effective = false; mark(); return;" in read(gt))
+    ck("埃利奥 10.8 验包结论进交付清单",
+       "GITHUB_STEP_SUMMARY" in wf and "交付清单与评定材料" in wf
+       and "口径边界" in wf and "elio_ext_verify.json" in wf)
     # Q 形态：源分支规范镜像须与 main 逐字相同（不依赖 --check-branches 的远端调用）
     if source_root and os.path.isfile(os.path.join(source_root,"docs","release-spec.md")):
         ck("源规范镜像逐字",read(os.path.join(source_root,"docs","release-spec.md"))==

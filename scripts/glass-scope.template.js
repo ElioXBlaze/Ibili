@@ -6,8 +6,11 @@
 (function (W, D) {
   'use strict';
   var TARGETS = __GLASS_TARGETS__;
+  // 埃利奥 10.8：effective/hits 区分「声明 on / 打了补片」与「实际有目标命中」，
+  // 治 10.7 的 TARGETS=[] 误报（on=patched=1 但 backdrop-filter 实际 none）。
   var S = { on: false, varOn: false, rootOff: false, refOn: false,
-            patched: 0, roots: 0, purged: 0, targets: TARGETS.length, ticks: 0 };
+            patched: 0, roots: 0, purged: 0, targets: TARGETS.length,
+            ticks: 0, hits: 0, effective: false };
   function mark() { try { W.__IB_GLASS__ = S; } catch (e) {} }
   function purge() {
     var n = 0;
@@ -31,7 +34,8 @@
         ? st.enableFrostedGlass : !st.disableFrostedGlass));
       var on = (varOn || refOn) && !rootOff && f !== 'none';
       S.varOn = varOn; S.rootOff = rootOff; S.refOn = refOn;
-      if (!on) { S.on = false; S.purged = purge(); S.patched = 0; S.roots = 0; mark(); return; }
+      if (!on) { S.on = false; S.purged = purge(); S.patched = 0; S.roots = 0;
+        S.hits = 0; S.effective = false; mark(); return; }
       var bg = cs.getPropertyValue('--ib-content').trim() || 'rgba(28,30,38,.52)';
       var css = [
         ':where(' + TARGETS.join(',') + '){',
@@ -52,6 +56,14 @@
       try { D.querySelectorAll('*').forEach(function (el) {
         if (el.shadowRoot) put(el.shadowRoot); }); } catch (e) {}
       S.on = true; S.patched = D.querySelectorAll('#ib-elastic-glass-css').length;
+      var sel = TARGETS.length ? TARGETS.join(',') : '';
+      S.hits = 0;
+      try { if (sel) S.hits = D.querySelectorAll(sel).length; } catch (e) {}
+      try { D.querySelectorAll('*').forEach(function (el) {
+        if (el.shadowRoot && el.shadowRoot.querySelectorAll && sel)
+          try { S.hits += el.shadowRoot.querySelectorAll(sel).length; } catch (e2) {}
+      }); } catch (e) {}
+      S.effective = !!(S.patched > 0 && S.hits > 0);
       S.roots = 0;
       try { D.querySelectorAll('*').forEach(function (el) {
         if (el.shadowRoot && el.shadowRoot.getElementById &&

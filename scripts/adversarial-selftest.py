@@ -43,6 +43,18 @@ MUT=[
   'old':"ck('清单 schema 为现行 v4',m.get('schema')=='ib.modules.elio.v4'",
   'new':"ck('清单 schema 为现行 v4',m.get('schema')=='ib.modules.any'",
   'expect':'埃利奥 10.7 陈旧清单检出工具'},
+ {'id':'M16_contract_drop_schema','file':'main/Ibili.preview.user.js',
+  'old':"if(m.schema!==EXPECT_SCHEMA)r.push('schema='+m.schema);",
+  'new':"if(false)r.push('schema');",'expect':'Ibili.preview.user.js 清单结构门控与生效态可观测'},
+ {'id':'M17_glass_drop_effective','file':'main/Ibili.user.js',
+  'old':'effective:!!(_hits>0&&_patched>0)','new':'effective:true',
+  'expect':'Ibili.user.js 清单结构门控与生效态可观测'},
+ {'id':'M18_tpl_drop_effective','file':'main/scripts/glass-scope.template.js',
+  'old':'S.effective = !!(S.patched > 0 && S.hits > 0);','new':'S.effective = true;',
+  'expect':'埃利奥 10.8 玻璃模板生效态'},
+ {'id':'M19_summary_drop_delivery','file':'main/.github/workflows/validate.yml',
+  'old':'>> "$GITHUB_STEP_SUMMARY"','new':'>> /dev/null',
+  'expect':'埃利奥 10.8 验包结论进交付清单'},
 ]
 def clone(src,dst):
     # 沙盒禁止 copystat/chmod：只复制字节，不复制元数据
