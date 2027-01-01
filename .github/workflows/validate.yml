@@ -86,3 +86,14 @@ jobs:
           name: ib-validate-log
           path: /tmp/ib_validate.log
           if-no-files-found: warn
+
+      # 埃利奥 10.2：日志与 artifact 下载端点均被出口策略 403，
+      # 用 runner 原生工作流命令把失败行翻成 check-run annotation，只读可观测、不改判据。
+      - name: Surface validator failures as annotations (observability only)
+        if: failure()
+        run: |
+          if [ -f /tmp/ib_validate.log ]; then
+            grep -E '\\[FAIL\\]|校验失败|Traceback|Error' /tmp/ib_validate.log | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi

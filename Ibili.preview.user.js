@@ -114,12 +114,22 @@
  // 埃利奥：全域毛玻璃作用域补片（启动器与模块的装配后联动；不改血肉字节、不动三层 sha）
  function applyGlassScope(){function once(){try{
    var st=PW.__IB_SETTINGS__&&PW.__IB_SETTINGS__.value;
-   var on=!!(st&&(typeof st.enableFrostedGlass==='boolean'?st.enableFrostedGlass:!st.disableFrostedGlass));
-   if(!on||document.documentElement.classList.contains('disable-frosted-glass')){
-    try{document.querySelectorAll('#ib-elastic-glass-css').forEach(function(n){if(n.parentNode)n.parentNode.removeChild(n)})}catch(e){}
-    return;}
    var cs=getComputedStyle(document.documentElement);
-   var f=cs.getPropertyValue('--ib-filter-glass-1').trim()||'blur(18px)';
+   var f=cs.getPropertyValue('--ib-filter-glass-1').trim();
+   var varOn=!!f&&f!=='none';
+   var rootOff=document.documentElement.classList.contains('disable-frosted-glass');
+   var refOn=!!(st&&(typeof st.enableFrostedGlass==='boolean'?st.enableFrostedGlass:!st.disableFrostedGlass));
+   // 源侧真值（:root.disable-frosted-glass + --ib-filter-glass-1）为主，设置 ref 为粘性辅证
+   var on=(varOn||refOn)&&!rootOff&&f!=='none';
+   function purge(){var n=0;
+    try{document.querySelectorAll('#ib-elastic-glass-css').forEach(function(x){if(x.parentNode){x.parentNode.removeChild(x);n++}})}catch(e){}
+    try{document.querySelectorAll('*').forEach(function(el){
+     if(!el.shadowRoot||!el.shadowRoot.getElementById)return;
+     var x=el.shadowRoot.getElementById('ib-elastic-glass-css');
+     if(x&&x.parentNode){x.parentNode.removeChild(x);n++}})}catch(e){}
+    return n;}
+   if(!on){R.glass={on:false,varOn:varOn,rootOff:rootOff,refOn:refOn,purged:purge(),roots:0};mark();return;}
+   f=f||'blur(18px)';
    var bg=cs.getPropertyValue('--ib-content').trim()||'rgba(28,30,38,.52)';
    var ts=R.glassTargets||['.bili-header__bar','.bili-header__banner',
     '[class*="ib-dock"]','.ib-panel','.ib-card-actions','.bili-video-card',
@@ -137,7 +147,14 @@
    put(document);
    try{document.querySelectorAll('*').forEach(function(el){
     if(el.shadowRoot)put(el.shadowRoot)})}catch(e){}
-  }catch(e){}}
+   put(document);
+   try{document.querySelectorAll('*').forEach(function(el){
+    if(el.shadowRoot)put(el.shadowRoot)})}catch(e){}
+   R.glass={on:true,varOn:varOn,rootOff:rootOff,refOn:refOn,
+    patched:document.querySelectorAll('#ib-elastic-glass-css').length,
+    roots:(function(){var k=0;try{document.querySelectorAll('*').forEach(function(el){
+     if(el.shadowRoot&&el.shadowRoot.getElementById&&el.shadowRoot.getElementById('ib-elastic-glass-css'))k++})}catch(e){}return k})()};
+   mark();  }catch(e){}}
   // 装配瞬间设置对象可能尚未就绪；补齐延迟与低频跟随（用户之后开启毛玻璃也生效）
   [400,1600,4000].forEach(function(ms){setTimeout(once,ms)});
   var iv=setInterval(once,8000);setTimeout(function(){clearInterval(iv)},600000);
