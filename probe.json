@@ -1,13 +1,13 @@
 {
-  "base": "https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@9b6d33ae558df5705807433707f699791c7646f3/",
-  "baseCommit": "9b6d33ae558df5705807433707f699791c7646f3",
+  "base": "https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@eaf3b830f453777c1c2df025d22f828c26f1b20d/",
+  "baseCommit": "eaf3b830f453777c1c2df025d22f828c26f1b20d",
   "baseScheme": "jsdelivr@commit",
   "baseStatus": "candidate",
   "cachePolicy": {
     "edgeBust": "bucket",
     "headChallenge": "api.github.com/branches/<src>",
     "key": "manifestSha256",
-    "note": "源更新只换清单 sha；缓存键随之失效；启动器读此字段自适应"
+    "purge": "scripts/purge-jsdelivr.py 主动消 12h 分支陈旧"
   },
   "compatibility": {
     "launcher": ">=2.0.0.0 <3.0.0.0"
@@ -22,7 +22,7 @@
     "ts": "2026-12-30T14:49:52.163700+08:00"
   },
   "immutable": true,
-  "manifestSha256": "5b0681bc1725c909ef30520ccd172fb77919611bafe2308c0a2eb164e77fa475",
+  "manifestSha256": "d56510cb2978bf1e636656d056377b757afd462fefc8afb3d2ef61962f920077",
   "note": "base 由 scripts/derive-base.py 从源分支 HEAD 的真实 40 位 commit SHA 生成；推源后再写 probe，避免空 URL",
   "release": "4.4.0.0",
   "schema": "ib.probe.v2",
