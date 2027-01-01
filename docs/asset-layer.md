@@ -1,6 +1,8 @@
 # Ibili 资源层（直连仓库 / 容器级缓存 / ETag 校验）
 
 > 1.9 起脚本版改用 **运行时装配层（2.0.0.0）**；Q 形态（`@require` 整包）为历史记录，见本文末。两层缓存分工：**整包缓存层（Q 形态，历史）**（`@require` 引 `bundle.js`，由脚本管理器按文件缓存，退役 `ib.mod.v3.<SOURCE>.*` IndexedDB 层）见本文末「整包缓存层（Q 形态）」；血肉资源层（`ib.asset.v1.*`）见下文。
+>
+> **现行口径边界（阶段审查修订）**：下文「每次启动静默校验一次 ETag」只描述**血肉资源层**（语包 / 壁纸 / 角色图）。启动器**协商层**现行是 `cache:'no-store'` + `api.github.com/branches/<SRC>` HEAD 挑战，**不是** ETag 304；协商层、缓存键与刷新开销分账见 [flow.md §3](flow.md)。
 
 ## 一句话
 脚本里 **`cdn.jsdelivr.net` 0 处**。资源全部直连 GitHub 仓库**两条资源源分支**（`stable-version-source` / `pre-version-source`），拉一次缓存到
@@ -91,8 +93,8 @@ Q 形态的 `@require` 由管理器按 URL 缓存，源内容变而启动器不�
 
 | 层 | 介质 / 键 | 语义 |
 |---|---|---|
-| 协商 | `probe.json`（raw 主通道，ETag 304；jsDelivr 分支回退） | 返回 `base`（`@<40 位 commit SHA>` 不可变前缀）与兼容矩阵；源更新只动源 |
-| 传输切片 | IndexedDB `ib-mod-v3/<通道>/chunks`，键 = `path`，值带 sha | 19 块内容寻址，按 `order` 全序拼单串**一次 eval** |
+| 协商 | `probe.json`（raw 主 / jsDelivr 分支回退，`cache:'no-store'`）+ `branches/<SRC>` HEAD 挑战 | 返回 `base`（`@<40 位 commit SHA>` 不可变前缀）与兼容矩阵；源更新只动源；每次启动固定 2 个协商请求，漂移时 3 个，无 304 复用 |
+| 传输切片 | IndexedDB `ib-mod-v3/<通道>/chunks`，键 = `path`，值带 sha | 27 段内容寻址，按 `order` 全序拼单串**一次 eval**；命中不重拉，但每次启动仍做完整性校验与拼串 sha |
 | 完整性 | `probe.manifestSha256` → 每块 sha → 拼串 sha | 三层各自不可替代；任一不符不执行 |
 | 共享惊群 | `ib.probe.lease/<通道>` 12s±jitter + BroadcastChannel / 轮询 IDB | 同刻 10 tab：1 owner 发 probe、9 waiter 0 跳复用共享缓存 |
 | 降级 | 异步阶段 CSP 能力探测 → `role=status` / `aria-live=polite` DOM 提示 | 禁止字符串求值时引导扩展版，不静默失败 |
@@ -114,3 +116,18 @@ Q 形态的 `@require` 由管理器按 URL 缓存，源内容变而启动器不�
 扩展版则按 `order` 改名 `eXXX.js` 走 MAIN world `js[]` 静态注入，资源全在本地。
 毛玻璃作用域由清单 `linkage.glassTargets` 驱动，开则主 document 与各 shadowRoot
 同步补片、关则 `purge()` 全清，逐态可查 `R.glass` / `window.__IB_GLASS__`。
+
+## 现行刷新开销分账（阶段审查登记）
+
+「刷新就重新拉取 / 拉取太费时间」拆成四层，避免把不同层的开销混为一谈：
+
+| 层 | 每次刷新 | 是否重拉字节 |
+|---|---|---|
+| 启动器协商 | `no-store` 的 probe + branches HEAD 挑战（至少 2 跳） | 请求必发，无强缓存 / 304 复用 |
+| 27 段传输切片 | 27 次 IDB 读 + 拼串 SHA-256 + 一次 `(0,eval)`；冷启动/漂移才拉 6.6 MB | 命中**不重拉**，CPU 侧开销仍在 |
+| 血肉资源层 | 每个已缓存资源一次 ETag 条件请求，后台并发 3 | 304 命中不下行全文 |
+| 单点租约 | 12s±jitter + BroadcastChannel | 只压同刻多 tab 惊群，对单 tab 刷新无效 |
+
+不可变前缀 `jsdelivr@<commit>` 本可用 `immutable` 强缓存，当前 `no-store` 未利用；
+让协商层走强缓存 / HEAD 挑战降频 / warm 快路径跳过重复 SHA 都属于**启动器算法变更**，
+按 [flow.md §7.4](flow.md) 两启动器同批改并升 L 谱系号，不得私下调整。

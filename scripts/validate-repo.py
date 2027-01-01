@@ -671,8 +671,17 @@ def check_doc_layout(root: str) -> None:
     idx = os.path.join(root, "docs", "index.md")
     if os.path.exists(idx):
         s = read(idx)
+        # 公开信息分级（flow.md §6）：阶段过程档案与内部取证登记属 INTERNAL，
+        # 不列入公开文档站目录；其余 PUBLIC 文档仍逐份登记，防止漏登现行规则。
+        internal_docs = ("elio-r10-", "elio-ab-evidence.md")
         for d in sorted(os.listdir(os.path.join(root, "docs"))):
-            if d.endswith(".md") and d not in ("index.md",) and d not in s:
+            if not d.endswith(".md") or d == "index.md":
+                continue
+            if d.startswith(internal_docs):
+                if ("docs/" + d) in s or ("(" + d) in s:
+                    fail("docs/index.md 不应登记内部过程档案 %s" % d)
+                continue
+            if d not in s:
                 fail("docs/index.md 未登记 %s" % d)
         if "archive/omicron-baseline.md" not in s or "docs/assets/badges/" not in s:
             fail("docs/index.md 未登记档案目录或文档图片目录")

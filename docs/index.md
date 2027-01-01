@@ -46,15 +46,15 @@ the site's own settings window, stay on the device, and no data is collected.
 
 11 语自述文件、脚本与各分支产物在同一仓库内。与哔哩哔哩官方无关；代码按 GPL-3.0。
 
-- `docs/elio-ab-evidence.md`：埃利奥 A/B 级取证路径登记（r2.8，本地落实树产物）。
+## 公开信息分级（阶段审查修订）
 
-- [`docs/elio-r10-1.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-1.md)：埃利奥 10.1 可执行边界重新模块化与 world 自适应。
-- [`docs/elio-r10-2.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-2.md)：埃利奥 10.2 毛玻璃视觉双盲与 CI 红灯取证。
-- [`docs/elio-r10-3.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-3.md)：埃利奥 10.3 扩展版玻璃补片、隔离世界桥双盲与 annotation 负对照。
-- [`docs/elio-r10-4.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-4.md)：埃利奥 10.4 分场景玻璃覆盖、Stay 设备级分账与现行口径修正。
-- [`docs/elio-r10-5.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-5.md)：埃利奥 10.5 对抗与沙盒测试（植入缺陷、三层门控反例、真假 FAIL 混杂）。
-- [`docs/elio-r10-6.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-6.md)：埃利奥 10.6 真 CI 植入缺陷、扩展版完整性对抗与 linkage 相位双盲。
-- [`docs/elio-r10-7.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-7.md)：埃利奥 10.7 动态跟随、发布前验包门禁与交叉态双盲。
-- [`docs/elio-r10-8.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-8.md)：埃利奥 10.8 清单结构门控、生效态可观测与验包结论进交付清单。
-- [`docs/elio-r10-9.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-9.md)：埃利奥 10.9 清单门控真 CI 化、评定材料能验分账与多时点跟随复验。
-- [`docs/elio-r10-10.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-10.md)：埃利奥 10.10 评定轮逐项核对、风险接受三要素与阻断结论（不代签放行）。
+- **PUBLIC**：产品功能、架构与技术设计、正式源码、必要契约与测试方法、用户 / 技术文档、Release Notes、版本与兼容口径、已知限制、许可证与正式署名 —— 可列入上方目录。
+- **INTERNAL（默认不公开、不列入公开文档站目录）**：内部协作过程与工作流程、任务分工与沟通、专用验收日志与实验 / 调试记录、内部工具细节、本地路径与环境信息、阶段评审的过程性材料。
+- `docs/` 下若仍保留阶段过程档案与历史真机登记文件，一律视为**历史留痕，不是现行规则**，不列入本目录、不作为流程依据；迁移或清理范围由维护方另行决定。现行流程真值源为 [flow.md](https://github.com/ElioXBlaze/Ibili/blob/main/docs/flow.md)，公开分级与文档贴合规则见其 §6。
+
+## 现行规则速查
+
+- 通道绑定、隔离契约、运行时协作、模块规范与更新 SOP：[flow.md](https://github.com/ElioXBlaze/Ibili/blob/main/docs/flow.md)
+- 版本：[versioning.md](https://github.com/ElioXBlaze/Ibili/blob/main/docs/versioning.md) · 命名：[naming.md](https://github.com/ElioXBlaze/Ibili/blob/main/docs/naming.md)
+- 发布总纲：[release-spec.md](https://github.com/ElioXBlaze/Ibili/blob/main/docs/release-spec.md) · 资源层：[asset-layer.md](https://github.com/ElioXBlaze/Ibili/blob/main/docs/asset-layer.md)
+- 护栏判据与流程贴合性由 `scripts/validate-repo.py` 与 Repo contract CI 承重；流程文档随实现同批更新。
