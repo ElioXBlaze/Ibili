@@ -92,6 +92,17 @@
 - 10.2 的教训复用：新增 `docs/elio-r10-4.md` 已同步登记进 `docs/index.md`，避免再次触发
   `docs/index.md 未登记 …`。
 
+## 撞到并修掉的一次真实镜像红灯（annotation 通道立功）
+
+`37f639e2` 只改了 `main` 的 `docs/release-spec.md`，CI step 11 立刻红，
+annotation 通道给出精确 2 项 FAIL：`V14 源规范镜像逐字`、
+`四分支 docs/release-spec.md 必须逐字相同`（blob sha 显示 main 与其余三支不同）。
+根因不是判据太严，而是**规范是四分支镜像承重文件**：改它必须同批推
+`dist` / `pre-version-source` / `stable-version-source` 三支（用 `release(policy):` 前缀），
+本地布局快照的源镜像也要同步。同批提交后本地契约 0 FAIL。
+这是 10.2「本地布局与 CI 形态不等价」的**第二种形态**：那次是 `.git` 元数据多算，
+这次是镜像文件漏推。annotation 负对照通道在真红灯上再验一次，不是只对假 FAIL 有效。
+
 ## 评级与监测频次（动态，不上调闸门）
 
 **A 维持 / NO-GO 维持 / 频次高维持，但监测分层**：分场景覆盖把"4 命中"细化为
