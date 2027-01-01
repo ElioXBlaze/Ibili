@@ -45,11 +45,12 @@ def main():
    V_PASS if ok else (V_MISS if not cs else V_FAIL),a.contract_ci or '未提供','能验层'))
  # 3 生效态多时点复验
  es=(ef.get('samples') or [])
- agree=[x for x in es if x.get('agree')]
+ stable_es=[x for x in es if x.get('stable')]
+ agree=[x for x in stable_es if x.get('agree')]
  ver.append(row('生效态与 computed 一致',
-   'effective 与 backdrop-filter 一致的稳定样本数 == 稳定样本总数 且 > 0',
-   '%d/%d'%(len(agree),len(es)),
-   (V_PASS if es and len(agree)==len(es) else (V_MISS if not es else V_FAIL)),
+   '二次一致性校验后：effective 与 backdrop-filter 一致的稳定样本数 == 稳定样本总数 且 > 0',
+   '%d/%d（总采样 %d）'%(len(agree),len(stable_es),len(es)),
+   (V_PASS if stable_es and len(agree)==len(stable_es) else (V_MISS if not es else V_FAIL)),
    a.effective or '未提供','能验层'))
  # 4 候选包现场构建
  ver.append(row('候选包现场重建',
