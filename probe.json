@@ -1,6 +1,6 @@
 {
-  "base": "https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@c4f0cdcd40363148df04e6a000f3ab5e679dd5c6/",
-  "baseCommit": "c4f0cdcd40363148df04e6a000f3ab5e679dd5c6",
+  "base": "https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@7a325a2dace9233a65cb546ec3eb8b004620c0ea/",
+  "baseCommit": "7a325a2dace9233a65cb546ec3eb8b004620c0ea",
   "baseScheme": "jsdelivr@commit",
   "baseStatus": "candidate",
   "cachePolicy": {
@@ -13,7 +13,7 @@
     "launcher": ">=2.0.0.0 <3.0.0.0"
   },
   "immutable": true,
-  "manifestSha256": "7820da9fa498038bc73aaa344c295e929635d473af5d814bb1dc0476132ce62b",
+  "manifestSha256": "97905eb8f49e03707f1665f8ee1ce0613f05e39eda42a83101e120eb21360cd3",
   "note": "base 由 scripts/derive-base.py 从源分支 HEAD 的真实 40 位 commit SHA 生成；推源后再写 probe，避免空 URL",
   "release": "4.4.0.0",
   "schema": "ib.probe.v2",
