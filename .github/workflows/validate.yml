@@ -136,7 +136,7 @@ jobs:
           cp -a src/stable-version-source /tmp/elio_layout/stable-version-source
           cp -a src/extension /tmp/elio_layout/extension
           python3 scripts/adversarial-selftest.py --layout /tmp/elio_layout \
-            --only M0_baseline,M1_index_old_wording,M5_build_drop_glass,M6_workflow_drop_selftest,M7_tpl_drop_targets,M8_source_tree_drop,M9_git_metadata_noise,M10_workflow_drop_mutation,M11_verifier_drop_sha,M12_linkage_drop_ticks,M13_linkage_drop_follow,M14_drop_ext_gate,M15_stalecheck_drop_schema,M16_contract_drop_schema,M17_glass_drop_effective,M18_tpl_drop_effective,M19_summary_drop_delivery,M20_contractci_drop_assert,M21_contractci_drop_input,M22_assess_drop_missing,M23_efffollow_drop_stable \
+            --only M0_baseline,M1_index_old_wording,M5_build_drop_glass,M6_workflow_drop_selftest,M7_tpl_drop_targets,M8_source_tree_drop,M9_git_metadata_noise,M10_workflow_drop_mutation,M11_verifier_drop_sha,M12_linkage_drop_ticks,M13_linkage_drop_follow,M14_drop_ext_gate,M15_stalecheck_drop_schema,M16_contract_drop_schema,M17_glass_drop_effective,M18_tpl_drop_effective,M19_summary_drop_delivery,M20_contractci_drop_assert,M21_contractci_drop_input,M22_assess_drop_missing,M23_efffollow_drop_stable,M24_review_drop_block,M25_review_drop_signoff,M26_review_drop_step \
             --out /tmp/elio_mutation.json | tee /tmp/elio_mutation.log
           python3 - <<'PY'
           import json,io
@@ -232,6 +232,16 @@ jobs:
             --effective /tmp/elio_effective_follow.json \
             --out /tmp/elio_assess.json --summary "$GITHUB_STEP_SUMMARY" --ci \
             | tee /tmp/elio_assess.log
+
+      # 埃利奥 10.10 评定轮：逐项核对 10.9 分账，逐条给处置（已核验/风险接受/缺口未闭环），
+      # 输出评定结论并追加到 Job Summary。阻断级缺口未闭环即记「阻断（不放行）」，不代签。
+      - name: Assessment review (evaluate round, dispatch only)
+        if: github.event_name == 'workflow_dispatch' && inputs.ext_verify
+        run: |
+          python3 scripts/assess-review.py \
+            --assess /tmp/elio_assess.json \
+            --out /tmp/elio_assess_review.json \
+            --summary "$GITHUB_STEP_SUMMARY" --ci | tee /tmp/elio_assess_review.log
 
       - name: Archive validator log (observability, no gating change)
         if: always()

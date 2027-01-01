@@ -1292,6 +1292,14 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
        and "stable=(json.dumps(x,sort_keys=True,ensure_ascii=False)" in read(efp)
        and "isolated-unsafeWindow-bridge" in read(efp) and "[EFFFOLLOW]" in read(efp)
        and "effective-follow.py" in wf)
+    ar=os.path.join(root,"scripts","assess-review.py")
+    ck("埃利奥 10.10 评定轮逐项核对",os.path.isfile(ar)
+       and "VERDICT_BLOCK='阻断（不放行）'" in read(ar)
+       and "'未签署（不代签）'" in read(ar) and "'approver':None" in read(ar)
+       and "DISP_GAP='缺口未闭环'" in read(ar)
+       and "if disp==DISP_ACCEPT and (not reason or not owner or not review_at):" in read(ar)
+       and "[ASSESSREVIEW]" in read(ar) and "assess-review.py" in wf
+       and "评定结论 · 逐项核对" in wf)
     # Q 形态：源分支规范镜像须与 main 逐字相同（不依赖 --check-branches 的远端调用）
     if source_root and os.path.isfile(os.path.join(source_root,"docs","release-spec.md")):
         ck("源规范镜像逐字",read(os.path.join(source_root,"docs","release-spec.md"))==

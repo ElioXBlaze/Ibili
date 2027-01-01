@@ -57,3 +57,4 @@ the site's own settings window, stay on the device, and no data is collected.
 - [`docs/elio-r10-7.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-7.md)：埃利奥 10.7 动态跟随、发布前验包门禁与交叉态双盲。
 - [`docs/elio-r10-8.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-8.md)：埃利奥 10.8 清单结构门控、生效态可观测与验包结论进交付清单。
 - [`docs/elio-r10-9.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-9.md)：埃利奥 10.9 清单门控真 CI 化、评定材料能验分账与多时点跟随复验。
+- [`docs/elio-r10-10.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-10.md)：埃利奥 10.10 评定轮逐项核对、风险接受三要素与阻断结论（不代签放行）。

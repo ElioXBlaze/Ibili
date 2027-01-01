@@ -69,6 +69,15 @@ MUT=[
   'old':'stable=(json.dumps(x,sort_keys=True,ensure_ascii=False)',
   'new':'stable=(True or json.dumps(x,sort_keys=True,ensure_ascii=False)',
   'expect':'埃利奥 10.9 多时点跟随复验'},
+ {'id':'M24_review_drop_block','file':'main/scripts/assess-review.py',
+  'old':"VERDICT_BLOCK='阻断（不放行）'",'new':"VERDICT_BLOCK='放行'",
+  'expect':'埃利奥 10.10 评定轮逐项核对'},
+ {'id':'M25_review_drop_signoff','file':'main/scripts/assess-review.py',
+  'old':"'未签署（不代签）'",'new':"'已签署'",
+  'expect':'埃利奥 10.10 评定轮逐项核对'},
+ {'id':'M26_review_drop_step','file':'main/.github/workflows/validate.yml',
+  'old':'python3 scripts/assess-review.py','new':'python3 scripts/assess-review-disabled.py',
+  'expect':'埃利奥 10.10 评定轮逐项核对'},
 ]
 def clone(src,dst):
     # 沙盒禁止 copystat/chmod：只复制字节，不复制元数据
