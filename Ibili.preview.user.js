@@ -87,6 +87,21 @@
  function hideNotice(){try{var ns=document.querySelectorAll('[data-ib-notice]');
    for(var i=0;i<ns.length;i++){if(ns[i].parentNode)ns[i].parentNode.removeChild(ns[i])}}catch(e){}}
  function stage(s){R.stage=s;notice('Ibili · '+CH+'：'+s)}
+
+ // 埃利奥：启动器对模块的调用与配合 —— 装配后逐段探测清单声明的 provides
+ function linkage(){try{
+   R.modules={};R.linkage={total:0,ok:0,missing:0,segments:[]};
+   var ms=(list||[]).slice();
+   ms.forEach(function(m){if(!m||!m.path)return;
+    var pv=m.provides||[],got=[],miss=[];
+    pv.forEach(function(k){try{if(window[k]!==undefined)got.push(k);else miss.push(k)}catch(e){miss.push(k)}});
+    R.modules[m.path]={provides:pv.length,found:got.length,missing:miss,cssIds:m.cssIds||[],domain:m.domain||null};
+    R.linkage.total++;R.linkage.segments.push(m.path);
+    if(pv.length&&!miss.length)R.linkage.ok++;
+    if(miss.length){R.linkage.missing++;warn('模块 '+m.path+' 未提供：'+miss.slice(0,4).join(','))}
+   });
+   if(R.glassTargets&&R.glassTargets.length)R.linkage.glassTargets=R.glassTargets.length;
+  }catch(e){R.linkageErr=String(e)}}
  // 埃利奥：全域毛玻璃作用域补片（启动器与模块的装配后联动；不改血肉字节、不动三层 sha）
  function applyGlassScope(){function once(){try{
    var st=window.__IB_SETTINGS__&&window.__IB_SETTINGS__.value;
@@ -97,11 +112,11 @@
    var cs=getComputedStyle(document.documentElement);
    var f=cs.getPropertyValue('--ib-filter-glass-1').trim()||'blur(18px)';
    var bg=cs.getPropertyValue('--ib-content').trim()||'rgba(28,30,38,.52)';
+   var ts=R.glassTargets||['.bili-header__bar','.bili-header__banner',
+    '[class*="ib-dock"]','.ib-panel','.ib-card-actions','.bili-video-card',
+    '.ib-settings-surface','.settings-primary-navigation__surface','.ib-stage'];
    var css=[
-    ':where(.bili-header__bar,.bili-header__banner,.bili-header__channel,',
-    ' [class*="ib-dock"],[class*="dock-item"],.ib-panel,.ib-card-actions,',
-    ' .bili-video-card,.bili-video-card__info,.ib-settings-surface,',
-    ' .settings-primary-navigation__surface,.ib-stage){',
+    ':where('+ts.join(',')+'){',
     '  background:'+bg+'!important;',
     '  -webkit-backdrop-filter:'+f+'!important;backdrop-filter:'+f+'!important;',
     ' }',
@@ -179,7 +194,7 @@
     for(var q=0;q<list.length;q++){var cv=await iget(db,list[q].path);if(!cv){ok=false;break}
      R.hit++;buf.push(cv.text)}
     if(ok){var btxt=buf.join('');R.assembled=btxt.length;R.checks.assembly=(await sha(btxt))===as;
-     if(R.checks.assembly){R.phase='done';R.mode='shared';(0,eval)(btxt);hideNotice();applyGlassScope();
+     if(R.checks.assembly){R.phase='done';R.mode='shared';(0,eval)(btxt);hideNotice();linkage();applyGlassScope();
       R.totalMs=Math.round(performance.now()-R.t0);mark();return}
      R.phase='integrity';warn('拼串摘要不符');dropLease();R.totalMs=Math.round(performance.now()-R.t0);mark();return}
    }
@@ -211,6 +226,7 @@
   if(R.mode!=='warm'){
    // ③ 三层门控之一：probe.manifestSha256 == sha(清单文件字节)
    mraw=await (await get(R.base+'modules/manifest.json')).text();
+  try{var _m=JSON.parse(mraw);R.glassTargets=(_m.linkage&&_m.linkage.glassTargets)||null}catch(e){}
    R.checks.manifest=(await sha(mraw))===pj.manifestSha256;
    if(!R.checks.manifest){R.phase='integrity';warn('清单摘要门控不符');dropLease();
     R.totalMs=Math.round(performance.now()-R.t0);mark();return}
@@ -245,7 +261,7 @@
    if(R.mode!=='warm'){await iput(db,'list',list);await iput(db,'assemblySha',JSON.parse(mraw).sha256);
     localStorage.setItem('ib.msha/'+CH,pj.manifestSha256);localStorage.setItem('ib.base/'+CH,pj.base)}
    // ⑥ warm 也无条件装配（probe 门控 ≠ 装配跳过）
-   (0,eval)(text);R.phase='done';stage('已就绪');hideNotice();applyGlassScope();
+   (0,eval)(text);R.phase='done';stage('已就绪');hideNotice();linkage();applyGlassScope();
    if(R.role==='owner'){try{var c=new BroadcastChannel('ib.elio.'+CH);c.postMessage({t:'ready'})}catch(e){}}
   }else{R.phase='integrity';warn('缺块/摘要不符 '+bad.join(','));dropLease()}
  }catch(e){R.err=String(e);R.phase='error';warn('运行时失败：'+String(e));dropLease()}
