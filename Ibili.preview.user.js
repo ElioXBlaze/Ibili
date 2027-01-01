@@ -64,12 +64,12 @@
  var PW=null;
  try{if(typeof unsafeWindow!=='undefined'&&unsafeWindow)PW=unsafeWindow}catch(e){}
  if(!PW||PW===window)PW=window;
- R.world=(PW===window)?'page-or-direct':'isolated-unsafeWindow-bridge';
  var SOURCE = SRC;
  var RAW='https://raw.githubusercontent.com/ElioXBlaze/Ibili/'+SRC+'/probe.json';
  var JSD='https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@'+SRC+'/probe.json';
  var R={t0:performance.now(),phase:'boot',req:0,hit:0,miss:0,bytes:0,err:null,cap:'deferred',
   warn:[],checks:{},mode:null,base:null,role:null,event:null,leaseDrop:0,fallback:0,channel:CH};
+ R.world=(PW===window)?'page-or-direct':'isolated-unsafeWindow-bridge';
  function mark(){try{if(document.documentElement)document.documentElement.setAttribute('data-ib-boot',JSON.stringify(R));
   else document.addEventListener('readystatechange',mark,{once:true})}catch(e){}}
  function warn(m){R.warn.push(m);try{console.warn('[Ibili] '+m)}catch(e){};notice(m)}
