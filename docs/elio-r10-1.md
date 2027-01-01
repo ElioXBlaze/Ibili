@@ -35,6 +35,19 @@
   真实 `www.bilibili.com` HTTP 200，5.5s 装配完成，资源根全本地。
 - 双盲/负对照：同扩展骨架、同 assets、同 Chromium、同页面，仅边界性质不同；
   旧边界失败态与新边界成功态逐项分账。
+- 脚本版真机（world 自适应启动器，真实 B 站首页、无应答替换）：2.3s 状态条 →
+  27.7s `phase=done` / `req=31` / 27 块门控全 True / `assembled=6,361,434` /
+  28 个新 commit 请求 / `syms=109` / `R.modules` 27 段 / `glassTargets=12` /
+  `world=page-or-direct`；状态条完成后移除。
+
+## 两条反面证据（不凑绿灯）
+
+- `purge-jsdelivr.py` 实测 `purge.jsdelivr.net` 返回 **403 `policy_default_denied`**
+  （与 9.8 Azure blob / 9.9 data.jsdelivr.com 同出口策略形态）→ 工具已落库但**本环境不可达**，
+  不写「已生效」；启动器侧 `api.github.com` HEAD 新鲜度挑战仍是主路径。
+- 首版启动器把 `R.world=` 写在 `var R` 之前，真机自查复现了**零执行、零请求、零 UI**
+  的「啥也没有」形态（240s 无任何状态）；修准赋值次序后复跑成功。这一条与本轮
+  Safari/Stay 世界结论同源：初始化次序也是静默失败的一类根因。
 
 ## 评级与频次（辩证，不上调）
 
