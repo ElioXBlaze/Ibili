@@ -93,7 +93,5 @@ jobs:
         if: failure()
         run: |
           if [ -f /tmp/ib_validate.log ]; then
-            grep -E '\\[FAIL\\]|校验失败|Traceback|Error' /tmp/ib_validate.log | while IFS= read -r line; do
-              echo "::error::$line"
-            done
+            echo "::error::$(tr '\n' '|' < /tmp/ib_validate.log)"
           fi
