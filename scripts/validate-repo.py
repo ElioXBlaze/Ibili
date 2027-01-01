@@ -1228,6 +1228,10 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
     wf=read(os.path.join(root,".github","workflows","validate.yml"))
     ck("annotation 取证负对照入口","annotation_selftest" in wf and "[SELFTEST]" in wf
        and "workflow_dispatch" in wf)
+    ck("annotation 真假 FAIL 混杂分账入口","annotation_mix" in wf and "[MIXTAG]" in wf
+       and "[SELFTEST]" in wf)
+    ck("埃利奥 10.5 对抗自证工具",os.path.isfile(os.path.join(root,"scripts","adversarial-selftest.py"))
+       and os.path.isfile(os.path.join(root,"scripts","adversarial-runtime.py")))
     # Q 形态：源分支规范镜像须与 main 逐字相同（不依赖 --check-branches 的远端调用）
     if source_root and os.path.isfile(os.path.join(source_root,"docs","release-spec.md")):
         ck("源规范镜像逐字",read(os.path.join(source_root,"docs","release-spec.md"))==

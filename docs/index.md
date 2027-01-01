@@ -52,3 +52,4 @@ the site's own settings window, stay on the device, and no data is collected.
 - [`docs/elio-r10-2.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-2.md)：埃利奥 10.2 毛玻璃视觉双盲与 CI 红灯取证。
 - [`docs/elio-r10-3.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-3.md)：埃利奥 10.3 扩展版玻璃补片、隔离世界桥双盲与 annotation 负对照。
 - [`docs/elio-r10-4.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-4.md)：埃利奥 10.4 分场景玻璃覆盖、Stay 设备级分账与现行口径修正。
+- [`docs/elio-r10-5.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-5.md)：埃利奥 10.5 对抗与沙盒测试（植入缺陷、三层门控反例、真假 FAIL 混杂）。

@@ -20,6 +20,11 @@ on:
         required: false
         type: boolean
         default: false
+      annotation_mix:
+        description: '埃利奥 10.5：真假 FAIL 混杂分账对照（两条独立标记，不改判据）'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -91,6 +96,14 @@ jobs:
       - name: Annotation channel selftest (negative control, dispatch only)
         if: github.event_name == 'workflow_dispatch' && inputs.annotation_selftest
         run: echo "::error::[SELFTEST] annotation 取证链路负对照：故意假 FAIL，不代表仓库不合规"
+
+      # 埃利奥 10.5：真假 FAIL 混杂分账。仅 dispatch 带输入时跑，同时产出两条不同标记，
+      # 验证 check-run annotations 能逐条读出、不混并不吞掉；push / PR 路径完全不进。
+      - name: Annotation mix control (planted vs tagged, dispatch only)
+        if: github.event_name == 'workflow_dispatch' && inputs.annotation_mix
+        run: |
+          echo "::error::[SELFTEST] 植入假 FAIL（不代表仓库不合规）"
+          echo "::error::[MIXTAG] 第二条独立标记，用于多 annotation 分账"
 
       - name: Archive validator log (observability, no gating change)
         if: always()
