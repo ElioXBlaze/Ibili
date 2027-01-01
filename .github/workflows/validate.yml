@@ -68,10 +68,21 @@ jobs:
 
       - name: Repository layout, V14 static gates, V2 source tree, channel URLs, 11-language docs, four-branch mirror
         run: |
+          set -o pipefail
           python3 scripts/validate-repo.py --check-preview --check-branches \
             --source-root src/pre-version-source \
             --source-artifact /tmp/ib_source_artifact.js \
-            --ext-root "$EXT_ROOT"
+            --ext-root "$EXT_ROOT" 2>&1 | tee /tmp/ib_validate.log
         env:
           GH_TOKEN: ${{ github.token }}
           EXT_ROOT: ""
+
+      # 埃利奥 10.2：step 11 历史红灯形态取证。日志下载端点被出口策略 403 时，
+      # 把完整 stdout 做成 artifact；不动任何判据、不放宽门禁。
+      - name: Archive validator log (observability, no gating change)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ib-validate-log
+          path: /tmp/ib_validate.log
+          if-no-files-found: warn
