@@ -1,91 +1,79 @@
-# 源分支模块说明（埃利奥 · 重新模块化）
+# 源分支模块说明（埃利奥 10.1 · 可执行边界重新模块化）
 
-## 切分依据（不再按等长字节草率切）
+## 这轮修掉了什么
 
-`bundle.js` 是 4.4.0.0 的完整血肉（6642674 B，sha `e1cef1f457656c6a`）。本轮**重新切分**：
-切点只取两类真实锚点 —— 功能注释标题、顶层 IIFE 闭合行；再按体积约束合并/拆分
-（单段 ≤ 420 KB）。每段功能归属**不靠人工猜**：扫段内的强锚点（CSS 节点 id、
-`__IB_*` 符号、专用短语），命中 ≥3 次才具名定域，并把命中的真实字符串与次数写进
-清单 `evidence` / `evidenceHits`；不足 3 次的一律如实登记为 `bundle-chunk`，
-`weakSignals` 只列出现过的词，**不硬定功能归属**。
+上一版按功能注释/体积边界切 27 段，**每段不是完整 JS 单元**：脚本版一次 eval 拼串没问题，
+但扩展版把各段当独立 `js[]` 静态注入时全部语法错 —— 这正是「拉取下来本地运行不行」
+「各个模块之间协作不好」的实物根因。本轮把边界换成 **64 个逐段 `node --check` 通过、
+可独立注入的执行单元**（历史扩展包已验证，拼串与本 bundle 逐字节相同），
+严格同域相邻合并成 **27 个具名模块**，每段由整数个完整单元组成。
 
-产物是压缩混淆的打包层连续字节，无法从产物层恢复完整功能语义边界 —— 这一条
-写在这里，不假装已经按功能域完全解耦。能做到的边界：切点落在功能锚点、
-具名段有强证据、装配按 `order` 全序拼接且逐字节等价原 bundle（sha `e1cef1f457656c6a`）。
+| 性质 | 值 |
+|---|---|
+| bundle | 6642674 B / sha `e1cef1f457656c6a` |
+| 原子执行单元 | 64（全部 node --check 通过） |
+| 具名模块 | 27（全部 node --check 通过） |
+| 拼串 | 按 order 全序逐字节等价 bundle |
+| 独立注入 | 支持（扩展版 MAIN world js[] 静态注入，不走 eval） |
+
+功能归属不靠猜：段内强锚点（CSS 节点 id、`__IB_*`、专用短语）命中 ≥3 次才具名定域，
+真实命中串与次数写进清单 `evidence`/`evidenceHits`；不足 3 次如实登记 `bundle-chunk`（11 段）。
+产物是压缩混淆打包层，`vue-runtime.a.js` 单段 4,481,258 B 是一个完整 Vue3 运行时 IIFE，
+按可执行边界无法再拆而不破坏独立注入 —— 如实登记，不假装切细。
 
 ## 模块表（27 段）
 
-| order | 文件 | 域 | 依据 | 字节 |
-|---|---|---|---|---|
-| 1 | `modules/i18n.a.js` | i18n | `__IB_I18N` ×21 | 122948 |
-| 2 | `modules/observability.a.js` | observability | `__IB_ENGINEER__` ×5 | 291484 |
-| 3 | `modules/bundle-chunk.a.js` | bundle-chunk | `__IB_ASSETS__` ×1 | 288149 |
-| 4 | `modules/bundle-chunk.b.js` | bundle-chunk | — | 103617 |
-| 5 | `modules/glass-scope.a.js` | glass-scope | `disable-frosted-glass` ×4 | 420000 |
-| 6 | `modules/search.a.js` | search | `settings-search` ×36 | 394901 |
-| 7 | `modules/glass-scope.b.js` | glass-scope | `disable-frosted-glass` ×6 | 362654 |
-| 8 | `modules/bundle-chunk.c.js` | bundle-chunk | — | 416571 |
-| 9 | `modules/i18n.b.js` | i18n | `__IB_I18N` ×3 | 322867 |
-| 10 | `modules/bundle-chunk.d.js` | bundle-chunk | — | 264092 |
-| 11 | `modules/bundle-chunk.e.js` | bundle-chunk | — | 188519 |
-| 12 | `modules/bundle-chunk.f.js` | bundle-chunk | — | 506216 |
-| 13 | `modules/search.b.js` | search | `settings-search` ×15 | 354428 |
-| 14 | `modules/search.c.js` | search | `settings-search` ×5 | 237812 |
-| 15 | `modules/bundle-chunk.g.js` | bundle-chunk | — | 383264 |
-| 16 | `modules/governance.a.js` | governance | `专注模式占位` ×6 | 123775 |
-| 17 | `modules/bundle-chunk.h.js` | bundle-chunk | `ib-vol-hud-css` ×2 | 120998 |
-| 18 | `modules/bundle-chunk.i.js` | bundle-chunk | `浮层搜索` ×2 | 120257 |
-| 19 | `modules/bundle-chunk.j.js` | bundle-chunk | `浮层搜索` ×2 | 127597 |
-| 20 | `modules/i18n.c.js` | i18n | `IB_TEXT_MAIN` ×7 | 429569 |
-| 21 | `modules/layout-css.a.js` | layout-css | `ib-viewport-css` ×5 | 120746 |
-| 22 | `modules/i18n.d.js` | i18n | `__IB_I18N` ×19 | 122905 |
-| 23 | `modules/i18n.e.js` | i18n | `IB_TEXT_SETTINGS` ×5 | 121949 |
-| 24 | `modules/search.d.js` | search | `浮层搜索` ×29 | 121255 |
-| 25 | `modules/search.e.js` | search | `settings-search` ×36 | 427034 |
-| 26 | `modules/search.f.js` | search | `settings-search` ×15 | 120016 |
-| 27 | `modules/dock.a.js` | dock | `Dock 栏 · 自动半隐` ×3 | 29051 |
+| order | 文件 | 域 | 单元数 | 依据 | 字节 |
+|---|---|---|---|---|---|
+| 1 | `modules/asset-layer.a.js` | asset-layer | 1 | `资源层：彻底去 CDN` ×7 | 15427 |
+| 2 | `modules/observability.a.js` | observability | 1 | `__IB_ENGINEER__` ×3 | 3502 |
+| 3 | `modules/bundle-chunk.a.js` | bundle-chunk | 2 | `__IB_SW_LOG__` ×3 | 3937 |
+| 4 | `modules/i18n.a.js` | i18n | 1 | `__IB_I18N` ×19 | 14221 |
+| 5 | `modules/bundle-chunk.b.js` | bundle-chunk | 2 | — | 8805 |
+| 6 | `modules/iris-brand.a.js` | iris-brand | 1 | `艾尔丽丝` ×4 | 336 |
+| 7 | `modules/playback-rate.a.js` | playback-rate | 1 | `倍速档位唯一权威源` ×4 | 4288 |
+| 8 | `modules/bundle-chunk.c.js` | bundle-chunk | 30 | — | 9742 |
+| 9 | `modules/observability.b.js` | observability | 1 | `__IB_ENGINEER__` ×5 | 115958 |
+| 10 | `modules/bundle-chunk.d.js` | bundle-chunk | 1 | `页面渲染（Vue3）` ×1 | 47 |
+| 11 | `modules/vue-runtime.a.js` | vue-runtime | 1 | `__IB_FLV_SOURCE__` ×2 | 4481258 |
+| 12 | `modules/i18n.b.js` | i18n | 1 | `__IB_I18N` ×4 | 18598 |
+| 13 | `modules/governance.a.js` | governance | 1 | `专注模式占位` ×8 | 474120 |
+| 14 | `modules/bundle-chunk.e.js` | bundle-chunk | 1 | `IB_TEXT_MAIN` ×2 | 26970 |
+| 15 | `modules/iris-brand.b.js` | iris-brand | 1 | `艾尔丽丝` ×3 | 11739 |
+| 16 | `modules/bundle-chunk.f.js` | bundle-chunk | 1 | `IB_TEXT_MAIN` ×1 | 8573 |
+| 17 | `modules/search.a.js` | search | 1 | `浮层搜索` ×3 | 12795 |
+| 18 | `modules/bundle-chunk.g.js` | bundle-chunk | 6 | `IB_TEXT_MAIN` ×3 | 369401 |
+| 19 | `modules/bundle-chunk.h.js` | bundle-chunk | 1 | — | 60742 |
+| 20 | `modules/search.b.js` | search | 1 | `浮层搜索` ×3 | 12601 |
+| 21 | `modules/bundle-chunk.i.js` | bundle-chunk | 2 | `浮层搜索` ×1 | 6352 |
+| 22 | `modules/search.c.js` | search | 1 | `浮层搜索` ×70 | 932144 |
+| 23 | `modules/search.d.js` | search | 1 | `settings-search` ×14 | 32381 |
+| 24 | `modules/observability.c.js` | observability | 1 | `__IB_ENGINEER__` ×3 | 3064 |
+| 25 | `modules/bundle-chunk.j.js` | bundle-chunk | 1 | `ib-layout-glass-css` ×2 | 4052 |
+| 26 | `modules/dock.a.js` | dock | 1 | `Dock 栏 · 自动半隐` ×3 | 11620 |
+| 27 | `modules/bundle-chunk.k.js` | bundle-chunk | 1 | — | 1 |
 
-域分布：bundle-chunk 10、dock 1、glass-scope 2、governance 1、i18n 5、layout-css 1、observability 1、search 6
+域分布：asset-layer 1、bundle-chunk 11、dock 1、governance 1、i18n 2、iris-brand 2、observability 3、playback-rate 1、search 4、vue-runtime 1
 
-## 命名
+## 命名与双形态装配
 
-`域名.字母.js`。`paths` 是 order→路径的唯一真值；**启动器与 `validate-repo.py`
-都不硬编码任何块名**，源侧改命名/重切分只要同步清单即可，启动器字节不用动 ——
-即「源文件更新就源文件更新，启动器更新就启动器更新」。
+`域名.字母.js`；`paths` 是 order→路径唯一真值，启动器与 `validate-repo.py` 不硬编码块名。
+- **脚本版**：probe → 清单 → 逐块 sha → 按 order 拼串 → 一次 `(0,eval)`（Safari/Stay 隔离世界经
+  `unsafeWindow.eval` 落到 page world）。
+- **扩展版**：`scripts/build-extension.py` 把同一批模块按 order 改名 `eXXX.js`，同
+  `local-root.js` / `bootstrap.js` / `assets/` 打进**同一个文件夹**，
+  `manifest.json` 的 MAIN world `js[]` 按序静态注入，资源全本地、不走网络、不走 eval 装配。
 
-## 装配与联动契约（源与启动器双方）
+这就是「扩展版启动器 + 源下载到本地打包进同一文件夹 = 完美扩展包」，
+也保证「源更新只动源、启动器更新只动启动器」。
 
-1. 启动器读 `probe.json`：`base`（jsdelivr@commit 不可变前缀）、`manifestSha256`、
-   `cachePolicy`；再用 `api.github.com/branches/<源>` 读真实 HEAD，不一致就改用
-   `@HEAD` 的 immutable probe（绕开 `@分支` 的 12h 共享缓存旧字节）。
-2. 第一层门控 `sha(清单文件字节) == probe.manifestSha256`。
-3. 逐块第二层门控 `sha(块字节) == 块.sha256`；命中 IDB/内存缓存则复用。
-4. 按 `order` 全序 `texts.join('')`，第三层门控 `sha(拼串) == 清单.sha256`。
-5. **一次 `(0,eval)(text)`** 装配；之后启动器跑 `linkage()`：
-   按清单每个模块的 `provides` 探测 `window` 符号，逐段写入 `data-ib-boot` 的
-   `R.modules`，缺失的具名 warn。这就是「启动器对模块的调用和配合」与
-   「动态监测每一部分运行状态」，不是装完就黑盒。
-6. `applyGlassScope()` 按清单 `linkage.glassTargets` 给顶栏 / Dock / 卡片 / 面板
-   及所有 shadowRoot 补 `--ib-filter-glass-1` 变量化玻璃规则，跟随
-   `__IB_SETTINGS__.enableFrostedGlass`，开则全域、关则移除；不改血肉字节、
-   不动三层 sha。对应「开启毛玻璃只有设置菜单变成毛玻璃」的具名修复。
+## 联动与缓存
 
-## 缓存策略
-
-- 缓存键绑定 `manifestSha256`；源改任一字节 → 清单 sha 变 → warm 判据失效。
-- IDB `ib-mod-v3/<通道>`，值带块 sha；**WebKit/Stay 下 IDB 1500ms 超时降级内存表**，
-  不再静默挂死（iOS Safari「装了刷新没反应」的主要形态之一）。
-- JSD probe 回退带分钟级 bust；`@commit` 前缀 1 年 immutable。
+装配后启动器跑 `linkage()`，按每段 `provides` 在 page world 逐段探测并写 `R.modules`；
+`applyGlassScope()` 选择器由清单 `linkage.glassTargets`（12 项）驱动，跟随毛玻璃开关。
+缓存键绑 `manifestSha256`；JSD probe 分钟级 bust；`api.github.com` HEAD 新鲜度挑战；
+源更新后 `scripts/purge-jsdelivr.py` 主动消 12h 分支陈旧；WebKit/Stay 下 IDB 1500ms 降级内存表。
 
 ## 失败可见
 
-document-start 即显示状态条（通道/协商中/取块中/已就绪）；任一门控或运行时失败
-显示具体原因、可点击复制 `data-ib-boot` 同值诊断；成功后移除。
-
-## 扩展版
-
-扩展包把本源整体下载进同一文件夹，按清单 `order` 改名 `eXXX.js`，由
-`manifest.json` 的 `js[]` 静态注入，资源全在本地、不走网络、不走 eval；
-跟随稳定版更新并做本地适配。
-
-逐块 sha、字节、证据见 `manifest.json`，启动器以该文件为唯一清单。
+document-start 即显示状态条；门控或运行时失败显示原因、可点击复制 `data-ib-boot` 诊断；成功后移除。
