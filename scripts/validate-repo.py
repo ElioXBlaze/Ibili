@@ -1253,7 +1253,8 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
        and "'var TARGETS = '+tg+';'" in read(ve))
     ck("埃利奥 10.7 发布前验包门禁",bool(re.search(r"(?m)^\s+ext_verify:\s*$",wf))
        and "inputs.ext_verify" in wf and "build-extension.py" in wf
-       and "verify-extension.py --ext" in wf and "[EXTVERIFY]" in wf)
+       and "verify-extension.py" in wf and "--ext" in wf and "--ci" in wf
+       and "[EXTVERIFY]" in read(ve))
     # Q 形态：源分支规范镜像须与 main 逐字相同（不依赖 --check-branches 的远端调用）
     if source_root and os.path.isfile(os.path.join(source_root,"docs","release-spec.md")):
         ck("源规范镜像逐字",read(os.path.join(source_root,"docs","release-spec.md"))==
