@@ -874,6 +874,8 @@ def check_m2_launcher(root: str, source_root: str | None, ext_root: str | None) 
            "unsafeWindow" in s and "R.world=" in s and "PW.eval(" in s and "PW.__IB_SETTINGS__" in s)
         ck(fn+" 玻璃补片粘性自适应与 shadowRoot 清理",
            "function purge()" in s and "varOn" in s and "rootOff" in s and "R.glass=" in s)
+        ck(fn+" 诊断序列化安全降级（桥形态前段可观测）",
+           "safe-fallback" in s and "stringifyErr" in s and "function mark()" in s)
         ck(fn+" 失败可见不静默","console.warn" in s and "data-ib-notice" in s)
         ck(fn+" 退役 Q 形态",all(x not in s for x in ["// @require","mode: 'require-bundle'","require:missing"]))
     if ext_root and os.path.isfile(os.path.join(ext_root,"manifest.json")):

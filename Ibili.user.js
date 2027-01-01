@@ -70,8 +70,14 @@
  var R={t0:performance.now(),phase:'boot',req:0,hit:0,miss:0,bytes:0,err:null,cap:'deferred',
   warn:[],checks:{},mode:null,base:null,role:null,event:null,leaseDrop:0,fallback:0,channel:CH};
  R.world=(PW===window)?'page-or-direct':'isolated-unsafeWindow-bridge';
- function mark(){try{if(document.documentElement)document.documentElement.setAttribute('data-ib-boot',JSON.stringify(R));
-  else document.addEventListener('readystatechange',mark,{once:true})}catch(e){}}
+ // 埃利奥 10.3：全量 stringify 失败时降级写最小诊断，保证桥形态前段也能监测（失败可见）
+ function mark(){try{if(document.documentElement){
+   var s;try{s=JSON.stringify(R)}catch(se){s=JSON.stringify({
+     t0:R.t0,phase:R.phase,req:R.req,err:R.err,channel:R.channel,world:R.world,
+     base:R.base,mode:R.mode,hit:R.hit,miss:R.miss,bytes:R.bytes,
+     warn:R.warn?R.warn.length:0,notice:'safe-fallback',stringifyErr:String(se)})}
+   document.documentElement.setAttribute('data-ib-boot',s);
+  }else document.addEventListener('readystatechange',mark,{once:true})}catch(e){}}
  function warn(m){R.warn.push(m);try{console.warn('[Ibili] '+m)}catch(e){};notice(m)}
  function notice(m){try{
    var d=document.getElementById('ib-launcher-status');
