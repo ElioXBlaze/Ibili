@@ -66,7 +66,9 @@ def run(layout,out,only=None):
    else:applied='ambiguous(%d)'%cnt
   if applied is not True:
    res.append({'id':m['id'],'applied':applied,'verdict':'INVALID_MUTATION'});continue
-  env=dict(os.environ);env['GH_TOKEN']=io.open('/data/workspace/.gh_pat').read().strip()
+  env=dict(os.environ)
+  if not env.get('GH_TOKEN'):
+   env['GH_TOKEN']=io.open('/data/workspace/.gh_pat').read().strip()
   cmd=[sys.executable,os.path.join(root,'main','scripts','validate-repo.py'),
        '--check-preview','--check-branches',
        '--source-root',os.path.join(root,'pre-version-source'),

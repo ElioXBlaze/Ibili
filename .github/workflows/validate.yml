@@ -121,6 +121,7 @@ jobs:
           rm -rf /tmp/elio_layout /tmp/elio_mutation.json
           mkdir -p /tmp/elio_layout
           cp -a . /tmp/elio_layout/main
+          rm -rf /tmp/elio_layout/main/src /tmp/elio_layout/main/.git
           cp -a src/pre-version-source /tmp/elio_layout/pre-version-source
           cp -a src/stable-version-source /tmp/elio_layout/stable-version-source
           cp -a src/extension /tmp/elio_layout/extension
@@ -151,6 +152,6 @@ jobs:
       - name: Surface validator failures as annotations (observability only)
         if: failure()
         run: |
-          if [ -f /tmp/ib_validate.log ]; then
+          if [ -f /tmp/ib_validate.log ] && grep -q '\[FAIL\]' /tmp/ib_validate.log; then
             echo "::error::$(tr '\n' '|' < /tmp/ib_validate.log)"
           fi
