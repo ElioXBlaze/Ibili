@@ -72,14 +72,14 @@
         "IB_B413",
         "IB_DANMAKU_DEFAULTS",
         "IB_DANMAKU_T",
-        "IB_IP_T",
         "IB_IRIS_NAMES",
         "IB_KEY414",
         "IB_MEDIA",
         "IB_SHORTCUT_ACT",
         "IB_SHORTCUT_OFFICIAL",
         "IB_SHORTCUT_T",
-        "IB_TEXT_DANMAKU"
+        "IB_TEXT_DANMAKU",
+        "IB_TEXT_SHORTCUT"
       ],
       "sha256": "f270a999699fba5e2eb8e990acb7045628aeb39bb76956daca1646c9dbc3f495",
       "source": "pre-version-source",
@@ -100,20 +100,7 @@
       "order": 2,
       "path": "modules/observability.a.js",
       "priority": 0,
-      "provides": [
-        "IB_RUNTIME_ID",
-        "IB_RUNTIME_ORIGIN",
-        "IB_STORAGE_PREFIX",
-        "__IB_ASSETS__",
-        "__IB_BOOT__",
-        "__IB_BRIDGE_INSTALLED__",
-        "__IB_DM_STATE__",
-        "__IB_DM_STATUS__",
-        "__IB_DM_TEXT__",
-        "__IB_ENGINEER_PANEL__",
-        "__IB_ENG_ENTRY__",
-        "__IB_ENG_OUT__"
-      ],
+      "provides": [],
       "sha256": "8572a0ff6bc7f8ad7a2d9bd89f12bd7e826d7ed7edd1442288824fb63857917d",
       "source": "pre-version-source",
       "strength": "strong",
@@ -133,20 +120,7 @@
       "order": 3,
       "path": "modules/bundle-chunk.a.js",
       "priority": 0,
-      "provides": [
-        "IB_MOUNTED",
-        "IB_RUNTIME_COMMIT",
-        "IB_RUNTIME_HOSTS",
-        "IB_RUNTIME_HOST_SET",
-        "IB_RUNTIME_MATCHES",
-        "IB_RUNTIME_PING",
-        "IB_RUNTIME_PING_TIMEOUT_MS",
-        "IB_RUNTIME_PONG",
-        "IB_RUNTIME_RESTORE_RETRY_MS",
-        "IB_RUNTIME_STARTUP_AUTO_RELOAD_WINDOW_MS",
-        "IB_RUNTIME_STARTUP_RETRY_DELAYS",
-        "__IB_NATIVE_FETCH__"
-      ],
+      "provides": [],
       "sha256": "1e13b5a5b3f6a11fc272a35942d1bc7cc9963492e71cccbb1577004ef89d56d8",
       "source": "pre-version-source",
       "strength": "weak",
@@ -173,9 +147,7 @@
       "order": 4,
       "path": "modules/bundle-chunk.b.js",
       "priority": 0,
-      "provides": [
-        "__IB_PAGE_SCRIPT_INITIALIZED__"
-      ],
+      "provides": [],
       "sha256": "04950c6013b7af68f103a4ac761dba76a0de2345d5ecd200ae9032b1648eaa6d",
       "source": "pre-version-source",
       "strength": "weak",
@@ -197,9 +169,7 @@
       "order": 5,
       "path": "modules/glass-scope.a.js",
       "priority": 0,
-      "provides": [
-        "__IB_BUNDLED_STYLE_TEXT__"
-      ],
+      "provides": [],
       "sha256": "8908aeedcf0154a1d6b455e7237998a0f27404a905dfb7470bf90d079be7c4a1",
       "source": "pre-version-source",
       "strength": "strong",
@@ -240,9 +210,7 @@
       "path": "modules/glass-scope.b.js",
       "priority": 0,
       "provides": [
-        "__IB_BILI_SEG__",
-        "__IB_HOST_STYLE_TEXT__",
-        "__IB_REFRESH_HEALTH__"
+        "__IB_BILI_SEG__"
       ],
       "sha256": "ce2818edac41510972d271b6dbae680a5cc8422e734242b5414df903910179b2",
       "source": "pre-version-source",
@@ -413,7 +381,6 @@
       "path": "modules/search.c.js",
       "priority": 0,
       "provides": [
-        "__IB_PAGE_MODULE_READY__",
         "__IB_RECREATE__",
         "__IB_SETTINGS__"
       ],
@@ -468,18 +435,9 @@
       "path": "modules/governance.a.js",
       "priority": 0,
       "provides": [
-        "IB_CARD_SHADOW_CSS",
-        "IB_FOCUS_CSS",
-        "IB_FOCUS_DEFAULT_IMG",
         "__IB_INJECT_PAGE_CSS__",
         "__IB_NATIVE_PAGE__",
-        "__IB_NORMALIZE_SETTINGS__",
-        "__IB_PERSIST__",
-        "__IB_RATE_LIST__",
-        "__IB_RECOVER_SETTINGS__",
-        "__IB_RECREATE__",
-        "__IB_REMOUNT__",
-        "__IB_RUNTIME_STATE__"
+        "__IB_RATE_LIST__"
       ],
       "sha256": "8d6b2684ca5062532bc6cb23f47012448996a0786d98b86c599d4cda10831765",
       "source": "pre-version-source",
@@ -560,7 +518,6 @@
       "path": "modules/bundle-chunk.j.js",
       "priority": 0,
       "provides": [
-        "IB_CUST_MENU_LABELS",
         "IB_SHORTCUT_API",
         "__IB_BASELINE_APPLY__",
         "__IB_NATIVE_X_STATE__",
@@ -628,9 +585,6 @@
       "path": "modules/layout-css.a.js",
       "priority": 0,
       "provides": [
-        "IB_ASSETS",
-        "IB_BAR_SEL",
-        "IB_LOGO_PNG",
         "IB_SITE_PHRASE_KEYS",
         "IB_SITE_UI",
         "IB_TOAST_PHRASES",
@@ -639,7 +593,9 @@
         "__IB_LOGO_FRAMES__",
         "__IB_LOGO_ZONE__",
         "__IB_SEARCH_BIND_SYNC__",
-        "__IB_SINGLE_BAR__"
+        "__IB_SINGLE_BAR__",
+        "__IB_WALL_STATE__",
+        "__IB_XHR_BRIDGE__"
       ],
       "sha256": "7d029153040dc2441fc97c45253ccd5bdb0e3c857ff343779877883da3298397",
       "source": "pre-version-source",
@@ -661,10 +617,6 @@
       "path": "modules/i18n.d.js",
       "priority": 0,
       "provides": [
-        "IB_CHANNELS",
-        "IB_TEXT_EXTRA",
-        "IB_TEXT_MENU",
-        "IB_TEXT_SPM",
         "__IB_APPLY_ALL_I18N__",
         "__IB_BILI_LOCALE__",
         "__IB_CHANNEL_COUNT__",
@@ -672,7 +624,11 @@
         "__IB_GEAR__",
         "__IB_I18N_APPLIES__",
         "__IB_I18N_AUDIT__",
-        "__IB_I18N_DIAG__"
+        "__IB_I18N_DIAG__",
+        "__IB_LOCALE__",
+        "__IB_MENU_ITEMS_AUDIT__",
+        "__IB_ON_BILI_LOCALE__",
+        "__IB_ON_LANG_RELOAD__"
       ],
       "sha256": "46ee633252cea7c1c68bdf2b24a513b384a7e7b9718427cb5912f906494a06b7",
       "source": "pre-version-source",
@@ -699,18 +655,14 @@
       "path": "modules/i18n.e.js",
       "priority": 0,
       "provides": [
-        "IB_ADDON_FILE_MAX",
-        "IB_ADDON_STD",
-        "IB_DEFAULTS",
-        "IB_GM_KEYS",
-        "IB_LOCAL_KEYS",
-        "IB_SEARCH_GO_SVG",
-        "IB_SECTIONS",
-        "IB_SETTINGS_EARLY_CSS",
         "__IB_BASELINE_APPLY__",
         "__IB_CARD_MENU_CFG__",
         "__IB_I18N_AUDIT__",
-        "__IB_MENU_INFO__"
+        "__IB_MENU_INFO__",
+        "__IB_ON_SETTINGS_IMPORT__",
+        "__IB_PERSIST__",
+        "__IB_REMOUNT__",
+        "__IB_SETTINGS_OPEN__"
       ],
       "sha256": "7f8b255b38be572ebf7d9506b43c577dc3c2b0ff523d7df2bfa863e547fc1623",
       "source": "pre-version-source",
@@ -734,18 +686,18 @@
       "path": "modules/search.d.js",
       "priority": 0,
       "provides": [
-        "IB_MENU_EXTRA_85",
-        "IB_MENU_ICONS",
-        "IB_MENU_L2_ICONS",
-        "IB_MENU_SVG",
-        "IB_MENU_TREE",
-        "IB_NAV_ICONS",
-        "IB_NAV_L2S",
-        "IB_NAV_L2_ICONS",
-        "IB_NAV_SEARCH_ALIASES",
-        "IB_NAV_SEARCH_STATE",
-        "IB_NAV_STATE",
-        "IB_NAV_TOPS"
+        "__IB_CRUMB_WRITES__",
+        "__IB_ENGINEER__",
+        "__IB_FULL_INDEX__",
+        "__IB_IA_ALIAS_LANGS__",
+        "__IB_IA_AUTO_COLLAPSE_MS__",
+        "__IB_IA_DIAG__",
+        "__IB_IA_ROWS__",
+        "__IB_IA_SEARCH__",
+        "__IB_MENU_DIAG__",
+        "__IB_MENU_STATE__",
+        "__IB_MENU_TREE_INFO__",
+        "__IB_NATIVE_PAGE__"
       ],
       "sha256": "4a0aedce84cf2ffdd7b5ddab4926131a292d13d210f4ebdb5b7b52178ef7a6cc",
       "source": "pre-version-source",
@@ -769,13 +721,6 @@
       "path": "modules/search.e.js",
       "priority": 0,
       "provides": [
-        "IB_GUIDE_URL",
-        "IB_NATIVE_FULL_CSS",
-        "IB_SETTINGS_CSS",
-        "IB_SETTINGS_CSS_4301",
-        "IB_SETTINGS_SVG",
-        "IB_SETTINGS_TOPS",
-        "IB_TEXT_SETTINGS",
         "__IB_RECORDING__",
         "__IB_SEARCH_INPUT__",
         "__IB_SETTINGS_OPEN__"
@@ -806,10 +751,6 @@
       "path": "modules/search.f.js",
       "priority": 0,
       "provides": [
-        "IB_EDIT_NAV",
-        "IB_TEXT_UPDATE",
-        "IB_UPDATE_KEYS",
-        "IB_UPDATE_STATE",
         "__IB_MENU_REG__",
         "__IB_ON_LANG_RELOAD__",
         "__IB_OPEN_SETTINGS_AT__",
@@ -817,7 +758,9 @@
         "__IB_REMOUNT__",
         "__IB_SETTINGS_INTERNAL__",
         "__IB_SETTINGS_OPEN__",
-        "__IB_UI_API__"
+        "__IB_UI_API__",
+        "__IB_UPDATE__",
+        "__IB_V5_LEGACY__"
       ],
       "sha256": "f1a650c9d8de9fc7a3fbeb89d95a835b9f00b1f64b679fd34fbd57c5e7501b30",
       "source": "pre-version-source",
@@ -842,11 +785,7 @@
       "order": 27,
       "path": "modules/dock.a.js",
       "priority": 0,
-      "provides": [
-        "__IB_DOCK_HALF__",
-        "__IB_FS_LOGO_HOOK__",
-        "__IB_REMOUNT__"
-      ],
+      "provides": [],
       "sha256": "e40b5fda57c9a7004b2d373f31712c1ca4ffb82c6b97d327abafd8b11380d1f8",
       "source": "pre-version-source",
       "strength": "strong",
