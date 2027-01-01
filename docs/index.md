@@ -42,7 +42,7 @@ the site's own settings window, stay on the device, and no data is collected.
 
 ## 目录分工
 
-运行时资源（11 语包、`manifest.json`、19 传输切片块、壁纸与角色图）全部放在 `stable-version-source` / `pre-version-source` 两条源分支，由脚本按 `docs/asset-layer.md` 拉取；`main` 门面只放文档、证书与两个启动器，门面指针在 `docs/`。文档用的按钮徽章在 `docs/assets/badges/`。文档站首页为 Pages 的 `docs/index.md`。
+运行时资源（11 语包、`manifest.json`、27 段具名可执行模块、壁纸与角色图）全部放在 `stable-version-source` / `pre-version-source` 两条源分支，由 2.0.0.0 启动器按清单 `paths` 拉取拼串、扩展版按 `order` 改名后本地静态注入；现行口径见 `docs/release-spec.md` 埃利奥现行口径登记；`main` 门面只放文档、证书与两个启动器，门面指针在 `docs/`。文档用的按钮徽章在 `docs/assets/badges/`。文档站首页为 Pages 的 `docs/index.md`。
 
 11 语自述文件、脚本与各分支产物在同一仓库内。与哔哩哔哩官方无关；代码按 GPL-3.0。
 
@@ -51,3 +51,4 @@ the site's own settings window, stay on the device, and no data is collected.
 - [`docs/elio-r10-1.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-1.md)：埃利奥 10.1 可执行边界重新模块化与 world 自适应。
 - [`docs/elio-r10-2.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-2.md)：埃利奥 10.2 毛玻璃视觉双盲与 CI 红灯取证。
 - [`docs/elio-r10-3.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-3.md)：埃利奥 10.3 扩展版玻璃补片、隔离世界桥双盲与 annotation 负对照。
+- [`docs/elio-r10-4.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-4.md)：埃利奥 10.4 分场景玻璃覆盖、Stay 设备级分账与现行口径修正。

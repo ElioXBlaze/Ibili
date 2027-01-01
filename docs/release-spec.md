@@ -774,3 +774,29 @@ v<V>（latest） → preview-v<V> → extension-v<V> → dist-v<V>
 - **SRI 不符仍精确拦**（装配 0），安全契约不放松；404 精确降级口径不变。
 - 无条件装配契约（probe 层只决定拉什么）不变，`CONC=3` 与 24h±20% 租约不变。
 - **埃利奥 1.9 落实（2026-12-29）**：三启动器升 `2.0.0.0`、两源目标 `4.4.0.0`；运行时装配由 `probe.json` 的 `base`（`jsdelivr@<40 位 commit SHA>`，由 `scripts/derive-base.py` 生成并 GET 回读）协商，源更新只动源；`docs/version.json` 双真值同批；11 语按钮 href 同批前移；`docs/asset-layer.md` 与 `docs/flow.md` 补运行时装配层与发布顺序；`docs/versioning.md` 补兼容矩阵。伪标识 `@c0ffee…` 经真站 GET 证伪，不作为可交付 URL。历史 beta 记录按 §11 不追溯改写；本条只作追加。
+
+
+---
+
+## 埃利奥现行口径登记（2027-01-01，10.4 落实）
+
+> 本章是**现行口径**。上文 §9.5 第 9 条、§12.6 的 `**19 块 `cXXX`**` / `63 条` / `64 条`
+> 是 2026-12-29 的 P1 定案快照，作为历史决策记录保留，**不作现行装配口径**。
+
+- 源分支现行切分：**27 段具名可执行模块**，边界取 64 个逐段 `node --check` 通过的可独立注入
+  单元，严格同域相邻合并；每段 `nodeCheck=true`，按 `order` 全序拼串逐字节等于 `bundle.js`
+  （6,642,674 B / `e1cef1f4…`）。强锚点 ≥3 次才具名定域，其余如实登记 `bundle-chunk`。
+- 清单现行版本 `ib.modules.elio.v4`：`paths` 是 order→路径唯一真值，
+  `naming.scheme=domain.letter`；启动器与 `validate-repo.py` 不硬编码块名。
+  `assembly.local` 明确扩展版 `js[]` 静态注入形态；`cachePolicy.key=manifestSha256`。
+- 启动器现行 `2.0.0.0`：脚本版 probe→清单→逐块 sha→拼串一次 `(0,eval)`；
+  Safari/Stay 隔离世界经 `unsafeWindow.eval` 落到 page world（`R.world` 可查）；
+  `linkage()` 按 `provides` 逐段探测、`applyGlassScope()` 选择器由 `linkage.glassTargets` 驱动。
+- 源树现行 **73 条**（41 `assets/` + 29 `modules/` + `bundle.js` + `docs/release-spec.md` + `probe.json`）；
+  V14 判据排除 `actions/checkout` 带来的 `.git` 元数据，VCS 元数据不属源树。
+- 扩展版现行包：27 段按 `order` 改名 `eXXX.js`，与 `bootstrap.js` / `local-root.js` /
+  `glass-scope.js`（清单驱动玻璃补片）/ `assets/` 打进**同一个文件夹**，
+  MAIN world `js[]` 共 29 条静态注入、0 仓库拉取、无 eval 装配；
+  由 `scripts/build-extension.py` 清单驱动生成。
+- `docs/elio-r10-1.md` ~ `docs/elio-r10-4.md` 为埃利奥回合动态登记，
+  评级与监测频次随证据动态调整；最终交付以评定轮为准。

@@ -102,3 +102,15 @@ Q 形态的 `@require` 由管理器按 URL 缓存，源内容变而启动器不�
 **与血肉资源层的分工**：本层只管「功能代码产物的传输、校验、装配与重建」；语包 / 壁纸 / 角色图的 `ib.asset.v1.*` 与 `ib-assets-v1 / blobs` 仍是上文那套页面 origin 容器级缓存，二者不互相替代。可重建缓存默认 best-effort：逐出后由缓存完整性守卫触发重建，失败释放租约、下次导航可再试。
 
 **发布顺序（不可变 URL 契约）**：先推源分支 → 用 `scripts/derive-base.py` 取该分支 HEAD 的 40 位真实 commit SHA 生成 `probe.base` → 写回 probe 并推送 → GET 回读 `@<sha>` 下的 probe / 清单 / 抽样块 / bundle 逐字节与本地一致且响应带 `immutable`。jsDelivr 官方语义：精确版本 URL 内容永久、purge 只清 CDN 缓存不改写永久对象；分支 URL 约 12h 窗口，别名最长 7d，**均不得作 base**。
+
+
+---
+
+## 现行装配形态注记（埃利奥 10.4）
+
+上文「整包缓存层（Q 形态）」与「传输切片 / 19 块」是历史形态登记，保留作决策档案。
+现行 `2.0.0.0` 启动器按清单 `paths` 逐块拉取 27 段可执行模块并拼串一次 `(0,eval)`，
+缓存键绑 `manifestSha256`，门控为 probe→逐块 sha→拼串 sha 三层；
+扩展版则按 `order` 改名 `eXXX.js` 走 MAIN world `js[]` 静态注入，资源全在本地。
+毛玻璃作用域由清单 `linkage.glassTargets` 驱动，开则主 document 与各 shadowRoot
+同步补片、关则 `purge()` 全清，逐态可查 `R.glass` / `window.__IB_GLASS__`。

@@ -1181,6 +1181,9 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
         ck("版本规则含 2.0.0.0 与兼容矩阵","**L 谱系 2.0.0.0" in read(vg) and "兼容矩阵" in read(vg) and "derive-base.py" in read(vg))
     ix=os.path.join(root,"docs","index.md")
     if os.path.isfile(ix):ck("index 四分支镜像口径","四分支镜像" in read(ix) and "五分支镜像" not in read(ix))
+    if os.path.isfile(ix):
+        ck("index 现行切分口径（防旧口径倒退）",
+           "27 段具名可执行模块" in read(ix) and "19 传输切片块" not in read(ix))
     sp=os.path.join(root,"docs","release-spec.md")
     if os.path.isfile(sp):
         t=read(sp)
@@ -1188,6 +1191,8 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
         ck("规范 §9.5 第 9 条","9. **P1 定案" in t and "order_path_binding" in t)
         ck("规范 65 条白名单与 19 块","**19 块" in t and "63 条" in t or "**恰好 64 条**" in t)
         ck("规范不写 .meta.js 指更新链","指 `.meta.js`" not in t)
+        ck("规范含埃利奥现行口径登记","埃利奥现行口径登记" in t and "27 段具名可执行模块" in t
+           and "ib.modules.elio.v4" in t and "73 条" in t and "29 条" in t)
     # CI 三参数能力
     wv=os.path.join(root,".github","workflows","validate.yml")
     if os.path.isfile(wv):
