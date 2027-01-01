@@ -1255,6 +1255,10 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
        and "inputs.ext_verify" in wf and "build-extension.py" in wf
        and "verify-extension.py" in wf and "--ext" in wf and "--ci" in wf
        and "[EXTVERIFY]" in read(ve))
+    st=os.path.join(root,"scripts","detect-stale-manifest.py")
+    ck("埃利奥 10.7 陈旧清单检出工具",os.path.isfile(st)
+       and "ib.modules.elio.v4" in read(st) and "staleBoot" in read(st)
+       and "[STALECHECK]" in read(st))
     # Q 形态：源分支规范镜像须与 main 逐字相同（不依赖 --check-branches 的远端调用）
     if source_root and os.path.isfile(os.path.join(source_root,"docs","release-spec.md")):
         ck("源规范镜像逐字",read(os.path.join(source_root,"docs","release-spec.md"))==

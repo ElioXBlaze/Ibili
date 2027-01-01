@@ -131,7 +131,7 @@ jobs:
           cp -a src/stable-version-source /tmp/elio_layout/stable-version-source
           cp -a src/extension /tmp/elio_layout/extension
           python3 scripts/adversarial-selftest.py --layout /tmp/elio_layout \
-            --only M0_baseline,M1_index_old_wording,M5_build_drop_glass,M6_workflow_drop_selftest,M7_tpl_drop_targets,M8_source_tree_drop,M9_git_metadata_noise,M10_workflow_drop_mutation,M11_verifier_drop_sha,M12_linkage_drop_ticks,M13_linkage_drop_follow,M14_drop_ext_gate \
+            --only M0_baseline,M1_index_old_wording,M5_build_drop_glass,M6_workflow_drop_selftest,M7_tpl_drop_targets,M8_source_tree_drop,M9_git_metadata_noise,M10_workflow_drop_mutation,M11_verifier_drop_sha,M12_linkage_drop_ticks,M13_linkage_drop_follow,M14_drop_ext_gate,M15_stalecheck_drop_schema \
             --out /tmp/elio_mutation.json | tee /tmp/elio_mutation.log
           python3 - <<'PY'
           import json,io

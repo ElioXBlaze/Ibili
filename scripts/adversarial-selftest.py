@@ -39,6 +39,10 @@ MUT=[
   'expect':'Ibili.user.js linkage 动态跟随可观测'},
  {'id':'M14_drop_ext_gate','file':'main/.github/workflows/validate.yml',
   'old':'      ext_verify:','new':'      ext_verify_disabled:','expect':'埃利奥 10.7 发布前验包门禁'},
+ {'id':'M15_stalecheck_drop_schema','file':'main/scripts/detect-stale-manifest.py',
+  'old':"ck('清单 schema 为现行 v4',m.get('schema')=='ib.modules.elio.v4'",
+  'new':"ck('清单 schema 为现行 v4',m.get('schema')=='ib.modules.any'",
+  'expect':'埃利奥 10.7 陈旧清单检出工具'},
 ]
 def clone(src,dst):
     # 沙盒禁止 copystat/chmod：只复制字节，不复制元数据
