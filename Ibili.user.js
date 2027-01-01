@@ -49,6 +49,7 @@
 // @inject-into  page
 // @connect      raw.githubusercontent.com
 // @connect      cdn.jsdelivr.net
+// @connect      api.github.com
 // @run-at       document-start
 // ==/UserScript==
 /* Ibili launcher 2.0.0.0 — 埃利奥计划落实形态
@@ -190,6 +191,16 @@
   var pj;
   try{pj=await p0.json()}catch(e){pj=await (await get(JSD+'?ib='+Math.floor(Date.now()/60000))).json();R.fallback++}
   R.base=pj.base||('https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@'+SRC+'/');
+  // 埃利奥：分支 URL 有 12h 共享缓存，可能返回改造前的旧 probe。
+  // 用 GitHub API 读源分支真实 HEAD，不一致就改用 @HEAD 的 immutable probe（源与启动器自适应）。
+  try{
+   var hd=await (await get('https://api.github.com/repos/ElioXBlaze/Ibili/branches/'+SRC)).json();
+   var head=hd&&hd.commit&&hd.commit.sha;
+   if(head&&head!==pj.baseCommit){
+    var p2=await (await get('https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@'+head+'/probe.json')).json();
+    if(p2&&p2.base){R.edgeBust=true;R.head=head;pj=p2;R.base=p2.base}
+   }
+  }catch(e){}
   // 兼容矩阵显式校验（SemVer 不描述双谱系）
   if(pj.compatibility&&pj.compatibility.launcher&&!/2\.0\.0\.0/.test(pj.compatibility.launcher)){
    R.phase='incompatible';warn('兼容矩阵不符 '+pj.compatibility.launcher);dropLease();
