@@ -1150,6 +1150,8 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
            and s.count("followLinkage();")==2)
         ck(fn+" 清单结构门控与生效态可观测",all(x in s for x in
             ["EXPECT_SCHEMA='ib.modules.elio.v4'","EXPECT_COUNT=27",
+             "if(m.schema!==EXPECT_SCHEMA)r.push('schema='+m.schema);",
+             "if(m.launcherVersion!==EXPECT_LAUNCHER)","if(m.count!==EXPECT_COUNT)",
              "function contractCheck","function listShapeCheck","function refuseContract",
              "function glassHits","R.contract={ok:_bad.length===0",
              "R.phase='incompatible'","effective:!!(_hits>0&&_patched>0)"])
