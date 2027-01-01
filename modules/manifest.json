@@ -32,7 +32,7 @@
     "search": 4,
     "vue-runtime": 1
   },
-  "launcherVersion": "2.0.0.0",
+  "launcherVersion": "2.0.1.0",
   "linkage": {
     "glassNote": "启动器按清单选择器补变量化玻璃规则，跟随开关，不改血肉字节",
     "glassTargets": [
