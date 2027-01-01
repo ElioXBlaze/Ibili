@@ -58,6 +58,13 @@
    源更新只动源；启动器只在装配/降级算法变化时升号。 */
 (async function(){
  var CH='先行版',SRC='pre-version-source';
+ // 埃利奥 10.1：Safari/Stay 的注入脚本运行在独立内容世界（Apple 官方口径），
+ // @grant none 在该族不等于 page world；Stay 官方 API 支持 unsafeWindow 桥。
+ // 装配/联动/玻璃一律落在 PW（page world），DOM 仍共享。
+ var PW=null;
+ try{if(typeof unsafeWindow!=='undefined'&&unsafeWindow)PW=unsafeWindow}catch(e){}
+ if(!PW||PW===window)PW=window;
+ R.world=(PW===window)?'page-or-direct':'isolated-unsafeWindow-bridge';
  var SOURCE = SRC;
  var RAW='https://raw.githubusercontent.com/ElioXBlaze/Ibili/'+SRC+'/probe.json';
  var JSD='https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@'+SRC+'/probe.json';
@@ -94,7 +101,7 @@
    var ms=(list||[]).slice();
    ms.forEach(function(m){if(!m||!m.path)return;
     var pv=m.provides||[],got=[],miss=[];
-    pv.forEach(function(k){try{if(window[k]!==undefined)got.push(k);else miss.push(k)}catch(e){miss.push(k)}});
+    pv.forEach(function(k){try{if(PW[k]!==undefined)got.push(k);else miss.push(k)}catch(e){miss.push(k)}});
     R.modules[m.path]={provides:pv.length,found:got.length,missing:miss,cssIds:m.cssIds||[],domain:m.domain||null};
     R.linkage.total++;R.linkage.segments.push(m.path);
     if(pv.length&&!miss.length)R.linkage.ok++;
@@ -106,7 +113,7 @@
   }catch(e){R.linkageErr=String(e)}}
  // 埃利奥：全域毛玻璃作用域补片（启动器与模块的装配后联动；不改血肉字节、不动三层 sha）
  function applyGlassScope(){function once(){try{
-   var st=window.__IB_SETTINGS__&&window.__IB_SETTINGS__.value;
+   var st=PW.__IB_SETTINGS__&&PW.__IB_SETTINGS__.value;
    var on=!!(st&&(typeof st.enableFrostedGlass==='boolean'?st.enableFrostedGlass:!st.disableFrostedGlass));
    if(!on||document.documentElement.classList.contains('disable-frosted-glass')){
     try{document.querySelectorAll('#ib-elastic-glass-css').forEach(function(n){if(n.parentNode)n.parentNode.removeChild(n)})}catch(e){}
@@ -196,7 +203,7 @@
     for(var q=0;q<list.length;q++){var cv=await iget(db,list[q].path);if(!cv){ok=false;break}
      R.hit++;buf.push(cv.text)}
     if(ok){var btxt=buf.join('');R.assembled=btxt.length;R.checks.assembly=(await sha(btxt))===as;
-     if(R.checks.assembly){R.phase='done';R.mode='shared';(0,eval)(btxt);hideNotice();linkage();applyGlassScope();
+     if(R.checks.assembly){R.phase='done';R.mode='shared';if(PW!==window){PW.eval(btxt)}else{(0,eval)(btxt)}hideNotice();linkage();applyGlassScope();
       R.totalMs=Math.round(performance.now()-R.t0);mark();return}
      R.phase='integrity';warn('拼串摘要不符');dropLease();R.totalMs=Math.round(performance.now()-R.t0);mark();return}
    }
@@ -263,7 +270,7 @@
    if(R.mode!=='warm'){await iput(db,'list',list);await iput(db,'assemblySha',JSON.parse(mraw).sha256);
     localStorage.setItem('ib.msha/'+CH,pj.manifestSha256);localStorage.setItem('ib.base/'+CH,pj.base)}
    // ⑥ warm 也无条件装配（probe 门控 ≠ 装配跳过）
-   (0,eval)(text);R.phase='done';stage('已就绪');hideNotice();linkage();applyGlassScope();
+   if(PW!==window){PW.eval(text)}else{(0,eval)(text)}R.phase='done';stage('已就绪');hideNotice();linkage();applyGlassScope();
    if(R.role==='owner'){try{var c=new BroadcastChannel('ib.elio.'+CH);c.postMessage({t:'ready'})}catch(e){}}
   }else{R.phase='integrity';warn('缺块/摘要不符 '+bad.join(','));dropLease()}
  }catch(e){R.err=String(e);R.phase='error';warn('运行时失败：'+String(e));dropLease()}

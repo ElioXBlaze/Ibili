@@ -38,7 +38,7 @@ SPEC_PATH = "docs/release-spec.md"
 PREVIEW_TREE = ["Ibili.user.js", SPEC_PATH]
 BRANCHES = ["main", "extension", "dist", "stable-version-source", "pre-version-source"]
 SOURCE_BRANCHES = ["stable-version-source", "pre-version-source"]
-SOURCE_TREE = ['assets/big-vip.svg', 'assets/brand.svg', 'assets/characters/figures/a.png', 'assets/characters/figures/b.png', 'assets/characters/figures/c.png', 'assets/characters/figures/d.png', 'assets/characters/iris/cross.png', 'assets/characters/iris/surprise.png', 'assets/donate/alipay.jpg', 'assets/donate/wechat.jpg', 'assets/locales/en.json', 'assets/locales/es.json', 'assets/locales/id.json', 'assets/locales/ja.json', 'assets/locales/ko.json', 'assets/locales/ru.json', 'assets/locales/th.json', 'assets/locales/vi.json', 'assets/locales/zh-CN.json', 'assets/locales/zh-HK.json', 'assets/locales/zh-TW.json', 'assets/manifest.json', 'assets/scenes/full/clouds.jpg', 'assets/scenes/full/gala.jpg', 'assets/scenes/full/harbor.jpg', 'assets/scenes/full/moonlight.jpg', 'assets/scenes/full/orbit.jpg', 'assets/scenes/full/ridge.jpg', 'assets/scenes/full/spring.jpg', 'assets/scenes/full/stage.jpg', 'assets/scenes/full/stars.jpg', 'assets/scenes/thumbs/clouds.jpg', 'assets/scenes/thumbs/gala.jpg', 'assets/scenes/thumbs/harbor.jpg', 'assets/scenes/thumbs/moonlight.jpg', 'assets/scenes/thumbs/orbit.jpg', 'assets/scenes/thumbs/ridge.jpg', 'assets/scenes/thumbs/spring.jpg', 'assets/scenes/thumbs/stage.jpg', 'assets/scenes/thumbs/stars.jpg', 'assets/version.json', 'bundle.js', 'docs/release-spec.md', 'modules/README.md', 'modules/i18n.a.js', 'modules/observability.a.js', 'modules/bundle-chunk.a.js', 'modules/bundle-chunk.b.js', 'modules/glass-scope.a.js', 'modules/search.a.js', 'modules/glass-scope.b.js', 'modules/bundle-chunk.c.js', 'modules/i18n.b.js', 'modules/bundle-chunk.d.js', 'modules/bundle-chunk.e.js', 'modules/bundle-chunk.f.js', 'modules/search.b.js', 'modules/search.c.js', 'modules/bundle-chunk.g.js', 'modules/governance.a.js', 'modules/bundle-chunk.h.js', 'modules/bundle-chunk.i.js', 'modules/bundle-chunk.j.js', 'modules/i18n.c.js', 'modules/layout-css.a.js', 'modules/i18n.d.js', 'modules/i18n.e.js', 'modules/search.d.js', 'modules/search.e.js', 'modules/search.f.js', 'modules/dock.a.js', 'modules/manifest.json', 'probe.json']
+SOURCE_TREE = ['assets/big-vip.svg', 'assets/brand.svg', 'assets/characters/figures/a.png', 'assets/characters/figures/b.png', 'assets/characters/figures/c.png', 'assets/characters/figures/d.png', 'assets/characters/iris/cross.png', 'assets/characters/iris/surprise.png', 'assets/donate/alipay.jpg', 'assets/donate/wechat.jpg', 'assets/locales/en.json', 'assets/locales/es.json', 'assets/locales/id.json', 'assets/locales/ja.json', 'assets/locales/ko.json', 'assets/locales/ru.json', 'assets/locales/th.json', 'assets/locales/vi.json', 'assets/locales/zh-CN.json', 'assets/locales/zh-HK.json', 'assets/locales/zh-TW.json', 'assets/manifest.json', 'assets/scenes/full/clouds.jpg', 'assets/scenes/full/gala.jpg', 'assets/scenes/full/harbor.jpg', 'assets/scenes/full/moonlight.jpg', 'assets/scenes/full/orbit.jpg', 'assets/scenes/full/ridge.jpg', 'assets/scenes/full/spring.jpg', 'assets/scenes/full/stage.jpg', 'assets/scenes/full/stars.jpg', 'assets/scenes/thumbs/clouds.jpg', 'assets/scenes/thumbs/gala.jpg', 'assets/scenes/thumbs/harbor.jpg', 'assets/scenes/thumbs/moonlight.jpg', 'assets/scenes/thumbs/orbit.jpg', 'assets/scenes/thumbs/ridge.jpg', 'assets/scenes/thumbs/spring.jpg', 'assets/scenes/thumbs/stage.jpg', 'assets/scenes/thumbs/stars.jpg', 'assets/version.json', 'bundle.js', 'docs/release-spec.md', 'modules/README.md', 'modules/asset-layer.a.js', 'modules/observability.a.js', 'modules/bundle-chunk.a.js', 'modules/i18n.a.js', 'modules/bundle-chunk.b.js', 'modules/iris-brand.a.js', 'modules/playback-rate.a.js', 'modules/bundle-chunk.c.js', 'modules/observability.b.js', 'modules/bundle-chunk.d.js', 'modules/vue-runtime.a.js', 'modules/i18n.b.js', 'modules/governance.a.js', 'modules/bundle-chunk.e.js', 'modules/iris-brand.b.js', 'modules/bundle-chunk.f.js', 'modules/search.a.js', 'modules/bundle-chunk.g.js', 'modules/bundle-chunk.h.js', 'modules/search.b.js', 'modules/bundle-chunk.i.js', 'modules/search.c.js', 'modules/search.d.js', 'modules/observability.c.js', 'modules/bundle-chunk.j.js', 'modules/dock.a.js', 'modules/bundle-chunk.k.js', 'modules/manifest.json', 'probe.json']
 # dist 白名单：5 条固定文件 + 2 条成品（版本无关模板，避免每次发版改护栏）
 DIST_FIXED = ["crx-info.json", "README.md", "publish.py", ".gitignore", SPEC_PATH]
 DIST_ASSET_RE = re.compile(r"^Ibili-(\d+\.\d+\.\d+\.\d+)(-Extension-Store\.zip|\.crx)$")
@@ -870,6 +870,8 @@ def check_m2_launcher(root: str, source_root: str | None, ext_root: str | None) 
                      "jsdelivr.net/gh","compatibility"]:
             ck(fn+" 承重 "+need,need in s,need)
         ck(fn+" 禁止页面 XHR 兜底","new XMLHttpRequest" not in s)
+        ck(fn+" world 自适应（Safari/Stay 隔离世界桥）",
+           "unsafeWindow" in s and "R.world=" in s and "PW.eval(" in s and "PW.__IB_SETTINGS__" in s)
         ck(fn+" 失败可见不静默","console.warn" in s and "data-ib-notice" in s)
         ck(fn+" 退役 Q 形态",all(x not in s for x in ["// @require","mode: 'require-bundle'","require:missing"]))
     if ext_root and os.path.isfile(os.path.join(ext_root,"manifest.json")):
@@ -879,7 +881,7 @@ def check_m2_launcher(root: str, source_root: str | None, ext_root: str | None) 
         exp_js=[]
         if source_root and os.path.isfile(os.path.join(source_root,"modules","manifest.json")):
             _m=json.loads(read(os.path.join(source_root,"modules","manifest.json")))
-            exp_js=["local-root.js"]+["e%03d.js"%i for i in range(1,65)]
+            exp_js=["local-root.js"]+["e%03d.js"%i for i in range(1,len(mods)+1)]
         ck("ext js[] 条数与源清单一致",len(js)==len(exp_js),str(len(js))+"/"+str(len(exp_js)))
         ck("ext js[] 按 order 全序",js==exp_js,str(js[:3]))
         ck("ext world/run_at",_cs[0].get("world")=="MAIN" and
@@ -1205,6 +1207,8 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
         ck("launcher 通道裸 @ 强制","reject_bare_mentions(body)" in _seg)
     ck("SOURCE_TREE 自洽",len(SOURCE_TREE)==len(set(SOURCE_TREE)) and len(SOURCE_TREE)==73)
     ck("CI validate.yml 接 derive-base 契约","python3 scripts/derive-base.py" in read(os.path.join(root,".github","workflows","validate.yml")))
+    ck("埃利奥 10.1 扩展本地打包脚本",os.path.isfile(os.path.join(root,"scripts","build-extension.py")))
+    ck("埃利奥 10.1 CDN purge 脚本",os.path.isfile(os.path.join(root,"scripts","purge-jsdelivr.py")))
     # Q 形态：源分支规范镜像须与 main 逐字相同（不依赖 --check-branches 的远端调用）
     if source_root and os.path.isfile(os.path.join(source_root,"docs","release-spec.md")):
         ck("源规范镜像逐字",read(os.path.join(source_root,"docs","release-spec.md"))==
@@ -1223,6 +1227,12 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
         ck("assembly_contract",m.get("assembly",{}).get("join")=="texts.join('')" and
            len(m.get("assembly",{}).get("gates",[]))==3)
         ck("cache_policy",m.get("cachePolicy",{}).get("key")=="manifestSha256")
+        ck("executable_units",all(x.get("executable") and x.get("nodeCheck")
+           and x.get("unitCount",0)>=1 for x in mods))
+        ck("v4_boundary_contract",m.get("schema")=="ib.modules.elio.v4"
+           and "可独立注入" in m.get("naming",{}).get("boundary",""))
+        ck("v4_assembly_contract","js[] 静态注入" in m.get("assembly",{}).get("local","")
+           and m.get("cachePolicy",{}).get("purge"))
         ck("segment_evidence",all(("evidence" in x and "evidenceHits" in x and "strength" in x) for x in mods)
            and all(x["strength"]=="strong" or x["domain"]=="bundle-chunk" for x in mods))
         ck("linkage_contract",bool(m.get("linkage",{}).get("glassTargets"))
