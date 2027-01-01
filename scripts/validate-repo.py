@@ -1275,6 +1275,23 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
     ck("埃利奥 10.8 验包结论进交付清单",
        "GITHUB_STEP_SUMMARY" in wf and "交付清单与评定材料" in wf
        and "口径边界" in wf and "elio_ext_verify.json" in wf)
+    cg=os.path.join(root,"scripts","contract-ci-gate.py")
+    ck("埃利奥 10.9 清单门控真 CI 化",bool(re.search(r"(?m)^\s+contract_ci:\s*$",wf))
+       and "inputs.contract_ci" in wf and "contract-ci-gate.py" in wf
+       and "playwright install --with-deps chromium" in wf and "[CONTRACTCI]" in read(cg)
+       and "ck.append(('phase',e.get('phase')==expect" in read(cg)
+       and "'visible',bool(e.get('notice'))" in read(cg))
+    ae=os.path.join(root,"scripts","assess-evidence.py")
+    ck("埃利奥 10.9 评定材料能验分账",os.path.isfile(ae)
+       and "V_PASS,V_FAIL,V_MISS='通过','不通过','证据缺失'" in read(ae)
+       and "证据缺失不视为通过" in read(ae) and "[ASSESS]" in read(ae)
+       and "能验层" in read(ae) and "不能验层" in read(ae)
+       and "assess-evidence.py" in wf and "--summary" in wf)
+    efp=os.path.join(root,"scripts","effective-follow.py")
+    ck("埃利奥 10.9 多时点跟随复验",os.path.isfile(efp)
+       and "stable=(json.dumps(x,sort_keys=True,ensure_ascii=False)" in read(efp)
+       and "isolated-unsafeWindow-bridge" in read(efp) and "[EFFFOLLOW]" in read(efp)
+       and "effective-follow.py" in wf)
     # Q 形态：源分支规范镜像须与 main 逐字相同（不依赖 --check-branches 的远端调用）
     if source_root and os.path.isfile(os.path.join(source_root,"docs","release-spec.md")):
         ck("源规范镜像逐字",read(os.path.join(source_root,"docs","release-spec.md"))==

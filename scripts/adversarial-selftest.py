@@ -55,6 +55,20 @@ MUT=[
  {'id':'M19_summary_drop_delivery','file':'main/.github/workflows/validate.yml',
   'old':'>> "$GITHUB_STEP_SUMMARY"','new':'>> /dev/null',
   'expect':'埃利奥 10.8 验包结论进交付清单'},
+ {'id':'M20_contractci_drop_assert','file':'main/scripts/contract-ci-gate.py',
+  'old':"ck.append(('phase',e.get('phase')==expect",'new':"ck.append(('phase',True",
+  'expect':'埃利奥 10.9 清单门控真 CI 化'},
+ {'id':'M21_contractci_drop_input','file':'main/.github/workflows/validate.yml',
+  'old':'      contract_ci:','new':'      contract_ci_disabled:',
+  'expect':'埃利奥 10.9 清单门控真 CI 化'},
+ {'id':'M22_assess_drop_missing','file':'main/scripts/assess-evidence.py',
+  'old':"V_PASS,V_FAIL,V_MISS='通过','不通过','证据缺失'",
+  'new':"V_PASS,V_FAIL,V_MISS='通过','不通过','通过'",
+  'expect':'埃利奥 10.9 评定材料能验分账'},
+ {'id':'M23_efffollow_drop_stable','file':'main/scripts/effective-follow.py',
+  'old':'stable=(json.dumps(x,sort_keys=True,ensure_ascii=False)',
+  'new':'stable=(True or json.dumps(x,sort_keys=True,ensure_ascii=False)',
+  'expect':'埃利奥 10.9 多时点跟随复验'},
 ]
 def clone(src,dst):
     # 沙盒禁止 copystat/chmod：只复制字节，不复制元数据

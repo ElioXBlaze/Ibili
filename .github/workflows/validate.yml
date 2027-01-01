@@ -35,6 +35,11 @@ on:
         required: false
         type: boolean
         default: false
+      contract_ci:
+        description: '埃利奥 10.9：清单门控真 CI 化 + 生效态多时点跟随复验（离线 Playwright，不访问真站）'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -131,7 +136,7 @@ jobs:
           cp -a src/stable-version-source /tmp/elio_layout/stable-version-source
           cp -a src/extension /tmp/elio_layout/extension
           python3 scripts/adversarial-selftest.py --layout /tmp/elio_layout \
-            --only M0_baseline,M1_index_old_wording,M5_build_drop_glass,M6_workflow_drop_selftest,M7_tpl_drop_targets,M8_source_tree_drop,M9_git_metadata_noise,M10_workflow_drop_mutation,M11_verifier_drop_sha,M12_linkage_drop_ticks,M13_linkage_drop_follow,M14_drop_ext_gate,M15_stalecheck_drop_schema,M16_contract_drop_schema,M17_glass_drop_effective,M18_tpl_drop_effective,M19_summary_drop_delivery \
+            --only M0_baseline,M1_index_old_wording,M5_build_drop_glass,M6_workflow_drop_selftest,M7_tpl_drop_targets,M8_source_tree_drop,M9_git_metadata_noise,M10_workflow_drop_mutation,M11_verifier_drop_sha,M12_linkage_drop_ticks,M13_linkage_drop_follow,M14_drop_ext_gate,M15_stalecheck_drop_schema,M16_contract_drop_schema,M17_glass_drop_effective,M18_tpl_drop_effective,M19_summary_drop_delivery,M20_contractci_drop_assert,M21_contractci_drop_input,M22_assess_drop_missing,M23_efffollow_drop_stable \
             --out /tmp/elio_mutation.json | tee /tmp/elio_mutation.log
           python3 - <<'PY'
           import json,io
@@ -143,6 +148,36 @@ jobs:
           for x in bad:print('::error::[MUTATION] %s %s'%(x['id'],x.get('verdict')))
           if bad:raise SystemExit(1)
           PY
+
+      # 埃利奥 10.9：CI 环境跑浏览器只装需要的 Chromium；workers 串行优先可再现。
+      - name: Setup offline Chromium (dispatch only)
+        if: github.event_name == 'workflow_dispatch' && inputs.contract_ci
+        run: |
+          python3 -m pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium
+
+      # 清单结构门控的 CI 化：主文档 / probe / branches / 清单 / 27 块全由本地 checkout 注入，
+      # 零外网依赖，让「旧字节停装且可见」在 CI 环境可重复复现。
+      - name: Contract gate CI replay (dispatch only)
+        if: github.event_name == 'workflow_dispatch' && inputs.contract_ci
+        run: |
+          python3 scripts/contract-ci-gate.py \
+            --launcher Ibili.preview.user.js \
+            --manifest src/pre-version-source/modules/manifest.json \
+            --probe src/pre-version-source/probe.json \
+            --segments src/pre-version-source/modules \
+            --out /tmp/elio_contract_ci.json --ci | tee /tmp/elio_contract_ci.log
+
+      # 生效态在桥形态与关闭路径的多时点跟随复验（防抖窗口二次一致性校验）。
+      - name: Effective follow replay (dispatch only)
+        if: github.event_name == 'workflow_dispatch' && inputs.contract_ci
+        run: |
+          python3 scripts/effective-follow.py \
+            --launcher Ibili.preview.user.js \
+            --manifest src/pre-version-source/modules/manifest.json \
+            --probe src/pre-version-source/probe.json \
+            --segments src/pre-version-source/modules \
+            --out /tmp/elio_effective_follow.json --ci | tee /tmp/elio_effective_follow.log
 
       # 埃利奥 10.7：交付链上的发布前门禁。用 CI 已 checkout 的源清单 + 模块 + 历史资源包
       # 现场重建候选扩展包，再用与脚本版同真值的 verify-extension.py 逐段校验；
@@ -185,6 +220,18 @@ jobs:
           print('**口径边界**：安装/交付前的离线同真值校验，不是运行时完整性防护；')
           print('MV3 解包加载无 SRI，商店安装版由 Chrome 侧完整性哈希与 CRX3 签名承重。')
           PY
+
+      # 埃利奥 10.9：评定材料按能验层 / 不能验层分账；证据缺失不视为通过，不代签放行。
+      - name: Extension assessment ledger (evaluate material, dispatch only)
+        if: github.event_name == 'workflow_dispatch' && inputs.ext_verify
+        run: |
+          python3 scripts/assess-evidence.py \
+            --verify /tmp/elio_ext_verify.json \
+            --build-log /tmp/elio_ext_build.log \
+            --contract-ci /tmp/elio_contract_ci.json \
+            --effective /tmp/elio_effective_follow.json \
+            --out /tmp/elio_assess.json --summary "$GITHUB_STEP_SUMMARY" --ci \
+            | tee /tmp/elio_assess.log
 
       - name: Archive validator log (observability, no gating change)
         if: always()
