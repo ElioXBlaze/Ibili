@@ -1,9 +1,9 @@
 {
   "compatibility": {
-    "launcher": "2.0.0.0",
+    "launcher": "2.0.1.0",
     "source": "4.4.0.0"
   },
-  "launcher": "2.0.0.0",
+  "launcher": "2.0.1.0",
   "locales": [
     "zh-CN",
     "zh-HK",

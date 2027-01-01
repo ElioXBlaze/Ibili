@@ -1200,7 +1200,7 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
     vg=os.path.join(root,"docs","versioning.md")
     if os.path.isfile(vg):
         ck("版本规则含双谱系","## 双谱系" in read(vg) and "launcher-v" in read(vg))
-        ck("版本规则含 2.0.0.0 与兼容矩阵","**L 谱系 2.0.0.0" in read(vg) and "兼容矩阵" in read(vg) and "derive-base.py" in read(vg))
+        ck("版本规则含 L 谱系与兼容矩阵",("**L 谱系 "+SPEC_L) in read(vg) and "兼容矩阵" in read(vg) and "derive-base.py" in read(vg))
     ix=os.path.join(root,"docs","index.md")
     if os.path.isfile(ix):ck("index 四分支镜像口径","四分支镜像" in read(ix) and "五分支镜像" not in read(ix))
     if os.path.isfile(ix):
@@ -1403,6 +1403,7 @@ def main() -> int:
     check_m4_facade(root)
     check_m7_complete(root)
     check_f1_contracts(root, a.source_root)
+    check_contract_truth(root, a.source_root)
     check_static_contracts(root, a.source_root)
     check_v18_gate_matrix(root)
     if a.check_preview:
@@ -1421,6 +1422,66 @@ def main() -> int:
 
 
 
+
+def check_contract_truth(root: str, source_root: str | None) -> None:
+    """契约真值：docs/contract.json 为规范码唯一落点，逐项与门面/启动器/两源清单与 probe 对齐。"""
+    def ck(n,c,d=""):
+        if not c: fail("CONTRACT %s%s"%(n,("："+d) if d else ""))
+    p=os.path.join(root,"docs","contract.json")
+    if not os.path.isfile(p): fail("CONTRACT 缺少 docs/contract.json");return
+    try: c=json.loads(read(p))
+    except Exception as e: fail("CONTRACT 解析失败 %s"%str(e)[:80]);return
+    ck("schema",c.get("schema")=="ib.contract.v1",str(c.get("schema")))
+    lin=c.get("lineages",{});mf=c.get("manifest",{});ca=c.get("cache",{})
+    ck("谱系与门面一致",lin.get("launcher")==SPEC_L and lin.get("source")==SPEC_V,
+       "%s / %s vs %s / %s"%(lin.get("launcher"),lin.get("source"),SPEC_L,SPEC_V))
+    try: vp=json.loads(read(os.path.join(root,"docs","version.json")))
+    except Exception: vp={}
+    ck("版本指针",vp.get("launcher")==lin.get("launcher"),str(vp.get("launcher")))
+    ck("兼容矩阵",bool(c.get("compatibility",{}).get("launcher")))
+    ck("清单契约",mf.get("schema")=="ib.modules.elio.v4" and isinstance(mf.get("count"),int)
+       and mf.get("count")>0 and bool(mf.get("first")) and bool(mf.get("sha256")),
+       str(mf)[:180])
+    ck("缓存契约",ca.get("ttlMs")==21600000 and ca.get("revalidateMs")==1800000
+       and len(ca.get("keys",[]))==5,str(ca)[:180])
+    ck("通道绑定",len(c.get("channels",{}))==2 and
+       c["channels"]["stable"]["source"]=="stable-version-source" and
+       c["channels"]["preview"]["source"]=="pre-version-source")
+    # 两启动器契约常量与缓存参数由 contract.json 承重
+    for fn,ch in [("Ibili.user.js","stable"),("Ibili.preview.user.js","preview")]:
+     t=read(os.path.join(root,fn))
+     ck(fn+" 契约常量","EXPECT_LAUNCHER='"+str(lin.get("launcher"))+"'" in t
+        and "EXPECT_COUNT="+str(mf.get("count")) in t
+        and "EXPECT_FIRST='"+str(mf.get("first"))+"'" in t
+        and "var TTL="+str(ca.get("ttlMs")) in t and ",REVAL="+str(ca.get("revalidateMs")) in t)
+     ck(fn+" 缓存优先装配","ib.probe.ttl/" in t and "function revalidate()" in t
+        and "'force-cache'" in t and "cache:cache||'no-cache'" in t)
+    # 两源清单/probe 与真值逐项一致（本地源树存在时才判，避免无源树时假绿）
+    roots=[]
+    if source_root:
+     roots.append(source_root)
+     sib=os.path.join(os.path.dirname(source_root),"stable-version-source")
+     if os.path.isdir(sib) and os.path.abspath(sib)!=os.path.abspath(source_root):roots.append(sib)
+    for sr in roots:
+     mp=os.path.join(sr,"modules","manifest.json")
+     if not os.path.isfile(mp):continue
+     m=json.loads(read(mp));br=os.path.basename(sr)
+     ck(br+" 清单真值",m.get("schema")==mf.get("schema") and m.get("count")==mf.get("count")
+        and m.get("sha256")==mf.get("sha256") and m.get("total")==mf.get("total")
+        and m.get("launcherVersion")==lin.get("launcher")
+        and m.get("modules",[{}])[0].get("path")==mf.get("first"),
+        str([m.get(x) for x in ["schema","count","sha256","launcherVersion"]]))
+     pp=os.path.join(sr,"probe.json")
+     if os.path.isfile(pp):
+      pr=json.loads(read(pp))
+      ck(br+" probe 真值",pr.get("schema")==c.get("probe",{}).get("schema")
+         and pr.get("manifestSha256")==hashlib.sha256(io.open(mp,"rb").read()).hexdigest()
+         and pr.get("baseScheme")==c.get("probe",{}).get("baseScheme")
+         and pr.get("compatibility",{}).get("launcher")==c.get("compatibility",{}).get("launcher"),
+         str(pr.get("manifestSha256"))[:20])
+    ix=read(os.path.join(root,"docs","index.md"))
+    ck("公开目录分级",all(x not in ix for x in ["docs/elio-r10-","docs/elio-ab-evidence.md"]))
+    ck("流程引用真值","contract.json" in read(os.path.join(root,"docs","flow.md")))
 
 def check_f1_contracts(root: str, source_root: str | None) -> None:
     """F1：双谱系、启动器独立发布链、门面两 js、四分支镜像口径、隐私与实现一致。"""

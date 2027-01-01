@@ -15,16 +15,22 @@ def main():
  ap=argparse.ArgumentParser()
  ap.add_argument('--manifest',required=True);ap.add_argument('--probe',required=True)
  ap.add_argument('--boot',default=None);ap.add_argument('--out',default=None)
+ ap.add_argument('--contract',default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'docs','contract.json'))
  ap.add_argument('--ci',action='store_true');a=ap.parse_args()
+ # 规范码唯一落点：docs/contract.json；文件缺失时用现行字面量兜底，不静默放行。
+ EXPECT_SCHEMA_FALLBACK='ib.modules.elio.v4'
+ try:C=json.load(io.open(a.contract,encoding='utf8'))
+ except Exception:C={'manifest':{'schema':EXPECT_SCHEMA_FALLBACK,'count':27},'lineages':{'launcher':'','source':''}}
  mb=io.open(a.manifest,'rb').read();m=json.loads(mb)
  p=json.load(io.open(a.probe,encoding='utf8'))
  paths=[m['paths'][str(i)] for i in range(1,m['count']+1)]
  r=[]
  def ck(n,c,d=''):r.append({'name':n,'pass':bool(c),'detail':str(d)})
- ck('清单 schema 为现行 v4',m.get('schema')=='ib.modules.elio.v4',m.get('schema'))
- ck('清单 launcherVersion 2.0.0.0',m.get('launcherVersion')=='2.0.0.0',m.get('launcherVersion'))
- ck('清单 sourceVersion 4.4.0.0',m.get('sourceVersion')=='4.4.0.0',m.get('sourceVersion'))
- ck('清单 count 27 / paths 齐备',m.get('count')==27 and len(paths)==27,m.get('count'))
+ mf=C['manifest'];lin=C['lineages']
+ ck('清单 schema 与契约真值一致',m.get('schema')==mf['schema'],m.get('schema'))
+ ck('清单 launcherVersion 与契约真值一致',m.get('launcherVersion')==lin['launcher'],m.get('launcherVersion'))
+ ck('清单 sourceVersion 与契约真值一致',m.get('sourceVersion')==lin['source'],m.get('sourceVersion'))
+ ck('清单 count / paths 齐备',m.get('count')==mf['count'] and len(paths)==mf['count'],m.get('count'))
  ck('命名 scheme domain.letter',m.get('naming',{}).get('scheme')=='domain.letter')
  ck('probe.manifestSha256 == sha(清单字节)',p.get('manifestSha256')==sha(mb),sha(mb)[:20])
  ck('probe.baseCommit 与 base 内 commit 一致',

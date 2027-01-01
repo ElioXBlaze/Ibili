@@ -81,7 +81,8 @@ MUT=[
  {'id':'M27_public_index_relist','file':'main/docs/index.md',
   'old':'## 现行规则速查',
   'new':'[`docs/elio-r10-10.md`](https://github.com/ElioXBlaze/Ibili/blob/main/docs/elio-r10-10.md)\n\n## 现行规则速查',
-  'expect':'不应登记内部过程档案'},
+  'expect':'不应登记内部过程档案'}, {'id':'M28_contract_count_drift','file':'main/docs/contract.json',
+  'old':'"count": 27','new':'"count": 28','expect':'CONTRACT 清单契约'},
 ]
 def clone(src,dst):
     # 沙盒禁止 copystat/chmod：只复制字节，不复制元数据

@@ -16,7 +16,7 @@
 // @homepageURL  https://github.com/ElioXBlaze/Ibili
 // @supportURL   https://github.com/ElioXBlaze/Ibili/issues
 // @license      GPL-3.0-or-later
-// @version      2.0.0.0
+// @version      2.0.1.0
 // @updateURL    https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js
 // @downloadURL  https://raw.githubusercontent.com/ElioXBlaze/Ibili/main/Ibili.preview.user.js
 // @description  Ibili · 全设备 B 站增强：11 语界面、35 档倍速、手势、画中画、页内搜索、三连、屏蔽、截帧、IP 属地。direct-repo assets / zero CDN / persistent local cache / startup ETag check · runtime assemble via jsdelivr@commit from pre-version-source · 11 langs (zh-CN/en resident, 9 on demand) · settings stay local
@@ -52,7 +52,7 @@
 // @connect      api.github.com
 // @run-at       document-start
 // ==/UserScript==
-/* Ibili launcher 2.0.0.0 — 埃利奥计划落实形态
+/* Ibili launcher 2.0.1.0 — 埃利奥计划落实形态
    page world（@grant none 拿回页面符号）、运行时装配、三层 sha、异步 CSP 探测 + DOM 可见降级、
    probe 协商不可变前缀、短退避 jitter + 镜像回退、共享缓存单点惊群、缓存完整性守卫、失败不锁死。
    源更新只动源；启动器只在装配/降级算法变化时升号。 */
@@ -103,7 +103,7 @@
 
  // 埃利奥 10.8：清单结构真值门控 —— 旧 probe + 旧清单 + 旧块三层 sha 各自自洽，
  // 也必须因 schema / launcherVersion / count / paths 与启动器不匹配而停装（可见 incompatible）。
- var EXPECT_SCHEMA='ib.modules.elio.v4',EXPECT_LAUNCHER='2.0.0.0',
+ var EXPECT_SCHEMA='ib.modules.elio.v4',EXPECT_LAUNCHER='2.0.1.0',
      EXPECT_SOURCE='4.4.0.0',EXPECT_COUNT=27,EXPECT_FIRST='modules/asset-layer.a.js';
  function contractCheck(m){
   var r=[];
@@ -215,11 +215,25 @@
   var iv=setInterval(once,8000);setTimeout(function(){clearInterval(iv)},600000);
   once();}
  function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+ // 缓存优先装配后的后台节流协商：按 REVAL 窗口静默复核一次，只更新租约/标记漂移，
+ // 绝不阻塞首屏、绝不替换已装配的字节。发现清单摘要变化即释放租约，下次导航走冷路径。
+ async function revalidate(){try{
+   var pj=await (await get(RAW)).json();
+   var hd=await (await get('https://api.github.com/repos/ElioXBlaze/Ibili/branches/'+SRC)).json();
+   var head=hd&&hd.commit&&hd.commit.sha;
+   if(head&&head!==pj.baseCommit)
+    pj=await (await get('https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@'+head+'/probe.json')).json();
+   if(pj&&pj.manifestSha256){
+    localStorage.setItem('ib.probe.ttl/'+CH,String(Date.now()));
+    if(pj.manifestSha256!==localStorage.getItem('ib.msha/'+CH)){
+     dropLease();warn('源已更新，下次导航换源');}
+   }
+  }catch(e){R.revalErr=String(e)}}
  async function sha(s){var d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
   return Array.from(new Uint8Array(d)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
- async function get(u){R.req++;
+ async function get(u,cache){R.req++;
   for(var a=0;a<2;a++){
-   try{var r=await fetch(u,{cache:'no-store'});
+   try{var r=await fetch(u,{cache:cache||'no-cache'});
     if(r.status===429||r.status===502||r.status===503){R.fallback++;await sleep(40+Math.random()*70);continue}
     if(!r.ok)throw new Error('HTTP '+r.status);return r;
    }catch(e){R.fallback++;if(a===1)throw e;await sleep(40+Math.random()*70)}
@@ -240,7 +254,7 @@
  function iput(db,k,v){if(!db){MEM[k]=v;return Promise.resolve()}
   return new Promise(function(res){try{var t=db.transaction('chunks','readwrite');
    t.objectStore('chunks').put(v,k);t.oncomplete=function(){res()};t.onerror=function(){res()}}catch(e){res()}})}
- function dropLease(){R.leaseDrop++;try{localStorage.removeItem('ib.probe.lease/'+CH);localStorage.removeItem('ib.msha/'+CH)}catch(e){}}
+ function dropLease(){R.leaseDrop++;try{localStorage.removeItem('ib.probe.lease/'+CH);localStorage.removeItem('ib.msha/'+CH);localStorage.removeItem('ib.probe.ttl/'+CH)}catch(e){}}
  // 缓存完整性守卫（逐出/部分态恢复承重面）
  async function complete(db,list,as){if(!list||!as)return false;
   for(var i=0;i<list.length;i++){var v=await iget(db,list[i].path);if(!v||v.sha!==list[i].sha256)return false}
@@ -258,9 +272,13 @@
   var ok=await complete(db,list,as),old=localStorage.getItem('ib.msha/'+CH);
   var cachedBase=localStorage.getItem('ib.base/'+CH);
   var now=Date.now(),d=+localStorage.getItem('ib.probe.lease/'+CH)||0;
-  if(now<d){
-   R.role='waiter';
-   var ch=null;try{ch=new BroadcastChannel('ib.elio.'+CH)}catch(e){}
+  var TTL=21600000,REVAL=1800000;
+  var ttlT=+localStorage.getItem('ib.probe.ttl/'+CH)||0;
+  var ttlHit=ok&&listShapeCheck(list)&&old&&cachedBase&&(now-ttlT)<TTL;
+  if(now<d||ttlHit){
+   R.role=ttlHit?'cached':'waiter';
+   var ch=null;
+   if(!ttlHit){try{ch=new BroadcastChannel('ib.elio.'+CH)}catch(e){}
    await new Promise(function(res){var t0=performance.now(),done=false;
     function stop(v){if(done)return;done=true;R.event=v;res()}
     if(ch)ch.onmessage=function(e){if(e.data&&e.data.t==='ready')stop(e.data)};
@@ -268,8 +286,8 @@
      if(await complete(db,l,a)){stop({t:'cache'});clearInterval(iv)}
      else if(performance.now()-t0>3000){clearInterval(iv);stop(null)}},180);
    });
-   list=await iget(db,'list');as=await iget(db,'assemblySha');ok=await complete(db,list,as);
-   if(ok&&R.event){
+   list=await iget(db,'list');as=await iget(db,'assemblySha');ok=await complete(db,list,as);}
+   if(ok&&(ttlHit||R.event)){
     // 共享缓存快路径同样吃清单形态门控（缓存里的 19 段旧 list 不许装配）
     if(!listShapeCheck(list)){refuseContract(['cacheList='+(list&&list.length)]);return}
     // 共享缓存快路径：0 网络跳，仍做拼串 sha 第三层门控后无条件装配
@@ -277,7 +295,8 @@
     for(var q=0;q<list.length;q++){var cv=await iget(db,list[q].path);if(!cv){ok=false;break}
      R.hit++;buf.push(cv.text)}
     if(ok){var btxt=buf.join('');R.assembled=btxt.length;R.checks.assembly=(await sha(btxt))===as;
-     if(R.checks.assembly){R.phase='done';R.mode='shared';if(PW!==window){PW.eval(btxt)}else{(0,eval)(btxt)}hideNotice();linkage();followLinkage();applyGlassScope();
+     if(R.checks.assembly){R.phase='done';R.mode=ttlHit?'cached':'shared';if(PW!==window){PW.eval(btxt)}else{(0,eval)(btxt)}hideNotice();linkage();followLinkage();applyGlassScope();
+      if(ttlHit&&now-ttlT>REVAL)revalidate();
       R.totalMs=Math.round(performance.now()-R.t0);mark();return}
      R.phase='integrity';warn('拼串摘要不符');dropLease();R.totalMs=Math.round(performance.now()-R.t0);mark();return}
    }
@@ -291,8 +310,10 @@
   R.base=pj.base||('https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@'+SRC+'/');
   // 埃利奥：分支 URL 有 12h 共享缓存，可能返回改造前的旧 probe。
   // 用 GitHub API 读源分支真实 HEAD，不一致就改用 @HEAD 的 immutable probe（源与启动器自适应）。
-  try{
+  var headT=+localStorage.getItem('ib.head/'+CH)||0;
+  if(now-headT>TTL)try{
    var hd=await (await get('https://api.github.com/repos/ElioXBlaze/Ibili/branches/'+SRC)).json();
+   localStorage.setItem('ib.head/'+CH,String(now));
    var head=hd&&hd.commit&&hd.commit.sha;
    if(head&&head!==pj.baseCommit){
     var p2=await (await get('https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@'+head+'/probe.json')).json();
@@ -331,7 +352,7 @@
     var urls=[R.base+m.path,'https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@'+SRC+'/'+m.path];
     t=null;
     for(var k=0;k<urls.length&&!t;k++){
-     try{t=await (await get(urls[k])).text();if(k>0)R.fallback++}catch(e){t=null}
+     try{t=await (await get(urls[k],k===0?'force-cache':'no-cache')).text();if(k>0)R.fallback++}catch(e){t=null}
     }
     if(t===null){bad.push(m.path);continue}
     R.miss++;R.bytes+=t.length;
@@ -351,6 +372,7 @@
    if(R.mode!=='warm'){await iput(db,'list',list);await iput(db,'assemblySha',JSON.parse(mraw).sha256);
     localStorage.setItem('ib.msha/'+CH,pj.manifestSha256);localStorage.setItem('ib.base/'+CH,pj.base)}
    // ⑥ warm 也无条件装配（probe 门控 ≠ 装配跳过）
+   localStorage.setItem('ib.probe.ttl/'+CH,String(Date.now()));
    if(PW!==window){PW.eval(text)}else{(0,eval)(text)}R.phase='done';stage('已就绪');hideNotice();linkage();followLinkage();applyGlassScope();
    if(R.role==='owner'){try{var c=new BroadcastChannel('ib.elio.'+CH);c.postMessage({t:'ready'})}catch(e){}}
   }else{R.phase='integrity';warn('缺块/摘要不符 '+bad.join(','));dropLease()}

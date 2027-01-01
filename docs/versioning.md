@@ -39,6 +39,7 @@ X / Y 位需要进位时同样递推（例：`4.3.9.1` 奔向 `4.4.0.0`）。
 - 发行版真值由两源分支清单 `sourceVersion` 与 `probe.json` 的 `release` 承重；`main` 门面不放发行版产物。
 - 两个启动器各有独立 **L 谱系**（1.9 起为 `2.0.0.0`，见下节），`@updateURL` 指各自自身、`@downloadURL` 指完整启动器；订阅哪条只从哪条更新，互不串版。
 - **L 谱系 2.0.0.0（埃利奥 1.9 定案）**：装配形态由「`@require` 整包」改为「运行时协商装配」，属代码体变化，按判定表升主版本号到 `2.0.0.0`；扩展版包 `manifest.version` 与两脚本版 `@version` 同为 `2.0.0.0`，三启动器同谱系。
+- **L 谱系 2.0.1.0（缓存协商优化）**：装配形态不变，协商层改为缓存优先 + 后台节流复核、`@commit` 前缀强缓存；属算法变化，按判定表升次版本，两启动器同批；两源清单 `launcherVersion` 与门面指针同步。`launcher-v` tag 待评定放行后补发。
 - **双谱系兼容矩阵**：SemVer 的 `X.Y.Z` 只描述一个公共 API，不表达「启动器 ↔ 源」跨组件兼容。兼容边由两源 `modules/manifest.json` 的 `compatibility.launcher` / `source` 与 `probe.json` 的 `compatibility.launcher` 显式承重，启动器加载前校验；**不靠版本号数字猜兼容**。
 - **源协商 URL 契约**：`probe.json` 的 `base` 必须是 `https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@<40 位真实 commit SHA>/`，由 `scripts/derive-base.py` 从源分支 HEAD 生成并回读。发布顺序：先推源 → 取 sha → 写 probe.base → 推 probe → GET 回读；**伪标识 / 分支名 / 版本别名不得作 base**。
 

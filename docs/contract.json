@@ -1,0 +1,24 @@
+{
+  "schema": "ib.contract.v1",
+  "note": "规范码的单一机器真值。改这里并同步消费者；其他文件不各写一份新值。现行流程见 docs/flow.md §5。",
+  "lineages": {"launcher": "2.0.1.0", "source": "4.4.0.0"},
+  "compatibility": {"launcher": ">=2.0.0.0 <3.0.0.0"},
+  "manifest": {
+    "schema": "ib.modules.elio.v4", "count": 27,
+    "first": "modules/asset-layer.a.js",
+    "sha256": "e1cef1f457656c6a83b66527771531a6c451165ebb9dfe0167e48e93a7095a0c",
+    "total": 6642674, "domains": 10, "glassTargets": 12
+  },
+  "probe": {"schema": "ib.probe.v2", "baseScheme": "jsdelivr@commit"},
+  "channels": {
+    "stable": {"launcher": "Ibili.user.js", "source": "stable-version-source", "ch": "稳定版"},
+    "preview": {"launcher": "Ibili.preview.user.js", "source": "pre-version-source", "ch": "先行版"}
+  },
+  "cache": {
+    "ttlMs": 21600000, "revalidateMs": 1800000, "leaseMs": 12000,
+    "idb": "ib-mod-v3/<通道>/chunks",
+    "keys": ["ib.msha/<通道>", "ib.base/<通道>", "ib.probe.lease/<通道>",
+             "ib.probe.ttl/<通道>", "ib.head/<通道>"]
+  },
+  "publicDocs": {"internalPrefixes": ["elio-r10-", "elio-ab-evidence.md"]}
+}

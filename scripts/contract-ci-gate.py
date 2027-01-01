@@ -41,7 +41,7 @@ def main():
  p0=json.load(io.open(a.probe,encoding='utf8'))
  segdir=a.segments
  old19=make_old(m0,'ib.modules.elio.v1','1.0.0.0','3.0.0.0',19,'modules/c001.js',19)
- schem=make_old(m0,'ib.modules.elio.v3','2.0.0.0','4.4.0.0',27,'modules/asset-layer.a.js',27)
+ schem=make_old(m0,'ib.modules.elio.v3',m0['launcherVersion'],m0['sourceVersion'],m0['count'],m0['paths']['1'],m0['count'])
  BASE='https://cdn.jsdelivr.net/gh/ElioXBlaze/Ibili@'+HEAD+'/'
  CASES=[('N0_current',mb0,probe_for(p0,mb0,BASE),'done'),
         ('N1_old19',old19,probe_for(p0,old19,BASE),'incompatible'),

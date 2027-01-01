@@ -98,7 +98,7 @@ def main():
  elif gaps:verdict=VERDICT_COND
  else:verdict=VERDICT_GO
  rep={'tool':'elio.assess-review.v1','round':'10.10 评定轮','t0':time.time(),
-  'releaseScope':{'channel':'main + 双通道登记','build':'2.0.0.0 / 源 4.4.0.0',
+  'releaseScope':{'channel':'main + 双通道登记','build':'2.0.1.0 / 源 4.4.0.0',
     'segments':27,'manifest':'ib.modules.elio.v4','artifact':'候选扩展包现场重建'},
   'roles':{'标准制定者':'仓库门禁判据（validate-repo.py）',
            '证据提供者':'CI 各 dispatch 步骤产物',

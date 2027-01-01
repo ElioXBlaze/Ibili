@@ -13,7 +13,8 @@
 | 发布总纲 | `docs/release-spec.md` | 分支/tag/Release/附件/检查清单，四分支逐字镜像 |
 | 资源层 | `docs/asset-layer.md` | 血肉资源层缓存、ETag 校验、运行时装配层分工 |
 | **本文件** | `docs/flow.md` | 通道绑定、隔离契约、运行时协作、模块规范、更新 SOP |
-| 机器真值 | 两源 `modules/manifest.json` + 两源 `probe.json` | 27 段 paths / sha / 派生字段 / 兼容矩阵 |
+| **规范码真值** | **`docs/contract.json`** | L/V 谱系、清单契约、通道绑定、缓存参数、公开分级；判据 `CONTRACT *` 逐项回读 |
+| 运行时真值 | 两源 `modules/manifest.json` + 两源 `probe.json` | 27 段 paths / sha / 派生字段 / 兼容矩阵 |
 
 说明性文字不写死当前版本号；当前真值以两源清单、`docs/version.json` 与 Releases 为准。
 
@@ -58,15 +59,16 @@
 
 | 层 | 介质 / 键 | 每次刷新发生什么 |
 |---|---|---|
-| 协商 | `probe.json`（raw 主 / jsDelivr 分支回退）+ `branches/<SRC>` HEAD 挑战 | **必发 2 个（漂移时 3 个）请求**；网络调用为 `cache:'no-store'`，无强缓存、无 304 复用 |
-| 传输切片 | IDB `ib-mod-v3/<通道>/chunks`，键 = `path`，值带 sha | 命中且 sha 一致**不重拉**；仍做 27 次 IDB 读、拼串 SHA-256、一次 `(0,eval)`；冷启动/漂移才拉 27 段共 6.6 MB |
+| 协商 | `probe.json`（raw 主 / jsDelivr 分支回退）+ `branches/<SRC>` HEAD 挑战 | 仅**冷路径 / TTL 过期 / 后台复核窗口到点**才发；`cache:'no-cache'` 可 304，HEAD 挑战按 TTL 降频 |
+| 缓存优先装配 | `ib.probe.ttl/<通道>` + `ib.msha/<通道>` + `ib.base/<通道>` | TTL（6h）内且完整性自洽 → **0 网络请求**直接装配；后台按 REVAL（30min）窗口节流复核一次，不阻塞首屏 |
+| 传输切片 | IDB `ib-mod-v3/<通道>/chunks`，键 = `path`，值带 sha | 命中且 sha 一致**不重拉**；仍做 27 次 IDB 读、拼串 SHA-256、一次 `(0,eval)`；冷启动/漂移才拉 27 段共 6.6 MB，且 `@commit` 不可变前缀用 `force-cache` 强缓存 |
 | 血肉资源 | `ib.asset.v1.*`（localStorage）+ `ib-assets-v1/blobs`（IndexedDB） | 每个已缓存资源**静默校验一次 ETag**（文本 GET / 图片 HEAD，304 命中、200 才更新），后台并发 3 |
 | 惊群 | `ib.probe.lease/<通道>` 12s±jitter + BroadcastChannel / 轮询 IDB | 只压同刻多 tab：1 owner 发 probe、其余 0 跳复用共享缓存；**对单 tab 刷新无效** |
 
 **口径边界**
-- 现行协商层是 `no-store`，**不是**「raw 主通道 ETag 304」；ETag 304 属于血肉资源层与历史 Q 形态（`asset-layer.md` 保留历史登记）。
-- `R.mode='warm'` 只是不读清单字节，协商请求照发；warm 也**无条件装配**（probe 门控 ≠ 装配跳过）。
-- 不可变前缀 `jsdelivr@<commit>` 本可用 `immutable` 强缓存，当前 `no-store` 未利用；`warm` 快路径下重复 SHA-256 与逐段 IDB 读的取舍，须在**启动器算法变更**流程里评估并升 L 谱系号，不得私下改。
+- 现行是**缓存优先装配 + 后台节流协商**：协商层 `no-cache`（可 304）、不可变前缀 `force-cache`、TTL 内 0 阻塞请求；后台 `revalidate()` 只在 REVAL 窗口到点跑一次，发现 `manifestSha256` 变化即 `dropLease()` 清 TTL，下次导航走冷路径换源。ETag 304 的血肉资源层与历史 Q 形态见 `asset-layer.md`。
+- `R.mode` 取值：`cached`（TTL 快路径，0 请求）/ `shared`（同刻多 tab 复用）/ `warm`（协商命中但清单摘要未变）/ `cold-or-drift`；**所有模式都无条件装配**（probe 门控 ≠ 装配跳过），且三层 sha 与 `contractCheck()` 一道不省。
+- 三层门控与拼串 SHA-256 **不因缓存优化而省略**；`warm`/`cached` 快路径仍做完整性守卫。缓存参数由 `docs/contract.json` 的 `cache` 段承重，变更按 §7.4 走。
 
 **协作性质（不夸大）**
 - 粘性 = 契约常量 + 三层 sha + 缓存键绑清单摘要 + 兼容矩阵；弹性 = 双根回退 / 短退避 jitter / HEAD 挑战自适应换 base / CSP 可见降级 / IDB 超时降级内存表 / 失败释放租约不锁死；装配后联动 = `linkage()` 按 `provides` 逐段探测（`R.modules` 可查）、`followLinkage()` 动态跟随、玻璃补片按清单 `linkage.glassTargets` 跟随开关且 `hits/effective` 区分声明与生效（不改血肉字节、不动三层 sha）。
@@ -79,10 +81,11 @@
 - **诚实结论**：现行是"按可执行单元边界 + 字节等价拼串"的**传输切片**，不是按功能/分类的功能模块体系；`domain.letter` 是域 + 字母序号，`bundle-chunk.*` 无功能语义。其可验证优点是每段独立可执行、逐段 sha、拼串逐字节等价 bundle、`path` 由清单 `paths` 驱动（启动器不硬编码块名）。
 - **硬约束**：新增/改动段必须保持 `order` 全序、`paths` 与 `modules[].path` 一一对应、每块 `sha256` 与拼串 `sha256` 自洽、段名符合 `domain.letter`、不引入跨段词法依赖；不得在启动器或契约脚本里硬编码任何块名。
 - **重切为功能语义模块属架构变更**：会同时改 `paths` / `count` / 每块 sha / 拼串 sha / `probe.manifestSha256` / 五个契约常量 / 四分支规范镜像 / 静态判据，**必须单独立项并走 §7.3**，不得夹带在普通源更新里。
+- **立项状态**：模块语义化重切**已立项**，阶段 P0（27 段 / 64 单元只读画像）完成，P1~P3 只产出影子清单与回放，**P4 才动源字节**；立项书与画像为内部交付物，不进公开仓库。
 
 ## 5 规范码与派生字段重算
 
-| 规范码 | 唯一落点 | 派生/消费者 |
+| 规范码 | 唯一落点（`docs/contract.json` 字段） | 派生/消费者 |
 |---|---|---|
 | `ib.modules.elio.v4` | 两源清单 `schema` | 启动器 `EXPECT_SCHEMA`、判据 `v4_*` |
 | `ib.probe.v2` | 两源 `probe.json` `schema` | 启动器协商层 |
@@ -92,7 +95,7 @@
 | `linkage.glassTargets`（12） | 两源清单 | 玻璃补片、`R.glass` / `__IB_GLASS__` |
 | `domains` / `naming` / `assembly` / `cachePolicy` | 两源清单 | 命名/装配/缓存策略判据 |
 
-**重算规则**：清单或任何块字节变化 → 重算该源 `sha256` / `sourceSha256` / 每块 `sha256` / `total` → 重算该源 `probe.manifestSha256` → 用 `derive-base.py` 取该源新 HEAD 重写 `base` / `baseCommit` → 发布前 `--verify` 逐字节回读。规范码在多处出现时**只改唯一落点并同步消费者**，禁止各写一份新值。
+**重算规则**：清单或任何块字节变化 → 重算该源 `sha256` / `sourceSha256` / 每块 `sha256` / `total` → 重算该源 `probe.manifestSha256` → 用 `derive-base.py` 取该源新 HEAD 重写 `base` / `baseCommit` → 发布前 `--verify` 逐字节回读。**改 `contract.json` 即改规范码**：先改唯一落点，再同步两启动器契约常量、两源清单 `launcherVersion`、`docs/version.json`、`docs/versioning.md` 与判据由 `CONTRACT *` 逐项兜底；禁止各写一份新值。
 
 ## 6 公开信息分级与文档贴合
 
@@ -118,10 +121,11 @@
 - 单独立项 → 新清单/`paths`/契约常量/判据/四分支镜像同批 → 全链回归 + 真机验收 → 再谈推广。不走 7.1 的轻量路径。
 
 ### 7.4 启动器算法/降级优化（含缓存策略调整）
-1. 只动 `main` 上**两个启动器同批**（`CH/SRC` 绑定与缓存键不得改），按 `versioning.md` 升 L 谱系号、发 `launcher-v<L>` tag / 0 附件 Release。
-2. **不动两源**、不动源清单/probe、不动 `dist` / `extension` 产物。
-3. 若优化涉及 `EXPECT_*` 常量，按 7.2 处理；若涉及 `get()` 的 `no-store` / HEAD 挑战降频 / warm 快路径跳过 SHA，须在流程里写明安全权衡并做负对照回放。
-4. 同批更新 `flow.md` §3 与 `asset-layer.md` 的协商层口径。
+1. 只动 `main` 上**两个启动器同批**（`CH/SRC` 绑定与缓存键不得改），按 `versioning.md` 升 L 谱系号并改 `docs/version.json` / `contract.json` 的谱系字段。
+2. **升号必须升 `@version`**：用户脚本管理器比对 `@updateURL` 元文件的 `@version` 才触发下载，不升号优化到不了用户。升号属 7.2 契约字段变更，两源清单 `launcherVersion` 与两源 `probe` 派生字段同批重算（推源 → 取 HEAD → 写 probe → 推 probe）。
+3. **不动** `dist` / `extension` 产物与发行版 V 谱系；`launcher-v<L>` tag / 0 附件 Release 在评定放行后补发，未放行前只登记不创建。
+4. 缓存策略调整（`get()` 逐请求缓存、TTL / REVAL、后台复核）须写明安全权衡并做**同 context 连续导航的负对照回放**：冷路径完整装配、TTL 内 0 阻塞请求、租约失效回退冷路径；三层 sha 与契约门控不得省略。
+5. 同批更新 `contract.json` 的 `cache` 段、`flow.md` §3 与 `asset-layer.md` 的协商层口径。
 
 ### 7.5 先行 → 稳定推广（实机测试通过后）
 1. 前置：先行源（`pre-version-source`）的 27 段 + 清单 + probe 已在真机/回放验证；结论留档且不代签。
@@ -133,8 +137,9 @@
 
 ### 7.6 扩展包与 dist
 - 现场重建候选包用 `scripts/build-extension.py`（`--manifest` / `--segments` 指定源）+ `scripts/verify-extension.py --ci` 同真值逐段校验；`inputs.ext_verify` 门禁只出结论、不推仓库、不代签。
-- 包内资源根当前写死 `stable-version-source`（见 §2）；与候选源不一致时按待决项处理，不擅自改 `BOOTSTRAP` / `LOCALROOT`。
-- `dist` 产物与发行 tag / Release 在评定轮说"可以"前不动；MV3 解包加载无 SRI，商店安装版由浏览器侧完整性哈希与 CRX3 签名承重，本仓库不验签。
+- **过往倾向研判**：`docs/flow.md` 旧版「扩展版（寻常游戏启动器）」写"稳定源更新时重打包跟随"，`docs/release-spec.md` §12 把扩展版定义为源整体下载进包，`dist` 分支历来挂稳定发行版产物 —— 故 `BOOTSTRAP` / `LOCALROOT` 写死 `stable-version-source` 是**符合历史设计**的：扩展版跟稳定源，先源只用于脚本版先行通道与候选态校验。验包门禁用 `pre-version-source` 重建是发布前门禁引入的候选校验口径，不是包内根错配；两者不一致已登记为"验包口径说明"，不擅自改 `BOOTSTRAP` / `LOCALROOT`。
+- **扩展版冻结**：脚本版做到可交付前，不动 `extension` / `dist` / 扩展包 tag / Release / `build-extension.py`；`dist` 陈旧产物与两条 `4.3.4.0` 成品维持现状。MV3 解包加载无 SRI，商店安装版由浏览器侧完整性哈希与 CRX3 签名承重，本仓库不验签。
+- 解除冻结的前置：脚本版阻断级缺口（真机渲染与人工验收、三启动器两源最终交付）闭环并重新评定通过。
 
 ## 8 门禁、评定与放行
 
@@ -146,4 +151,6 @@
 
 - 任何实现变更若影响 §1~§7 的任一口径，**同批更新 `flow.md` 与相应权威文档**，并把差异写进当期变更记录；不允许流程文档停留在历史轮次口径。
 - `release-spec.md` 是四分支逐字镜像，改它必须四分支同批；`docs/index.md` 的"四分支镜像口径"与"27 段具名可执行模块"是护栏锚点，不得误改。
-- 每次阶段复核回读：启动器 `CH/SRC` 与 `EXPECT_*`、两源 `probe.json`、清单 `paths`/`count`/`sha256`、`docs/manifest.json` 通道映射、`docs/version.json` 兼容边、CI 步骤清单；任一处与本文件不一致即为文档漂移，按 §0 修。
+- 每次阶段复核回读：启动器 `CH/SRC` 与 `EXPECT_*`、`docs/contract.json`、两源 `probe.json`、清单 `paths`/`count`/`sha256`、`docs/manifest.json` 通道映射、`docs/version.json` 兼容边、CI 步骤清单；任一处与本文件不一致即为文档漂移，按 §0 修。
+- **公开仓库清理**：11 份阶段过程档案（含 `elio-ab-evidence.md`）与 15 个含本地绝对路径的一次性实验脚本 / 编译缓存已从公开仓库删除；`docs/elio-gate-matrix.json`、`docs/archive/omicron-baseline.md` 等被判据消费的契约文件保留。目录判据已反转为"内部过程档案不得列入公开目录"，M27 植入缺陷证明。
+- **变更登记（缓存协商优化 / 规范码收敛）**：L 谱系 `2.0.0.0 → 2.0.1.0`；两启动器同批改为缓存优先装配 + 后台节流复核 + `@commit` 强缓存；两源清单 `launcherVersion` 与 probe 摘要/前缀重算；`docs/contract.json` 新增为规范码唯一落点并加 `CONTRACT *` 判据与 M28 植入缺陷；阶段过程档案从公开目录清除（见 §6）。`launcher-v2.0.1.0` tag 待放行后补发。
