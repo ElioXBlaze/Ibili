@@ -1273,7 +1273,7 @@ def check_static_contracts(root: str, source_root: str | None) -> None:
        and "S.effective = !!(S.patched > 0 && S.hits > 0);" in read(gt)
        and "S.hits = 0; S.effective = false; mark(); return;" in read(gt))
     ck("埃利奥 10.8 验包结论进交付清单",
-       "GITHUB_STEP_SUMMARY" in wf and "交付清单与评定材料" in wf
+       '>> "$GITHUB_STEP_SUMMARY"' in wf and "交付清单与评定材料" in wf
        and "口径边界" in wf and "elio_ext_verify.json" in wf)
     cg=os.path.join(root,"scripts","contract-ci-gate.py")
     ck("埃利奥 10.9 清单门控真 CI 化",bool(re.search(r"(?m)^\s+contract_ci:\s*$",wf))
