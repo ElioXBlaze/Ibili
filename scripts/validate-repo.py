@@ -1480,7 +1480,7 @@ def check_contract_truth(root: str, source_root: str | None) -> None:
          and pr.get("compatibility",{}).get("launcher")==c.get("compatibility",{}).get("launcher"),
          str(pr.get("manifestSha256"))[:20])
     ix=read(os.path.join(root,"docs","index.md"))
-    ck("公开目录分级",all(x not in ix for x in ["docs/elio-r10-","docs/elio-ab-evidence.md"]))
+    ck("公开目录分级：不应登记内部过程档案",all(x not in ix for x in ["docs/elio-r10-","docs/elio-ab-evidence.md"]))
     ck("流程引用真值","contract.json" in read(os.path.join(root,"docs","flow.md")))
 
 def check_f1_contracts(root: str, source_root: str | None) -> None:
