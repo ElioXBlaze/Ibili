@@ -83,15 +83,16 @@
     if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount,{once:true});}
    d.textContent=m;
   }catch(e){}}
- function hideNotice(){try{var d=document.getElementById('ib-launcher-status');
-   if(d&&d.parentNode)d.parentNode.removeChild(d)}catch(e){}}
+ function hideNotice(){try{var ns=document.querySelectorAll('[data-ib-notice]');
+   for(var i=0;i<ns.length;i++){if(ns[i].parentNode)ns[i].parentNode.removeChild(ns[i])}}catch(e){}}
  function stage(s){R.stage=s;notice('Ibili · '+CH+'：'+s)}
  // 埃利奥：全域毛玻璃作用域补片（启动器与模块的装配后联动；不改血肉字节、不动三层 sha）
- function applyGlassScope(){try{
+ function applyGlassScope(){function once(){try{
    var st=window.__IB_SETTINGS__&&window.__IB_SETTINGS__.value;
    var on=!!(st&&(typeof st.enableFrostedGlass==='boolean'?st.enableFrostedGlass:!st.disableFrostedGlass));
-   if(!on)return;
-   if(document.documentElement.classList.contains('disable-frosted-glass'))return;
+   if(!on||document.documentElement.classList.contains('disable-frosted-glass')){
+    try{document.querySelectorAll('#ib-elastic-glass-css').forEach(function(n){if(n.parentNode)n.parentNode.removeChild(n)})}catch(e){}
+    return;}
    var cs=getComputedStyle(document.documentElement);
    var f=cs.getPropertyValue('--ib-filter-glass-1').trim()||'blur(18px)';
    var bg=cs.getPropertyValue('--ib-content').trim()||'rgba(28,30,38,.52)';
@@ -112,6 +113,10 @@
    try{document.querySelectorAll('*').forEach(function(el){
     if(el.shadowRoot)put(el.shadowRoot)})}catch(e){}
   }catch(e){}}
+  // 装配瞬间设置对象可能尚未就绪；补齐延迟与低频跟随（用户之后开启毛玻璃也生效）
+  [400,1600,4000].forEach(function(ms){setTimeout(once,ms)});
+  var iv=setInterval(once,8000);setTimeout(function(){clearInterval(iv)},600000);
+  once();}
  function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
  async function sha(s){var d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
   return Array.from(new Uint8Array(d)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
