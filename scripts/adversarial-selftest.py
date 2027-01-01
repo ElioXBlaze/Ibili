@@ -35,10 +35,11 @@ def clone(src,dst):
         if e.is_dir(follow_symlinks=False):clone(e.path,d)
         elif e.is_file(follow_symlinks=False):shutil.copyfile(e.path,d)
 
-def run(layout,out):
+def run(layout,out,only=None):
  res=[]
+ muts=[m for m in MUT if only is None or m['id'] in only]
  tmp=tempfile.mkdtemp(prefix='elio_mut_',dir='/data/workspace/elio/r10_5')
- for m in MUT:
+ for m in muts:
   root=os.path.join(tmp,m['id']);clone(layout,root)
   applied=False
   if m.get('git_noise'):
@@ -50,6 +51,8 @@ def run(layout,out):
   elif m.get('delete'):
    p=os.path.join(root,m['file'])
    if os.path.isfile(p):os.remove(p);applied=True
+  elif m.get('file') is None and not m.get('delete') and not m.get('git_noise'):
+   applied=True   # 无改动基线（M0）
   elif m.get('file'):
    p=os.path.join(root,m['file']);s=io.open(p,encoding='utf8').read()
    cnt=s.count(m['old'])
@@ -82,11 +85,12 @@ def run(layout,out):
   print(m['id'],verdict,'fails',len(fails),[x[:70] for x in fails[:4]],flush=True)
  shutil.rmtree(tmp,ignore_errors=True)
  io.open(out,'w',encoding='utf8').write(json.dumps({'mutations':res,
-   'summary':{'total':len(res),'pass':sum(1 for x in res if str(x.get('verdict','')).startswith('PASS')),
+   'summary':{'total':len(muts),'pass':sum(1 for x in res if str(x.get('verdict','')).startswith('PASS')),
               'survived':sum(1 for x in res if x.get('verdict')=='SURVIVED'),
               'leak':sum(1 for x in res if x.get('verdict')=='LEAK'),
               'invalid':sum(1 for x in res if x.get('verdict')=='INVALID_MUTATION')}},ensure_ascii=False,indent=2))
  return res
 if __name__=='__main__':
  ap=argparse.ArgumentParser();ap.add_argument('--layout',required=True);ap.add_argument('--out',required=True)
- a=ap.parse_args();run(a.layout,a.out)
+ ap.add_argument('--only',default=None,help='逗号分隔的变异 ID，只跑指定项')
+ a=ap.parse_args();run(a.layout,a.out,a.only.split(',') if a.only else None)
